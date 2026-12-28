@@ -30,7 +30,7 @@ docs/tweaks/perf.sysmain.md	5
 docs/tweaks/perf.vbs-hvci.md	4
 docs/tweaks/privacy.advertising-id.md	1
 docs/tweaks/privacy.diagtrack.md	1
-docs/tweaks/privacy.search-web-results.md	2
+docs/tweaks/privacy.search-web-results.md	1
 docs/tweaks/privacy.spotlight.md	2
 docs/tweaks/privacy.start-recommendations.md	2
 docs/tweaks/privacy.start-recommended-section.md	2
@@ -86,7 +86,7 @@ docs/en/tweaks/perf.sysmain.md	5
 docs/en/tweaks/perf.vbs-hvci.md	3
 docs/en/tweaks/privacy.advertising-id.md	1
 docs/en/tweaks/privacy.diagtrack.md	1
-docs/en/tweaks/privacy.search-web-results.md	2
+docs/en/tweaks/privacy.search-web-results.md	1
 docs/en/tweaks/privacy.spotlight.md	2
 docs/en/tweaks/privacy.start-recommendations.md	2
 docs/en/tweaks/privacy.start-recommended-section.md	2

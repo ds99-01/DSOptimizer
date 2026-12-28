@@ -191,7 +191,7 @@ public sealed class AutostartToggleTests
 
         public GuiOperationReport? Canned { get; set; }
 
-        public async Task<SeriesDialogResult> RunSeriesAsync(SeriesConfirmation confirmation, Func<IProgress<BatchStepEvent>, BatchStop, Task<GuiOperationReport>> run)
+        public async Task<SeriesDialogResult> RunSeriesAsync(SeriesConfirmation confirmation, Func<IProgress<BatchStepEvent>, BatchStop, Task<GuiOperationReport>> run, bool offerExplorerRestart = false)
         {
             Confirmations.Add(confirmation);
             switch (_mode)

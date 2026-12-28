@@ -7,24 +7,26 @@ namespace DSOptimizer.Tests.Unit.Install;
 /// <summary>Teksty strony „Instalacja” i odmowy konta (Ruling R17).</summary>
 public class InstallTextTests
 {
-    private const string Plain = "Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie dso.";
+    internal const string OtherAccountDso =
+        "Program działa na innym koncie niż zalogowane (dso), a winget instaluje tylko dla zalogowanego konta. Zaloguj się do Windows na konto administratora i uruchom DSOptimizer z niego. Tak samo odmawiają „Napraw winget” i „Napraw Microsoft Store na tym koncie”.";
 
     [Fact]
     public void OtherAccount_WithoutProcessName_Plain()
     {
-        Assert.Equal(Plain, InstallText.OtherAccount("dso"));
-        Assert.Equal(Plain, InstallText.OtherAccount("dso", null));
-        Assert.Equal(Plain, InstallText.OtherAccount("dso", " "));
+        Assert.Equal(OtherAccountDso, InstallText.OtherAccount("dso"));
+        Assert.Equal(OtherAccountDso, InstallText.OtherAccount("dso", null));
+        Assert.Equal(OtherAccountDso, InstallText.OtherAccount("dso", " "));
     }
 
     [Theory]
     [InlineData("ADMIN_dso")]
     [InlineData("admin_Dawid")]
-    public void OtherAccount_HiddenAdministratorProtectionAccount_Suffix(string processName)
+    public void OtherAccount_HiddenAdministratorProtectionAccount_OwnText(string processName)
     {
         Assert.Equal(
-            "Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie dso"
-                + " (Administrator Protection: program podniesiony działa na ukrytym koncie " + processName + ").",
+            "Administrator Protection uruchamia program na ukrytym koncie " + processName + ", a winget instaluje tylko dla zalogowanego konta (dso)."
+                + " Aplikacje z tej listy zainstaluj ze strony producenta albo poleceniem winget w zwykłym oknie Terminala."
+                + " Tak samo odmawiają „Napraw winget” i „Napraw Microsoft Store na tym koncie”.",
             InstallText.OtherAccount("dso", processName));
     }
 
@@ -32,9 +34,9 @@ public class InstallTextTests
     [InlineData("Administrator")]
     [InlineData("ADMIN")]
     [InlineData("dso_ADMIN_")]
-    public void OtherAccount_OtherProcessAccount_NoSuffix(string processName)
+    public void OtherAccount_OtherProcessAccount_Plain(string processName)
     {
-        Assert.Equal(Plain, InstallText.OtherAccount("dso", processName));
+        Assert.Equal(OtherAccountDso, InstallText.OtherAccount("dso", processName));
     }
 
     [Theory]

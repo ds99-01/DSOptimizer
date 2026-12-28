@@ -27,6 +27,7 @@ public sealed partial class TweakEngine
             Warnings = warnings ?? Array.Empty<string>(),
             NotRestored = notRestored ?? Array.Empty<string>(),
             RequiresReboot = requiresReboot,
+            EffectAfter = outcome is TweakOutcome.Applied or TweakOutcome.Undone or TweakOutcome.UndoneFromDefaults ? tweak.EffectAfter : null,
         };
 
         var line = message is null ? $"{tweak.Id}: {outcome}" : $"{tweak.Id}: {outcome} – {message}";

@@ -85,12 +85,21 @@ public class DismOutcomeTests
     [Theory]
     [InlineData(0x800F081Fu)]
     [InlineData(0x800F0906u)]
-    [InlineData(0x800F0907u)]
     public void SourceMissingCodes_AreSourceMissing(uint code)
     {
         var outcome = DismOutcome.Classify(unchecked((int)code), Summary(2, 0, "0x800f081f"));
 
         Assert.Equal(DismVerdict.SourceMissing, outcome.Verdict);
+        Assert.False(outcome.IsSuccess);
+    }
+
+    /// <summary>Microsoft (KB 2734782): zasada zabrania pobierania z Windows Update, więc to nie jest brak internetu.</summary>
+    [Fact]
+    public void PolicyCode_IsPolicyBlocked()
+    {
+        var outcome = DismOutcome.Classify(unchecked((int)0x800F0907), Summary(2, 0, "0x800f0907"));
+
+        Assert.Equal(DismVerdict.PolicyBlocked, outcome.Verdict);
         Assert.False(outcome.IsSuccess);
     }
 

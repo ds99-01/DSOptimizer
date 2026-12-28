@@ -95,7 +95,7 @@ public sealed class UpdatesViewModel : ObservableObject
         }
         catch (Exception)
         {
-            result = new UpdateCheckResult(UpdateCheckOutcome.Failed, null);
+            result = new UpdateCheckResult(UpdateCheckOutcome.Failed, null, UpdateCheckFailure.BadResponse);
         }
 
         switch (result.Outcome)
@@ -108,10 +108,17 @@ public sealed class UpdatesViewModel : ObservableObject
                 HasNewerFromCheck = true;
                 break;
             default:
-                CheckResultText = L.T("Nie udało się sprawdzić");
+                CheckResultText = FailureText(result.Failure);
                 break;
         }
     }
+
+    private static string FailureText(UpdateCheckFailure failure) => failure switch
+    {
+        UpdateCheckFailure.NoConnection => L.T("Nie udało się sprawdzić (brak połączenia z GitHubem)"),
+        UpdateCheckFailure.Refused => L.T("Nie udało się sprawdzić (GitHub odmówił, spróbuj później)"),
+        _ => L.T("Nie udało się sprawdzić (nieczytelna odpowiedź GitHuba)"),
+    };
 
     private void HideNotice()
     {

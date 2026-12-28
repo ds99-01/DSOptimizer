@@ -690,20 +690,34 @@
         }
         @{
             Name = 'ux-classic-context-menu'; TweakId = 'ux.classic-context-menu'; Flow = 'Full'; Catalog = 'BuiltIn'; RestorePoint = 'skip'
-            Setup = @("if (Test-Path -LiteralPath 'Registry::HKEY_USERS\{UserSid}\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}') { Remove-Item -LiteralPath 'Registry::HKEY_USERS\{UserSid}\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}' -Recurse }")
-            Snapshot = @{ Registry = @(@{ Path = 'HKU\{UserSid}\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32'; Name = '' }); Services = @() }
+            Setup = @(
+                "if (Test-Path -LiteralPath 'Registry::HKEY_USERS\{UserSid}\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}') { Remove-Item -LiteralPath 'Registry::HKEY_USERS\{UserSid}\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}' -Recurse }",
+                "if (Test-Path -LiteralPath 'Registry::HKEY_USERS\{UserSid}\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}') { Remove-Item -LiteralPath 'Registry::HKEY_USERS\{UserSid}\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}' -Recurse }"
+            )
+            Snapshot = @{ Registry = @(
+                    @{ Path = 'HKU\{UserSid}\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32'; Name = '' }
+                    @{ Path = 'HKU\{UserSid}\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}\InprocServer32'; Name = '' }
+                ); Services = @() }
             Expect = @{
                 Before = 'NotApplied'; ApplyExit = 0; ApplyOutcome = 'Applied'; AfterApply = 'Applied'
                 UndoExit = 0; UndoOutcome = 'Undone'; AfterUndo = 'NotApplied'
                 UserSid = '{UserSid}'; UserIsCertain = $true
-                NotWrittenTo = @(@{ Path = 'HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32'; Name = '' })
-                AfterApplySnapshot = @{ Registry = @(@{ Path = 'HKU\{UserSid}\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32'; Name = ''; Exists = $true; Kind = 'String'; Data = '' }) }
+                NotWrittenTo = @(
+                    @{ Path = 'HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32'; Name = '' }
+                    @{ Path = 'HKCU\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}\InprocServer32'; Name = '' }
+                )
+                AfterApplySnapshot = @{ Registry = @(
+                        @{ Path = 'HKU\{UserSid}\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32'; Name = ''; Exists = $true; Kind = 'String'; Data = '' }
+                        @{ Path = 'HKU\{UserSid}\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}\InprocServer32'; Name = ''; Exists = $true; Kind = 'String'; Data = '' }
+                    ) }
                 KeyAbsentAfterUndo = @(
                     'HKU\{UserSid}\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32',
-                    'HKU\{UserSid}\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}'
+                    'HKU\{UserSid}\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}',
+                    'HKU\{UserSid}\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}\InprocServer32',
+                    'HKU\{UserSid}\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}'
                 )
             }
-            Hypothesis = 'Odczyt VM 26H2 (2026-10-21): klucze {86ca...} i InprocServer32 nie istnieją na świeżej instalacji (Home i Pro); wartość domyślna to pusty REG_SZ (pusta nazwa wpisu). Setup zapewnia brak klucza. Silnik zapisuje w snapshocie najwyższy brakujący klucz ({86ca...}) i po undo kasuje oba. Task 4 obserwował usunięcie obu kluczy przy ręcznym cofnięciu; przez silnik potwierdzi to dopiero ten przypadek (Task 9). Skutek (okno #32768 po restarcie Eksploratora) obserwowano w eksploracji.'
+            Hypothesis = 'Odczyt VM 26H2 (2026-10-21, 2026-12-27/28): kluczy {86ca...} i {51668040...} nie ma na świeżej instalacji; wartość domyślna InprocServer32 to pusty REG_SZ (pusta nazwa wpisu). Setup zapewnia brak obu kluczy. Silnik zapisuje w snapshocie dla każdego wpisu najwyższy brakujący klucz i po undo kasuje {86ca...} i {51668040...} razem z InprocServer32. Skutek zmierzony na Pro 26300.10251 z nowszym menu Windows 11 (2026-12-28, po restarcie Eksploratora): sam {86ca...} = dalej menu Windows 11, oba klucze albo sam {51668040...} = okno #32768. Na 26300.9457 działa sam {86ca...} i oba razem. Ten przypadek sprawdza zapis, detekcję i cofnięcie, nie wygląd menu.'
         }
         @{
             Name = 'ux-taskbar-end-task'; TweakId = 'ux.taskbar-end-task'; Flow = 'Full'; Catalog = 'BuiltIn'; RestorePoint = 'skip'
@@ -1187,6 +1201,13 @@
             Hypothesis = 'Skutek WinUtil z siecią (pobranie winutil.ps1 z wydania GitHuba, SHA256 = digest, okno WinUtil) wymaga sieci, a zwykły przebieg VM jej nie ma (tools-winutil-offline przerywa się przy profilu sieci). Okno i GUI WinUtil z siecią zmierzone w Task 1 Etapu 5 (wariant B, docs/zrodla/2026-10-26-etap5-pomiar-winutil.md), a --execute tools.winutil z siecią sprawdza faza av eksploracji E5. Rekord pominięcia ma to zostawić w raporcie zamiast udawać zaliczenie.'
         }
         @{
+            Name = 'tools-netfx35-offline'; TweakId = 'tools.netfx35'; Flow = 'Execute'; Catalog = 'BuiltIn'; RestorePoint = 'skip'; CliTimeoutSeconds = 600
+            Setup = @('$ErrorActionPreference = ''Stop''; $profiles = @(Get-NetConnectionProfile -ErrorAction Stop); if ($profiles.Count -gt 0) { throw "VM ma profil sieci ($($profiles.Count)): Windows pobrałby składnik; przypadek przerwany" }; $routes = @(Get-NetRoute -ErrorAction Stop | Where-Object { $_.DestinationPrefix -in ''0.0.0.0/0'', ''::/0'' }); if ($routes.Count -gt 0) { throw "VM ma trasę domyślną ($($routes.Count)): Windows pobrałby składnik; przypadek przerwany" }; $state = [string](Get-WindowsOptionalFeature -Online -FeatureName NetFx3 -ErrorAction Stop).State; if ($state -notin ''Disabled'', ''DisabledWithPayloadRemoved'') { throw "Składnik NetFx3 przed startem nie jest wyłączony ($state); przypadek przerwany" }')
+            Check = '$state = [string](Get-WindowsOptionalFeature -Online -FeatureName NetFx3 -ErrorAction Stop).State; ($state -in ''Disabled'', ''DisabledWithPayloadRemoved'') -and -not (Test-Path -LiteralPath ''Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\NET Framework Setup\NDP\v3.5'') -and (@(Get-Process -Name dism -ErrorAction SilentlyContinue).Count -eq 0)'
+            Expect = @{ ExecuteExit = 1; ExecuteOutcome = 'Failed'; MessageContains = 'Nie wykonano – Windows nie pobrał składnika. Sprawdź połączenie z internetem i spróbuj ponownie.' }
+            Hypothesis = 'Pomiar VM 26H2 Home (2026-12-27/28, docs/zrodla/2026-12-28-v4-0-9-pomiary.md): na czystej VM bez sieci składnik NetFx3 ma stan Disabled with Payload Removed, a DISM /Enable-Feature kończy się kodem 0x80240438 po ok. 11 s bez zmiany stanu, więc handler netfx35 zwraca Failed z komunikatem o internecie (kod 1). Setup PRZERYWA, gdy VM ma profil sieci albo trasę domyślną (Windows pobrałby składnik) albo gdy składnik nie jest wyłączony. Check to niezależny odczyt w VM: składnik dalej wyłączony, bez klucza NDP\v3.5, dism.exe nie działa. Skutek z siecią zmierzono osobno (zwykły przebieg VM jej nie ma).'
+        }
+        @{
             Name = 'repair-dns-flush'; TweakId = 'repair.dns-flush'; Flow = 'Execute'; Catalog = 'BuiltIn'; RestorePoint = 'skip'
             Setup = @('$h = "$env:SystemRoot\System32\drivers\etc\hosts"; Add-Content -LiteralPath $h -Value @('''', ''10.123.45.67 dso-test-hosts.invalid'') -Encoding ascii; Resolve-DnsName -Name dso-test-hosts.invalid -ErrorAction Stop | Out-Null; Resolve-DnsName -Name dso-test-brak.invalid -ErrorAction SilentlyContinue | Out-Null; if (@(Get-DnsClientCache | Where-Object { ([string]$_.Entry) -like ''dso-test-hosts.invalid*'' }).Count -eq 0) { throw "Wpis z hosts nie trafił do pamięci DNS: pamięć przed akcją byłaby pusta" }')
             Check = '$names = @{}; foreach ($l in (Get-Content -LiteralPath "$env:SystemRoot\System32\drivers\etc\hosts")) { $t = ([string]$l -split ''#'', 2)[0].Trim(); if ($t) { $p = @($t -split ''\s+''); for ($i = 1; $i -lt $p.Count; $i++) { $names[$p[$i].TrimEnd(''.'').ToLowerInvariant()] = $true } } }; $left = @(Get-DnsClientCache | Where-Object { $n = ([string]$_.Entry).Trim().TrimEnd(''.'').ToLowerInvariant(); -not ($n -like ''*.in-addr.arpa'' -or $n -like ''*.ip6.arpa'' -or $names.ContainsKey($n)) }); $left.Count -eq 0'
@@ -1442,7 +1463,7 @@
             Setup = @("if (Test-Path -LiteralPath 'C:\ProgramData\DSOptimizer\logs\winget') { Remove-Item -LiteralPath 'C:\ProgramData\DSOptimizer\logs\winget' -Recurse -Force }")
             Expect = @{
                 Exit = 1; Outcomes = @{ 'install.7zip' = 'Refused'; 'install.vlc' = 'Refused' }; WingetState = 'OtherAccount'
-                MessageContains = @{ AnyOf = @('Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie {0} (Administrator Protection: program podniesiony działa na ukrytym koncie {1}).', 'Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie {0}.') }
+                MessageContains = @{ AnyOf = @('Administrator Protection uruchamia program na ukrytym koncie {1}, a winget instaluje tylko dla zalogowanego konta ({0}). Aplikacje z tej listy zainstaluj ze strony producenta albo poleceniem winget w zwykłym oknie Terminala. Tak samo odmawiają „Napraw winget” i „Napraw Microsoft Store na tym koncie”.', 'Program działa na innym koncie niż zalogowane ({0}), a winget instaluje tylko dla zalogowanego konta. Zaloguj się do Windows na konto administratora i uruchom DSOptimizer z niego. Tak samo odmawiają „Napraw winget” i „Napraw Microsoft Store na tym koncie”.') }
             }
             Check = "-not (Test-Path -LiteralPath 'C:\ProgramData\DSOptimizer\logs\winget') -or @(Get-ChildItem -LiteralPath 'C:\ProgramData\DSOptimizer\logs\winget' -Recurse -Force -File).Count -eq 0"
             Hypothesis = 'Review Focus 5: CLI jako Administrator PS Direct (SID procesu inny niż zalogowany dso) -> obie pozycje Refused z pełnym tekstem odmowy z tabel tłumaczeń (jedna z dwóch wersji: z objaśnieniem Administrator Protection albo bez; nazwa konta dso), kod 1, winget nie startuje (także --version), więc nie powstaje żaden plik logu winget.'
@@ -1451,7 +1472,7 @@
             Name = 'list-install-other-account'; Flow = 'AppInstall'; Command = 'list-install'
             Setup = @("if (Test-Path -LiteralPath 'C:\ProgramData\DSOptimizer\logs\winget') { Remove-Item -LiteralPath 'C:\ProgramData\DSOptimizer\logs\winget' -Recurse -Force }")
             Expect = @{ Exit = 0; WingetState = 'OtherAccount'; Installed = @{ 'install.7zip' = $false; 'install.vlc' = $false }
-                MessageContains = @{ AnyOf = @('Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie {0} (Administrator Protection: program podniesiony działa na ukrytym koncie {1}).', 'Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie {0}.') }
+                MessageContains = @{ AnyOf = @('Administrator Protection uruchamia program na ukrytym koncie {1}, a winget instaluje tylko dla zalogowanego konta ({0}). Aplikacje z tej listy zainstaluj ze strony producenta albo poleceniem winget w zwykłym oknie Terminala. Tak samo odmawiają „Napraw winget” i „Napraw Microsoft Store na tym koncie”.', 'Program działa na innym koncie niż zalogowane ({0}), a winget instaluje tylko dla zalogowanego konta. Zaloguj się do Windows na konto administratora i uruchom DSOptimizer z niego. Tak samo odmawiają „Napraw winget” i „Napraw Microsoft Store na tym koncie”.') }
             }
             Check = "-not (Test-Path -LiteralPath 'C:\ProgramData\DSOptimizer\logs\winget') -or @(Get-ChildItem -LiteralPath 'C:\ProgramData\DSOptimizer\logs\winget' -Recurse -Force -File).Count -eq 0"
             Hypothesis = 'Lista wbudowana jako Administrator PS Direct: odczyt się udaje (kod 0), stan winget = OtherAccount z wyjaśnieniem w raporcie, pozycje bez statusu „zainstalowana” na czystej VM; nic nie startuje winget.'
@@ -1463,11 +1484,11 @@
                 # VLC startuje pierwszy i dostaje Failed z kodem sieci, a 7-Zip – Skipped bez kodu (spec 5.1: brak sieci na pierwszej
                 # uruchomionej kończy serię). Zmiana kolejności w apps.json wymaga zmiany tego przypadku (M2 final review, R19).
                 Exit = 1; Outcomes = @{ 'install.vlc' = 'Failed'; 'install.7zip' = 'Skipped' }; WingetState = 'Ready'
-                WingetCodes = @{ 'install.vlc' = @('0x8A15000F', '0x8A150107', '0x8A150008', '0x80072EE7'); 'install.7zip' = $null }
+                WingetCodes = @{ 'install.vlc' = @('0x8A15000F', '0x8A150107', '0x80072EE7'); 'install.7zip' = $null }
                 MessageContains = 'Nie wykonano – brak połączenia z internetem albo ze źródłem winget'
             }
             Check = '$Roots = @(''Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall'', ''Registry::HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall'', ''Registry::HKEY_USERS\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Uninstall''); $Found = @(foreach ($Root in $Roots) { if (Test-Path -LiteralPath $Root) { Get-ChildItem -LiteralPath $Root | ForEach-Object { [string]$_.GetValue(''DisplayName'') } | Where-Object { $_ -like ''7-Zip*'' -or $_ -like ''VLC*'' } } }); $Found.Count -eq 0'
-            Hypothesis = 'Spec 8 (dowód uczciwego wyniku): VM bez sieci, CLI jako dso (zadanie Harmonogramu) -> pierwsza pozycja z apps.json (VLC) Failed „brak połączenia” z kodem sieci winget (0x8A15000F/0x8A150107/0x8A150008/0x80072EE7), druga (7-Zip) Skipped bez kodu, kod 1; w Uninstall HKLM (64 i 32 bit) ani HKU\<SID dso> nie ma 7-Zip ani VLC.'
+            Hypothesis = 'Spec 8 (dowód uczciwego wyniku): VM bez sieci, CLI jako dso (zadanie Harmonogramu) -> pierwsza pozycja z apps.json (VLC) Failed „brak połączenia” z kodem sieci winget (0x8A15000F/0x8A150107/0x80072EE7), druga (7-Zip) Skipped bez kodu, kod 1; w Uninstall HKLM (64 i 32 bit) ani HKU\<SID dso> nie ma 7-Zip ani VLC.'
         }
         @{
             Name = 'list-install-msi-dso'; Flow = 'AppInstall'; Command = 'list-install'; AppsCatalog = 'C:\dso\fixtures\vm-test-apps.json'; RunAs = 'dso'

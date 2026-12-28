@@ -17,10 +17,12 @@ using DSOptimizer.Core.Abstractions;
 using DSOptimizer.Core.Apps;
 using DSOptimizer.Core.Autostart;
 using DSOptimizer.Core.Catalog;
+using DSOptimizer.Core.Engine;
 using DSOptimizer.Core.Gui;
 using DSOptimizer.Core.Hardware;
 using DSOptimizer.Core.Install;
 using DSOptimizer.Core.Localization;
+using DSOptimizer.Core.Model;
 using DSOptimizer.Core.Prep;
 using DSOptimizer.Core.Settings;
 using DSOptimizer.Core.Updates;
@@ -56,6 +58,35 @@ public class MainViewModelTests
     {
         public DateTimeOffset? Read() => null;
     }
+
+    private sealed class NoLaunch : IProcessLauncher
+    {
+        public void Launch(LaunchSpec launch) => throw new InvalidOperationException("Test nie uruchamia programów.");
+    }
+
+    private sealed class NoRestorePoint : IRestorePointService
+    {
+        public RestorePointResult Create(string description) => new(RestorePointStatus.Created, null);
+    }
+
+    /// <summary>
+    /// Usługi do testów, które naprawdę wołają Apply, Undo albo Execute na podstawionym katalogu: skrypty, punkt przywracania i start
+    /// programów to atrapy, a handlerów akcji nie ma wcale. Prawdziwy zostaje rejestr (katalog testu wskazuje <see cref="RegistrySandbox"/>)
+    /// i journal w katalogu tymczasowym.
+    /// </summary>
+    private static EngineServices Isolated(EngineServices real, IScriptRunner scripts) => new()
+    {
+        Registry = real.Registry,
+        Services = real.Services,
+        Scripts = scripts,
+        Launcher = new NoLaunch(),
+        Journal = real.Journal,
+        RestorePoints = new NoRestorePoint(),
+        SystemInfo = real.SystemInfo,
+        User = real.User,
+        Log = real.Log,
+        Clock = real.Clock,
+    };
 
     [Fact]
     public void TechnicalDetailsExpanded_DefaultsToCollapsed_AndSurvivesSelectionChange()
@@ -312,20 +343,28 @@ public class MainViewModelTests
     /// stałe i pewne (<see cref="AutostartToggleTests.UserSid"/>), żeby seria nie zależała od sesji hosta. <paramref name="seriesDialogs"/> =
     /// atrapa okna serii (domyślnie prawdziwe, którego testy nie otwierają). <paramref name="autostartLocations"/> = miejsca autostartu
     /// w piaskownicy (<see cref="SandboxAutostart.Locations"/>): cofanie zapisuje tylko w miejscach pozycji z kontekstu; null = miejsca
-    /// produkcyjne z SID konta.
+    /// produkcyjne z SID konta. Bez <paramref name="catalog"/> model ma wbudowany katalog i prawdziwe usługi: na nim nigdy nie wolno wołać
+    /// Apply, Undo ani Execute. Z <paramref name="catalog"/> wszystkie serwisy biorą <see cref="Isolated"/>, a skrypty idą do
+    /// <paramref name="scripts"/> (null = każdy skrypt jest wyjątkiem).
     /// </summary>
     internal static MainViewModel Create(
         TempDirectory temp,
         FakeAutostartReader? autostartReader = null,
         ISeriesDialogs? seriesDialogs = null,
         Action<UiLogSink>? sinkReceiver = null,
-        AutostartLocations? autostartLocations = null)
+        AutostartLocations? autostartLocations = null,
+        LoadedCatalog? catalog = null,
+        IScriptRunner? scripts = null)
     {
+        if (catalog is null && scripts is not null)
+        {
+            throw new ArgumentException("Podstawione skrypty wymagają podstawionego katalogu.", nameof(scripts));
+        }
+
         var composition = AppComposition.Create(temp.AppRoot, null);
-        var services = composition.Services;
+        var services = catalog is null ? composition.Services : Isolated(composition.Services, scripts ?? new RecordingScriptRunner());
         var log = composition.Log;
-        var catalog = CatalogLoader.Load(BuiltInCatalog.Sources);
-        var session = new GuiSession(new LoadedCatalog(catalog.Definitions, "sha256:test"), services);
+        var session = new GuiSession(new LoadedCatalog((catalog ?? CatalogLoader.Load(BuiltInCatalog.Sources)).Definitions, "sha256:test"), services);
         var sink = new UiLogSink(Dispatcher.CurrentDispatcher, services.Clock);
         sinkReceiver?.Invoke(sink);
         var accountNames = new CachedAccountNames(new WindowsAccountNames());

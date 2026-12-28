@@ -24,7 +24,7 @@ public class SystemFilesHandlerTests
     private const string RebootKey = @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending";
     private const string OldCbs = "2026-10-01 Info CSI 00000001 [SR] Cannot repair member file stary.dll (poprzedni przebieg)\r\n";
 
-    public enum DismCase { Healthy, Repaired, HealthyOrRepaired, RebootRequired, SourceMissing, Failed }
+    public enum DismCase { Healthy, Repaired, HealthyOrRepaired, RebootRequired, SourceMissing, PolicyBlocked, Failed }
 
     public enum SfcCase { NoViolations, Repaired, RepairPendingReboot, NotAllRepaired, Unknown }
 
@@ -121,6 +121,7 @@ public class SystemFilesHandlerTests
         DismCase.HealthyOrRepaired => (0, "Info CBS    Exec: Processing complete\r\n", DismLines),
         DismCase.RebootRequired => (3010, null, DismLines),
         DismCase.SourceMissing => (unchecked((int)0x800F081F), DismSummary(2, 0), new[] { "Error: 0x800f081f" }),
+        DismCase.PolicyBlocked => (unchecked((int)0x800F0907), DismSummary(2, 0), new[] { "Error: 0x800f0907" }),
         _ => (unchecked((int)0x800F0950), null, new[] { "Error: 0x800f0950" }),
     };
 
@@ -299,6 +300,11 @@ public class SystemFilesHandlerTests
     [InlineData(DismCase.SourceMissing, SfcCase.RepairPendingReboot, TweakOutcome.Failed, false)]
     [InlineData(DismCase.SourceMissing, SfcCase.NotAllRepaired, TweakOutcome.Failed, false)]
     [InlineData(DismCase.SourceMissing, SfcCase.Unknown, TweakOutcome.Failed, false)]
+    [InlineData(DismCase.PolicyBlocked, SfcCase.NoViolations, TweakOutcome.Failed, false)]
+    [InlineData(DismCase.PolicyBlocked, SfcCase.Repaired, TweakOutcome.Failed, false)]
+    [InlineData(DismCase.PolicyBlocked, SfcCase.RepairPendingReboot, TweakOutcome.Failed, false)]
+    [InlineData(DismCase.PolicyBlocked, SfcCase.NotAllRepaired, TweakOutcome.Failed, false)]
+    [InlineData(DismCase.PolicyBlocked, SfcCase.Unknown, TweakOutcome.Failed, false)]
     [InlineData(DismCase.Failed, SfcCase.NoViolations, TweakOutcome.Failed, false)]
     [InlineData(DismCase.Failed, SfcCase.Repaired, TweakOutcome.Failed, false)]
     [InlineData(DismCase.Failed, SfcCase.RepairPendingReboot, TweakOutcome.Failed, false)]
@@ -327,6 +333,7 @@ public class SystemFilesHandlerTests
     [InlineData(DismCase.HealthyOrRepaired, "DISM: zakończony bez błędu (kod 0); z CBS.log nie dało się odczytać, czy coś naprawiono.")]
     [InlineData(DismCase.RebootRequired, "DISM: naprawa dokończy się po ponownym uruchomieniu komputera (kod 3010).")]
     [InlineData(DismCase.SourceMissing, "DISM: nie znaleziono plików do naprawy – potrzebny internet (Windows Update) albo nośnik instalacyjny (kod 0x800F081F).")]
+    [InlineData(DismCase.PolicyBlocked, "DISM: zasady tego komputera nie pozwalają pobrać plików do naprawy z Windows Update. Zapytaj administratora (kod 0x800F0907).")]
     [InlineData(DismCase.Failed, @"DISM: błąd 0x800F0950. Szczegóły: %SystemRoot%\Logs\DISM\dism.log.")]
     public void DismLine_PerVerdict(DismCase dism, string expected)
     {

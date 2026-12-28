@@ -34,12 +34,16 @@ BeforeAll {
         return @($Ast.FindAll({ param($Node) $Node -is [System.Management.Automation.Language.AttributeAst] -and $Node.TypeName.Name -eq $TypeName }, $true))
     }
 
+    function script:Get-ScriptParameter {
+        # Parametr $VmName głównego bloku param() skryptu.
+        param([string]$Path)
+        return ((Get-Ast -Path $Path).ParamBlock.Parameters | Where-Object { $_.Name.VariablePath.UserPath -eq 'VmName' })
+    }
+
     function script:Get-ScriptDefault {
         # Wartość domyślna parametru $VmName głównego bloku param() skryptu.
         param([string]$Path)
-        $Ast = Get-Ast -Path $Path
-        $Parameter = $Ast.ParamBlock.Parameters | Where-Object { $_.Name.VariablePath.UserPath -eq 'VmName' }
-        return @($Parameter.DefaultValue.SafeGetValue())
+        return @((Get-ScriptParameter -Path $Path).DefaultValue.SafeGetValue())
     }
 }
 
@@ -83,7 +87,7 @@ Describe 'Nazwy VM w kodzie zgodne ze źródłem (Get-DsoVmDefinitions)' {
         foreach ($Old in 'DSO-26H2-Pro', 'DSO-26H2-Home', 'DSO-EN-Brak', 'DSO-DE-Pro', 'DSO-EN-Pro-x') { $Old -cmatch $Pattern | Should -BeFalse -Because $Old }
     }
 
-    It 'każdy bezpiecznik w VM zna dokładnie cztery nazwy komputerów (18 list)' {
+    It 'każdy bezpiecznik w VM zna dokładnie cztery nazwy komputerów (20 list)' {
         $Expected = @((Get-DsoVmDefinitions).ComputerName | Sort-Object)
         $Lists = 0
         foreach ($Path in $script:CodeFiles) {
@@ -94,7 +98,7 @@ Describe 'Nazwy VM w kodzie zgodne ze źródłem (Get-DsoVmDefinitions)' {
                 $Names | Should -Be $Expected -Because "$Path :: $($Match.Value)"
             }
         }
-        $Lists | Should -Be 18
+        $Lists | Should -Be 20
     }
 
     It 'domyślne -VmName skryptów = role ze źródła' {
@@ -106,6 +110,8 @@ Describe 'Nazwy VM w kodzie zgodne ze źródłem (Get-DsoVmDefinitions)' {
         Get-ScriptDefault -Path (Join-Path $Explore 'Invoke-E4CExploration.ps1') | Should -Be @('DSO-EN-Pro', 'DSO-EN-Home')
         Get-ScriptDefault -Path (Join-Path $Explore 'Invoke-E5Exploration.ps1') | Should -Be @('DSO-EN-Pro', 'DSO-EN-Home')
         Get-ScriptDefault -Path (Join-Path $Explore 'Invoke-B5Exploration.ps1') | Should -Be @('DSO-EN-Home', 'DSO-EN-Pro')
+        # Sprawdzenie skutku nie ma domyślnej VM: bez -VmName odmawia.
+        Get-ScriptParameter -Path (Join-Path $Explore 'Invoke-EffectCheck.ps1') | ForEach-Object { $_.DefaultValue } | Should -BeNullOrEmpty
         foreach ($Name in $script:HistoricNames) {
             Get-ScriptDefault -Path (Join-Path $Explore $Name) | Should -Be @('DSO-PL-Home', 'DSO-PL-Pro') -Because $Name
         }

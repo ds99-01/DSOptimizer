@@ -989,4 +989,57 @@ public class BatchRunTests
         complete.Complete(Report(new BatchResult { Results = new[] { Result("id1", TweakOutcome.AlreadyApplied, "Była już włączona – nic nie zmieniono.") } }));
         Assert.Equal("Włączono 0 z 1.", complete.Subtitle);
     }
+
+    private static TweakResult EffectResult(string id, TweakOutcome outcome, EffectAfter effect)
+        => new() { TweakId = id, Outcome = outcome, EffectAfter = effect };
+
+    private static BatchRun CompleteAll(GuiOperation op, params TweakResult[] results)
+    {
+        var run = new BatchRun(Confirmation(op, false, results.Length));
+        run.Complete(Report(new BatchResult { Results = results }));
+        return run;
+    }
+
+    [Theory]
+    [InlineData(GuiOperation.Apply, TweakOutcome.Applied)]
+    [InlineData(GuiOperation.Undo, TweakOutcome.Undone)]
+    public void EffectAfter_ExplorerItems_CountedAndInResultText(GuiOperation op, TweakOutcome outcome)
+    {
+        var run = CompleteAll(
+            op,
+            EffectResult("id1", outcome, EffectAfter.ExplorerRestart),
+            EffectResult("id2", outcome, EffectAfter.ExplorerRestart),
+            Result("id3", outcome));
+
+        Assert.Equal(2, run.ExplorerRestartCount);
+        Assert.Equal(GuiText.ExplorerRestartText(2), run.ExplorerText);
+        Assert.Contains(run.ExplorerText!, run.ResultText(), StringComparison.Ordinal);
+        Assert.Equal(0, run.SignInCount);
+        Assert.Null(run.SignInText);
+    }
+
+    [Fact]
+    public void EffectAfter_SignInItem_HasOwnText()
+    {
+        var run = CompleteAll(GuiOperation.Apply, EffectResult("id1", TweakOutcome.Applied, EffectAfter.SignIn), Result("id2", TweakOutcome.Applied));
+
+        Assert.Equal(1, run.SignInCount);
+        Assert.Equal(GuiText.SignInText(1), run.SignInText);
+        Assert.Contains(run.SignInText!, run.ResultText(), StringComparison.Ordinal);
+        Assert.Null(run.ExplorerText);
+    }
+
+    [Fact]
+    public void EffectAfter_WithReboot_RebootTextOnly()
+    {
+        var run = CompleteAll(
+            GuiOperation.Apply,
+            EffectResult("id1", TweakOutcome.Applied, EffectAfter.ExplorerRestart),
+            EffectResult("id2", TweakOutcome.Applied, EffectAfter.SignIn),
+            Result("id3", TweakOutcome.PendingReboot, reboot: true));
+
+        Assert.NotNull(run.RebootText);
+        Assert.Null(run.ExplorerText);
+        Assert.Null(run.SignInText);
+    }
 }

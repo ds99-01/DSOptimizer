@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/ux.taskbar-end-task.md sha256: 0b9d9c0e2d01f68aaf4c86389a099a186ba010141f1b30d7e6794d0f27187b06 -->
+<!-- source: docs/tweaks/ux.taskbar-end-task.md sha256: 2f68ddd520d5ec220aaf29411d45ff0ba669defa1496f5b58670916507772730 -->
 
 # ux.taskbar-end-task – Add "End task" to the taskbar menu
 
@@ -33,5 +33,6 @@ VM run of 2026-11-05 (build 26300.9457) on Windows 11 26H2 in English and Polish
 Case `ux-taskbar-end-task` (`Flow=Full`) in `tests/vm/cases.psd1`: `KeyAbsentAfterUndo` for `TaskbarDeveloperSettings` (in `HKU\{UserSid}\…`), `NotWrittenTo` for the Administrator's HKCU. VM run on 2026-10-21 (`Invoke-VmTests.ps1`): **DSO-26H2-Home and DSO-26H2-Pro – passed**, steps detect `NotApplied` → apply `Applied` → detect `Applied` → undo `Undone` → detect `NotApplied`, the state after apply confirmed by an independent reading, final state = state before (`SnapshotDiff` empty). The `TaskbarDeveloperSettings` key created by apply doesn't exist after undo (`KeyAbsentAfterUndo`), the Administrator's HKCU unchanged.
 
 ## Observed effect
+- **Pro** (`DSO-EN-Pro`) and **Home** (`DSO-PL-Home`), 2026-12-28, build 26300.10251, change and undo made with version 4.0.9: after restarting File Explorer the entry is in the menu of the program's button, after undo and another restart it disappears.
 - **Home** (`DSO-26H2-Home`, EditionID `Core`), 2026-10-21. Method: the menu of a program's button on the taskbar in the `dso` session after File Explorer restarted, reading the menu items. Result: with `TaskbarEndTask`=1 the button's menu has the entry "Zakończ zadanie" (End task); after undo and a File Explorer restart the entry isn't there.
 - **Pro** (`DSO-26H2-Pro`, EditionID `Professional`), 2026-10-21. Same method and same result.

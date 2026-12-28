@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.widgets.md sha256: a9b68b18c535133cf1b695e4f96c5d778de89c4962d257fc2e2e93725882fad5 -->
+<!-- source: docs/tweaks/privacy.widgets.md sha256: 04c944f798f7bbd46873dea6b774c92527a2a0221131b6593ef86067b3f86c16 -->
 
 # privacy.widgets – Turn off Widgets
 
@@ -32,5 +32,6 @@ VM run of 2026-11-05 (build 26300.9457) on Windows 11 26H2 in English and Polish
 Case `privacy-widgets` (`Flow=Full`) in `tests/vm/cases.psd1`: `KeyAbsentAfterUndo` for `HKLM\SOFTWARE\Policies\Microsoft\Dsh`. VM run on 2026-10-21 (`Invoke-VmTests.ps1`): **DSO-26H2-Home and DSO-26H2-Pro – passed**, steps detect `NotApplied` → apply `Applied` → detect `Applied` → undo `Undone` → detect `NotApplied`, state after apply confirmed by an independent reading, final state = state before (`SnapshotDiff` empty). The `Dsh` key created by apply doesn't exist after undo (`KeyAbsentAfterUndo`). A separate VM measurement of 2026-10-21 (write through the API and undo) passed on Home and Pro.
 
 ## Observed effect
+- **Pro** (`DSO-EN-Pro`) and **Home** (`DSO-PL-Home`), 2026-12-28, build 26300.10251, change and undo made with version 4.0.9: the button disappears from the taskbar after restarting File Explorer, and after undo and another restart it comes back.
 - **Home** (`DSO-26H2-Home`, EditionID `Core`), 2026-10-21. Method: UI Automation of Settings by `AutomationId`, screenshots, the Win+W keys in the `dso` session. Result: after writing `AllowNewsAndInterests`=0 the Win+W shortcut doesn't open the board; the "Widżety" (Widgets) toggle in Settings is grayed out and off; the taskbar button disappears after File Explorer restarts (without a restart the board is blocked, the button is still visible). After undo (value and key deleted) Win+W opens the board again, the toggle is active, the button comes back after File Explorer restarts.
 - **Pro** (`DSO-26H2-Pro`, EditionID `Professional`), 2026-10-21. Same method and same result.

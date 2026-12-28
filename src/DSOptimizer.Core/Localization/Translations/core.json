@@ -90,6 +90,14 @@
       "en": "The suggested field is allowed only for kind=tweak."
     },
     {
+      "pl": "Pole effectAfter jest dozwolone tylko dla kind=tweak.",
+      "en": "The effectAfter field is allowed only for kind=tweak."
+    },
+    {
+      "pl": "Pole effectAfter nie łączy się z requiresReboot: restart komputera obejmuje Eksplorator i ponowne zalogowanie.",
+      "en": "The effectAfter field cannot be combined with requiresReboot: restarting the computer covers File Explorer and signing in again."
+    },
+    {
       "pl": "Pole editions nie może być puste (pomiń je, by pozycja działała na wszystkich edycjach).",
       "en": "The editions field can't be empty (leave it out so the item works on all editions)."
     },
@@ -632,6 +640,14 @@
     {
       "pl": "Nazwa DSOptimizer i znak DŚO nie są objęte licencją MPL 2.0; przerobione wersje muszą nosić inną nazwę.",
       "en": "The DSOptimizer name and the DŚO mark aren't covered by the MPL 2.0 license; modified versions must use a different name."
+    },
+    {
+      "pl": "Wersja na 2027 rok",
+      "en": "2027 edition"
+    },
+    {
+      "pl": "{0} (próbna {1})",
+      "en": "{0} (preview {1})"
     },
     {
       "pl": "Ochrona systemu jest wyłączona (HRESULT 0x80070422, błąd 1058).",

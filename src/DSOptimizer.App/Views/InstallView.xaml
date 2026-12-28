@@ -4,11 +4,12 @@
              xmlns:vm="clr-namespace:DSOptimizer.App.ViewModels"
              xmlns:views="clr-namespace:DSOptimizer.App.Views"
              xmlns:l="clr-namespace:DSOptimizer.App.Gui"
+             xmlns:gui="clr-namespace:DSOptimizer.Core.Gui;assembly=DSOptimizer.Core"
              xmlns:install="clr-namespace:DSOptimizer.Core.Install;assembly=DSOptimizer.Core">
   <!-- Strona „Instalacja” (render Tasku 1 Etapu 4c, wariant A – ruling R5; poprawki po przeklikaniu 2026-10-25): nagłówek
        z „Odśwież”, jedno pole wyszukiwania (każdy znak filtruje listę; Enter albo „Szukaj też w winget” dokłada wyniki winget),
        po lewej kategorie z licznikami – „Wszystkie”, „Zaznaczone”, potem kategorie listy – po prawej płaska lista: wiersze jak na
-       stronie „Aplikacje” (pole wyboru | tytuł, identyfikator winget drobnym drukiem, opis | status „Zainstalowana”) przeplecione
+       stronie „Aplikacje” (pole wyboru | ikona | tytuł, identyfikator winget drobnym drukiem, opis | status „Zainstalowana”) przeplecione
        liniami (nagłówki sekcji „Z listy (N)”/„W winget (N)” i kategorii, notatki, komunikat winget) i własny pasek serii
        „Zainstaluj (N)” (obramowanie „L” jak pasek kategorii) z linkiem „Zaznaczono N …” do „Zaznaczone”. Winget nie działa =
        komunikat z „Przejdź do: Napraw winget” nad listą (filtr działa, RustDesk z GitHuba dalej do zaznaczenia); błąd odczytu listy
@@ -30,9 +31,9 @@
                   <ColumnDefinition Width="*" />
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock x:Name="CategoryName" Margin="10,0,0,0" FontSize="13.5" FontWeight="Normal" VerticalAlignment="Center" TextWrapping="Wrap"
+                <TextBlock x:Name="CategoryName" Margin="10,0,0,0" FontSize="14" FontWeight="Normal" VerticalAlignment="Center" TextWrapping="Wrap"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Name}" />
-                <TextBlock Grid.Column="1" Margin="8,0,10,0" FontSize="12.5" VerticalAlignment="Center"
+                <TextBlock Grid.Column="1" Margin="8,0,10,0" FontSize="13" VerticalAlignment="Center"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding CountText}" />
               </Grid>
             </Border>
@@ -69,7 +70,7 @@
       </Setter>
     </Style>
 
-    <!-- Wiersz aplikacji: pole wyboru (do zaznaczenia) albo nic | tytuł z identyfikatorem winget, opis, ostrzeżenie pozycji, notatka
+    <!-- Wiersz aplikacji: pole wyboru (do zaznaczenia) albo nic | ikona programu | tytuł z identyfikatorem winget, opis, ostrzeżenie pozycji, notatka
          (Id skrócone) | status „Zainstalowana”. Krawędź w kolorze akcentu = zaznaczona do instalacji (jak na stronie „Aplikacje”, ruling R6).
          Szablon domyślny dla typu (lista ma też linie InstallListLine – osobny szablon niżej). -->
     <DataTemplate DataType="{x:Type vm:InstallRowViewModel}">
@@ -77,15 +78,32 @@
         <Grid Margin="9,10,0,10">
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="32" />
+            <ColumnDefinition Width="42" />
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
           <CheckBox Style="{StaticResource BrandCheckBox}" IsChecked="{Binding IsSelected, Mode=TwoWay}" AutomationProperties.Name="{Binding Title}"
                     Visibility="{Binding IsSelectable, Converter={StaticResource BoolToVisibility}}" />
-          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+          <!-- Pole ikony: zawsze 30×30, znak 26×26, w pionie jak pole wyboru. Ikona programu, a bez niej litera (także wyniki winget) albo
+               znak biblioteki. Ozdoba bez elementów dla czytnika ekranu: Border z ImageBrush zamiast Image, MonogramText zamiast TextBlock. -->
+          <Grid x:Name="IconField" Grid.Column="1" Width="30" Height="30" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <Border x:Name="IconPlate" CornerRadius="5" Background="Transparent" />
+            <Border x:Name="IconImage" Width="26" Height="26" RenderOptions.BitmapScalingMode="HighQuality">
+              <Border.Background>
+                <ImageBrush ImageSource="{Binding Icon}" Stretch="Uniform" />
+              </Border.Background>
+            </Border>
+            <views:MonogramText x:Name="IconMonogram" Text="{Binding Monogram}" FontSize="14" FontWeight="SemiBold"
+                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                Visibility="{Binding UsesMonogram, Converter={StaticResource BoolToVisibility}}" />
+            <views:BrandIcon x:Name="IconLibrary" Kind="{x:Static gui:GuiIcons.Library}" Size="22" HorizontalAlignment="Center" VerticalAlignment="Center"
+                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                             Visibility="{Binding UsesLibraryIcon, Converter={StaticResource BoolToVisibility}}" />
+          </Grid>
+          <StackPanel Grid.Column="2" VerticalAlignment="Center">
             <WrapPanel>
               <TextBlock Style="{StaticResource ItemTitleText}" Margin="0,0,10,0" TextWrapping="Wrap" TextTrimming="None" Text="{Binding Title}" />
-              <TextBlock Style="{StaticResource SubText}" FontSize="11.5" Margin="0,2,0,0" VerticalAlignment="Center" TextWrapping="Wrap" TextTrimming="None"
+              <TextBlock Style="{StaticResource SubText}" FontSize="12" Margin="0,2,0,0" VerticalAlignment="Center" TextWrapping="Wrap" TextTrimming="None"
                          Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding SourceLabel}"
                          Visibility="{Binding HasSourceLabel, Converter={StaticResource BoolToVisibility}}" />
             </WrapPanel>
@@ -103,7 +121,7 @@
             <TextBlock Style="{StaticResource SubText}" Margin="0,4,0,0" TextWrapping="Wrap" TextTrimming="None" Text="{Binding Note}"
                        Visibility="{Binding HasNote, Converter={StaticResource BoolToVisibility}}" />
           </StackPanel>
-          <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="12,3,4,0" VerticalAlignment="Top"
+          <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="12,3,4,0" VerticalAlignment="Top"
                       Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVisibility}}">
             <Path Data="M1.5,6 L4.5,9 L10.5,2.5" Stroke="{DynamicResource TextFillColorSecondaryBrush}" StrokeThickness="1.5"
                   StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="12" Height="11" Margin="0,3,6,0" VerticalAlignment="Top" />
@@ -114,6 +132,15 @@
       <DataTemplate.Triggers>
         <DataTrigger Binding="{Binding IsSelected}" Value="True">
           <Setter TargetName="SeriesEdge" Property="BorderBrush" Value="{DynamicResource BrandAccentBrush}" />
+        </DataTrigger>
+        <DataTrigger Binding="{Binding HasIcon}" Value="False">
+          <Setter TargetName="IconPlate" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+        </DataTrigger>
+        <DataTrigger Binding="{Binding NeedsPlateOnDark}" Value="True">
+          <Setter TargetName="IconPlate" Property="Background" Value="{DynamicResource AppIconPlateOnDarkBrush}" />
+        </DataTrigger>
+        <DataTrigger Binding="{Binding NeedsPlateOnLight}" Value="True">
+          <Setter TargetName="IconPlate" Property="Background" Value="{DynamicResource AppIconPlateOnLightBrush}" />
         </DataTrigger>
       </DataTemplate.Triggers>
     </DataTemplate>
@@ -334,7 +361,7 @@
               <!-- Płaska lista: wiersze aplikacji (kontener ItemListBoxItem) i linie InstallListLine (kontener bez fokusu) – InstallListContainers -->
               <ListBox x:Name="InstallList" Style="{StaticResource ItemListBox}" KeyboardNavigation.TabIndex="6"
                        ItemContainerStyle="{x:Null}" ItemContainerStyleSelector="{StaticResource InstallListContainers}"
-                       ItemsSource="{Binding VisibleItems}" IsSynchronizedWithCurrentItem="False" SelectedItem="{Binding SelectedRow, Mode=TwoWay}"
+                       ItemsSource="{Binding VisibleItems}" l:ListStart.Version="{Binding ListVersion}" IsSynchronizedWithCurrentItem="False" SelectedItem="{Binding SelectedRow, Mode=TwoWay}"
                        AutomationProperties.Name="{l:T 'Aplikacje do instalacji'}"
                        MouseDoubleClick="OnInstallListDoubleClick" PreviewKeyDown="OnInstallListKeyDown" />
             </Grid>
@@ -360,7 +387,7 @@
                   FocusVisualStyle="{StaticResource SelectionLinkFocusVisual}"
                   Content="{Binding SelectionBarTitle}" Command="{Binding ShowSelectedCommand}"
                   Visibility="{Binding HasSelection, Converter={StaticResource BoolToVisibility}}" />
-          <TextBlock FontSize="13.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Text="{Binding SelectionBarTitle}"
+          <TextBlock FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Text="{Binding SelectionBarTitle}"
                      ToolTip="{Binding SelectionBarTitle}" Visibility="{Binding ShowsSelectionHint, Converter={StaticResource BoolToVisibility}}" />
           <TextBlock TextTrimming="CharacterEllipsis" Text="{Binding SelectionBarDetails}" ToolTip="{Binding SelectionBarDetails}">
             <TextBlock.Style>

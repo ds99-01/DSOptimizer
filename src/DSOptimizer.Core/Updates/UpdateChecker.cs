@@ -14,8 +14,26 @@ public enum UpdateCheckOutcome
     Failed,
 }
 
-/// <summary>Wynik sprawdzenia; <see cref="LatestVersion"/> tylko przy <see cref="UpdateCheckOutcome.NewerAvailable"/>, zawsze w postaci <c>X.Y.Z</c> zbudowanej z liczb.</summary>
-public sealed record UpdateCheckResult(UpdateCheckOutcome Outcome, string? LatestVersion);
+/// <summary>Powód porażki do pokazania po ręcznym „Sprawdź aktualizacje”.</summary>
+public enum UpdateCheckFailure
+{
+    None,
+
+    /// <summary>Brak połączenia albo limit czasu.</summary>
+    NoConnection,
+
+    /// <summary>GitHub odpowiedział kodem innym niż 200 (np. limit zapytań) albo przekierowaniem.</summary>
+    Refused,
+
+    /// <summary>Odpowiedź nie do przyjęcia i każdy inny błąd.</summary>
+    BadResponse,
+}
+
+/// <summary>
+/// Wynik sprawdzenia; <see cref="LatestVersion"/> tylko przy <see cref="UpdateCheckOutcome.NewerAvailable"/>, zawsze w postaci <c>X.Y.Z</c>
+/// zbudowanej z liczb. <see cref="Failure"/> inne niż <see cref="UpdateCheckFailure.None"/> tylko przy <see cref="UpdateCheckOutcome.Failed"/>.
+/// </summary>
+public sealed record UpdateCheckResult(UpdateCheckOutcome Outcome, string? LatestVersion, UpdateCheckFailure Failure = UpdateCheckFailure.None);
 
 /// <summary>
 /// Pyta GitHuba o najnowsze stabilne wydanie i porównuje numer z bieżącą wersją. Metoda <see cref="Check"/> blokuje wątek (sieć),
@@ -23,7 +41,6 @@ public sealed record UpdateCheckResult(UpdateCheckOutcome Outcome, string? Lates
 /// </summary>
 public sealed class UpdateChecker
 {
-    private static readonly UpdateCheckResult FailedResult = new(UpdateCheckOutcome.Failed, null);
     private static readonly UpdateCheckResult UpToDateResult = new(UpdateCheckOutcome.UpToDate, null);
 
     private readonly IWebDownloader _web;
@@ -55,7 +72,7 @@ public sealed class UpdateChecker
                 // Log też zawiódł – nic więcej nie da się zrobić.
             }
 
-            return FailedResult;
+            return Failed(UpdateCheckFailure.BadResponse);
         }
     }
 
@@ -63,14 +80,14 @@ public sealed class UpdateChecker
     {
         if (!Version.TryParse(_currentVersion, out var current))
         {
-            return Fail("InvalidCurrentVersion");
+            return Fail("InvalidCurrentVersion", UpdateCheckFailure.BadResponse);
         }
 
         var response = _web.GetText(UpdateSource.ReleasesLatestUrl, RustDeskSource.ApiAccept, UpdateSource.ApiTimeout);
         if (response.Failure != WebFailure.None)
         {
             var reason = response.Failure.ToString();
-            return Fail(response.StatusCode is { } status ? reason + " " + status : reason);
+            return Fail(response.StatusCode is { } status ? reason + " " + status : reason, FailureOf(response.Failure));
         }
 
         switch (UpdateSource.Read(response.Body, out var latest))
@@ -80,7 +97,7 @@ public sealed class UpdateChecker
             case ReleaseReading.Stable when latest is not null:
                 return Compare(current, latest);
             default:
-                return Fail("InvalidResponse");
+                return Fail("InvalidResponse", UpdateCheckFailure.BadResponse);
         }
     }
 
@@ -93,9 +110,18 @@ public sealed class UpdateChecker
             : UpToDateResult;
     }
 
-    private UpdateCheckResult Fail(string reason)
+    private static UpdateCheckFailure FailureOf(WebFailure failure) => failure switch
+    {
+        WebFailure.Network or WebFailure.TimedOut => UpdateCheckFailure.NoConnection,
+        WebFailure.HttpStatus or WebFailure.RedirectRefused => UpdateCheckFailure.Refused,
+        _ => UpdateCheckFailure.BadResponse,
+    };
+
+    private static UpdateCheckResult Failed(UpdateCheckFailure failure) => new(UpdateCheckOutcome.Failed, null, failure);
+
+    private UpdateCheckResult Fail(string reason, UpdateCheckFailure failure)
     {
         _log.Info(L.T("Aktualizacje"), L.F("Nie udało się sprawdzić nowej wersji: {0}", reason));
-        return FailedResult;
+        return Failed(failure);
     }
 }

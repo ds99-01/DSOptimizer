@@ -90,8 +90,8 @@
       "en": "Couldn't determine the owner of explorer.exe: {0}"
     },
     {
-      "pl": "Nie znaleziono explorer.exe w sesji konsoli – zmiany HKCU trafią do konta bieżącego procesu.",
-      "en": "explorer.exe wasn't found in the console session – HKCU changes will go to the account of the current process."
+      "pl": "Nie udało się ustalić jednego właściciela Eksploratora w tej sesji Windows – zmiany ustawień konta trafią do konta, na którym działa program.",
+      "en": "Couldn't determine a single owner of File Explorer in this Windows session – account settings changes go to the account the program runs under."
     },
     {
       "pl": "Journal był uszkodzony ({0}). Przeniesiono go do {1} i utworzono nowy.",

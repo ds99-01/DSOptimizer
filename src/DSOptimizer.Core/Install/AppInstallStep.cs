@@ -99,8 +99,11 @@ internal sealed class AppInstallStep
                     message = InstallText.FailedWithCode(code, attempt.LogPath);
                     requiresReboot = true;
                     break;
-                case WingetVerdict.Unknown or WingetVerdict.Cancelled or WingetVerdict.BlockedByAntivirus when target.Match is not null && _readback.IsMatched(target, out _) == true:
-                    // Ruling R21 (HWMonitor, 0x80004004 na Pro; spec 11.4 – wygrywa też z kodami przerwania i antywirusa): nieznany kod, a program pozycji listy widać w jednym świeżym
+                case WingetVerdict.Unknown or WingetVerdict.Cancelled or WingetVerdict.BlockedByAntivirus
+                    or WingetVerdict.DownloadFailed or WingetVerdict.InstallerFailed or WingetVerdict.InUse
+                    when target.Match is not null && _readback.IsMatched(target, out _) == true:
+                    // Ruling R21 (HWMonitor, 0x80004004 na Pro; wygrywa też z kodami przerwania, antywirusa, nieudanego pobrania, błędu
+                    // instalatora i pliku w użyciu): taki kod, a program pozycji listy widać w jednym świeżym
                     // odczycie – lustro „sukcesu bez dowodu”, nigdy Installed. Bez okna 60 s: instalator skończył przed winget.
                     outcome = TweakOutcome.NotConfirmed;
                     message = InstallText.FailedButVisible(code, attempt.LogPath);

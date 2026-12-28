@@ -160,8 +160,10 @@ public class UpdatesViewModelTests
                 (StubWebDownloader.Release("v4.0.2"), "Masz najnowszą wersję", false),
                 (StubWebDownloader.Release("v4.0.9"), "Dostępna wersja 4.0.9", true),
                 (StubWebDownloader.Release("v4.0.10"), "Dostępna wersja 4.0.10", true),
-                (new WebText(WebFailure.Network, null, null, "brak sieci"), "Nie udało się sprawdzić", false),
-                (new WebText(WebFailure.None, 200, "<html>portal</html>", null), "Nie udało się sprawdzić", false),
+                (new WebText(WebFailure.Network, null, null, "brak sieci"), "Nie udało się sprawdzić (brak połączenia z GitHubem)", false),
+                (new WebText(WebFailure.TimedOut, null, null, "limit"), "Nie udało się sprawdzić (brak połączenia z GitHubem)", false),
+                (new WebText(WebFailure.HttpStatus, 403, null, "403"), "Nie udało się sprawdzić (GitHub odmówił, spróbuj później)", false),
+                (new WebText(WebFailure.None, 200, "<html>portal</html>", null), "Nie udało się sprawdzić (nieczytelna odpowiedź GitHuba)", false),
             };
 
             foreach (var (response, expected, newer) in cases)
@@ -249,7 +251,7 @@ public class UpdatesViewModelTests
             Run(() => vm.CheckNowCommand.ExecuteAsync(null));
 
             Assert.False(vm.IsNoticeVisible);
-            Assert.Equal("Nie udało się sprawdzić", vm.CheckResultText);
+            Assert.Equal("Nie udało się sprawdzić (nieczytelna odpowiedź GitHuba)", vm.CheckResultText);
         });
     }
 

@@ -18,6 +18,7 @@ public static class InstallText
         InstallCategory.Multimedia => L.T("Multimedia"),
         InstallCategory.Documents => L.T("Dokumenty"),
         InstallCategory.Tools => L.T("Narzędzia"),
+        InstallCategory.Hardware => L.T("Sprzęt i dyski"),
         InstallCategory.RemoteHelp => L.T("Zdalna pomoc"),
         InstallCategory.Games => L.T("Gry"),
         InstallCategory.Runtimes => L.T("Środowiska uruchomieniowe"),
@@ -36,18 +37,18 @@ public static class InstallText
     private const string AdministratorProtectionPrefix = "ADMIN_";
 
     /// <summary>
-    /// Odmowa: proces działa na innym koncie niż zalogowane (spec 2, ten sam tekst co <c>repair.winget</c>). Ruling R17: gdy nazwa
+    /// Odmowa: proces działa na innym koncie niż zalogowane (spec 2; skrypt <c>repair.winget</c> ma własny, krótszy tekst). Ruling R17: gdy nazwa
     /// konta procesu zaczyna się od <c>ADMIN_</c> (Administrator Protection, KB5120998 – ukryte konto z innym SID), tekst mówi
-    /// o tej przyczynie. Ten tekst idzie do strony „Instalacja” i do CLI (<see cref="WingetAvailability"/>).
+    /// o tej przyczynie i nie radzi zmiany konta (każde podniesienie da ukryte konto). Ten tekst idzie do strony „Instalacja” i do CLI (<see cref="WingetAvailability"/>).
     /// </summary>
     /// <param name="accountName">Nazwa zalogowanego użytkownika (albo jego SID).</param>
-    /// <param name="processAccountName">Nazwa konta procesu; <c>null</c> = nieznana (bez dopisku).</param>
+    /// <param name="processAccountName">Nazwa konta procesu; <c>null</c> = nieznana (tekst zwykły).</param>
     public static string OtherAccount(string accountName, string? processAccountName = null)
         => processAccountName is not null && processAccountName.StartsWith(AdministratorProtectionPrefix, StringComparison.OrdinalIgnoreCase)
-            ? L.F("Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie {0} (Administrator Protection: program podniesiony działa na ukrytym koncie {1}).",
+            ? L.F("Administrator Protection uruchamia program na ukrytym koncie {1}, a winget instaluje tylko dla zalogowanego konta ({0}). Aplikacje z tej listy zainstaluj ze strony producenta albo poleceniem winget w zwykłym oknie Terminala. Tak samo odmawiają „Napraw winget” i „Napraw Microsoft Store na tym koncie”.",
                 accountName,
                 processAccountName)
-            : L.F("Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie {0}.", accountName);
+            : L.F("Program działa na innym koncie niż zalogowane ({0}), a winget instaluje tylko dla zalogowanego konta. Zaloguj się do Windows na konto administratora i uruchom DSOptimizer z niego. Tak samo odmawiają „Napraw winget” i „Napraw Microsoft Store na tym koncie”.", accountName);
 
     public static string WingetReady(string version) => L.F("winget działa (wersja {0}).", version);
 

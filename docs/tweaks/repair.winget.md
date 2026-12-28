@@ -5,7 +5,7 @@ Portować jako `kind=action`, `risk=safe` (kategoria „Naprawy”): na świeże
 
 ## Co zmienia
 Skrypt (`script.apply`), tylko dla konta, które uruchomiło DSOptimizer:
-1. Odmowa, gdy SID procesu ≠ SID zalogowanego użytkownika: „Naprawa winget działa tylko dla konta, na którym działa DSOptimizer: uruchom DSOptimizer na koncie <nazwa>.” Nic nie zmieniono.
+1. Odmowa, gdy SID procesu ≠ SID zalogowanego użytkownika: „Naprawa winget działa tylko dla konta, na którym działa DSOptimizer: uruchom DSOptimizer na koncie <nazwa>.” Nic nie zmieniono. Gdy program nie potrafi ustalić zalogowanego użytkownika, akcja odmawia i radzi uruchomić DSOptimizer ponownie w jego sesji, a przy braku paska zadań najpierw `explorer.exe` z Menedżera zadań.
 2. Odczyt: pakiet `Microsoft.DesktopAppInstaller` w stanie `Installed` dla konta (`Get-AppxPackage -AllUsers`, wpis `PackageUserInformation`) oraz `winget --version` z aliasu `%LOCALAPPDATA%\Microsoft\WindowsApps\winget.exe` konta.
 3. Oba warunki spełnione (kod 0 i numer wersji `v<cyfry>` w wyjściu) → „winget działa (wersja <v>), nic nie zmieniono.” bez rejestracji.
 4. W przeciwnym razie `Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe` (rejestracja pakietu już obecnego w systemie; bez pobierania, bez `-Path`, bez modułów z internetu) i ponowny odczyt według tego samego kryterium.

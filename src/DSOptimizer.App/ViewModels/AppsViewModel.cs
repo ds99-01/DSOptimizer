@@ -33,6 +33,7 @@ public sealed class AppsViewModel : ObservableObject
     private readonly HashSet<string> _loggedWarnings = new(StringComparer.Ordinal);
     private IReadOnlyList<AppRowViewModel> _rows = Array.Empty<AppRowViewModel>();
     private IReadOnlyList<AppRowViewModel> _visibleRows = Array.Empty<AppRowViewModel>();
+    private int _listVersion;
     private AppRowViewModel? _selectedRow;
     private AppGroup _selectedGroup = AppGroup.Suggested;
     private string _searchText = string.Empty;
@@ -116,6 +117,7 @@ public sealed class AppsViewModel : ObservableObject
 
                 OnPropertyChanged(nameof(IsSelectSuggestedVisible));
                 ApplyFilter();
+                ListVersion++;
             }
         }
     }
@@ -129,6 +131,7 @@ public sealed class AppsViewModel : ObservableObject
             if (SetProperty(ref _searchText, value ?? string.Empty))
             {
                 ApplyFilter();
+                ListVersion++;
             }
         }
     }
@@ -138,6 +141,13 @@ public sealed class AppsViewModel : ObservableObject
     {
         get => _visibleRows;
         private set => SetProperty(ref _visibleRows, value);
+    }
+
+    /// <summary>Numer zawartości listy: zmiana przewija ją na górę (<see cref="Gui.ListStart"/>).</summary>
+    public int ListVersion
+    {
+        get => _listVersion;
+        private set => SetProperty(ref _listVersion, value);
     }
 
     /// <summary>Wiersz w panelu szczegółów; null = panel zwinięty.</summary>

@@ -18,6 +18,10 @@
       "en": "Documents"
     },
     {
+      "pl": "Sprzęt i dyski",
+      "en": "Hardware and disks"
+    },
+    {
       "pl": "Zdalna pomoc",
       "en": "Remote support"
     },
@@ -34,12 +38,12 @@
       "en": "winget (App Installer) isn't registered for this account. Use \"Repairs and tools → Repair winget\"."
     },
     {
-      "pl": "Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie {0} (Administrator Protection: program podniesiony działa na ukrytym koncie {1}).",
-      "en": "Installing only works on the signed-in user's account: run DSOptimizer on account {0} (Administrator protection: the elevated program runs on hidden account {1})."
+      "pl": "Administrator Protection uruchamia program na ukrytym koncie {1}, a winget instaluje tylko dla zalogowanego konta ({0}). Aplikacje z tej listy zainstaluj ze strony producenta albo poleceniem winget w zwykłym oknie Terminala. Tak samo odmawiają „Napraw winget” i „Napraw Microsoft Store na tym koncie”.",
+      "en": "Administrator protection runs the program under a hidden account {1}, and winget installs only for the signed-in account ({0}). Install the apps on this list from the publisher's website or with the winget command in a regular Terminal window. \"Repair winget\" and \"Repair Microsoft Store on this account\" refuse in the same way."
     },
     {
-      "pl": "Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie {0}.",
-      "en": "Installing only works on the signed-in user's account: run DSOptimizer on account {0}."
+      "pl": "Program działa na innym koncie niż zalogowane ({0}), a winget instaluje tylko dla zalogowanego konta. Zaloguj się do Windows na konto administratora i uruchom DSOptimizer z niego. Tak samo odmawiają „Napraw winget” i „Napraw Microsoft Store na tym koncie”.",
+      "en": "The program runs under a different account than the signed-in one ({0}), and winget installs only for the signed-in account. Sign in to Windows with an administrator account and start DSOptimizer from it. \"Repair winget\" and \"Repair Microsoft Store on this account\" refuse in the same way."
     },
     {
       "pl": "winget działa (wersja {0}).",
@@ -620,6 +624,26 @@
     {
       "pl": "Nie wykonano – wymaga restartu przed instalacją.",
       "en": "Not done – a restart is required before installing."
+    },
+    {
+      "pl": "Nie wykonano – nie udało się pobrać instalatora. Serwer producenta może być chwilowo niedostępny, spróbuj ponownie później.",
+      "en": "Not done – couldn't download the installer. The publisher's server may be temporarily unavailable, try again later."
+    },
+    {
+      "pl": "Nie wykonano – instalator aplikacji nie uruchomił się albo zgłosił błąd. Szczegóły są w logu winget.",
+      "en": "Not done – the app's installer didn't start or reported an error. See the winget log for details."
+    },
+    {
+      "pl": "Nie wykonano – aplikacja albo jej plik jest w użyciu. Zamknij aplikację i spróbuj ponownie.",
+      "en": "Not done – the app or one of its files is in use. Close the app and try again."
+    },
+    {
+      "pl": "Nie wykonano – certyfikat serwera nie zgadza się z tym, którego oczekuje winget. Spróbuj w innej sieci albo zaktualizuj „Instalator aplikacji” w Microsoft Store.",
+      "en": "Not done – the server certificate doesn't match the one winget expects. Try a different network or update \"App Installer\" in Microsoft Store."
+    },
+    {
+      "pl": "Nie wykonano – nie udało się otworzyć źródła winget. Użyj „Naprawy i narzędzia → Napraw winget” i spróbuj ponownie.",
+      "en": "Not done – couldn't open the winget source. Use \"Repairs and tools → Repair winget\" and try again."
     },
     {
       "pl": "Nie wykonano – brak połączenia z internetem albo ze źródłem winget.",

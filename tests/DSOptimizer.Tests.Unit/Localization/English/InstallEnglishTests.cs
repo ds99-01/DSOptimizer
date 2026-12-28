@@ -417,6 +417,16 @@ public class InstallEnglishTests
     [InlineData(0x8A15000Fu)]
     [InlineData(0x8A150107u)]
     [InlineData(0x8A150008u)]
+    [InlineData(0x8A150045u)]
+    [InlineData(0x8A150049u)]
+    [InlineData(0x80072EFDu)]
+    [InlineData(0x8A150006u)]
+    [InlineData(0x8A150101u)]
+    [InlineData(0x8A150103u)]
+    [InlineData(0x8A15005Eu)]
+    [InlineData(0x8A15004Bu)]
+    [InlineData(0x8A15010Fu)]
+    [InlineData(0x8A150113u)]
     [InlineData(0x80072EE7u)]
     [InlineData(0x8A150056u)]
     [InlineData(0x8A150102u)]
@@ -464,6 +474,21 @@ public class InstallEnglishTests
             Assert.Equal(
                 "Not done – this installer doesn't work with administrator rights; install the app manually.",
                 WingetExitCodes.Describe(unchecked((int)0x8A150056)));
+            const string download = "Not done – couldn't download the installer. The publisher's server may be temporarily unavailable, try again later.";
+            Assert.Equal(download, WingetExitCodes.Describe(unchecked((int)0x8A150008)));
+            Assert.Equal(download, WingetExitCodes.Describe(unchecked((int)0x80072EFD)));
+            Assert.Equal(
+                "Not done – the app's installer didn't start or reported an error. See the winget log for details.",
+                WingetExitCodes.Describe(unchecked((int)0x8A150006)));
+            Assert.Equal(
+                "Not done – the app or one of its files is in use. Close the app and try again.",
+                WingetExitCodes.Describe(unchecked((int)0x8A150101)));
+            Assert.Equal(
+                "Not done – the server certificate doesn't match the one winget expects. Try a different network or update \"App Installer\" in Microsoft Store.",
+                WingetExitCodes.Describe(unchecked((int)0x8A15005E)));
+            Assert.Equal(
+                "Not done – couldn't open the winget source. Use \"Repairs and tools → Repair winget\" and try again.",
+                WingetExitCodes.Describe(unchecked((int)0x8A15004B)));
             Assert.Equal("Not done – not enough disk space.", WingetExitCodes.Describe(unchecked((int)0x8A150105)));
             Assert.Equal("Not done – the antivirus blocked the installer as a threat.", WingetExitCodes.Describe(unchecked((int)0x800700E1)));
         }
@@ -475,11 +500,14 @@ public class InstallEnglishTests
         using (L.Use(UiLanguage.English))
         {
             Assert.Equal(
-                "Installing only works on the signed-in user's account: run DSOptimizer on account dso.",
+                "The program runs under a different account than the signed-in one (dso), and winget installs only for the signed-in account."
+                    + " Sign in to Windows with an administrator account and start DSOptimizer from it."
+                    + " \"Repair winget\" and \"Repair Microsoft Store on this account\" refuse in the same way.",
                 InstallText.OtherAccount("dso", "Administrator"));
             Assert.Equal(
-                "Installing only works on the signed-in user's account: run DSOptimizer on account dso"
-                    + " (Administrator protection: the elevated program runs on hidden account ADMIN_dso).",
+                "Administrator protection runs the program under a hidden account ADMIN_dso, and winget installs only for the signed-in account (dso)."
+                    + " Install the apps on this list from the publisher's website or with the winget command in a regular Terminal window."
+                    + " \"Repair winget\" and \"Repair Microsoft Store on this account\" refuse in the same way.",
                 InstallText.OtherAccount("dso", "ADMIN_dso"));
             Assert.Equal(
                 "winget (App Installer) isn't registered for this account. Use \"Repairs and tools → Repair winget\".",
@@ -592,6 +620,7 @@ public class InstallEnglishTests
             Assert.Equal("The current installation always finishes.", InstallText.StopNote);
             Assert.Equal("Remote support", InstallText.CategoryName(InstallCategory.RemoteHelp));
             Assert.Equal("Messaging", InstallText.CategoryName(InstallCategory.Messengers));
+            Assert.Equal("Hardware and disks", InstallText.CategoryName(InstallCategory.Hardware));
             Assert.Equal("Runtimes", InstallText.CategoryName(InstallCategory.Runtimes));
             Assert.Equal("All", InstallGroup.All.Name);
             Assert.Equal("Search results", InstallGroup.Search.Name);
@@ -748,7 +777,7 @@ public class InstallEnglishTests
                 LoadError("{ \"entries\": [ { \"id\": \"install.x\", \"wingetId\": \"A.B\", " + Valid
                     + ", \"match\": { \"displayName\": \"A\" }, \"source\": \"https://a\" }, { \"id\": \"install.y\", \"wingetId\": \"a.b\" } ] }"));
             Assert.Equal(
-                "apps: install.x, field category: allowed: browsers, messengers, multimedia, documents, tools, remote-help, games, runtimes",
+                "apps: install.x, field category: allowed: browsers, messengers, multimedia, documents, tools, hardware, remote-help, games, runtimes",
                 LoadError("{ \"entries\": [ { \"id\": \"install.x\", \"wingetId\": \"A.B\", \"title\": \"T\", \"summary\": \"S\", \"category\": \"x\" } ] }"));
             Assert.Equal(
                 "apps: install.x, field title: at most 60 characters",

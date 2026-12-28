@@ -1,0 +1,12 @@
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.8972
+Image Version: 10.0.26300.9457
+Feature Information:
+Feature Name : NetFx3
+Display Name : .NET Framework 3.5 (includes .NET 2.0 and 3.0)
+Description : .NET Framework 3.5 (includes .NET 2.0 and 3.0)
+Restart Required : Possible
+State : Disabled with Payload Removed
+Custom Properties:
+FWLink : http://go.microsoft.com/fwlink/?LinkId=296822
+The operation completed successfully.

@@ -44,7 +44,11 @@ public class UxCatalogTests
         Assert.Equal("MenuShowDelay", entry.Name);
         Assert.Equal(RegValue.FromString("10"), entry.Value);
         Assert.Equal(RegValue.FromString("400"), entry.Original);
-        Assert.NotEmpty(def.Warnings);
+        // Pomiar 2026-12-28 (Pro i Home): restart Eksploratora nic nie zmienia, skutek jest po ponownym zalogowaniu.
+        Assert.Equal(EffectAfter.SignIn, def.EffectAfter);
+        var warning = Assert.Single(def.Warnings);
+        Assert.Contains("po ponownym zalogowaniu", warning, StringComparison.Ordinal);
+        Assert.Contains("restart Eksploratora nie wystarczy", warning, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -78,7 +82,12 @@ public class UxCatalogTests
         Assert.DoesNotContain("AppCaptureEnabled", names);
     }
 
-    private const string ClassicMenuKey = @"HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32";
+    // Kolejność ma znaczenie: pierwszy klucz zapisywały też wersje do 4.0.8, drugi jest potrzebny w nowszym menu Windows 11.
+    private static readonly string[] ClassicMenuKeys =
+    {
+        @"HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32",
+        @"HKCU\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}\InprocServer32",
+    };
 
     [Fact]
     public void ClassicContextMenu_IsEmptyDefaultStringInUserClasses()
@@ -89,11 +98,13 @@ public class UxCatalogTests
         Assert.Equal(RiskLevel.Caution, def.Risk);
         Assert.False(def.Suggested);
         Assert.False(def.RequiresReboot);
-        var entry = Assert.Single(def.Registry);
-        Assert.Equal(ClassicMenuKey, entry.Path);
-        Assert.Equal(string.Empty, entry.Name);
-        Assert.Equal(RegValue.FromString(string.Empty), entry.Value);
-        Assert.Equal(RegValue.Absent, entry.Original);
+        Assert.Equal(ClassicMenuKeys, def.Registry.Select(e => e.Path));
+        Assert.All(def.Registry, entry =>
+        {
+            Assert.Equal(string.Empty, entry.Name);
+            Assert.Equal(RegValue.FromString(string.Empty), entry.Value);
+            Assert.Equal(RegValue.Absent, entry.Original);
+        });
     }
 
     [Fact]

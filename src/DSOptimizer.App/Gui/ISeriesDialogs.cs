@@ -8,9 +8,10 @@ namespace DSOptimizer.App.Gui;
 
 /// <summary>
 /// Wynik okna serii. <see cref="Report"/> == null oznacza wyłącznie anulowanie w potwierdzeniu (seria nie ruszyła).
-/// <see cref="RestartRequested"/> = użytkownik potwierdził „Uruchom ponownie teraz” w wyniku.
+/// <see cref="RestartRequested"/> = użytkownik potwierdził „Uruchom ponownie teraz” w wyniku,
+/// <see cref="ExplorerRestartRequested"/> = kliknął „Uruchom ponownie Eksplorator” (bez drugiego pytania).
 /// </summary>
-public sealed record SeriesDialogResult(GuiOperationReport? Report, bool RestartRequested);
+public sealed record SeriesDialogResult(GuiOperationReport? Report, bool RestartRequested, bool ExplorerRestartRequested = false);
 
 /// <summary>Okno serii w skórce aplikacji: potwierdzenie, postęp z „Zatrzymaj” i wynik (jedno okno, trzy stany).</summary>
 public interface ISeriesDialogs
@@ -21,9 +22,13 @@ public interface ISeriesDialogs
     /// <summary>
     /// Potwierdzenie, a po zgodzie postęp i wynik w tym samym oknie. <paramref name="run"/> jest wołane na wątku UI
     /// z postępem utworzonym na wątku UI i sygnałem „Zatrzymaj”; wyjątek z <paramref name="run"/> kończy serię błędem
-    /// (raport z jedną linią Error, nigdy null).
+    /// (raport z jedną linią Error, nigdy null). <paramref name="offerExplorerRestart"/>: w wyniku z pozycją, której skutek widać po
+    /// restarcie Eksploratora, pokaż przycisk „Uruchom ponownie Eksplorator”; sam restart wykonuje wywołujący po zamknięciu okna.
     /// </summary>
-    Task<SeriesDialogResult> RunSeriesAsync(SeriesConfirmation confirmation, Func<IProgress<BatchStepEvent>, BatchStop, Task<GuiOperationReport>> run);
+    Task<SeriesDialogResult> RunSeriesAsync(
+        SeriesConfirmation confirmation,
+        Func<IProgress<BatchStepEvent>, BatchStop, Task<GuiOperationReport>> run,
+        bool offerExplorerRestart = false);
 
     /// <summary>
     /// Długa naprawa (<see cref="GuiRules.UsesProgressWindow"/>): potwierdzenie, a po zgodzie postęp w procentach i wynik w tym

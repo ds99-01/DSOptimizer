@@ -1,0 +1,12 @@
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.8972
+Image Version: 10.0.26300.9457
+Enabling feature(s)
+[=                          3.0%                           ] 
+[===                        5.9%                           ] 
+[===                        5.9%                           ] 
+[==========================100.0%==========================] 
+Error: 0x80240438
+DISM failed. No operation was performed. 
+For more information, review the log file.
+The DISM log file can be found at C:\Windows\Logs\DISM\dism.log

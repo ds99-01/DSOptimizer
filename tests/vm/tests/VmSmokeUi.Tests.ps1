@@ -756,7 +756,7 @@ Describe 'Get-GuiRepairTitle' {
         }
         $Expected = @($ByFile | ForEach-Object { $_ })
         $Titles = @(Get-GuiRepairTitle -CatalogDirectory $Dir)
-        # Liczby z katalogu repo, nie stałe: 11 napraw, 2 narzędzia, 15 paneli = 28 (stan paczki UX).
+        # Liczby z katalogu repo, nie stałe: 11 napraw, 3 narzędzia, 15 paneli = 29.
         $Titles.Count | Should -Be $Expected.Count
         $Titles.Count | Should -Be ($ByFile[0].Count + $ByFile[1].Count + $ByFile[2].Count)
         $Titles | Should -Be $Expected
@@ -766,9 +766,9 @@ Describe 'Get-GuiRepairTitle' {
         $Titles.IndexOf((Get-CatalogTitleByCategory $Dir 'tools')) | Should -BeGreaterThan ($ByFile[0].Count - 1)
         $Titles.IndexOf((Get-CatalogTitleByCategory $Dir 'panels')) | Should -BeGreaterThan ($ByFile[0].Count + $ByFile[1].Count - 1)
     }
-    It 'wbudowany katalog: 28 tytułów (11 napraw, 2 narzędzia, 15 paneli)' {
+    It 'wbudowany katalog: 29 tytułów (11 napraw, 3 narzędzia, 15 paneli)' {
         $Dir = Join-Path $PSScriptRoot '..\..\..\src\DSOptimizer.Catalog\catalog'
-        @(Get-GuiRepairTitle -CatalogDirectory $Dir).Count | Should -Be 28
+        @(Get-GuiRepairTitle -CatalogDirectory $Dir).Count | Should -Be 29
     }
     It '-Language en: te same pozycje, tytuły z tabel tłumaczeń (każdy inny niż polski poza „Region”)' {
         $Dir = Join-Path $PSScriptRoot '..\..\..\src\DSOptimizer.Catalog\catalog'
@@ -908,7 +908,7 @@ Describe 'Get-GuiInstallTitle' {
         $Expected = foreach ($M in [regex]::Matches($Catalog, '\["([a-z-]+)"\] = InstallCategory\.(\w+)')) {
             if (@($Entries | Where-Object { [string]$_.category -eq $M.Groups[1].Value }).Count -gt 0) { $Names[$M.Groups[2].Value] }
         }
-        $Names.Count | Should -Be 8
+        $Names.Count | Should -Be 9
         # „Wszystkie” na górze (D1) – ta sama nazwa co InstallText.AllCategoriesName w Core.
         $All = Get-CsText $Text 'AllCategoriesName'
         $Sel = Get-CsText $Text 'SelectedGroupName'

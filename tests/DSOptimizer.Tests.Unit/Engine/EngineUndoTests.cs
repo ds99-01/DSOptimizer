@@ -446,4 +446,39 @@ public class EngineUndoTests
         Assert.Contains(result.Warnings, warning => warning.Contains("przywrócono wartości domyślne"));
         Assert.Empty(result.NotRestored);
     }
+
+    [Fact]
+    public void EffectAfter_UndoneAndUndoneFromDefaults_CarryIt()
+    {
+        var item = TestTweaks.TwoValues() with { EffectAfter = EffectAfter.ExplorerRestart };
+        var engine = new EngineFixture().CreateEngine();
+        engine.Apply(item);
+
+        var undone = engine.Undo(item);
+
+        Assert.Equal(TweakOutcome.Undone, undone.Outcome);
+        Assert.Equal(EffectAfter.ExplorerRestart, undone.EffectAfter);
+
+        var f = new EngineFixture();
+        f.Registry.Set(TestTweaks.Path, "A", RegValue.FromDWord(1));
+        f.Registry.Set(TestTweaks.Path, "B", RegValue.FromDWord(1));
+        var defaults = f.CreateEngine().Undo(item);
+        Assert.Equal(TweakOutcome.UndoneFromDefaults, defaults.Outcome);
+        Assert.Equal(EffectAfter.ExplorerRestart, defaults.EffectAfter);
+    }
+
+    [Fact]
+    public void EffectAfter_UndoIncomplete_IsNull()
+    {
+        var item = TestTweaks.TwoValues() with { EffectAfter = EffectAfter.ExplorerRestart };
+        var f = new EngineFixture();
+        var engine = f.CreateEngine();
+        engine.Apply(item);
+        f.Registry.FailWrite(TestTweaks.Path, "A");
+
+        var result = engine.Undo(item);
+
+        Assert.Equal(TweakOutcome.UndoIncomplete, result.Outcome);
+        Assert.Null(result.EffectAfter);
+    }
 }

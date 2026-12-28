@@ -169,6 +169,7 @@ public sealed class AppComposition
             new DiskCleanupHandler(repair),
             new WindowsOldHandler(repair),
             new WinUtilHandler(new WinUtilServices { Web = web, Files = downloads, Launcher = launcher, Log = log }),
+            new NetFx35Handler(repair),
         };
 
         var services = new EngineServices

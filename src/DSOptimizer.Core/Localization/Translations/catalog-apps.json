@@ -183,8 +183,188 @@
       "en": ".NET 10 runtime needed by desktop programs written in .NET."
     },
     {
-      "pl": "Wsparcie Microsoftu tylko do 10 listopada 2026. Instaluj tę wersję tylko, gdy wymaga jej konkretny program.",
-      "en": "Microsoft supports this version only until November 10, 2026. Install it only if a specific program needs it."
+      "pl": "Microsoft zakończył wsparcie tej wersji 10 listopada 2026. Instaluj ją tylko, gdy wymaga jej konkretny program.",
+      "en": "Microsoft ended support for this version on November 10, 2026. Install it only if a specific program needs it."
+    },
+    {
+      "pl": "Program pocztowy z kalendarzem i książką adresową.",
+      "en": "Email client with a calendar and an address book."
+    },
+    {
+      "pl": "Nagrywanie ekranu i transmisje na żywo.",
+      "en": "Screen recording and live streaming."
+    },
+    {
+      "pl": "Instaluje też Microsoft Visual C++ 2015-2022 Redistributable (x64).",
+      "en": "Also installs Microsoft Visual C++ 2015-2022 Redistributable (x64)."
+    },
+    {
+      "pl": "Edytor i rejestrator dźwięku.",
+      "en": "Audio editor and recorder."
+    },
+    {
+      "pl": "Edytor grafiki rastrowej do retuszu zdjęć i tworzenia obrazów.",
+      "en": "Raster graphics editor for photo retouching and image creation."
+    },
+    {
+      "pl": "Pakiet biurowy – alternatywa dla Worda, Excela i PowerPointa; otwiera i zapisuje ich pliki.",
+      "en": "Office suite – an alternative to Word, Excel and PowerPoint; opens and saves their files."
+    },
+    {
+      "pl": "Instaluje też usługę ONLYOFFICE Update Service (startuje z systemem) i Microsoft Visual C++ 2015-2022 Redistributable (x64).",
+      "en": "Also installs the ONLYOFFICE Update Service (starts with Windows) and Microsoft Visual C++ 2015-2022 Redistributable (x64)."
+    },
+    {
+      "pl": "Darmowy pakiet biurowy: edytor tekstu, arkusz kalkulacyjny, prezentacje i baza danych.",
+      "en": "Free office suite: word processor, spreadsheet, presentations and database."
+    },
+    {
+      "pl": "Otwiera pliki .docx, .xlsx i .pptx, ale nie zapisuje w tych formatach. Instaluje też Visual C++ 2008 (x86 i x64).",
+      "en": "Opens .docx, .xlsx and .pptx files but can't save in these formats. Also installs Visual C++ 2008 (x86 and x64)."
+    },
+    {
+      "pl": "Tworzenie, łączenie, dzielenie i kompresja plików PDF oraz wirtualna drukarka PDF.",
+      "en": "Create, merge, split and compress PDF files; includes a virtual PDF printer."
+    },
+    {
+      "pl": "Instaluje usługę PDF24 (startuje z systemem) i pakiety aplikacji PDF24.ExplorerMenu i PDF24.Wpp, także dla nowych kont.",
+      "en": "Installs the PDF24 service (starts with Windows) and the app packages PDF24.ExplorerMenu and PDF24.Wpp, also for new accounts."
+    },
+    {
+      "pl": "Klient sieci BitTorrent bez reklam.",
+      "en": "BitTorrent client without ads."
+    },
+    {
+      "pl": "Menedżer haseł z bazą przechowywaną lokalnie w zaszyfrowanym pliku.",
+      "en": "Password manager with a database kept locally in an encrypted file."
+    },
+    {
+      "pl": "Klient SSH, Telnet i portu szeregowego.",
+      "en": "SSH, Telnet and serial port client."
+    },
+    {
+      "pl": "Przesyłanie plików przez SFTP, FTP i SCP.",
+      "en": "File transfer over SFTP, FTP and SCP."
+    },
+    {
+      "pl": "Stan i temperatura dysków na podstawie danych S.M.A.R.T.",
+      "en": "Drive health and temperature from S.M.A.R.T. data."
+    },
+    {
+      "pl": "Sprawdza szybkość odczytu i zapisu dysków.",
+      "en": "Tests how fast drives read and write."
+    },
+    {
+      "pl": "Pokazuje, które foldery i pliki zajmują najwięcej miejsca na dysku.",
+      "en": "Shows which folders and files take the most disk space."
+    },
+    {
+      "pl": "Mapa zajętości dysku według folderów i typów plików.",
+      "en": "Disk usage map by folders and file types."
+    },
+    {
+      "pl": "Starsze biblioteki Visual C++ 2013, których wymagają niektóre programy 64-bitowe.",
+      "en": "Older Visual C++ 2013 libraries that some 64-bit programs require."
+    },
+    {
+      "pl": "Microsoft nie wspiera już tej wersji. Instaluj ją tylko, gdy wymaga jej konkretny program.",
+      "en": "Microsoft no longer supports this version. Install it only if a specific program needs it."
+    },
+    {
+      "pl": "Starsze biblioteki Visual C++ 2013, których wymagają niektóre programy 32-bitowe.",
+      "en": "Older Visual C++ 2013 libraries that some 32-bit programs require."
+    },
+    {
+      "pl": "Środowisko .NET 6 potrzebne programom okienkowym napisanym w .NET.",
+      "en": ".NET 6 runtime needed by desktop programs written in .NET."
+    },
+    {
+      "pl": "Microsoft zakończył wsparcie tej wersji 12 listopada 2024. Instaluj ją tylko, gdy wymaga jej konkretny program.",
+      "en": "Microsoft ended support for this version on November 12, 2024. Install it only if a specific program needs it."
+    },
+    {
+      "pl": "Środowisko Java 21 (OpenJDK) potrzebne programom napisanym w Javie.",
+      "en": "Java 21 runtime (OpenJDK) needed by programs written in Java."
+    },
+    {
+      "pl": "Ustawia zmienną JAVA_HOME, dopisuje Javę do ścieżki PATH i przejmuje otwieranie plików .jar.",
+      "en": "Sets the JAVA_HOME variable, adds Java to PATH and takes over opening .jar files."
+    },
+    {
+      "pl": "Konwerter plików wideo do popularnych formatów.",
+      "en": "Video converter for common formats."
+    },
+    {
+      "pl": "Instaluje też .NET Desktop Runtime 10 (x64).",
+      "en": "Also installs .NET Desktop Runtime 10 (x64)."
+    },
+    {
+      "pl": "Prosty edytor zdjęć i grafiki z warstwami.",
+      "en": "Simple photo and image editor with layers."
+    },
+    {
+      "pl": "Szybka przeglądarka zdjęć z konwersją i obróbką wsadową.",
+      "en": "Fast image viewer with conversion and batch processing."
+    },
+    {
+      "pl": "Darmowy tylko do użytku prywatnego; w firmie wymaga licencji.",
+      "en": "Free for personal use only; business use requires a license."
+    },
+    {
+      "pl": "Dwupanelowy menedżer plików.",
+      "en": "Two-pane file manager."
+    },
+    {
+      "pl": "Wersja próbna na 30 dni; potem trzeba kupić licencję albo usunąć program.",
+      "en": "30-day trial; after that you must buy a license or remove the program."
+    },
+    {
+      "pl": "Wyszukuje urządzenia w sieci lokalnej i ich udostępnione zasoby.",
+      "en": "Finds devices on the local network and their shared resources."
+    },
+    {
+      "pl": "Dysk Google na komputerze: synchronizacja plików z chmurą (wymaga konta Google).",
+      "en": "Google Drive on your computer: syncs files with the cloud (requires a Google account)."
+    },
+    {
+      "pl": "Instaluje też dwie usługi Google Updater (startują z systemem).",
+      "en": "Also installs two Google Updater services (they start with Windows)."
+    },
+    {
+      "pl": "Podgląd i regulacja pracy karty graficznej, licznik klatek w grach.",
+      "en": "Graphics card monitoring and tuning, in-game frame counter."
+    },
+    {
+      "pl": "Instaluje też RivaTuner Statistics Server i Microsoft Visual C++ 2015-2022 Redistributable (x86 i x64).",
+      "en": "Also installs RivaTuner Statistics Server and Microsoft Visual C++ 2015-2022 Redistributable (x86 and x64)."
+    },
+    {
+      "pl": "Sklep i biblioteka gier Electronic Arts.",
+      "en": "Game store and library from Electronic Arts."
+    },
+    {
+      "pl": "Instaluje też usługę EABackgroundService i starsze biblioteki Microsoft Visual C++ (m.in. 2010).",
+      "en": "Also installs the EABackgroundService service and older Microsoft Visual C++ libraries (such as 2010)."
+    },
+    {
+      "pl": "Sklep i biblioteka gier Ubisoft.",
+      "en": "Game store and library from Ubisoft."
+    },
+    {
+      "pl": "Instaluje też usługę Ubisoft UPC Elevation Service.",
+      "en": "Also installs the Ubisoft UPC Elevation Service."
+    },
+    {
+      "pl": "Na polskim Windows instaluje się po angielsku. Instaluje też usługę aktualizacji Mozilla Maintenance Service.",
+      "en": "On Polish Windows it installs in English. Also installs Mozilla Maintenance Service (automatic updates)."
+    },
+    {
+      "pl": "Do użytku prywatnego darmowy; w firmie wymaga licencji.",
+      "en": "Free for personal use; business use requires a license."
+    },
+    {
+      "pl": "Instaluje też Microsoft Visual C++ 2015-2022 Redistributable (x86 i x64).",
+      "en": "Also installs Microsoft Visual C++ 2015-2022 Redistributable (x86 and x64)."
     }
   ]
 }

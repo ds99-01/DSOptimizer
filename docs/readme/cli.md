@@ -60,6 +60,8 @@ DSOptimizer.exe --undo-autostart <id> --out <file.json>
 
 Main fields: `exitCode` (same as the process code), `result` (code name, e.g. `UsageError`), `state` (state detected before the operation), `outcome` (operation result), `finalState` (state after the operation), `warnings`, `restorePoint` (restore point status), `user` (target user's SID), `machine` (build, edition, machine name).
 
+Successful `--apply` and `--undo` of some items also return `effectAfter`: `ExplorerRestart` means the effect is visible after File Explorer restarts, `SignIn` after you sign out and sign in again. Other results do not have this field. The program never restarts File Explorer by itself; to do it, run `--execute tools.restart-explorer`. It closes open folder windows and stops any copying in them.
+
 The `--out` file is UTF-8 without BOM. Windows PowerShell 5.1 reads such a file correctly (Polish characters) only with an explicit encoding: `Get-Content <file> -Raw -Encoding UTF8`.
 
 ### External catalog (`--catalog`)

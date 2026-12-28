@@ -1,24 +1,24 @@
 using System;
-using System.Globalization;
 using System.Management;
 using System.Runtime.InteropServices;
-using System.Security.Principal;
 using DSOptimizer.Core.Abstractions;
 using DSOptimizer.Core.Localization;
+using DSOptimizer.Core.Model;
 using DSOptimizer.Windows.Native;
 
 namespace DSOptimizer.Windows;
 
 /// <summary>
-/// Zalogowany użytkownik = właściciel explorer.exe w aktywnej sesji konsoli. Dzięki temu zmiany HKCU trafiają
-/// do właściwego profilu nawet wtedy, gdy aplikację podniesiono innym kontem administratora.
+/// Zalogowany użytkownik = jedyny właściciel explorer.exe w sesji Windows, w której działa program (<see cref="InteractiveSessionOwner"/>),
+/// także przez Pulpit zdalny. Dzięki temu zmiany HKCU trafiają do właściwego profilu nawet wtedy, gdy aplikację podniesiono innym kontem
+/// administratora. Gdy właściciela nie da się ustalić, zostaje konto procesu z <see cref="IsCertain"/> = false i ostrzeżeniem w logu.
 /// </summary>
 public sealed class InteractiveUserContext : IUserContext
 {
     private const string Component = "User";
 
-    // Nazwa parametru wyjściowego GetOwnerSid (WMI nie rozróżnia wielkości liter); wielkie litery omijają CA1507 dla właściwości Sid.
-    private const string OwnerSidParameter = "SID";
+    // WTSGetActiveConsoleSessionId: żadna sesja nie jest teraz podłączona do konsoli.
+    private const uint NoConsoleSession = 0xFFFFFFFF;
 
     private InteractiveUserContext(string sid, bool isCertain)
     {
@@ -31,42 +31,42 @@ public sealed class InteractiveUserContext : IUserContext
     public bool IsCertain { get; }
 
     public static InteractiveUserContext Resolve(ILog log)
+        => Resolve(log, new WindowsExplorerProcessQuery(), ShellSessionCheck.CurrentSessionId, NativeMethods.WTSGetActiveConsoleSessionId);
+
+    /// <summary>Sesje z systemu; różne typy (<c>int</c> i <c>uint</c>) nie pozwalają pomylić sesji procesu z sesją konsoli.</summary>
+    internal static InteractiveUserContext Resolve(ILog log, IExplorerProcessQuery explorers, Func<int> processSession, Func<uint> activeConsoleSession)
+    {
+        var console = activeConsoleSession();
+        return Resolve(log, explorers, processSession(), console == NoConsoleSession ? null : (int)console);
+    }
+
+    internal static InteractiveUserContext Resolve(ILog log, IExplorerProcessQuery explorers, int processSessionId, int? consoleSessionId)
     {
         if (log is null)
         {
             throw new ArgumentNullException(nameof(log));
         }
 
+        if (explorers is null)
+        {
+            throw new ArgumentNullException(nameof(explorers));
+        }
+
         try
         {
-            var session = NativeMethods.WTSGetActiveConsoleSessionId();
-            using var searcher = new ManagementObjectSearcher("SELECT Handle, SessionId FROM Win32_Process WHERE Name = 'explorer.exe'");
-            using var processes = searcher.Get();
-            foreach (ManagementObject process in processes)
+            if (InteractiveSessionOwner.Resolve(explorers.GetExplorerProcesses(), processSessionId, consoleSessionId) is { } sid)
             {
-                using (process)
-                {
-                    if (Convert.ToUInt32(process["SessionId"], CultureInfo.InvariantCulture) != session)
-                    {
-                        continue;
-                    }
-
-                    using var result = process.InvokeMethod("GetOwnerSid", null, null);
-                    if (result?[OwnerSidParameter] is string sid && Convert.ToUInt32(result["ReturnValue"], CultureInfo.InvariantCulture) == 0)
-                    {
-                        return new InteractiveUserContext(sid, isCertain: true);
-                    }
-                }
+                return new InteractiveUserContext(sid, isCertain: true);
             }
         }
-        catch (Exception ex) when (ex is ManagementException or COMException)
+        catch (Exception ex) when (ex is ManagementException or COMException or UnauthorizedAccessException)
         {
-            log.Warn(Component, L.F("Nie udało się ustalić właściciela explorer.exe: {0}", ex.Message));
+            // Sam powód; skutek (konto procesu) mówi jedno ostrzeżenie niżej. Błąd WMI przy starcie (odmowa dostępu to
+            // UnauthorizedAccessException) nie może zatrzymać programu.
+            log.Info(Component, L.F("Nie udało się ustalić właściciela explorer.exe: {0}", ex.Message));
         }
 
-        var current = WindowsIdentity.GetCurrent().User?.Value
-            ?? throw new InvalidOperationException(L.T("Brak SID bieżącego procesu."));
-        log.Warn(Component, L.T("Nie znaleziono explorer.exe w sesji konsoli – zmiany HKCU trafią do konta bieżącego procesu."));
-        return new InteractiveUserContext(current, isCertain: false);
+        log.Warn(Component, L.T("Nie udało się ustalić jednego właściciela Eksploratora w tej sesji Windows – zmiany ustawień konta trafią do konta, na którym działa program."));
+        return new InteractiveUserContext(ShellSessionCheck.CurrentSid(), isCertain: false);
     }
 }

@@ -20,8 +20,11 @@ public static class ActionHandlerNames
     /// <summary>WinUtil z wydania GitHuba ze sprawdzeniem SHA256 (Etap 5); krótka akcja, nie długa naprawa.</summary>
     public const string WinUtil = "winutil";
 
-    public static IReadOnlyCollection<string> All { get; } = new[] { WuReset, WuResetFull, RestorePoint, SystemFiles, DiskCleanup, WindowsOld, WinUtil };
+    /// <summary>.NET Framework 3.5 (składnik NetFx3) przez DISM; długa akcja z oknem postępu.</summary>
+    public const string NetFx35 = "netfx35";
+
+    public static IReadOnlyCollection<string> All { get; } = new[] { WuReset, WuResetFull, RestorePoint, SystemFiles, DiskCleanup, WindowsOld, WinUtil, NetFx35 };
 
     /// <summary>Długie naprawy z oknem postępu (GUI po tej liście wybiera okno postępu).</summary>
-    public static IReadOnlyCollection<string> LongRunning { get; } = new[] { SystemFiles, DiskCleanup, WindowsOld };
+    public static IReadOnlyCollection<string> LongRunning { get; } = new[] { SystemFiles, DiskCleanup, WindowsOld, NetFx35 };
 }

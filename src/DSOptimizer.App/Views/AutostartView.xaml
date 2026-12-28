@@ -23,9 +23,9 @@
           <ControlTemplate TargetType="ListBoxItem">
             <Grid Margin="0,0,24,0" Background="Transparent">
               <StackPanel Orientation="Horizontal" Margin="0,2,0,9">
-                <TextBlock x:Name="GroupName" FontSize="13.5" FontWeight="Normal" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                <TextBlock x:Name="GroupName" FontSize="14" FontWeight="Normal" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                            Text="{Binding Name}" />
-                <TextBlock FontSize="12.5" Margin="7,1,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                <TextBlock FontSize="13" Margin="7,1,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                            Text="{Binding Count}" />
               </StackPanel>
               <Rectangle x:Name="Accent" Width="16" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="{DynamicResource TextFillColorPrimaryBrush}"
@@ -126,9 +126,9 @@
             <TextBlock Style="{StaticResource PageTitleText}" Text="{Binding Name}" />
             <TextBlock Style="{StaticResource SubText}" Text="{Binding Subtitle}" ToolTip="{Binding Subtitle}" />
           </StackPanel>
-          <Button Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Style="{StaticResource SecondaryButton}"
+          <Button Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" Style="{StaticResource SecondaryButton}"
                   Content="{l:T 'Zaznacz sugerowane'}" Command="{Binding SelectSuggestedCommand}" KeyboardNavigation.TabIndex="2" />
-          <Button Grid.Column="2" Margin="12,0,0,0" VerticalAlignment="Center" Style="{StaticResource SecondaryButton}"
+          <Button Grid.Column="2" Margin="8,0,0,0" VerticalAlignment="Center" Style="{StaticResource SecondaryButton}"
                   Content="{l:T 'Odśwież listę'}" Tag="Refresh" Command="{Binding RefreshCommand}" KeyboardNavigation.TabIndex="2" />
         </Grid>
 
@@ -287,7 +287,7 @@
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <StackPanel VerticalAlignment="Center">
-          <TextBlock FontSize="13.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Text="{Binding SelectionBarTitle}"
+          <TextBlock FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Text="{Binding SelectionBarTitle}"
                      ToolTip="{Binding SelectionBarTitle}" />
           <TextBlock TextTrimming="CharacterEllipsis" Text="{Binding SelectionBarDetails}" ToolTip="{Binding SelectionBarDetails}">
             <TextBlock.Style>

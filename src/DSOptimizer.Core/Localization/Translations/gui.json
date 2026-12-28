@@ -242,6 +242,14 @@
       "en": "Restart required for the change to take effect."
     },
     {
+      "pl": "Efekt będzie widać po ponownym uruchomieniu Eksploratora.",
+      "en": "You'll see the effect after File Explorer restarts."
+    },
+    {
+      "pl": "Zmiana zadziała po ponownym zalogowaniu.",
+      "en": "The change takes effect after you sign in again."
+    },
+    {
       "pl": "Detekcja {0} po operacji przerwana nieoczekiwanym błędem.",
       "en": "Status check of {0} after the operation was interrupted by an unexpected error."
     },
@@ -754,6 +762,42 @@
       "en": "{0} changes take effect only after the computer restarts."
     },
     {
+      "pl": "Efekt będzie widać po restarcie Eksploratora.",
+      "en": "You'll see the effect after File Explorer restarts."
+    },
+    {
+      "pl": "{0} zmiana czeka na restart Eksploratora. Restart zamknie otwarte okna folderów i przerwie trwające w nich kopiowanie.",
+      "en": "{0} change is waiting for File Explorer to restart. The restart closes open folder windows and stops any copying in them."
+    },
+    {
+      "pl": "{0} zmiany czekają na restart Eksploratora. Restart zamknie otwarte okna folderów i przerwie trwające w nich kopiowanie.",
+      "en": "{0} changes are waiting for File Explorer to restart. The restart closes open folder windows and stops any copying in them."
+    },
+    {
+      "pl": "{0} zmian czeka na restart Eksploratora. Restart zamknie otwarte okna folderów i przerwie trwające w nich kopiowanie.",
+      "en": "{0} changes are waiting for File Explorer to restart. The restart closes open folder windows and stops any copying in them."
+    },
+    {
+      "pl": "Uruchom ponownie Eksplorator",
+      "en": "Restart File Explorer"
+    },
+    {
+      "pl": "Efekt będzie widać po ponownym zalogowaniu.",
+      "en": "You'll see the effect after you sign in again."
+    },
+    {
+      "pl": "{0} zmiana zadziała dopiero po wylogowaniu i ponownym zalogowaniu do Windows.",
+      "en": "{0} change takes effect only after you sign out of Windows and sign in again."
+    },
+    {
+      "pl": "{0} zmiany zadziałają dopiero po wylogowaniu i ponownym zalogowaniu do Windows.",
+      "en": "{0} changes take effect only after you sign out of Windows and sign in again."
+    },
+    {
+      "pl": "{0} zmian zadziała dopiero po wylogowaniu i ponownym zalogowaniu do Windows.",
+      "en": "{0} changes take effect only after you sign out of Windows and sign in again."
+    },
+    {
       "pl": "Zastosowane ustawienia się zmieniły.",
       "en": "Applied settings have changed."
     },
@@ -778,8 +822,8 @@
       "en": "Preparing…"
     },
     {
-      "pl": "Nie wyłączaj komputera, dopóki naprawa trwa.",
-      "en": "Don't turn off the computer while the repair is running."
+      "pl": "Nie wyłączaj komputera, dopóki operacja trwa.",
+      "en": "Don't turn off the computer while the operation is running."
     },
     {
       "pl": "Zatrzymaj po tym kroku",
@@ -790,8 +834,8 @@
       "en": "Stopping after the current step…"
     },
     {
-      "pl": "Naprawa zadziała w pełni dopiero po ponownym uruchomieniu komputera.",
-      "en": "The repair takes full effect only after the computer restarts."
+      "pl": "Pełny efekt będzie dopiero po ponownym uruchomieniu komputera.",
+      "en": "The full effect comes only after the computer restarts."
     },
     {
       "pl": "Dalej: {0}",

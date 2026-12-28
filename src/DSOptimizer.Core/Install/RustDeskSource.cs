@@ -38,6 +38,7 @@ public static class RustDeskSource
 
     private const string DownloadPathPrefix = "/rustdesk/rustdesk/releases/download/";
     private const string DownloadHost = "github.com";
+    private const string PublisherName = "Purslane";
 
     private static readonly Regex TagPattern = new(@"^[0-9]+\.[0-9]+\.[0-9]+\z", RegexOptions.CultureInvariant);
     private static readonly char[] KeyForbidden = { ',', '"', '+' };
@@ -86,10 +87,12 @@ public static class RustDeskSource
         => GitHubReleaseRules.IsAllowedRedirect(url);
 
     /// <summary>
-    /// Podmiot certyfikatu podpisu (format <c>X509Certificate2.Subject</c>) wydawcy RustDesk: <c>O=PURSLANE</c>, <c>C=SG</c>,
-    /// <c>SERIALNUMBER=53481265A</c>, każdy klucz dokładnie raz (klucz bez wielkości liter, wartość dokładnie). Wartości w cudzysłowie
-    /// (z <c>""</c> wewnątrz) są jedną wartością; nieujęty w cudzysłów <c>+</c> (RDN wielowartościowy), <c>\</c> (escape RFC 4514,
-    /// którego format CryptoAPI nie używa) albo błąd składni = <c>false</c>.
+    /// Podmiot certyfikatu podpisu (format <c>X509Certificate2.Subject</c>) wydawcy RustDesk: <c>O</c> = <c>Purslane</c> albo
+    /// <c>Purslane</c> ze spacją i dalszym ciągiem (np. <c>Purslane Tech Pte. Ltd.</c>), bez wielkości liter, bo wystawcy certyfikatów
+    /// zapisują nazwę firmy różnie; <c>C=SG</c> i numer rejestrowy firmy <c>SERIALNUMBER=53481265A</c> dokładnie. Każdy klucz
+    /// dokładnie raz (klucz bez wielkości liter). Wartości w cudzysłowie (z <c>""</c> wewnątrz) są jedną wartością; nieujęty
+    /// w cudzysłów <c>+</c> (RDN wielowartościowy), <c>\</c> (escape RFC 4514, którego format CryptoAPI nie używa) albo błąd
+    /// składni = <c>false</c>.
     /// </summary>
     public static bool IsTrustedSigner(string? subject)
     {
@@ -99,10 +102,15 @@ public static class RustDeskSource
             return false;
         }
 
-        return Single(attributes, "O") == "PURSLANE"
+        return IsPublisherName(Single(attributes, "O"))
                && Single(attributes, "C") == "SG"
                && Single(attributes, "SERIALNUMBER") == "53481265A";
     }
+
+    private static bool IsPublisherName(string? organization)
+        => organization is not null
+           && (string.Equals(organization, PublisherName, StringComparison.OrdinalIgnoreCase)
+               || organization.StartsWith(PublisherName + " ", StringComparison.OrdinalIgnoreCase));
 
     private static string? Select(string json, out RustDeskRelease? release)
     {

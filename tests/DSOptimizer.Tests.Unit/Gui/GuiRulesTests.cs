@@ -121,6 +121,7 @@ public class GuiRulesTests
     [InlineData("system-files", true)]
     [InlineData("disk-cleanup", true)]
     [InlineData("windows-old", true)]
+    [InlineData("netfx35", true)]
     [InlineData("wu-reset", false)]
     [InlineData("restore-point", false)]
     public void UsesProgressWindow_OnlyLongRunningHandlers(string handler, bool expected)

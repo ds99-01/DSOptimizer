@@ -518,6 +518,7 @@ public class GuiEnglishTests
             Assert.Equal("Step 1 of 2", GuiText.ActionStepText(0, 2));
             Assert.Equal("Next: SFC", GuiText.ActionNextStageText("SFC"));
             Assert.Equal("Stop after this step", GuiText.ActionStopText);
+            Assert.Equal("Don't turn off the computer while the operation is running.", GuiText.ActionProgressHint);
 
             var run = new ActionRun(new SeriesConfirmation(
                 GuiOperation.Execute, "Run", "Repair", Array.Empty<SeriesFact>(), new[] { Item("r", "Repair") }, "Run", false));
@@ -532,7 +533,7 @@ public class GuiEnglishTests
             });
 
             Assert.Equal(
-                "Finished: Done\r\nRepair\r\n  Not restored: X\r\nRestart required. The repair takes full effect only after the computer restarts.",
+                "Finished: Done\r\nRepair\r\n  Not restored: X\r\nRestart required. The full effect comes only after the computer restarts.",
                 run.ResultText());
 
             var failed = new ActionRun(new SeriesConfirmation(

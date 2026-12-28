@@ -32,6 +32,7 @@ public class WindowsEnglishTests
 {
     private const string FirstId = "test.lang-a";
     private const string SecondId = "test.lang-b";
+    private const string TenBytesOk = "HTTP/1.1 200 OK\r\nContent-Length: 10\r\nConnection: close\r\n\r\n";
 
     /// <summary>Pola raportu CLI z tekstem dla człowieka – jedyne, które mogą się różnić między <c>--lang pl</c> i <c>--lang en</c>.</summary>
     private static readonly HashSet<string> TextFields = new(StringComparer.Ordinal) { "message", "warnings", "notRestored", "errors" };
@@ -265,24 +266,77 @@ public class WindowsEnglishTests
         }
     }
 
-    /// <summary>Termin mija w predykacie przekierowania, więc kolejne żądanie nie startuje – zawsze nasz komunikat, nie tekst .NET.</summary>
+    /// <summary>
+    /// Termin sprawdzany przez program: mija w predykacie przekierowania, więc kolejne żądanie nie startuje. Serwer na własnym wątku
+    /// (<see cref="RawHttpServer"/>), żeby zajęta pula wątków nie opóźniła odpowiedzi i limit nie minął wcześniej, w oczekiwaniu na nagłówki.
+    /// </summary>
     [Fact]
     public void WebDownloader_Timeout_English()
     {
-        using var second = new LoopbackHttpServer((c, _) => LoopbackHttpServer.Respond(c, 200, new byte[10]));
-        using var first = new LoopbackHttpServer((c, _) => LoopbackHttpServer.Respond(c, 302, location: second.Url("/f.msi").AbsoluteUri));
+        using var second = new RawHttpServer(TenBytesOk, new byte[10]);
+        using var first = new RawHttpServer($"HTTP/1.1 302 Found\r\nLocation: {second.Url.AbsoluteUri}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+        using var temp = new TempDirectory();
+        var asked = 0;
+
+        WebFile result;
+        using (L.Use(UiLanguage.English))
+        {
+            result = new WebDownloader("DSOptimizer").Download(
+                first.Url, _ => { asked++; Thread.Sleep(1500); return true; }, 1024, temp.Sub("out.msi"), TimeSpan.FromSeconds(1), null);
+        }
+
+        Assert.Equal(new WebFile(WebFailure.TimedOut, null, 0, null, "Timed out."), result);
+        Assert.Equal(1, asked);
+        Assert.Equal(0, second.Connections);
+    }
+
+    /// <summary>Limit czasu zgłoszony przez .NET w oczekiwaniu na nagłówki: nasz tekst w wybranym języku, nie komunikat systemu.</summary>
+    [Theory]
+    [InlineData(UiLanguage.English, "Timed out.")]
+    [InlineData(UiLanguage.Polish, "Przekroczono limit czasu.")]
+    public void WebDownloader_TimeoutWaitingForHeaders_OwnText(UiLanguage language, string expected)
+    {
+        using var server = new RawHttpServer(string.Empty, holdOpen: true);
+        using var temp = new TempDirectory();
+        var downloader = new WebDownloader("DSOptimizer");
+
+        WebFile file;
+        WebText text;
+        using (L.Use(language))
+        {
+            file = downloader.Download(server.Url, _ => true, 1024, temp.Sub("out.msi"), TimeSpan.FromSeconds(1), null);
+        }
+
+        // Osobny serwer: pierwszy obsługuje połączenia po kolei i nadal trzyma otwarte połączenie pliku.
+        using var api = new RawHttpServer(string.Empty, holdOpen: true);
+        using (L.Use(language))
+        {
+            text = downloader.GetText(api.Url, "application/json", TimeSpan.FromSeconds(1));
+        }
+
+        Assert.Equal(new WebFile(WebFailure.TimedOut, null, 0, null, expected), file);
+        Assert.Equal(new WebText(WebFailure.TimedOut, null, null, expected), text);
+        Assert.Equal(1, server.Connections);
+        Assert.Equal(1, api.Connections);
+    }
+
+    /// <summary>Limit w trakcie ciała: zgłoszony przez .NET (serwer milknie) i sprawdzony przez program (termin mija między odczytami).</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void WebDownloader_TimeoutInBody_English(bool expiresBetweenReads)
+    {
+        using var server = new RawHttpServer("HTTP/1.1 200 OK\r\nContent-Length: 1000\r\n\r\n", new byte[100], holdOpen: true);
         using var temp = new TempDirectory();
 
         WebFile result;
         using (L.Use(UiLanguage.English))
         {
             result = new WebDownloader("DSOptimizer").Download(
-                first.Url("/start"), _ => { Thread.Sleep(1500); return true; }, 1024, temp.Sub("out.msi"), TimeSpan.FromSeconds(1), null);
+                server.Url, _ => true, 1024, temp.Sub("out.msi"), TimeSpan.FromSeconds(1), _ => Thread.Sleep(expiresBetweenReads ? 1500 : 0));
         }
 
-        Assert.Equal(WebFailure.TimedOut, result.Failure);
-        Assert.Equal("Timed out.", result.Error);
-        Assert.Empty(second.Requests);
+        Assert.Equal(new WebFile(WebFailure.TimedOut, 200, 100, null, "Timed out."), result);
     }
 
     [Fact]

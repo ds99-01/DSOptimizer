@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/repair.winget.md sha256: 4aedad2bc5ceba4018ad23d4a71da5780652e870a145583aa76b88c2f80e5600 -->
+<!-- source: docs/tweaks/repair.winget.md sha256: aa100d637987af6ccb7fcbe68737478e30b2a6703f8e31ed501a66db4feb0fd1 -->
 
 # repair.winget – Repair winget (App Installer)
 
@@ -7,7 +7,7 @@ Port as `kind=action`, `risk=safe` ("Repairs" category): on a fresh installation
 
 ## What it changes
 Script (`script.apply`), only for the account that started DSOptimizer:
-1. Refusal when the SID of the process ≠ the SID of the signed-in user: "The winget repair works only for the account DSOptimizer runs on: run DSOptimizer on account <name>." Nothing was changed.
+1. Refusal when the SID of the process ≠ the SID of the signed-in user: "The winget repair works only for the account DSOptimizer runs on: run DSOptimizer on account <name>." Nothing was changed. When the program can't determine the signed-in user, the action refuses and advises starting DSOptimizer again in that user's session, and if there is no taskbar, first `explorer.exe` from Task Manager.
 2. Reading: the `Microsoft.DesktopAppInstaller` package in the `Installed` state for the account (`Get-AppxPackage -AllUsers`, the `PackageUserInformation` entry) and `winget --version` from the account's `%LOCALAPPDATA%\Microsoft\WindowsApps\winget.exe` alias.
 3. Both conditions met (code 0 and a version number `v<digits>` in the output) → "winget works (version <v>), nothing was changed." without registration.
 4. Otherwise `Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe` (registration of the package already present in the system; no download, no `-Path`, no modules from the internet) and a new reading by the same criterion.

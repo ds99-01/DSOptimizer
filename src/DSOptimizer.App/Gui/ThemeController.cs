@@ -1,5 +1,6 @@
 using System;
 using System.Windows;
+using System.Windows.Media;
 using DSOptimizer.Core.Abstractions;
 using DSOptimizer.Core.Gui;
 using DSOptimizer.Core.Localization;
@@ -145,6 +146,10 @@ public sealed class ThemeController
         _watching = true;
     }
 
+    /// <summary>Ciemne tło treści: ciemny motyw albo wysoki kontrast z ciemnym kolorem okna (podkładki ikon programów).</summary>
+    public static bool HasDarkContent(ApplicationTheme theme, Color windowColor)
+        => theme == ApplicationTheme.Dark || (theme == ApplicationTheme.HighContrast && windowColor.R + windowColor.G + windowColor.B < 3 * 128);
+
     /// <summary>Akcent treści dla motywu aplikacji: ciemny tylko przy <see cref="ApplicationTheme.Dark"/>, inaczej jasny.</summary>
     public static BrandAccentColors PaletteFor(ApplicationTheme theme) => BrandPalette.For(theme == ApplicationTheme.Dark);
 
@@ -167,6 +172,7 @@ public sealed class ThemeController
         {
             var accent = BrandAccentResources.Apply(resources, PaletteFor(theme));
             ApplicationAccentColorManager.Apply(accent, accent, accent, accent);
+            AppIcons.ApplyPlates(resources, HasDarkContent(theme, SystemColors.WindowColor));
         }
     }
 }

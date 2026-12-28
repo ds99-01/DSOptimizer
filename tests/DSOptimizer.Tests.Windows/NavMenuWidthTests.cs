@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.IO.Packaging;
 using System.Linq;
 using System.Windows;
 using System.Windows.Media;
@@ -18,24 +17,23 @@ namespace DSOptimizer.Tests.Windows;
 
 /// <summary>
 /// Pełne lewe menu (<see cref="GuiLayout.NavFullWidth"/>) mieści każdą nazwę pozycji z licznikiem, także pogrubioną (zaznaczona pozycja),
-/// bez wielokropka. Pomiar czcionką aplikacji (Hanken Grotesk z zasobów DSOptimizer.exe) – nie zastępczą Segoe UI, na której
-/// wcześniejszy pomiar dał 187 px zamiast 193 px dla „Bezpieczeństwo i szyfrowanie”.
+/// bez wielokropka. Pomiar czcionką okna: systemowy Segoe UI (<c>BrandFont</c> w Themes/Tokens.xaml, pilnuje tego TypographyTests).
 /// </summary>
 [Trait("Category", "Windows")]
 public class NavMenuWidthTests
 {
     // Szablon kategorii i „Historii zmian” w MainWindow.xaml: ikona (Margin 16,0,12,0 + Size 20) | nazwa 14 px (Margin 0,0,8,0)
-    // | licznik 12.5 px (Margin 0,0,16,0). Wiersz ListBoxItem bez wypełnienia; pasek przewijania WPF-UI rysuje się nad treścią.
+    // | licznik 13 px (Margin 0,0,16,0). Wiersz ListBoxItem bez wypełnienia; pasek przewijania WPF-UI rysuje się nad treścią.
     private const double IconBlock = 16 + 20 + 12;
     private const double NameRightMargin = 8;
     private const double CounterRightMargin = 16;
     private const double NameSize = 14;
-    private const double CounterSize = 12.5;
+    private const double CounterSize = 13;
 
-    /// <summary>Najszerszy licznik dwucyfrowy („zastosowane/tweaki”); cyfry Hanken Grotesk są równej szerokości.</summary>
+    /// <summary>Najszerszy licznik dwucyfrowy („zastosowane/tweaki”); cyfry Segoe UI są równej szerokości.</summary>
     private const string WidestCounter = "88/88";
 
-    private const string FamilyName = "Hanken Grotesk";
+    private const string FamilyName = "Segoe UI";
 
     /// <summary>Okno ma TextFormattingMode=Display (szerokości zaokrąglane do pikseli urządzenia), więc pomiar przy typowych skalach DPI.</summary>
     private static readonly double[] PixelsPerDip = [1.0, 1.25, 1.5, 1.75, 2.0];
@@ -45,13 +43,13 @@ public class NavMenuWidthTests
     [Theory]
     [InlineData(400)]
     [InlineData(600)]
-    public void BrandFont_IsHankenGroteskFromAppResources_NotSimulated(int weight)
+    [InlineData(700)]
+    public void BrandFont_IsSegoeUi_NotSimulated(int weight)
     {
         var fontWeight = FontWeight.FromOpenTypeWeight(weight);
         var glyphs = GlyphTypefaceOf(fontWeight);
 
         Assert.Contains(FamilyName, glyphs.FamilyNames.Values);
-        Assert.Contains("DSOptimizer;component", Uri.UnescapeDataString(glyphs.FontUri.ToString()), StringComparison.OrdinalIgnoreCase);
         Assert.Equal(fontWeight, glyphs.Weight);
         Assert.Equal(StyleSimulations.None, glyphs.StyleSimulations);
         foreach (var name in MenuNames())
@@ -116,22 +114,11 @@ public class NavMenuWidthTests
 
     private static GlyphTypeface GlyphTypefaceOf(FontWeight weight)
     {
-        Assert.True(Typeface(weight).TryGetGlyphTypeface(out var glyphs), $"{FamilyName} {weight}: nie wczytano czcionki z zasobów DSOptimizer.exe");
+        Assert.True(Typeface(weight).TryGetGlyphTypeface(out var glyphs), $"{FamilyName} {weight}: nie ma tej czcionki w systemie");
         return glyphs;
     }
 
     private static Typeface Typeface(FontWeight weight) => new(BrandFont, FontStyles.Normal, weight, FontStretches.Normal);
 
-    /// <summary>
-    /// Czcionka jak BrandFont w Themes/Tokens.xaml, ale z jawnym zestawem DSOptimizer (w teście nie ma aplikacji WPF).
-    /// Statyczny konstruktor Application rejestruje schemat pack:// i pakiet „application”.
-    /// </summary>
-    private static FontFamily BrandFont { get; } = CreateBrandFont();
-
-    private static FontFamily CreateBrandFont()
-    {
-        _ = PackUriHelper.UriSchemePack;
-        _ = Application.Current;
-        return new FontFamily(new Uri("pack://application:,,,/DSOptimizer;component/"), "./Assets/Fonts/#" + FamilyName);
-    }
+    private static FontFamily BrandFont { get; } = new(FamilyName);
 }

@@ -60,7 +60,8 @@ public sealed class SeriesDialogs : ISeriesDialogs
 
     public Task<SeriesDialogResult> RunSeriesAsync(
         SeriesConfirmation confirmation,
-        Func<IProgress<BatchStepEvent>, BatchStop, Task<GuiOperationReport>> run)
+        Func<IProgress<BatchStepEvent>, BatchStop, Task<GuiOperationReport>> run,
+        bool offerExplorerRestart = false)
     {
         if (confirmation is null)
         {
@@ -74,7 +75,7 @@ public sealed class SeriesDialogs : ISeriesDialogs
 
         // „Uruchom ponownie teraz” w wyniku (tylko przy BatchRun.RebootCount > 0): potwierdzenie nad oknem wyniku, zgoda zamyka
         // okno z RestartRequested = true, a restart wykonuje MainViewModel tą samą ścieżką co baner.
-        var viewModel = new SeriesWindowViewModel(confirmation, run, CopyResult, ConfirmRestartAsync, _clock);
+        var viewModel = new SeriesWindowViewModel(confirmation, run, CopyResult, ConfirmRestartAsync, _clock, offerExplorerRestart);
         _running = viewModel;
         try
         {
@@ -85,7 +86,8 @@ public sealed class SeriesDialogs : ISeriesDialogs
             _running = null;
         }
 
-        return Task.FromResult(new SeriesDialogResult(viewModel.Confirmed ? viewModel.Report : null, viewModel.RestartRequested));
+        return Task.FromResult(new SeriesDialogResult(
+            viewModel.Confirmed ? viewModel.Report : null, viewModel.RestartRequested, viewModel.ExplorerRestartRequested));
     }
 
     public Task<SeriesDialogResult> RunActionAsync(

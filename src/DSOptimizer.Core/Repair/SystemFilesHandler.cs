@@ -220,6 +220,7 @@ public sealed class SystemFilesHandler : IActionHandler
         DismVerdict.HealthyOrRepaired => L.T("DISM: zakończony bez błędu (kod 0); z CBS.log nie dało się odczytać, czy coś naprawiono."),
         DismVerdict.RebootRequired => L.F("DISM: naprawa dokończy się po ponownym uruchomieniu komputera (kod {0}).", Number(outcome.ExitCode)),
         DismVerdict.SourceMissing => L.F("DISM: nie znaleziono plików do naprawy – potrzebny internet (Windows Update) albo nośnik instalacyjny (kod {0}).", DismOutcome.Hex(outcome.ExitCode)),
+        DismVerdict.PolicyBlocked => L.F("DISM: zasady tego komputera nie pozwalają pobrać plików do naprawy z Windows Update. Zapytaj administratora (kod {0}).", DismOutcome.Hex(outcome.ExitCode)),
         _ when outcome.ExitCode == 0 => L.F("DISM: uszkodzenia magazynu składników: wykryto {0}, naprawiono {1}. Szczegóły: {2}.", Number(outcome.Detected), Number(outcome.Repaired), DismLogText),
         _ => L.F("DISM: błąd {0}. Szczegóły: {1}.", DismOutcome.Hex(outcome.ExitCode), DismLogText),
     };

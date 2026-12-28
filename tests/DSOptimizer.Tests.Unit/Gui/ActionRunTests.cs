@@ -224,6 +224,8 @@ public class ActionRunTests
         Assert.Equal(new[] { "Uwaga z handlera" }, run.Warnings);
         Assert.True(run.RequiresReboot);
         Assert.Equal(GuiText.ActionRebootText, run.RebootText);
+        // Długie akcje to nie tylko naprawy (czyszczenie dysku, składnik Windows), więc teksty okna nie mówią o naprawie.
+        Assert.DoesNotContain("napraw", GuiText.ActionRebootText + GuiText.ActionProgressHint, StringComparison.OrdinalIgnoreCase);
         Assert.Equal(
             "Zakończono: Wykonano\r\nSprawdź i napraw pliki systemowe\r\n  DISM: bez uszkodzeń.\r\n  SFC: naprawiono pliki.\r\nUwaga z handlera\r\n"
             + "Wymagany restart. " + GuiText.ActionRebootText,

@@ -691,4 +691,21 @@ public class GuiSessionTests
 
         public void Report(T value) => Items.Add(value);
     }
+
+    [Theory]
+    [InlineData(EffectAfter.ExplorerRestart, "Efekt będzie widać po ponownym uruchomieniu Eksploratora.")]
+    [InlineData(EffectAfter.SignIn, "Zmiana zadziała po ponownym zalogowaniu.")]
+    public void Run_ItemWithEffectAfter_LogSaysWhenItIsVisible(EffectAfter effect, string expected)
+    {
+        var session = Session(new EngineFixture(), TestTweaks.TwoValues("test.effect") with { EffectAfter = effect });
+
+        foreach (var operation in new[] { GuiOperation.Apply, GuiOperation.Undo })
+        {
+            var single = session.Run("test.effect", operation, confirmed: true);
+            Assert.Equal(GuiLogLevel.Info, Assert.Single(single.Lines, line => line.Text == expected).Level);
+        }
+
+        Assert.Single(session.RunBatch(new[] { "test.effect" }, GuiOperation.Apply, confirmed: true).Lines, line => line.Text == expected);
+        Assert.DoesNotContain(session.Run("test.effect", GuiOperation.Apply, confirmed: true).Lines, line => line.Text == expected);
+    }
 }

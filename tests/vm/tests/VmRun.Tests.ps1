@@ -1387,7 +1387,7 @@ Describe 'Etap 4c T7: AppInstall w Import-VmCases' {
         # M2 (R19): kolejność serii = kolejność apps.json (VLC, multimedia, przed 7-Zip, narzędzia) -> dokładne wyniki i kody.
         $Offline.Expect.Outcomes['install.vlc'] | Should -Be 'Failed'
         $Offline.Expect.Outcomes['install.7zip'] | Should -Be 'Skipped'
-        @($Offline.Expect.WingetCodes['install.vlc']) | Should -Be @('0x8A15000F', '0x8A150107', '0x8A150008', '0x80072EE7')
+        @($Offline.Expect.WingetCodes['install.vlc']) | Should -Be @('0x8A15000F', '0x8A150107', '0x80072EE7')
         $Offline.Expect.WingetCodes.ContainsKey('install.7zip') | Should -BeTrue
         $Offline.Expect.WingetCodes['install.7zip'] | Should -BeNullOrEmpty
         $Offline.Check | Should -BeLike '*7-Zip*'
@@ -1398,7 +1398,7 @@ Describe 'Etap 4c T7: AppInstall w Import-VmCases' {
         $Other.Expect.Exit | Should -Be 1
         $Other.Expect.Outcomes['install.7zip'] | Should -Be 'Refused'
         $Other.Expect.Outcomes['install.vlc'] | Should -Be 'Refused'
-        @($Other.Expect.MessageContains.AnyOf) | Should -Be @('Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie {0} (Administrator Protection: program podniesiony działa na ukrytym koncie {1}).', 'Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie {0}.')
+        @($Other.Expect.MessageContains.AnyOf) | Should -Be @('Administrator Protection uruchamia program na ukrytym koncie {1}, a winget instaluje tylko dla zalogowanego konta ({0}). Aplikacje z tej listy zainstaluj ze strony producenta albo poleceniem winget w zwykłym oknie Terminala. Tak samo odmawiają „Napraw winget” i „Napraw Microsoft Store na tym koncie”.', 'Program działa na innym koncie niż zalogowane ({0}), a winget instaluje tylko dla zalogowanego konta. Zaloguj się do Windows na konto administratora i uruchom DSOptimizer z niego. Tak samo odmawiają „Napraw winget” i „Napraw Microsoft Store na tym koncie”.')
         $Other.Check | Should -BeLike '*C:\ProgramData\DSOptimizer\logs\winget*'
         $Msi = $Inst | Where-Object Name -eq 'list-install-msi-dso'
         $Msi.AppsCatalog | Should -Be 'C:\dso\fixtures\vm-test-apps.json'

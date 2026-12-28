@@ -11,6 +11,10 @@
     <EmbeddedResource Include="Localization\Translations\*.json" LogicalName="DSOptimizer.Core.Translations.%(Filename).json" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Numer wersji próbnej ze zmiennej środowiskowej DsoPreview (ProductInfo.PreviewNumber); w wydaniu go nie ma, bo Build-Release.ps1 z -Tag wtedy odmawia -->
+    <AssemblyMetadata Include="DsoPreview" Value="$(DsoPreview)" Condition="'$(DsoPreview)' != ''" />
+  </ItemGroup>
+  <ItemGroup>
     <InternalsVisibleTo Include="DSOptimizer.Tests.Unit" />
     <InternalsVisibleTo Include="DSOptimizer.Tests.Windows" />
   </ItemGroup>

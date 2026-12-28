@@ -26,12 +26,12 @@ public class GuiLayoutTests
     /// <summary>Wiersz szukania: listy „Pokaż” i „Ryzyko” schodzą pod wyszukiwarkę, gdy obok nich miałaby mniej niż 150 DIP.</summary>
     [Theory]
     [InlineData(600, 300, false)]
-    [InlineData(464, 300, false)]
-    [InlineData(463.9, 300, true)]
+    [InlineData(484, 300, false)]
+    [InlineData(483.9, 300, true)]
     [InlineData(100, 300, true)]
     public void SearchFiltersWrap_BelowMinimumSearchWidth(double rowWidth, double filtersWidth, bool expected)
     {
-        Assert.Equal(150, GuiLayout.SearchMinWidth);
+        Assert.Equal(170, GuiLayout.SearchMinWidth);
         Assert.Equal(14, GuiLayout.SearchFiltersGap);
         Assert.Equal(expected, GuiLayout.SearchFiltersWrap(rowWidth, filtersWidth));
     }

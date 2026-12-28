@@ -9,6 +9,12 @@ Free, open-source cleanup for a fresh Windows 11.<br>
 Remove preinstalled apps, turn off ads, telemetry and AI features, and see the state of every setting before you change it.
 </p>
 
+<div align="center">
+
+**2027 edition.** Tested on Windows 11 26H2.
+
+</div>
+
 <p align="center">
   <a href="https://github.com/ds99-01/DSOptimizer/releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
   <a href="https://dsoptimizer.com/">Website</a> &nbsp;·&nbsp;
@@ -62,7 +68,7 @@ Compare the file with `SHA256SUMS.txt` from the same release: `Get-FileHash .\DS
 
 ## License
 
-Mozilla Public License 2.0, see [LICENSE](LICENSE). The DSOptimizer name and the DŚO mark are not covered by the license; modified versions must use a different name.
+Mozilla Public License 2.0, see [LICENSE](LICENSE). The DSOptimizer name and the DŚO mark are not covered by the license; modified versions must use a different name. App icons are not covered by this repository's MPL 2.0 license; the rights to them belong to their owners.
 Third-party libraries and fonts: [THIRD_PARTY_NOTICES_EN.md](THIRD_PARTY_NOTICES_EN.md).
 
 Made by Dawid Świeboda ([github.com/ds99-01](https://github.com/ds99-01)). Questions: [contact@dsoptimizer.com](mailto:contact@dsoptimizer.com) · Security: [security@dsoptimizer.com](mailto:security@dsoptimizer.com) · Support: [GitHub Sponsors](https://github.com/sponsors/ds99-01) or [buycoffee.to](https://buycoffee.to/dsoptimizer), voluntary, unlocks nothing.

@@ -52,6 +52,7 @@ public sealed class MainViewModel : ObservableObject
     private readonly DateTimeOffset _sessionStart;
     private readonly Func<string?>? _resolveUserName;
     private readonly Dictionary<string, ItemViewModel> _items = new(StringComparer.Ordinal);
+    private readonly PendingEffects _pendingEffects = new();
     private readonly List<ItemViewModel> _allItems;
     private readonly ListCollectionView _searchView;
     private object? _selectedPage;
@@ -59,6 +60,7 @@ public sealed class MainViewModel : ObservableObject
     private string _searchText = string.Empty;
     private RiskFilter _riskFilter = RiskFilter.All;
     private ShowFilter _showFilter = ShowFilter.All;
+    private int _listVersion;
 
     /// <summary>Id pozycji widoku „Zaznaczone” (zaznaczone przy wejściu i dodane w trakcie); null poza widokiem.</summary>
     private HashSet<string>? _selectedViewIds;
@@ -145,6 +147,7 @@ public sealed class MainViewModel : ObservableObject
         ShowPendingCommand = new RelayCommand(ShowPendingReboot);
         // Strażnik ustawień: „Zaznacz i pokaż” tylko zaznacza i otwiera widok „Zaznaczone”, nieaktywne w trakcie operacji.
         DriftBanner = new DriftBannerViewModel(SelectAndShowDrifted, () => !IsBusy);
+        ExplorerBanner = new ExplorerBannerViewModel(_pendingEffects, RestartExplorerAsync, () => !IsBusy && !IsConfirming);
 
         // Strony kategorii w kolejności menu: kategorie ustawień, na końcu scalona strona „Naprawy i narzędzia”.
         Categories = GuiNav.CategoryPages(session.Categories).Select(page => new CategoryViewModel(page, this)).ToList();
@@ -325,6 +328,7 @@ public sealed class MainViewModel : ObservableObject
             OnPropertyChanged(nameof(SelectionBarDetails));
             OnPropertyChanged(nameof(DetailItem));
             OnHiddenChanged();
+            ListVersion++;
 
             // Zmiana strony wychodzi z widoku „Zaznaczone”; „Niezastosowane”/„Zastosowane” zostają.
             LeaveSelectedView();
@@ -388,10 +392,18 @@ public sealed class MainViewModel : ObservableObject
             {
                 EscapeCommand.NotifyCanExecuteChanged();
                 RefreshSearch();
+                ListVersion++;
                 OnPropertyChanged(nameof(SelectionBarTitle));
                 OnPropertyChanged(nameof(SelectionBarDetails));
             }
         }
+    }
+
+    /// <summary>Numer zawartości listy: zmiana przewija ją na górę (<see cref="Gui.ListStart"/>).</summary>
+    public int ListVersion
+    {
+        get => _listVersion;
+        private set => SetProperty(ref _listVersion, value);
     }
 
     /// <summary>Filtr ryzyka listy (start „Wszystkie”, niezapamiętywany między uruchomieniami).</summary>
@@ -420,6 +432,7 @@ public sealed class MainViewModel : ObservableObject
         get => _showFilter;
         set
         {
+            var wasSelectedView = IsSelectedView;
             if (!SetProperty(ref _showFilter, value))
             {
                 return;
@@ -436,6 +449,10 @@ public sealed class MainViewModel : ObservableObject
             EscapeCommand.NotifyCanExecuteChanged();
             ApplyCategoryFilters();
             RefreshSearch();
+            if (IsSelectedView != wasSelectedView)
+            {
+                ListVersion++;
+            }
         }
     }
 
@@ -682,6 +699,7 @@ public sealed class MainViewModel : ObservableObject
                 ClearSelectionCommand.NotifyCanExecuteChanged();
                 RestartCommand.NotifyCanExecuteChanged();
                 DriftBanner.RefreshCanSelect();
+                ExplorerBanner.RefreshCanRestart();
                 RefreshSelectSuggested();
                 Settings.IsEditable = !value;
                 History.IsBusy = value;
@@ -757,6 +775,12 @@ public sealed class MainViewModel : ObservableObject
     public DriftBannerViewModel DriftBanner { get; }
 
     /// <summary>
+    /// Baner zmian z tego uruchomienia, których skutek widać po restarcie Eksploratora albo ponownym zalogowaniu; liczniki nanosi
+    /// <see cref="ApplyReportAsync"/>, więc obejmuje serię, jedną pozycję, panel szczegółów i „Cofnij” z historii.
+    /// </summary>
+    public ExplorerBannerViewModel ExplorerBanner { get; }
+
+    /// <summary>
     /// Filtr ustawiany przy wejściu na stronę (<see cref="SelectPage"/>), bo samo wejście odświeża historię – jeden odczyt
     /// zamiast dwóch. Gdy historia jest już otwarta, wejścia nie ma, więc odświeża <see cref="HistoryViewModel.ShowPendingRebootAsync"/>.
     /// </summary>
@@ -800,6 +824,7 @@ public sealed class MainViewModel : ObservableObject
             {
                 _isConfirming = value;
                 RestartCommand.NotifyCanExecuteChanged();
+                ExplorerBanner.RefreshCanRestart();
             }
         }
     }
@@ -965,10 +990,9 @@ public sealed class MainViewModel : ObservableObject
             return;
         }
 
-        var id = item.Id;
         var userName = _userName;
         var confirmed = await ConfirmAsync(
-            () => _session.ConfirmationForItem(id, operation, userName),
+            () => _session.ConfirmationForItem(item.Id, operation, userName),
             confirmation => _seriesDialogs.ConfirmAsync(confirmation),
             _ => CanceledText(operation, item.Title)).ConfigureAwait(true);
         if (confirmed is null)
@@ -976,17 +1000,42 @@ public sealed class MainViewModel : ObservableObject
             return;
         }
 
-        await RunOperationAsync($"{GuiText.OperationName(operation)}: {item.Title}…", async () =>
+        await RunItemAsync(item, operation, confirmed.Value).ConfigureAwait(true);
+    }
+
+    /// <summary>Operacja jednej pozycji po rozstrzygniętej zgodzie: praca poza wątkiem UI, raport w dzienniku i stanach.</summary>
+    private Task RunItemAsync(ItemViewModel item, GuiOperation operation, bool confirmed)
+        => RunOperationAsync($"{GuiText.OperationName(operation)}: {item.Title}…", async () =>
         {
             GuiOperationReport report;
-            using (_sink.BeginOperation(new[] { id }))
+            using (_sink.BeginOperation(new[] { item.Id }))
             {
-                report = await Task.Run(() => _session.Run(id, operation, confirmed.Value)).ConfigureAwait(true);
+                report = await Task.Run(() => _session.Run(item.Id, operation, confirmed)).ConfigureAwait(true);
                 _sink.CompleteOperation(report);
             }
 
             await ApplyReportAsync(report).ConfigureAwait(true);
-        }).ConfigureAwait(true);
+        });
+
+    /// <summary>
+    /// „Uruchom ponownie Eksplorator” z banera albo z wyniku serii: akcja <see cref="PendingEffects.RestartExplorerId"/> bez drugiego okna,
+    /// bo kliknięcie obok tekstu o zamykanych oknach folderów i przerwanym kopiowaniu jest zgodą. Uruchomienie tej samej akcji
+    /// z listy dalej ma potwierdzenie (<see cref="RunAsync(ItemViewModel, GuiOperation)"/>).
+    /// </summary>
+    private async Task RestartExplorerAsync()
+    {
+        if (IsBusy || _isConfirming)
+        {
+            return;
+        }
+
+        if (!_items.TryGetValue(PendingEffects.RestartExplorerId, out var item))
+        {
+            _sink.Add(GuiLogLevel.Warning, GuiText.ItemNotFound(GuiOperation.Execute, PendingEffects.RestartExplorerId));
+            return;
+        }
+
+        await RunItemAsync(item, GuiOperation.Execute, confirmed: true).ConfigureAwait(true);
     }
 
     /// <summary>
@@ -1148,8 +1197,8 @@ public sealed class MainViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Linie raportu do dziennika, nowe stany pozycji, czas sprawdzenia, potem baner restartu z journala, baner strażnika ustawień
-    /// i odświeżenie historii (licznik w menu, stan wpisów; bez czekania – <see cref="RefreshHistory"/>).
+    /// Linie raportu do dziennika, nowe stany pozycji, czas sprawdzenia, baner restartu Eksploratora, potem baner restartu z journala,
+    /// baner strażnika ustawień i odświeżenie historii (licznik w menu, stan wpisów; bez czekania – <see cref="RefreshHistory"/>).
     /// </summary>
     private async Task ApplyReportAsync(GuiOperationReport report)
     {
@@ -1164,6 +1213,8 @@ public sealed class MainViewModel : ObservableObject
             _lastCheck = _clock.UtcNow;
         }
 
+        _pendingEffects.Apply(report);
+        ExplorerBanner.Refresh();
         await RefreshRebootAsync().ConfigureAwait(true);
         await RefreshDriftAsync().ConfigureAwait(true);
         RefreshHistory();
@@ -1465,6 +1516,7 @@ public sealed class MainViewModel : ObservableObject
     {
         IsConfirming = true;
         var restartRequested = false;
+        var explorerRestartRequested = false;
         try
         {
             var userName = _userName;
@@ -1506,10 +1558,11 @@ public sealed class MainViewModel : ObservableObject
                 OnPropertyChanged(nameof(StatusText));
                 OnPropertyChanged(nameof(PageSubtitle));
                 return report;
-            }).ConfigureAwait(true);
+            }, offerExplorerRestart: _items.ContainsKey(PendingEffects.RestartExplorerId)).ConfigureAwait(true);
 
             // Od razu: zgoda na restart padła w oknie i nie może przepaść przez wyjątek niżej.
             restartRequested = result.RestartRequested;
+            explorerRestartRequested = result.ExplorerRestartRequested;
             if (result.Report is null)
             {
                 _sink.Add(GuiLogLevel.Info, GuiText.CancelledBatch(operation, ids.Select(id => _items[id].Title).ToList()));
@@ -1537,6 +1590,10 @@ public sealed class MainViewModel : ObservableObject
         if (restartRequested)
         {
             await RestartNowAsync().ConfigureAwait(true);
+        }
+        else if (explorerRestartRequested)
+        {
+            await RestartExplorerAsync().ConfigureAwait(true);
         }
     }
 

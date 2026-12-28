@@ -11,10 +11,10 @@
                     xmlns:gui="clr-namespace:DSOptimizer.Core.Gui;assembly=DSOptimizer.Core"
                     xmlns:views="clr-namespace:DSOptimizer.App.Views">
 
-  <!-- Czcionka marki (SIL OFL 1.1, THIRD_PARTY_NOTICES.md) -->
-  <FontFamily x:Key="BrandFont">pack://application:,,,/Assets/Fonts/#Hanken Grotesk</FontFamily>
+  <!-- Czcionka okna: systemowa, z hintingiem pod TextFormattingMode=Display. Rozmiary tekstu zawsze całkowite, od 12 (pilnuje TypographyTests) -->
+  <FontFamily x:Key="BrandFont">Segoe UI</FontFamily>
   <!-- Kontrolki WPF-UI biorą czcionkę z tego klucza -->
-  <FontFamily x:Key="ContentControlThemeFontFamily">pack://application:,,,/Assets/Fonts/#Hanken Grotesk</FontFamily>
+  <FontFamily x:Key="ContentControlThemeFontFamily">Segoe UI</FontFamily>
   <FontFamily x:Key="CaptionIconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 
   <!-- Kolory -->
@@ -30,18 +30,24 @@
   <SolidColorBrush x:Key="BrandOnAccentBrush" Color="#FFFFFF" />
   <SolidColorBrush x:Key="HeadBackgroundBrush" Color="#1C1F22" />
   <SolidColorBrush x:Key="HeadForegroundBrush" Color="#F2F2F2" />
+  <!-- Opis komputera i „Administrator” na pasku marki: HeadForegroundBrush z kryciem 0,8 jako jeden kolor (krycie elementu dodaje warstwę pośrednią) -->
+  <SolidColorBrush x:Key="HeadSecondaryForegroundBrush" Color="#C7C8C8" />
   <SolidColorBrush x:Key="HeadButtonHoverBrush" Color="#1AFFFFFF" />
   <SolidColorBrush x:Key="HeadButtonPressedBrush" Color="#33FFFFFF" />
   <SolidColorBrush x:Key="HeadCloseHoverBrush" Color="#C42B1C" />
   <SolidColorBrush x:Key="SideBackgroundBrush" Color="#23272B" />
   <SolidColorBrush x:Key="SideForegroundBrush" Color="#E4E7EA" />
-  <SolidColorBrush x:Key="SideCountBrush" Color="#8E969E" />
+  <SolidColorBrush x:Key="SideCountBrush" Color="#A8B0B8" />
   <SolidColorBrush x:Key="SideSelectedBrush" Color="#30363B" />
   <SolidColorBrush x:Key="SideHoverBrush" Color="#2A2F33" />
   <!-- Linia nad pozycją „Ustawienia” przypiętą na dole menu -->
   <SolidColorBrush x:Key="SideDividerBrush" Color="#33393E" />
   <!-- Znacznik wybranej pozycji menu: leży na ciemnej ramie w obu motywach, więc jeden cyjan (BrandPalette.NavMarker), nie akcent treści -->
   <SolidColorBrush x:Key="NavMarkerBrush" Color="#00A9D4" />
+
+  <!-- Podkładki ikon programów, które giną na tle motywu (AppIcons; wartości jasnego motywu, ThemeController podmienia je przy zmianie) -->
+  <SolidColorBrush x:Key="AppIconPlateOnDarkBrush" Color="Transparent" />
+  <SolidColorBrush x:Key="AppIconPlateOnLightBrush" Color="#2B3035" />
 
   <!-- Tekst -->
   <Style x:Key="SubText" TargetType="TextBlock">
@@ -64,7 +70,7 @@
     <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
   </Style>
   <Style x:Key="ItemTitleText" TargetType="TextBlock">
-    <Setter Property="FontSize" Value="14.5" />
+    <Setter Property="FontSize" Value="15" />
     <Setter Property="FontWeight" Value="Normal" />
     <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
     <Setter Property="TextWrapping" Value="WrapWithOverflow" />
@@ -80,13 +86,13 @@
     <Setter Property="Margin" Value="0,0,16,5" />
   </Style>
   <Style x:Key="DetailValueText" TargetType="TextBlock">
-    <Setter Property="FontSize" Value="13.5" />
+    <Setter Property="FontSize" Value="14" />
     <Setter Property="FontWeight" Value="Normal" />
     <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
     <Setter Property="TextTrimming" Value="CharacterEllipsis" />
   </Style>
   <Style x:Key="BodyText" TargetType="TextBlock">
-    <Setter Property="FontSize" Value="13.5" />
+    <Setter Property="FontSize" Value="14" />
     <Setter Property="FontWeight" Value="Normal" />
     <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
     <Setter Property="TextWrapping" Value="Wrap" />
@@ -105,7 +111,7 @@
   </Style>
 
   <!--
-    Przyciski (wariant B, decyzja autora): wysokość 28, padding 12,0, promień 3, 13 Medium.
+    Przyciski (wariant B, decyzja autora): wysokość 28, padding 12,0, promień 3, 13 SemiBold.
     Główny: akcent, tekst BrandOnAccentBrush, bez obrysu. Drugorzędny: ControlFillColorSecondary + obrys 1 px ControlStrokeColorDefault.
     Stany: najechanie (główny BrandAccentHoverBrush, drugorzędny ControlFillColorTertiary), wciśnięcie głównego BrandAccentPressedBrush
     (kolory obu motywów w Core BrandPalette),
@@ -159,7 +165,7 @@
               <views:BrandIcon x:Name="Icon" Kind="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Size="16" Margin="0,0,7,0"
                                Foreground="{DynamicResource BrandOnAccentBrush}" VerticalAlignment="Center" />
               <TextBlock VerticalAlignment="Center" Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
-                         Foreground="{DynamicResource BrandOnAccentBrush}" FontWeight="Medium" FontSize="13" />
+                         Foreground="{DynamicResource BrandOnAccentBrush}" FontWeight="SemiBold" FontSize="13" />
             </StackPanel>
           </Border>
           <ControlTemplate.Triggers>
@@ -193,7 +199,7 @@
               <views:BrandIcon x:Name="Icon" Kind="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Size="16" Margin="0,0,7,0"
                                Foreground="{DynamicResource TextFillColorPrimaryBrush}" VerticalAlignment="Center" />
               <TextBlock VerticalAlignment="Center" Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
-                         Foreground="{DynamicResource TextFillColorPrimaryBrush}" FontWeight="Medium" FontSize="13" />
+                         Foreground="{DynamicResource TextFillColorPrimaryBrush}" FontWeight="SemiBold" FontSize="13" />
             </StackPanel>
           </Border>
           <ControlTemplate.Triggers>
@@ -224,7 +230,7 @@
               <views:BrandIcon x:Name="Icon" Kind="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Size="16" Margin="0,0,6,0"
                                Foreground="{Binding Foreground, ElementName=Label}" VerticalAlignment="Center" />
               <TextBlock x:Name="Label" Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
-                         Foreground="{DynamicResource TextFillColorPrimaryBrush}" FontSize="13.5" FontWeight="Normal"
+                         Foreground="{DynamicResource TextFillColorPrimaryBrush}" FontSize="14" FontWeight="Normal"
                          TextDecorations="Underline" />
             </StackPanel>
           </Border>
@@ -345,7 +351,7 @@
     <Setter Property="IsDocumentEnabled" Value="True" />
     <Setter Property="IsReadOnlyCaretVisible" Value="False" />
     <Setter Property="FontFamily" Value="{StaticResource BrandFont}" />
-    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="FontSize" Value="13" />
     <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
     <Setter Property="SelectionBrush" Value="{DynamicResource TextFillColorSecondaryBrush}" />
     <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
@@ -756,7 +762,7 @@
               </ItemsControl>
               <ContentPresenter VerticalAlignment="Center" Content="{TemplateBinding SelectionBoxItem}"
                                 ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" />
-              <TextBlock x:Name="Arrow" Grid.Column="1" Margin="12,1,0,0" FontFamily="{StaticResource CaptionIconFont}" FontSize="10"
+              <TextBlock x:Name="Arrow" Grid.Column="1" Margin="10,1,0,0" FontFamily="{StaticResource CaptionIconFont}" FontSize="10"
                          Text="&#xE70D;" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
             </Grid>
             <ToggleButton Focusable="False" ClickMode="Press" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
@@ -796,7 +802,7 @@
     </Setter>
   </Style>
 
-  <!-- Podpowiedź opisu pozycji (tytuł wiersza): tło paska marki, obrys #3A3F44, 12,5 px z zawijaniem (reszta podpowiedzi bez zmian) -->
+  <!-- Podpowiedź opisu pozycji (tytuł wiersza): tło paska marki, obrys #3A3F44, 13 px z zawijaniem (reszta podpowiedzi bez zmian) -->
   <Style x:Key="BrandToolTip" TargetType="ToolTip">
     <Setter Property="FontFamily" Value="{StaticResource BrandFont}" />
     <Setter Property="HasDropShadow" Value="False" />
@@ -805,7 +811,7 @@
         <ControlTemplate TargetType="ToolTip">
           <Border MaxWidth="280" Padding="10,7" CornerRadius="3" BorderThickness="1" BorderBrush="#3A3F44"
                   Background="{StaticResource HeadBackgroundBrush}">
-            <TextBlock FontSize="12.5" FontWeight="Normal" TextWrapping="Wrap" Foreground="{StaticResource HeadForegroundBrush}"
+            <TextBlock FontSize="13" FontWeight="Normal" TextWrapping="Wrap" Foreground="{StaticResource HeadForegroundBrush}"
                        Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" />
           </Border>
         </ControlTemplate>

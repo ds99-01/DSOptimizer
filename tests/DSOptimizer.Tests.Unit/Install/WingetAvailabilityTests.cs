@@ -69,7 +69,7 @@ public class WingetAvailabilityTests
         var status = Check(runner, processSid: OtherSid);
 
         Assert.Equal(WingetState.OtherAccount, status.State);
-        Assert.Equal("Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie dso.", status.Text);
+        Assert.Equal(InstallTextTests.OtherAccountDso, status.Text);
         Assert.Null(status.Version);
         Assert.Empty(runner.Calls);
     }
@@ -82,7 +82,7 @@ public class WingetAvailabilityTests
         var status = Check(runner, processSid: OtherSid, accountName: _ => throw new InvalidOperationException("brak"));
 
         Assert.Equal(
-            "Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie " + UserSid + ".",
+            InstallTextTests.OtherAccountDso.Replace("(dso)", "(" + UserSid + ")"),
             status.Text);
         Assert.Equal(status.Text, Check(runner, processSid: OtherSid, accountName: _ => " ").Text);
         Assert.Empty(runner.Calls);
@@ -98,8 +98,9 @@ public class WingetAvailabilityTests
 
         Assert.Equal(WingetState.OtherAccount, status.State);
         Assert.Equal(
-            "Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie dso"
-                + " (Administrator Protection: program podniesiony działa na ukrytym koncie ADMIN_dso).",
+            "Administrator Protection uruchamia program na ukrytym koncie ADMIN_dso, a winget instaluje tylko dla zalogowanego konta (dso)."
+                + " Aplikacje z tej listy zainstaluj ze strony producenta albo poleceniem winget w zwykłym oknie Terminala."
+                + " Tak samo odmawiają „Napraw winget” i „Napraw Microsoft Store na tym koncie”.",
             status.Text);
         Assert.Empty(runner.Calls);
     }
@@ -111,7 +112,7 @@ public class WingetAvailabilityTests
 
         var status = Check(runner, processSid: OtherSid, accountName: sid => sid == UserSid ? "dso" : "Administrator");
 
-        Assert.Equal("Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie dso.", status.Text);
+        Assert.Equal(InstallTextTests.OtherAccountDso, status.Text);
         Assert.Empty(runner.Calls);
     }
 

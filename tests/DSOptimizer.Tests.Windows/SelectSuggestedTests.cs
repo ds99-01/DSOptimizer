@@ -183,12 +183,12 @@ public class SelectSuggestedTests
             Assert.Equal(0, vm.SelectedCount);
         });
 
-    private static InstalledApp Store(string package, string name) => new(
+    internal static InstalledApp Store(string package, string name) => new(
         $"appx:{package}_8wekyb3d8bbwe", AppKind.Store, name, MicrosoftDn, "1.0.0.0", AppScope.User, UserSid,
         new AppxInfo($"{package}_1.0.0.0_x64__8wekyb3d8bbwe", $"{package}_8wekyb3d8bbwe", package, false, false, false, "Store", true),
         null);
 
-    private static void WithApps(Action<AppsViewModel> body)
+    internal static void WithApps(Action<AppsViewModel> body, params InstalledApp[] more)
         => MainViewModelTests.RunOnSta(() =>
         {
             using var temp = new TempDirectory();
@@ -200,6 +200,7 @@ public class SelectSuggestedTests
             reader.Apps.Add(Store("Microsoft.BingNews", "Microsoft News"));
             reader.Apps.Add(Store("Microsoft.BingWeather", "MSN Weather"));
             reader.Apps.Add(Store("Contoso.Notes", "Contoso Notes"));
+            reader.Apps.AddRange(more);
             var user = new FixedUser();
             var session = new AppsSession(
                 gui,

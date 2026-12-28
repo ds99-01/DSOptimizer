@@ -40,3 +40,7 @@ docs/autostart/README.md	docs/zrodla/2026-11-02-autostart-programy.md	odnośnik 
 docs/autostart/README.md	docs/zrodla/2026-11-02-autostart-pomiar.md	odnośnik do publicznego dokumentu z odczytem autostartu czystego systemu, źródło wpisu security-health
 docs/en/autostart/README.md	docs/zrodla/2026-11-02-autostart-programy.md	odnośnik do publicznego dokumentu z odczytem programów, źródło wpisów bazy autostartu
 docs/en/autostart/README.md	docs/zrodla/2026-11-02-autostart-pomiar.md	odnośnik do publicznego dokumentu z odczytem autostartu czystego systemu, źródło wpisu security-health
+docs/en/tweaks/tools.netfx35.md	NDP\v3.5	klucz rejestru .NET Framework 3.5, nie wersja programu
+docs/en/tweaks/tools.netfx35.md	Framework64\v3.5\csc.exe	folder kompilatora .NET Framework 3.5, nie wersja programu
+docs/tweaks/tools.netfx35.md	NDP\v3.5	klucz rejestru .NET Framework 3.5, nie wersja programu
+docs/tweaks/tools.netfx35.md	Framework64\v3.5\csc.exe	folder kompilatora .NET Framework 3.5, nie wersja programu

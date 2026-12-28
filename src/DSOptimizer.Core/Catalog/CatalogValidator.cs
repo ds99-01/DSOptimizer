@@ -102,6 +102,19 @@ public static class CatalogValidator
             Add("suggested", L.T("Pole suggested jest dozwolone tylko dla kind=tweak."));
         }
 
+        if (definition.EffectAfter is not null)
+        {
+            if (definition.Kind != TweakKind.Tweak)
+            {
+                Add("effect-kind", L.T("Pole effectAfter jest dozwolone tylko dla kind=tweak."));
+            }
+
+            if (definition.RequiresReboot)
+            {
+                Add("effect-reboot", L.T("Pole effectAfter nie łączy się z requiresReboot: restart komputera obejmuje Eksplorator i ponowne zalogowanie."));
+            }
+        }
+
         if (definition.Editions is { } editions)
         {
             if (editions.Count == 0)

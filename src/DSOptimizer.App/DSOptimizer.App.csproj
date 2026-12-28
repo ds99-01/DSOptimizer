@@ -38,7 +38,8 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Assets\dsoptimizer.ico" />
-    <!-- Hanken Grotesk (SIL OFL 1.1, THIRD_PARTY_NOTICES.md), osadzona w exe -->
-    <Resource Include="Assets\Fonts\HankenGrotesk-*.ttf" />
+    <!-- Ikony programów strony „Instalacja” i lista podkładek (tools\brand\Build-InstallIcons.ps1) -->
+    <Resource Include="Assets\AppIcons\*.png" />
+    <Resource Include="Assets\AppIcons\plates.txt" />
   </ItemGroup>
 </Project>

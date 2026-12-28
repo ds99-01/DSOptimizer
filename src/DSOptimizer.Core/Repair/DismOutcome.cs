@@ -20,8 +20,11 @@ public enum DismVerdict
     /// <summary>Kod 3010: naprawa dokończy się po restarcie (niezmierzony).</summary>
     RebootRequired,
 
-    /// <summary>Brak plików źródłowych (0x800F081F, 0x800F0906, 0x800F0907 – dokumentacja MS, niezmierzony).</summary>
+    /// <summary>Brak plików źródłowych (0x800F081F, 0x800F0906 – dokumentacja MS, niezmierzony).</summary>
     SourceMissing,
+
+    /// <summary>Zasada komputera zabrania pobierania z Windows Update (0x800F0907 – dokumentacja MS, niezmierzony).</summary>
+    PolicyBlocked,
 
     /// <summary>Inny kod albo wykryto więcej uszkodzeń, niż naprawiono.</summary>
     Failed,
@@ -36,13 +39,14 @@ public sealed record DismOutcome(DismVerdict Verdict, int ExitCode, int? Detecte
 {
     public const int RebootRequiredExitCode = 3010;
 
+    private const int PolicyBlockedCode = unchecked((int)0x800F0907);
+
     private const string SummaryStart = "Checking System Update Readiness.";
 
     private static readonly HashSet<int> SourceMissingCodes = new()
     {
         unchecked((int)0x800F081F),
         unchecked((int)0x800F0906),
-        unchecked((int)0x800F0907),
     };
 
     private static readonly Regex DetectedCount = new(@"Total Detected Corruption:\s*([0-9]{1,9})", RegexOptions.CultureInvariant | RegexOptions.Compiled);
@@ -61,6 +65,11 @@ public sealed record DismOutcome(DismVerdict Verdict, int ExitCode, int? Detecte
         if (SourceMissingCodes.Contains(exitCode))
         {
             return new DismOutcome(DismVerdict.SourceMissing, exitCode, null, null);
+        }
+
+        if (exitCode == PolicyBlockedCode)
+        {
+            return new DismOutcome(DismVerdict.PolicyBlocked, exitCode, null, null);
         }
 
         if (exitCode != 0)

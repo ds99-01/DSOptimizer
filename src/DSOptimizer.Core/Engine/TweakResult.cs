@@ -21,6 +21,9 @@ public sealed class TweakResult
 
     public bool RequiresReboot { get; init; }
 
+    /// <summary>Kiedy widać skutek tej zmiany; ustawiane tylko, gdy coś się zmieniło (Applied, Undone, UndoneFromDefaults).</summary>
+    public EffectAfter? EffectAfter { get; init; }
+
     public bool IsSuccess => Outcome is TweakOutcome.Applied or TweakOutcome.AlreadyApplied or TweakOutcome.PendingReboot
         or TweakOutcome.Undone or TweakOutcome.UndoneFromDefaults or TweakOutcome.Executed or TweakOutcome.Removed
         or TweakOutcome.Installed or TweakOutcome.AlreadyInstalled;

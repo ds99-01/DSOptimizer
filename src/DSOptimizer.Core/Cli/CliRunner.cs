@@ -275,6 +275,7 @@ public static class CliRunner
             NotRestored = result?.NotRestored ?? Array.Empty<string>(),
             Errors = errors ?? Array.Empty<string>(),
             RequiresReboot = install?.RequiresReboot ?? result?.RequiresReboot ?? false,
+            EffectAfter = result?.EffectAfter,
             Aborted = batch?.Aborted ?? false,
             RestorePoint = restorePoint is null
                 ? null

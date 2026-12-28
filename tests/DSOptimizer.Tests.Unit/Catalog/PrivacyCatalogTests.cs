@@ -314,9 +314,17 @@ public class PrivacyCatalogTests
         Assert.Contains("AllowNewsAndInterests", def.Description, StringComparison.Ordinal);
     }
 
+    /// <summary>Pomiar 2026-12-28 (Pro i Home): wyniki z internetu znikają od razu po zapisie, więc uwaga nie każe logować się ponownie.</summary>
     [Fact]
-    public void SearchWebResults_AdvisesRelogonAndDoesNotClaimExplorerRestartSuffices()
-        => AssertRelogonAdvice(Get("privacy.search-web-results"));
+    public void SearchWebResults_WorksRightAway_NoSignInAdvice()
+    {
+        var def = Get("privacy.search-web-results");
+        Assert.Null(def.EffectAfter);
+        var text = string.Join(" ", def.Warnings) + " " + def.Summary + " " + def.Benefit + " " + def.Description;
+        Assert.DoesNotContain("zalogowaniu", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("może nie wystarczyć", text, StringComparison.Ordinal);
+        Assert.Contains("wyróżnienia", Assert.Single(def.Warnings), StringComparison.Ordinal);
+    }
 
     [Fact]
     public void SearchWebResults_DocDescribesWorkingAlternatives_NotAsCatalogItems()
@@ -363,11 +371,42 @@ public class PrivacyCatalogTests
         }
     }
 
-    [Theory]
-    [InlineData("privacy.start-recommendations")]
-    [InlineData("privacy.start-recommended-section")]
-    public void StartItems_AdviseRelogonAndDoNotClaimExplorerRestartSuffices(string id)
-        => AssertRelogonAdvice(Get(id));
+    [Fact]
+    public void StartRecommendations_AdvisesRelogonAndDoesNotClaimExplorerRestartSuffices()
+    {
+        var def = Get("privacy.start-recommendations");
+        AssertRelogonAdvice(def);
+        // Pomiar 2026-12-28 nie pokazał skutku w menu Start (nie było propozycji do ukrycia), więc pozycja nie mówi, kiedy go widać.
+        Assert.Null(def.EffectAfter);
+    }
+
+    /// <summary>
+    /// Pomiar 2026-12-28 (Pro i Home): sekcja znika po samym restarcie Eksploratora, więc uwaga nie może temu przeczyć. Zmierzone są
+    /// tylko dwa buildy, więc uwaga nie obiecuje skutku w każdym Windows 11.
+    /// </summary>
+    [Fact]
+    public void StartRecommendedSection_SaysExplorerRestartIsEnough_ButNotOnEveryWindows()
+    {
+        var warnings = string.Join(" ", Get("privacy.start-recommended-section").Warnings);
+        Assert.Contains("po ponownym uruchomieniu Eksploratora", warnings, StringComparison.Ordinal);
+        Assert.Contains("po ponownym zalogowaniu", warnings, StringComparison.Ordinal);
+        Assert.DoesNotContain("może nie wystarczyć", warnings, StringComparison.Ordinal);
+        Assert.Contains("W niektórych wersjach Windows 11 sekcja może zostać.", warnings, StringComparison.Ordinal);
+        Assert.DoesNotContain("zniknie", warnings, StringComparison.Ordinal);
+    }
+
+    /// <summary>Dwie pozycje menu Start mylono ze sobą: jedna chowa całą sekcję, druga tylko porady i propozycje.</summary>
+    [Fact]
+    public void StartItems_TitlesAndSummariesTellThemApart()
+    {
+        var section = Get("privacy.start-recommended-section");
+        Assert.Contains("Proponowane", section.Title, StringComparison.Ordinal);
+        Assert.Contains("Ostatnie", section.Title, StringComparison.Ordinal);
+
+        var tips = Get("privacy.start-recommendations");
+        Assert.DoesNotContain("Proponowane", tips.Title, StringComparison.Ordinal);
+        Assert.Contains("zostaje", tips.Summary, StringComparison.Ordinal);
+    }
 
     private static void AssertRelogonAdvice(TweakDefinition def)
     {

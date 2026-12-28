@@ -15,7 +15,7 @@
       <Setter Property="IsReadOnlyCaretVisible" Value="False" />
       <Setter Property="TextWrapping" Value="Wrap" />
       <Setter Property="FontFamily" Value="{StaticResource BrandFont}" />
-      <Setter Property="FontSize" Value="12.5" />
+      <Setter Property="FontSize" Value="13" />
       <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
       <Setter Property="SelectionBrush" Value="{DynamicResource TextFillColorSecondaryBrush}" />
       <Setter Property="VerticalScrollBarVisibility" Value="Auto" />

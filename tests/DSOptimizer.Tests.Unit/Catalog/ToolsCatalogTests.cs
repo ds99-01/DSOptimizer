@@ -167,7 +167,7 @@ public class ToolsCatalogTests
         var run = Run("$UserSid = ''\r\n" + Mocks("1", Proc(100, UserSid, 1, ShellCommand), Proc(200, UserSid, 1, ShellCommand)));
 
         Assert.NotEqual(0, run.ExitCode);
-        Assert.Contains("brak SID zalogowanego użytkownika – nic nie zatrzymano", run.Error, StringComparison.Ordinal);
+        Assert.Contains("Nie udało się ustalić zalogowanego użytkownika – nic nie zatrzymano. Uruchom DSOptimizer ponownie w sesji zalogowanego użytkownika. Jeśli nie ma paska zadań, najpierw: Menedżer zadań > Uruchom nowe zadanie > explorer.exe.", run.Error, StringComparison.Ordinal);
         Assert.False(Stopped(run));
     }
 
@@ -424,5 +424,63 @@ public class ToolsWinUtilCatalogTests
         var json = File.ReadAllText(RepoRoot.Combine("src", "DSOptimizer.Catalog", "catalog", "tools.json"), Encoding.UTF8);
         Assert.DoesNotContain("windev", json, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("-EncodedCommand", json, StringComparison.OrdinalIgnoreCase);
+    }
+}
+
+/// <summary>
+/// Kategoria tools, pozycja tools.netfx35: handler C# <c>netfx35</c> włącza składnik NetFx3 przez DISM. Testy sprawdzają
+/// wyłącznie dane katalogu i dokument; zachowanie handlera jest w <c>NetFx35HandlerTests</c>.
+/// </summary>
+public class ToolsNetFx35CatalogTests
+{
+    private const string Id = "tools.netfx35";
+
+    private static TweakDefinition Get()
+        => CatalogLoader.Load(BuiltInCatalog.Sources).Definitions.Single(d => d.Id == Id);
+
+    [Fact]
+    public void Entry_IsSafeLongHandlerActionInToolsCategory()
+    {
+        var def = Get();
+        Assert.Equal("tools", def.Category);
+        Assert.Equal(TweakKind.Action, def.Kind);
+        Assert.Equal(RiskLevel.Safe, def.Risk);
+        Assert.Equal(TweakScope.Machine, def.Scope);
+        Assert.Equal(ActionHandlerNames.NetFx35, def.Handler);
+        Assert.Contains(def.Handler, ActionHandlerNames.LongRunning);
+        Assert.Equal(TimeSpan.FromSeconds(2700), def.Timeout);
+        Assert.Null(def.Script);
+        Assert.Null(def.Launch);
+        Assert.False(def.RequiresReboot);
+        Assert.False(def.Suggested);
+        Assert.Empty(def.Aliases);
+        Assert.Empty(def.Registry);
+        Assert.Empty(def.Services);
+    }
+
+    [Fact]
+    public void Warnings_InternetTimeAndNoUndo()
+    {
+        var def = Get();
+        Assert.Equal(2, def.Warnings.Count);
+        Assert.Contains("Wymaga internetu", def.Warnings[0], StringComparison.Ordinal);
+        Assert.Contains("Bez cofania w programie", def.Warnings[1], StringComparison.Ordinal);
+        Assert.Contains("Szybkości komputera to nie zmienia", def.Benefit, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Docs_NameCommandsMeasurementAndUnmeasuredCases()
+    {
+        var text = File.ReadAllText(RepoRoot.Combine("docs", "tweaks", Id + ".md"), Encoding.UTF8);
+        Assert.Contains("/Online /English /Get-FeatureInfo /FeatureName:NetFx3", text, StringComparison.Ordinal);
+        Assert.Contains("/Online /English /Enable-Feature /FeatureName:NetFx3 /All /NoRestart", text, StringComparison.Ordinal);
+        Assert.Contains("dism.exe /Online /English /Enable-Feature /FeatureName:NetFx3 /All /NoRestart", Get().Description, StringComparison.Ordinal);
+        Assert.Contains("0x80240438", text, StringComparison.Ordinal);
+        Assert.Contains("niezmierzon", text, StringComparison.Ordinal);
+        Assert.Contains("tools-netfx35-offline", text, StringComparison.Ordinal);
+        foreach (var warning in Get().Warnings)
+        {
+            Assert.Contains(warning.TrimEnd('.'), text, StringComparison.Ordinal);
+        }
     }
 }

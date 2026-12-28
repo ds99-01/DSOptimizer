@@ -71,6 +71,7 @@ public sealed class InstallViewModel : ObservableObject
     private bool _rebuilding;
     private int _selectedCount;
     private int _version;
+    private int _listVersion;
 
     /// <summary>Numer tekstu pola: każda zmiana tekstu go zwiększa, a wynik winget dla starszego numeru jest odrzucany.</summary>
     private int _textVersion;
@@ -220,6 +221,13 @@ public sealed class InstallViewModel : ObservableObject
     {
         get => _visibleItems;
         private set => SetProperty(ref _visibleItems, value);
+    }
+
+    /// <summary>Numer zawartości listy: zmiana przewija ją na górę (<see cref="Gui.ListStart"/>).</summary>
+    public int ListVersion
+    {
+        get => _listVersion;
+        private set => SetProperty(ref _listVersion, value);
     }
 
     /// <summary>Wyniki winget bieżącego tekstu (sekcja „W winget”); puste przed wyszukiwaniem i po każdej zmianie tekstu.</summary>
@@ -700,6 +708,7 @@ public sealed class InstallViewModel : ObservableObject
         OnPropertyChanged(nameof(SelectedCategory));
         OnPropertyChanged(nameof(IsSearchView));
         OnPropertyChanged(nameof(ShowsCategoryHeaders));
+        ListVersion++;
     }
 
     /// <summary>Zmiana tekstu: sekcja „W winget” znika, a zaznaczone wyniki przechodzą do <see cref="_heldSearch"/> (spec 11.5).</summary>
@@ -961,6 +970,7 @@ public sealed class InstallViewModel : ObservableObject
         }
 
         ApplyView();
+        ListVersion++;
         RefreshSelection();
     }
 

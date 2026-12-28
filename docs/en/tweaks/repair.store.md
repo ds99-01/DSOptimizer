@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/repair.store.md sha256: 273d1aa35f11e98889520c7b889d7a0344f749d69fdb289215721b73795a2812 -->
+<!-- source: docs/tweaks/repair.store.md sha256: bf12e286d5d70936752e308d7f0e3a0dba3e057a17a34d6f7e21faec7e48dfd3 -->
 
 # repair.store – Repair Microsoft Store on this account
 
@@ -16,7 +16,7 @@ Changes the registration of the `Microsoft.WindowsStore` app package for one acc
 A fourth helper, `Get-DsoAccountName` (`SecurityIdentifier.Translate` → account name, an error = the SID alone; as in `repair.winget`), is used only for the refusal message (a).
 
 Flow and results (no path gives a success without verification):
-- (a) Process SID ≠ `$UserSid` (the SID of the signed-in user): `Failed` "The Microsoft Store repair works only for the account DSOptimizer runs on: run DSOptimizer on account <name>. Nothing was changed." (the same sentence as in `repair.winget`; the name from `Get-DsoAccountName`, and when the SID can't be translated – the SID alone) WITHOUT reading the packages and calling the registration. Measured reason: registration from the `Administrator` account adds the package to the Administrator, while the entry of the `dso` account stays unchanged, so the "repair" wouldn't touch the account that matters.
+- (a) Process SID ≠ `$UserSid` (the SID of the signed-in user): `Failed` "The Microsoft Store repair works only for the account DSOptimizer runs on: run DSOptimizer on account <name>. Nothing was changed." (the same sentence as in `repair.winget`; the name from `Get-DsoAccountName`, and when the SID can't be translated – the SID alone) WITHOUT reading the packages and calling the registration. Measured reason: registration from the `Administrator` account adds the package to the Administrator, while the entry of the `dso` account stays unchanged, so the "repair" wouldn't touch the account that matters. When the program can't determine the signed-in user, the action refuses and advises starting DSOptimizer again in that user's session, and if there is no taskbar, first `explorer.exe` from Task Manager.
 - (b) No `Microsoft.WindowsStore` package on the disk (it isn't in the `-AllUsers` list; e.g. LTSC): `Failed` "The Microsoft Store package isn't installed for this account; this action doesn't install it.", without registration. Several packages with this name for the account (or several on the disk without an `Installed` entry for the account): `Failed` (it's unclear which one to register). A package on the disk without an `Installed` entry for the account (below): registration and verification.
 - (c) No install location or an unreadable `AppxManifest.xml`: `Failed` with the reason, without registration.
 - (d) An `Add-AppxPackage` error: `Failed` with the error message.

@@ -18,6 +18,9 @@ Instrukcja uruchomienia:
         .\tests\vm\explore\Invoke-E4CExploration.ps1 -VmName DSO-EN-Home -Phase cli-install -CliIds install.rustdesk -CliRepeat -OutDirectory $env:TEMP\dso-explore\rustdesk-cli\home
     Przykłady działają w sesji PowerShell; przez powershell.exe -File lista „a,b” przychodzi jako jeden napis z przecinkiem (odrzucony walidacją,
     VM nietknięta) – wtedy: powershell.exe -Command "& .\tests\vm\explore\Invoke-E4CExploration.ps1 -CliIds @('install.7zip','install.rustdesk') …".
+    -InstallIds <id winget>[,<id winget>…]: własna lista fazy install-all zamiast planu, ta sama na Home i Pro, każda pozycja bez --locale (jak
+    instaluje program); -SaveIcons: ikona każdego programu do raw\icon-<id>.png. Uwaga na -File jak wyżej. Sprawdzenie bez VM: dodaj -ShowPlan.
+        .\tests\vm\explore\Invoke-E4CExploration.ps1 -VmName DSO-EN-Home -Phase install-all -InstallIds PuTTY.PuTTY,GIMP.GIMP.3 -SaveIcons -OutDirectory $env:TEMP\dso-explore\programy\home
     -OutDirectory jest wymagany: ścieżka bezwzględna poza repo; w repo tylko katalog ignorowany przez git.
     Czas: Home ok. 30 min, Pro 1–2 godziny (instalacja całej listy, dwa restarty VM w fazie adminprotection).
 Opis działania:
@@ -45,6 +48,10 @@ Opis działania:
     początku każdej funkcji ze skutkiem. Pierwszy błąd uwierzytelnienia przerywa cały skrypt (blokada konta). Skrypt dotyka wyłącznie
     VM DSO z listy `Get-DsoVmDefinitions` (VmCommon) (ValidateSet), nigdy innej VM; na hoście nie uruchamia winget i niczego nie zmienia.
     Wynik: <OutDirectory>\<VmName>\e4c.json (UTF-8) i <OutDirectory>\<VmName>\raw\*.
+    Pole Icon każdej instalacji (bez -SaveIcons puste) = { File; SourcePath; Index; Error }: plik PNG 256x256 w raw, plik źródłowy w VM, numer
+    ikony (ujemny = identyfikator zasobu) i powód braku. Źródła po kolei: DisplayIcon nowych widocznych wpisów Uninstall, .exe nazwany jak program
+    i największy .exe w InstallLocation, cel nowego skrótu z menu Start; pierwsze udane = File, dalsze w Alternatives (icon-<id>-<n>.png). Plik bez ikony 256x256 daje obraz powiększony z mniejszej, więc PNG
+    trzeba obejrzeć. Błąd ikony nie zmienia wyniku instalacji.
     Kod wyjścia: 0 gdy wszystkie wybrane VM zebrane bez błędu przebiegu, 1 w przeciwnym razie.
 #>
 [CmdletBinding()]
@@ -60,7 +67,10 @@ param(
     [string]$BuildDirectory,
     # Faza cli-install (plan RustDesk): własna lista id serii (nadpisuje CliIds/CliHomeIds planu) i drugie --install-apps po liście.
     [string[]]$CliIds,
-    [switch]$CliRepeat
+    [switch]$CliRepeat,
+    # Faza install-all: własna lista identyfikatorów winget (Home i Pro tak samo, bez --locale) i zapis ikon programów.
+    [string[]]$InstallIds,
+    [switch]$SaveIcons
 )
 
 Import-Module (Join-Path $PSScriptRoot 'ExploreCommon.psm1') -Force
@@ -71,8 +81,12 @@ Import-Module (Join-Path (Split-Path -Parent $PSScriptRoot) 'modules\VmCommon.ps
 # ---------------------------------------------------------------------------------------------------------------------
 
 function Get-E4CPlan {
+    # -InstallIds (sprawdzone przez Assert-E4CInstallIds) = własna lista fazy install-all dla każdej VM, instalowana bez --locale.
     [CmdletBinding()]
-    param()
+    param(
+        [AllowEmptyCollection()][string[]]$InstallIds = @(),
+        [bool]$SaveIcons = $false
+    )
     $Apps = @(
         @('browsers', 'Google.Chrome'), @('browsers', 'Mozilla.Firefox'), @('browsers', 'Brave.Brave'), @('browsers', 'Opera.Opera'),
         @('messengers', 'Discord.Discord'), @('messengers', 'Telegram.TelegramDesktop'), @('messengers', 'OpenWhisperSystems.Signal'), @('messengers', 'Zoom.Zoom'), @('messengers', 'Microsoft.Teams'),
@@ -106,7 +120,7 @@ function Get-E4CPlan {
         FinalListIds          = @('7zip.7zip', 'Discord.Discord')
         # Faza cli-install (Task 11): seria DSOptimizer.exe --install-apps jako dso. Pro = cała lista apps.json (CliIds ustawia host),
         # Home = po jednej pozycji z każdej kategorii (inne niż w pomiarze Tasku 2, Discord zostaje dla R16) + kandydat z wyszukiwania.
-        CliHomeIds               = @('install.firefox', 'install.discord', 'install.vlc', 'install.sumatrapdf', 'install.7zip', 'install.teamviewer', 'install.gog-galaxy', 'install.dotnet-desktop-8', 'winget:PuTTY.PuTTY')
+        CliHomeIds               = @('install.firefox', 'install.discord', 'install.vlc', 'install.sumatrapdf', 'install.7zip', 'install.cpu-z', 'install.teamviewer', 'install.gog-galaxy', 'install.dotnet-desktop-8', 'winget:PuTTY.PuTTY')
         CliIds                   = @()
         # -CliRepeat (plan RustDesk): po --list-install drugie --install-apps z tymi samymi id (cli-install-again.json).
         CliRepeat                = $false
@@ -126,7 +140,9 @@ function Get-E4CPlan {
         WorkDirectory         = 'C:\dso\e4c'
         RawDirectory          = 'C:\dso\e4c\raw'
         UserName              = 'dso'
-        InstallIds            = @()
+        InstallIds            = @($InstallIds)
+        InstallNoLocale       = (@($InstallIds).Count -gt 0)
+        SaveIcons             = $SaveIcons
     }
 }
 
@@ -489,7 +505,7 @@ function Get-E4CUninstallSnapshot {
                                     Branch = $Source.Branch; KeyPath = "$($Source.Prefix)\$Name"; Key = $Name
                                     DisplayName = $Key.GetValue('DisplayName'); Publisher = $Key.GetValue('Publisher'); DisplayVersion = $Key.GetValue('DisplayVersion')
                                     SystemComponent = $Key.GetValue('SystemComponent'); ParentKeyName = $Key.GetValue('ParentKeyName'); WindowsInstaller = $Key.GetValue('WindowsInstaller')
-                                    ReleaseType = $Key.GetValue('ReleaseType'); InstallLocation = $Key.GetValue('InstallLocation')
+                                    ReleaseType = $Key.GetValue('ReleaseType'); InstallLocation = $Key.GetValue('InstallLocation'); DisplayIcon = $Key.GetValue('DisplayIcon')
                                     UninstallString = $Key.GetValue('UninstallString'); QuietUninstallString = $Key.GetValue('QuietUninstallString')
                                 })
                         }
@@ -522,6 +538,15 @@ function Get-E4CAppxSnapshot {
     }
     catch { $Out.Add([pscustomobject]@{ Kind = 'Error'; Key = 'Error|Provisioned'; Name = (Format-E4CError $_); PackageFamilyName = $null; Version = $null; Publisher = $null; IsFramework = $null }) }
     return $Out.ToArray()
+}
+
+function Get-E4CServiceSnapshot {
+    # Usługi Windows (tylko odczyt): po instalacji widać, co program dołożył do startu systemu.
+    [CmdletBinding()]
+    param()
+    return @(Get-CimInstance -ClassName Win32_Service -ErrorAction Stop | ForEach-Object {
+            [pscustomobject]@{ Name = [string]$_.Name; DisplayName = [string]$_.DisplayName; StartMode = [string]$_.StartMode; PathName = [string]$_.PathName }
+        })
 }
 
 function Compare-E4CSnapshot {
@@ -661,7 +686,130 @@ function Get-E4CRustDeskState {
     return [pscustomobject]$Out
 }
 
+function ConvertFrom-E4CDisplayIcon {
+    # Wartość DisplayIcon -> { Path; Index }: cudzysłowy (także obejmujące numer) i zmienne środowiskowe rozwinięte, bez numeru = 0; pusta = $null.
+    [CmdletBinding()]
+    param([AllowNull()][AllowEmptyString()][string]$Text)
+    $Plain = [Environment]::ExpandEnvironmentVariables(([string]$Text).Replace('"', '')).Trim()
+    if (-not $Plain) { return $null }
+    $Index = 0
+    if ($Plain -match '^(?<Path>.+?)\s*,\s*(?<Index>-?\d{1,9})\z') { $Plain = $Matches['Path']; $Index = [int]$Matches['Index'] }
+    return [pscustomobject]@{ Path = $Plain; Index = $Index }
+}
+
+function Get-E4CLargestExe {
+    # Największy .exe folderu programu (bez deinstalatorów); dopiero gdy na wierzchu nie ma żadnego – z podkatalogów. Korzeń dysku i brak folderu = $null.
+    [CmdletBinding()]
+    param([AllowNull()][AllowEmptyString()][string]$Directory)
+    $Root = ([string]$Directory).Replace('"', '').Trim().TrimEnd('\')
+    if ($Root -notmatch '^[A-Za-z]:\\.' -or -not [System.IO.Directory]::Exists($Root)) { return $null }
+    foreach ($Recurse in $false, $true) {
+        $Largest = Get-ChildItem -LiteralPath $Root -Filter '*.exe' -File -Force -Recurse:$Recurse -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -notmatch '^unins' } | Sort-Object -Property Length -Descending | Select-Object -First 1
+        if ($null -ne $Largest) { return $Largest.FullName }
+    }
+    return $null
+}
+
+function Get-E4CStartMenuDirectories {
+    # Menu Start wszystkich użytkowników i konta dso (profil z ProfileList, bo sesja PowerShell Direct to Administrator).
+    [CmdletBinding()]
+    param([Parameter(Mandatory)][string]$UserSid)
+    $Directories = @(Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs')
+    $UserProfile = [string](Read-ExploreRegistryValue -Path "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\$UserSid" -Name 'ProfileImagePath').Value
+    if ($UserProfile) { $Directories += Join-Path ([Environment]::ExpandEnvironmentVariables($UserProfile)) 'AppData\Roaming\Microsoft\Windows\Start Menu\Programs' }
+    return $Directories
+}
+
+function Get-E4CStartMenuShortcuts {
+    # Skróty .lnk z podanych folderów: ścieżka i cel (tylko odczyt).
+    [CmdletBinding()]
+    param([Parameter(Mandatory)][AllowEmptyCollection()][string[]]$Directories)
+    $Shell = New-Object -ComObject WScript.Shell
+    foreach ($Directory in $Directories) {
+        if (-not [System.IO.Directory]::Exists($Directory)) { continue }
+        foreach ($File in @(Get-ChildItem -LiteralPath $Directory -Filter '*.lnk' -File -Recurse -Force -ErrorAction SilentlyContinue)) {
+            $Target = try { [string]$Shell.CreateShortcut($File.FullName).TargetPath } catch { '' }
+            [pscustomobject]@{ Path = $File.FullName; Target = $Target }
+        }
+    }
+}
+
 # --- skutki (tylko w VM) ---
+
+function Export-E4CIconPng {
+    # Ikona 256x256 z pliku .exe/.dll/.ico do PNG. Zapis przez WPF, bo zachowuje przezroczystość (Icon.ToBitmap jej nie gwarantuje).
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][string]$Path,
+        [int]$Index = 0,
+        [Parameter(Mandatory)][string]$Destination
+    )
+    Assert-E4CInsideVm
+    if (-not [System.IO.File]::Exists($Path)) { throw 'brak pliku' }
+    Add-Type -AssemblyName WindowsBase, PresentationCore
+    if (-not ('DsoE4C.IconNative' -as [type])) {
+        Add-Type -Namespace DsoE4C -Name IconNative -MemberDefinition (
+            '[DllImport("user32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)] public static extern uint PrivateExtractIconsW(string file, int index, int width, int height, [Out] IntPtr[] icons, [Out] uint[] ids, uint count, uint flags);' +
+            '[DllImport("user32.dll", ExactSpelling = true)] [return: MarshalAs(UnmanagedType.Bool)] public static extern bool DestroyIcon(IntPtr icon);')
+    }
+    $Handles = New-Object IntPtr[] 1
+    $Ids = New-Object uint32[] 1
+    $null = [DsoE4C.IconNative]::PrivateExtractIconsW($Path, $Index, 256, 256, $Handles, $Ids, 1, 0)
+    if ($Handles[0] -eq [IntPtr]::Zero) { throw "brak ikony o numerze $Index" }
+    try {
+        $Source = [System.Windows.Interop.Imaging]::CreateBitmapSourceFromHIcon($Handles[0], [System.Windows.Int32Rect]::Empty, [System.Windows.Media.Imaging.BitmapSizeOptions]::FromEmptyOptions())
+        $Encoder = New-Object System.Windows.Media.Imaging.PngBitmapEncoder
+        $Encoder.Frames.Add([System.Windows.Media.Imaging.BitmapFrame]::Create($Source))
+        $Stream = [System.IO.File]::Create($Destination)
+        try { $Encoder.Save($Stream) } finally { $Stream.Dispose() }
+    }
+    finally { $null = [DsoE4C.IconNative]::DestroyIcon($Handles[0]) }
+}
+
+function Save-E4CAppIcon {
+    # Ikona programu do RawDirectory\icon-<id>.png. Źródła po kolei: DisplayIcon wpisów, .exe nazwany jak program, największy .exe
+    # w InstallLocation, cel nowego skrótu z menu Start. Pierwsze udane = File, dalsze (do 5) = Alternatives, pliki icon-<id>-<n>.png. Nigdy nie rzuca (poza bezpiecznikiem VM): powód braku ikony w Error.
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][AllowEmptyCollection()][object[]]$Entries,
+        [AllowEmptyCollection()][object[]]$Shortcuts = @(),
+        [Parameter(Mandatory)][string]$WingetId,
+        [Parameter(Mandatory)][string]$RawDirectory
+    )
+    Assert-E4CInsideVm
+    $Out = [ordered]@{ File = $null; SourcePath = $null; Index = $null; Error = $null; Alternatives = @() }
+    $Problems = @()
+    try {
+        $Name = "icon-$(Get-E4CSafeName -Text $WingetId).png"
+        $Sources = @($Entries | ForEach-Object { ConvertFrom-E4CDisplayIcon -Text ([string]$_.DisplayIcon) })
+        # Plik nazwany jak program (człon identyfikatora winget) przed największym: w folderze PuTTY największy jest pageant.exe.
+        $Parts = @($WingetId -split '\.')
+        $Sources += @($Entries | ForEach-Object { ([string]$_.InstallLocation).Replace('"', '').Trim().TrimEnd('\') } | Where-Object { $_ -match '^[A-Za-z]:\\.' -and [System.IO.Directory]::Exists($_) } |
+                ForEach-Object { Get-ChildItem -LiteralPath $_ -Filter '*.exe' -File -Force -ErrorAction SilentlyContinue } | Where-Object { $Parts -contains $_.BaseName } | ForEach-Object { [pscustomobject]@{ Path = $_.FullName; Index = 0 } })
+        $Sources += @($Entries | ForEach-Object { Get-E4CLargestExe -Directory ([string]$_.InstallLocation) } | ForEach-Object { [pscustomobject]@{ Path = $_; Index = 0 } })
+        $Sources += @($Shortcuts | Where-Object { [string]$_.Target -match '\.exe\z' -and [string]$_.Target -notmatch '\\unins[^\\]*\z' } | ForEach-Object { [pscustomobject]@{ Path = [string]$_.Target; Index = 0 } })
+        $Tried = @{}
+        $Saved = 0
+        foreach ($Source in @($Sources | Where-Object { $null -ne $_ -and $_.Path })) {
+            if ($Tried.ContainsKey("$($Source.Path)|$($Source.Index)") -or $Saved -ge 6) { continue }
+            $Tried["$($Source.Path)|$($Source.Index)"] = $true
+            $File = if ($Saved -eq 0) { $Name } else { $Name -replace '\.png\z', "-$($Saved + 1).png" }
+            try {
+                Export-E4CIconPng -Path $Source.Path -Index $Source.Index -Destination (Join-Path $RawDirectory $File)
+                $Saved++
+                if ($Saved -eq 1) { $Out.File = $File; $Out.SourcePath = $Source.Path; $Out.Index = $Source.Index }
+                else { $Out.Alternatives += [pscustomobject]@{ File = $File; SourcePath = $Source.Path; Index = $Source.Index } }
+            }
+            catch { $Problems += "$($Source.Path),$($Source.Index): $($_.Exception.Message)" }
+        }
+        if ($Saved -gt 0) { return [pscustomobject]$Out }
+        if ($Problems.Count -eq 0) { $Problems += 'brak źródła ikony (DisplayIcon, InstallLocation, nowy skrót)' }
+    }
+    catch { $Problems += Format-E4CError $_ }
+    $Out.Error = $Problems -join ' | '
+    return [pscustomobject]$Out
+}
 
 function Install-E4CRunner {
     # Katalogi pomiaru i runner zadania Harmonogramu (UTF-8 z BOM) w VM.
@@ -759,7 +907,7 @@ function Invoke-E4CTool {
 
 function Invoke-E4CInstallItem {
     # Jedna aplikacja pełnym poleceniem programu: Uninstall + AppX przed, install (z --locale; przy 0x8A150010 jedna próba bez),
-    # Uninstall + AppX po (diff, gałąź, wpisy widoczne), list --id --exact w dwóch wariantach.
+    # Uninstall + AppX + usługi po (diff, gałąź, wpisy widoczne), list --id --exact w dwóch wariantach. Plan.SaveIcons = ikona programu (pole Icon).
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]$Plan,
@@ -774,7 +922,14 @@ function Invoke-E4CInstallItem {
     $Safe = Get-E4CSafeName -Text $WingetId
     $UninstallBefore = @(Get-E4CUninstallSnapshot -UserSid $UserSid)
     $AppxBefore = @(Get-E4CAppxSnapshot -UserSid $UserSid)
+    $ServicesBefore = @(Get-E4CServiceSnapshot)
     $FreeBefore = Get-E4CFreeBytes
+    $MenuBefore = @()
+    $MenuError = $null
+    if ([bool]$Plan.SaveIcons) {
+        try { $MenuBefore = @(Get-E4CStartMenuShortcuts -Directories @(Get-E4CStartMenuDirectories -UserSid $UserSid) | ForEach-Object { $_.Path }) }
+        catch { $MenuError = Format-E4CError $_ }
+    }
     $Locale = if ($NoLocale) { '' } else { [string]$Plan.Locale }
     $Base = "$Label-install-$Safe"
     $Attempts = @()
@@ -790,10 +945,22 @@ function Invoke-E4CInstallItem {
     $Last = $Attempts[-1]
     $UninstallAfter = @(Get-E4CUninstallSnapshot -UserSid $UserSid)
     $AppxAfter = @(Get-E4CAppxSnapshot -UserSid $UserSid)
+    $Services = Compare-E4CSnapshot -Before $ServicesBefore -After @(Get-E4CServiceSnapshot) -KeyProperty 'Name' -Properties @('StartMode', 'PathName')
     $Uninstall = Compare-E4CSnapshot -Before $UninstallBefore -After $UninstallAfter -KeyProperty 'KeyPath' -Properties @('DisplayName', 'DisplayVersion', 'Publisher', 'SystemComponent', 'ParentKeyName')
     $Appx = Compare-E4CSnapshot -Before $AppxBefore -After $AppxAfter -KeyProperty 'Key' -Properties @('Version')
     $Visible = @($Uninstall.Added | Where-Object { [string]$_.SystemComponent -ne '1' -and -not $_.ParentKeyName })
     $Branches = @($Uninstall.Added | ForEach-Object { $_.Branch } | Select-Object -Unique)
+    $Icon = $null
+    if ([bool]$Plan.SaveIcons) {
+        # Bez odczytu sprzed instalacji nie wiadomo, które skróty są nowe, więc wtedy to źródło odpada.
+        $NewShortcuts = @()
+        if (-not $MenuError) {
+            try { $NewShortcuts = @(Get-E4CStartMenuShortcuts -Directories @(Get-E4CStartMenuDirectories -UserSid $UserSid) | Where-Object { $MenuBefore -notcontains $_.Path }) }
+            catch { $MenuError = Format-E4CError $_ }
+        }
+        $Icon = Save-E4CAppIcon -Entries $Visible -Shortcuts $NewShortcuts -WingetId $WingetId -RawDirectory ([string]$Plan.RawDirectory)
+        if ($Icon.Error -and $MenuError) { $Icon.Error += " | menu Start: $MenuError" }
+    }
     $Lists = @()
     if (-not $NoList) {
         $Lists += Invoke-E4CTool -Plan $Plan -Name "$Label-list-$Safe-source" -Tool 'winget' -Arguments (Get-E4CListArguments -WingetId $WingetId -WithSource $true) -TimeoutSeconds ([int]$Plan.CommandTimeoutSeconds)
@@ -803,8 +970,8 @@ function Invoke-E4CInstallItem {
     foreach ($Attempt in $Attempts) { if ($null -ne $Attempt.Seconds) { $Seconds += [double]$Attempt.Seconds } }
     return [pscustomobject]@{
         WingetId = $WingetId; Label = $Label; Attempts = $Attempts; LocaleFallback = $Fallback; FinalExitCode = $Last.ExitCode; FinalHex = $Last.Hex; TimedOut = $Last.TimedOut
-        Seconds = [math]::Round($Seconds, 1); Uninstall = $Uninstall; Appx = $Appx; Visible = $Visible; Branches = $Branches; Lists = $Lists
-        FreeBefore = $FreeBefore; FreeAfter = (Get-E4CFreeBytes)
+        Seconds = [math]::Round($Seconds, 1); Uninstall = $Uninstall; Appx = $Appx; Services = $Services; Visible = $Visible; Branches = $Branches; Lists = $Lists
+        FreeBefore = $FreeBefore; FreeAfter = (Get-E4CFreeBytes); Icon = $Icon
     }
 }
 
@@ -948,7 +1115,7 @@ function Invoke-E4CInstallAll {
     foreach ($Id in @($Plan.InstallIds)) {
         $Category = @($Plan.Apps | Where-Object { [string]$_.WingetId -eq [string]$Id } | ForEach-Object { [string]$_.Category })
         $CategoryName = if ($Category.Count -gt 0) { $Category[0] } else { $null }
-        try { $Item = Invoke-E4CInstallItem -Plan $Plan -UserSid $UserSid -WingetId ([string]$Id) -Label 'all' }
+        try { $Item = Invoke-E4CInstallItem -Plan $Plan -UserSid $UserSid -WingetId ([string]$Id) -Label 'all' -NoLocale:([bool]$Plan.InstallNoLocale) }
         catch { $Item = [pscustomobject]@{ WingetId = [string]$Id; Error = (Format-E4CError $_) } }
         $Item | Add-Member -NotePropertyName Category -NotePropertyValue $CategoryName -Force
         $Items += $Item
@@ -1144,26 +1311,29 @@ function Get-E4CRemoteFunctionNames {
     return @(
         'Test-E4CVmComputerName', 'Assert-E4CInsideVm', 'Format-E4CError', 'Format-E4CHex', 'Get-E4CSafeName', 'Get-E4CElapsedSeconds', 'Get-E4CFreeBytes', 'Test-E4CWingetId', 'Assert-E4CPlainPath',
         'Get-E4CInstallArguments', 'Get-E4CSearchArguments', 'Get-E4CListArguments', 'Get-E4CShowArguments', 'Get-E4CRunnerScript', 'Test-E4CProgressSegment', 'ConvertFrom-E4COutput',
-        'Get-E4CShowFields', 'Get-E4CSearchSummary', 'Get-E4CUninstallSnapshot', 'Get-E4CAppxSnapshot', 'Compare-E4CSnapshot', 'Test-E4CNetwork', 'Get-E4CAdminApprovalState', 'Get-E4CLocalAccounts',
+        'Get-E4CShowFields', 'Get-E4CSearchSummary', 'Get-E4CUninstallSnapshot', 'Get-E4CAppxSnapshot', 'Get-E4CServiceSnapshot', 'Compare-E4CSnapshot', 'Test-E4CNetwork', 'Get-E4CAdminApprovalState', 'Get-E4CLocalAccounts',
         'Get-E4CInstallerProcesses', 'Install-E4CRunner', 'Invoke-E4CTool', 'Invoke-E4CInstallItem', 'Set-E4CAdminApprovalMode', 'Restart-E4CVm', 'Invoke-E4CBaseline', 'Invoke-E4COfflineFresh',
         'Invoke-E4CNetworkProbe', 'Invoke-E4CInstallAll', 'Invoke-E4CAdminProtectionSet', 'Invoke-E4CAdminProtectionProbe', 'Invoke-E4CAdminProtectionRestore', 'Invoke-E4CFinal',
-        'Get-E4CCliArguments', 'Test-E4CCliId', 'Read-E4CCliReport', 'Read-E4CJournalInstallEntries', 'Get-E4CRustDeskState', 'Copy-E4CDsoLogs', 'Invoke-E4CCliInstall', 'Invoke-E4CCollection'
+        'Get-E4CCliArguments', 'Test-E4CCliId', 'Read-E4CCliReport', 'Read-E4CJournalInstallEntries', 'Get-E4CRustDeskState', 'Copy-E4CDsoLogs', 'Invoke-E4CCliInstall', 'Invoke-E4CCollection',
+        'ConvertFrom-E4CDisplayIcon', 'Get-E4CLargestExe', 'Get-E4CStartMenuDirectories', 'Get-E4CStartMenuShortcuts', 'Export-E4CIconPng', 'Save-E4CAppIcon'
     )
 }
 
 function Get-E4CHostOnlyFunctionNames {
-    return @('Get-E4CPlan', 'Get-E4CInstallIds', 'Get-E4CCliInstallIds', 'Assert-E4CCliIds', 'Get-E4CRemoteFunctionNames', 'Get-E4CHostOnlyFunctionNames', 'Get-E4CRemoteScript', 'Assert-E4COutDirectory', 'Get-E4CPhaseOrder', 'Get-E4CNetworkPhases',
+    return @('Get-E4CPlan', 'Get-E4CInstallIds', 'Get-E4CCliInstallIds', 'Assert-E4CCliIds', 'Assert-E4CInstallIds', 'Get-E4CRemoteFunctionNames', 'Get-E4CHostOnlyFunctionNames', 'Get-E4CRemoteScript', 'Assert-E4COutDirectory', 'Get-E4CPhaseOrder', 'Get-E4CNetworkPhases',
         'Get-E4CRunArguments', 'Get-E4CPhaseError', 'Invoke-E4CVmPhase', 'Restart-E4CVmAndWait', 'Copy-E4CRawFiles', 'Complete-E4CVmCleanup', 'Invoke-E4CVmRun', 'Invoke-E4CExploration')
 }
 
 function Get-E4CInstallIds {
-    # Pro: cała lista, środowiska uruchomieniowe najpierw (kolejność serii ze spec 5.4); Home: HomeInstall z planu.
+    # Własna lista (-InstallIds): ta sama dla każdej VM, w podanej kolejności. Bez niej Pro: cała lista, środowiska uruchomieniowe najpierw
+    # (kolejność serii ze spec 5.4); Home: HomeInstall z planu.
     [CmdletBinding()]
     [OutputType([string[]])]
     param(
         [Parameter(Mandatory)][ValidateSet('DSO-EN-Home', 'DSO-EN-Pro', 'DSO-PL-Pro', 'DSO-PL-Home')][string]$VmName,
         [Parameter(Mandatory)]$Plan
     )
+    if (@($Plan.InstallIds).Count -gt 0) { return @($Plan.InstallIds | ForEach-Object { [string]$_ }) }
     if ((Get-DsoVmDefinition -VmName $VmName).Edition -eq 'Home') { return @($Plan.HomeInstall | ForEach-Object { [string]$_ }) }
     $Runtimes = @($Plan.Apps | Where-Object { $_.Category -eq 'runtimes' } | ForEach-Object { [string]$_.WingetId })
     $Rest = @($Plan.Apps | Where-Object { $_.Category -ne 'runtimes' } | ForEach-Object { [string]$_.WingetId })
@@ -1195,6 +1365,22 @@ function Assert-E4CCliIds {
     if ($null -eq $Ids -or @($Ids).Count -eq 0) { throw '-CliIds: pusta lista id.' }
     foreach ($Id in $Ids) {
         if (-not (Test-E4CCliId -Id $Id)) { throw "-CliIds: nieprawidłowe id '$Id' (install.<nazwa> albo winget:<pełny id>, bez spacji i przecinków)." }
+    }
+    return @($Ids)
+}
+
+function Assert-E4CInstallIds {
+    # -InstallIds: niepusta lista pełnych identyfikatorów winget bez powtórzeń (powtórka dostałaby surowe pliki pierwszej instalacji).
+    # Zwraca listę bez zmian; błąd = wyjątek przed VM.
+    [CmdletBinding()]
+    [OutputType([string[]])]
+    param([AllowNull()][AllowEmptyCollection()][string[]]$Ids)
+    if ($null -eq $Ids -or @($Ids).Count -eq 0) { throw '-InstallIds: pusta lista identyfikatorów.' }
+    $Seen = @{}
+    foreach ($Id in $Ids) {
+        if (-not (Test-E4CWingetId -Id $Id)) { throw "-InstallIds: nieprawidłowy identyfikator winget '$Id' (bez spacji i przecinków)." }
+        if ($Seen.ContainsKey($Id)) { throw "-InstallIds: identyfikator '$Id' podany dwa razy." }
+        $Seen[$Id] = $true
     }
     return @($Ids)
 }
@@ -1262,14 +1448,19 @@ function Get-E4CRunArguments {
         [string]$CatalogPath,
         # Plan RustDesk: -CliIds (puste/nieobecne = lista z planu dla VM) i -CliRepeat.
         [AllowNull()][AllowEmptyCollection()][string[]]$CliIds,
-        [bool]$CliRepeat = $false
+        [bool]$CliRepeat = $false,
+        # Podana lista (także pusta) jest sprawdzana; niepodana = lista z planu dla VM.
+        [AllowNull()][AllowEmptyCollection()][string[]]$InstallIds,
+        [bool]$SaveIcons = $false
     )
+    $OwnInstallIds = @()
+    if ($PSBoundParameters.ContainsKey('InstallIds')) { $OwnInstallIds = @(Assert-E4CInstallIds -Ids $InstallIds) }
     $Ids = @()
     if ($null -ne $CliIds -and @($CliIds).Count -gt 0) { $Ids = @(Assert-E4CCliIds -Ids $CliIds) }
     $Phases = [ordered]@{}
     foreach ($Vm in $VmName) { $Phases[$Vm] = @(Get-E4CPhaseOrder -Phase $Phase -VmName $Vm -Network $Network) }
     return [ordered]@{ VmName = @($VmName); Phases = $Phases; Network = $Network; OutDirectory = $OutDirectory; CheckpointName = $CheckpointName; ReadyTimeoutSeconds = $ReadyTimeoutSeconds; BuildDirectory = $BuildDirectory; CatalogPath = $CatalogPath
-        CliIds = $Ids; CliRepeat = $CliRepeat; Plan = (Get-E4CPlan) }
+        CliIds = $Ids; CliRepeat = $CliRepeat; Plan = (Get-E4CPlan -InstallIds $OwnInstallIds -SaveIcons $SaveIcons) }
 }
 
 function Get-E4CPhaseError {
@@ -1397,12 +1588,17 @@ function Invoke-E4CVmRun {
         [string]$CatalogPath,
         # Plan RustDesk: własna lista serii cli-install (nadpisuje CliIds/CliHomeIds planu) i drugie --install-apps po liście.
         [AllowNull()][AllowEmptyCollection()][string[]]$CliIds,
-        [switch]$CliRepeat
+        [switch]$CliRepeat,
+        # Faza install-all: podana lista (także pusta) jest sprawdzana; niepodana = lista z planu dla VM.
+        [AllowNull()][AllowEmptyCollection()][string[]]$InstallIds,
+        [switch]$SaveIcons
     )
     Assert-DsoVmLiveAllowed
     # Złe id = wyjątek, zanim VM zostanie ruszona.
     $OwnCliIds = @()
     if ($null -ne $CliIds -and @($CliIds).Count -gt 0) { $OwnCliIds = @(Assert-E4CCliIds -Ids $CliIds) }
+    $OwnInstallIds = @()
+    if ($PSBoundParameters.ContainsKey('InstallIds')) { $OwnInstallIds = @(Assert-E4CInstallIds -Ids $InstallIds) }
     $NeedsBuild = (@($Phases) -contains 'cli-install')
     if ($NeedsBuild -and ([string]::IsNullOrWhiteSpace($BuildDirectory) -or [string]::IsNullOrWhiteSpace($CatalogPath))) {
         throw "Faza cli-install wymaga -BuildDirectory i -CatalogPath (build DSOptimizera kopiowany do VM); VM '$VmName' nie została ruszona."
@@ -1433,7 +1629,7 @@ function Invoke-E4CVmRun {
             $Timeline += "$(Get-Date -Format 'HH:mm:ss') build DSOptimizera w VM"
         }
         $RemoteScript = Get-E4CRemoteScript
-        $Plan = Get-E4CPlan
+        $Plan = Get-E4CPlan -InstallIds $OwnInstallIds -SaveIcons ([bool]$SaveIcons)
         $Plan.InstallIds = @(Get-E4CInstallIds -VmName $VmName -Plan $Plan)
         if ($OwnCliIds.Count -gt 0) { $Plan.CliIds = @($OwnCliIds) }
         else { $Plan.CliIds = @(Get-E4CCliInstallIds -VmName $VmName -Plan $Plan) }
@@ -1512,11 +1708,13 @@ function Invoke-E4CExploration {
     param([Parameter(Mandatory)][System.Collections.IDictionary]$Arguments)
     $Paths = New-Object System.Collections.Generic.List[string]
     $Errors = New-Object System.Collections.Generic.List[string]
+    $Install = @{ SaveIcons = [bool]$Arguments.Plan.SaveIcons }
+    if (@($Arguments.Plan.InstallIds).Count -gt 0) { $Install.InstallIds = @($Arguments.Plan.InstallIds) }
     foreach ($Vm in $Arguments.VmName) {
         try {
             Write-Host "$(Get-Date -Format 'HH:mm:ss') $Vm"
             $Paths.Add((Invoke-E4CVmRun -VmName $Vm -OutDirectory $Arguments.OutDirectory -Phases @($Arguments.Phases[$Vm]) -CheckpointName $Arguments.CheckpointName -ReadyTimeoutSeconds $Arguments.ReadyTimeoutSeconds `
-                -BuildDirectory ([string]$Arguments.BuildDirectory) -CatalogPath ([string]$Arguments.CatalogPath) -CliIds @($Arguments.CliIds | Where-Object { $_ }) -CliRepeat:([bool]$Arguments.CliRepeat)))
+                -BuildDirectory ([string]$Arguments.BuildDirectory) -CatalogPath ([string]$Arguments.CatalogPath) -CliIds @($Arguments.CliIds | Where-Object { $_ }) -CliRepeat:([bool]$Arguments.CliRepeat) @Install))
         }
         catch {
             if (Test-VmAuthFailure -Exception $_.Exception) { throw }
@@ -1539,8 +1737,10 @@ if ($MyInvocation.InvocationName -ne '.') {
         $OutDirectory = Resolve-ExploreOutDirectory -Path $OutDirectory
         if (-not $BuildDirectory) { $BuildDirectory = Join-Path $RepoRoot 'src\DSOptimizer.App\bin\Release\net481' }
         $CatalogPath = Join-Path $RepoRoot 'tests\vm\catalog\vm-test-catalog.json'
+        $Install = @{ SaveIcons = [bool]$SaveIcons }
+        if ($PSBoundParameters.ContainsKey('InstallIds')) { $Install.InstallIds = $InstallIds }
         $RunArguments = Get-E4CRunArguments -VmName $VmName -Phase $Phase -OutDirectory $OutDirectory -CheckpointName $CheckpointName -ReadyTimeoutSeconds $ReadyTimeoutSeconds -Network (-not $NoNetwork) `
-            -BuildDirectory $BuildDirectory -CatalogPath $CatalogPath -CliIds $CliIds -CliRepeat ([bool]$CliRepeat)
+            -BuildDirectory $BuildDirectory -CatalogPath $CatalogPath -CliIds $CliIds -CliRepeat ([bool]$CliRepeat) @Install
         if ($ShowPlan) {
             [pscustomobject]$RunArguments | ConvertTo-Json -Depth 6
             exit 0

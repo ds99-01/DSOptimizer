@@ -296,9 +296,9 @@ public class ActionHandlerExecuteTests
 
     [Fact]
     public void ActionHandlerNames_AllContainsKnownNames()
-        => Assert.Equal(new[] { "wu-reset", "wu-reset-full", "restore-point", "system-files", "disk-cleanup", "windows-old", "winutil" }, ActionHandlerNames.All);
+        => Assert.Equal(new[] { "wu-reset", "wu-reset-full", "restore-point", "system-files", "disk-cleanup", "windows-old", "winutil", "netfx35" }, ActionHandlerNames.All);
 
     [Fact]
-    public void ActionHandlerNames_LongRunningAreTheThreeServicingRepairs()
-        => Assert.Equal(new[] { "system-files", "disk-cleanup", "windows-old" }, ActionHandlerNames.LongRunning);
+    public void ActionHandlerNames_LongRunningAreTheServicingActions()
+        => Assert.Equal(new[] { "system-files", "disk-cleanup", "windows-old", "netfx35" }, ActionHandlerNames.LongRunning);
 }

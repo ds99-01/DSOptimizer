@@ -510,6 +510,97 @@ public class RepairEnglishTests
         }
     }
 
+    // ---- .NET Framework 3.5 ----
+
+    private static Rig NetFx35Rig(params ServicingToolRun[] runs)
+    {
+        var rig = new Rig();
+        rig.Registry.Set(NetFx35Handler.NdpKey, "Install", RegValue.FromDWord(1));
+        var next = 0;
+        rig.LongTools.Handler = _ => runs[next++];
+        return rig;
+    }
+
+    private static ServicingToolRun DismExit(uint code, string line = "") => new(unchecked((int)code), false, new[] { line });
+
+    [Fact]
+    public void NetFx35_Executed_StagesAndMessage_English()
+    {
+        using (L.Use(UiLanguage.English))
+        {
+            var rig = NetFx35Rig(DismExit(0, "State : Disabled"), DismExit(0), DismExit(0, "State : Enabled"));
+
+            var result = rig.Run(new NetFx35Handler(rig.Build()), ActionHandlerNames.NetFx35);
+
+            Assert.Equal(TweakOutcome.Executed, result.Outcome);
+            Assert.Equal(".NET Framework 3.5 is on.", result.Message);
+            Assert.Equal(new[] { "Checking the component", "Downloading and turning on" }, rig.Progress.Items.Select(p => p.Stage));
+            Assert.Equal("Downloading and turning on", rig.Progress.Items[0].NextStage);
+        }
+    }
+
+    [Theory]
+    [InlineData(0x80240438u, "Not done – Windows couldn't download the component. Check the internet connection and try again.")]
+    [InlineData(0x800F0954u, "Not done – this computer gets updates from a company server that doesn't offer this component. Contact your administrator.")]
+    [InlineData(0x800F0922u, @"DISM: error 0x800F0922. Details: %SystemRoot%\Logs\DISM\dism.log.")]
+    public void NetFx35_EnableFailed_English(uint code, string expected)
+    {
+        using (L.Use(UiLanguage.English))
+        {
+            var rig = NetFx35Rig(DismExit(0, "State : Disabled"), DismExit(code));
+
+            Assert.Equal(expected, rig.Run(new NetFx35Handler(rig.Build()), ActionHandlerNames.NetFx35).Message);
+        }
+    }
+
+    [Theory]
+    [InlineData(0u, "State : Enabled", ".NET Framework 3.5 is already on – nothing was changed.")]
+    [InlineData(0u, "State : Enable Pending", ".NET Framework 3.5 is on – it finishes after you restart the computer.")]
+    [InlineData(0u, "State : Disable Pending", "Windows is waiting for a restart after this component was turned off. Restart the computer and try again.")]
+    [InlineData(0x800F080Cu, "", "In this version of Windows, .NET Framework 3.5 isn't a system component. Microsoft provides a separate installer.")]
+    [InlineData(5u, "", @"Not done – couldn't read the state of .NET Framework 3.5 (code 0x00000005). Details: %SystemRoot%\Logs\DISM\dism.log.")]
+    public void NetFx35_DecidedByFirstRead_English(uint code, string line, string expected)
+    {
+        using (L.Use(UiLanguage.English))
+        {
+            var rig = NetFx35Rig(DismExit(code, line));
+
+            Assert.Equal(expected, rig.Run(new NetFx35Handler(rig.Build()), ActionHandlerNames.NetFx35).Message);
+        }
+    }
+
+    [Theory]
+    [InlineData("State : Disabled", @"DISM reported success, but .NET Framework 3.5 is still off. Details: %SystemRoot%\Logs\DISM\dism.log.")]
+    [InlineData("", @"DISM finished, but the state of .NET Framework 3.5 couldn't be read. Run this action again to check it. Details: %SystemRoot%\Logs\DISM\dism.log.")]
+    [InlineData("State : Enabled", @"DISM reports that .NET Framework 3.5 is on, but the Windows registry doesn't confirm it. Check whether the program that requires it now starts. Details: %SystemRoot%\Logs\DISM\dism.log.")]
+    public void NetFx35_ReadBackDoesNotConfirm_English(string line, string expected)
+    {
+        using (L.Use(UiLanguage.English))
+        {
+            var rig = NetFx35Rig(DismExit(0, "State : Disabled"), DismExit(0), DismExit(0, line));
+            rig.Registry.Set(NetFx35Handler.NdpKey, "Install", RegValue.Absent);
+
+            Assert.Equal(expected, rig.Run(new NetFx35Handler(rig.Build()), ActionHandlerNames.NetFx35).Message);
+        }
+    }
+
+    [Fact]
+    public void NetFx35_FirstReadTimedOut_English()
+    {
+        using (L.Use(UiLanguage.English))
+        {
+            var rig = NetFx35Rig(new ServicingToolRun(null, true, Array.Empty<string>()));
+
+            Assert.Equal(
+                new[]
+                {
+                    @"DISM is still running in the background after 5 min – the program stopped waiting. You can check the result in %SystemRoot%\Logs\DISM\dism.log.",
+                    "Turning on .NET Framework 3.5 wasn't started.",
+                },
+                Lines(rig.Run(new NetFx35Handler(rig.Build()), ActionHandlerNames.NetFx35)));
+        }
+    }
+
     [Fact]
     public void ServicingGuard_Busy_English()
     {

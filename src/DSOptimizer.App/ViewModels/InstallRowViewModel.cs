@@ -1,5 +1,8 @@
 using System;
+using System.Globalization;
+using System.Windows.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
+using DSOptimizer.App.Gui;
 using DSOptimizer.Core.Install;
 
 namespace DSOptimizer.App.ViewModels;
@@ -50,6 +53,41 @@ public sealed class InstallRowViewModel : ObservableObject
     public string? Summary { get; }
 
     public bool HasSummary => Summary is not null;
+
+    /// <summary>Ikona programu z listy; null = litera albo znak biblioteki (wynik wyszukiwania winget nie ma jej nigdy).</summary>
+    public ImageSource? Icon => AppIcons.Find(Row.Target.Id);
+
+    public bool HasIcon => Icon is not null;
+
+    /// <summary>Biblioteka uruchomieniowa bez własnej ikony: znak biblioteki zamiast litery.</summary>
+    public bool UsesLibraryIcon => !HasIcon && Row.Target.Category == InstallCategory.Runtimes;
+
+    public bool UsesMonogram => !HasIcon && !UsesLibraryIcon;
+
+    /// <summary>Pierwsza litera albo cyfra tytułu; pusta, gdy tytuł nie ma żadnej.</summary>
+    public string Monogram
+    {
+        get
+        {
+            var elements = StringInfo.GetTextElementEnumerator(Title);
+            while (elements.MoveNext())
+            {
+                var element = elements.GetTextElement();
+                if (char.IsLetterOrDigit(element, 0))
+                {
+                    return element.ToUpperInvariant();
+                }
+            }
+
+            return string.Empty;
+        }
+    }
+
+    /// <summary>Znak ginie na ciemnym tle, więc w ciemnym motywie dostaje jasną podkładkę.</summary>
+    public bool NeedsPlateOnDark => AppIcons.NeedsPlate(Row.Target.Id, darkTheme: true);
+
+    /// <summary>Znak ginie na jasnym tle, więc w jasnym motywie dostaje ciemną podkładkę.</summary>
+    public bool NeedsPlateOnLight => AppIcons.NeedsPlate(Row.Target.Id, darkTheme: false);
 
     public string? Warning => Row.Target.Warning;
 

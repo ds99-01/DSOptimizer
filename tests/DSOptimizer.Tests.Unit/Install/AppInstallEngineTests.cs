@@ -19,6 +19,7 @@ public class AppInstallEngineTests
 {
     private const string UserSid = WingetAvailabilityTests.UserSid;
     private const string NoNetwork = "Nie wykonano – brak połączenia z internetem albo ze źródłem winget";
+    private const string DownloadFailed = "Nie wykonano – nie udało się pobrać instalatora.";
     private const string StillRunning = "Nie wykonano – poprzednia instalacja nadal trwa";
 
     private static readonly AppsInstallCatalog Catalog = InstallOrderTests.Catalog(
@@ -202,7 +203,7 @@ public class AppInstallEngineTests
         Assert.Empty(f.Journal.Current.Entries);
         Assert.Empty(f.Steps.Items);
         Assert.Equal(WingetState.OtherAccount, batch.Winget.State);
-        const string text = "Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie dso.";
+        const string text = InstallTextTests.OtherAccountDso;
         Assert.All(batch.Items, item =>
         {
             Assert.Equal(TweakOutcome.Refused, item.Outcome);
@@ -343,6 +344,35 @@ public class AppInstallEngineTests
         Assert.Equal(2, f.Steps.Items.Count(s => s.Phase != BatchStepPhase.Progress));
     }
 
+    /// <summary>Nieudane pobranie jednego instalatora (serwer producenta) nie mówi nic o sieci: kolejne pozycje ruszają.</summary>
+    [Theory]
+    [InlineData(0x8A150008u)]
+    [InlineData(0x80072EFDu)]
+    public void DownloadFailedOnFirst_SeriesContinues(uint code)
+    {
+        var f = new Fixture();
+        f.Runner.Enqueue(FakeWingetRunner.Exit(code)).Enqueue(f.Installs("VLC media player"));
+
+        var batch = f.Install(Zip, Vlc);
+
+        Assert.Equal(2, f.InstallCalls.Count);
+        Assert.Equal(new[] { TweakOutcome.Failed, TweakOutcome.Installed }, batch.Items.Select(i => i.Outcome));
+        Assert.StartsWith(DownloadFailed, batch.Items[0].Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void NoNetworkOnFirst_StillEndsSeries()
+    {
+        var f = new Fixture();
+        f.Runner.Enqueue(FakeWingetRunner.Exit(0x80072EE7u));
+
+        var batch = f.Install(Zip, Vlc);
+
+        Assert.Single(f.InstallCalls);
+        Assert.Equal(new[] { TweakOutcome.Failed, TweakOutcome.Skipped }, batch.Items.Select(i => i.Outcome));
+        Assert.Equal(NoNetwork, batch.Items[1].Message);
+    }
+
     [Fact]
     public void NetworkOnFirstRun_AfterMatchedItem_EndsSeries()
     {
@@ -370,10 +400,11 @@ public class AppInstallEngineTests
 
         Assert.Equal(3, f.InstallCalls.Count);
         Assert.Equal(TweakOutcome.Installed, batch.Items[0].Outcome);
+        Assert.StartsWith(NoNetwork, batch.Items[1].Message, StringComparison.Ordinal);
+        Assert.StartsWith(DownloadFailed, batch.Items[2].Message, StringComparison.Ordinal);
         foreach (var item in batch.Items.Skip(1))
         {
             Assert.Equal(TweakOutcome.Failed, item.Outcome);
-            Assert.StartsWith(NoNetwork, item.Message, StringComparison.Ordinal);
             Assert.NotNull(item.LogPath);
             Assert.Contains(item.LogPath!, item.Message, StringComparison.Ordinal);
             Assert.Equal(CliExitCode.OperationFailed, CliExitCodes.FromOutcome(item.Outcome));
@@ -779,7 +810,17 @@ public class AppInstallEngineTests
     [InlineData(0x8A15010Au, TweakOutcome.Failed, "Nie wykonano – wymaga restartu przed instalacją.")]
     [InlineData(0x8A15000Fu, TweakOutcome.Failed, "Nie wykonano – brak połączenia z internetem albo ze źródłem winget.")]
     [InlineData(0x8A150107u, TweakOutcome.Failed, "Nie wykonano – brak połączenia z internetem albo ze źródłem winget.")]
-    [InlineData(0x8A150008u, TweakOutcome.Failed, "Nie wykonano – brak połączenia z internetem albo ze źródłem winget.")]
+    [InlineData(0x8A150008u, TweakOutcome.Failed, "Nie wykonano – nie udało się pobrać instalatora. Serwer producenta może być chwilowo niedostępny, spróbuj ponownie później.")]
+    [InlineData(0x80072EFDu, TweakOutcome.Failed, "Nie wykonano – nie udało się pobrać instalatora. Serwer producenta może być chwilowo niedostępny, spróbuj ponownie później.")]
+    [InlineData(0x8A150006u, TweakOutcome.Failed, "Nie wykonano – instalator aplikacji nie uruchomił się albo zgłosił błąd. Szczegóły są w logu winget.")]
+    [InlineData(0x8A150101u, TweakOutcome.Failed, "Nie wykonano – aplikacja albo jej plik jest w użyciu. Zamknij aplikację i spróbuj ponownie.")]
+    [InlineData(0x8A150103u, TweakOutcome.Failed, "Nie wykonano – aplikacja albo jej plik jest w użyciu. Zamknij aplikację i spróbuj ponownie.")]
+    [InlineData(0x8A150049u, TweakOutcome.Failed, "Nie wykonano – instalator aplikacji nie uruchomił się albo zgłosił błąd. Szczegóły są w logu winget.")]
+    [InlineData(0x8A150045u, TweakOutcome.Failed, "Nie wykonano – nie udało się otworzyć źródła winget. Użyj „Naprawy i narzędzia → Napraw winget” i spróbuj ponownie.")]
+    [InlineData(0x8A15005Eu, TweakOutcome.Failed, "Nie wykonano – certyfikat serwera nie zgadza się z tym, którego oczekuje winget. Spróbuj w innej sieci albo zaktualizuj „Instalator aplikacji” w Microsoft Store.")]
+    [InlineData(0x8A15004Bu, TweakOutcome.Failed, "Nie wykonano – nie udało się otworzyć źródła winget. Użyj „Naprawy i narzędzia → Napraw winget” i spróbuj ponownie.")]
+    [InlineData(0x8A15010Fu, TweakOutcome.Failed, "Nie wykonano – instalację zablokowały zasady tego komputera.")]
+    [InlineData(0x8A150113u, TweakOutcome.Failed, "Nie wykonano – pakietu nie ma w winget albo nie pasuje do tego komputera.")]
     [InlineData(0x8A150056u, TweakOutcome.Failed, "Nie wykonano – ten instalator nie działa z uprawnieniami administratora; zainstaluj aplikację ręcznie.")]
     [InlineData(0x8A150102u, TweakOutcome.Failed, "Nie wykonano – trwa inna instalacja, spróbuj za chwilę.")]
     [InlineData(0x8A150014u, TweakOutcome.Failed, "Nie wykonano – pakietu nie ma w winget albo nie pasuje do tego komputera.")]
@@ -876,6 +917,22 @@ public class AppInstallEngineTests
         var last = Assert.Single(f.Journal.Current.Entries).Events.Last();
         Assert.StartsWith("Nie potwierdzono – winget zakończył się kodem", last.Reason, StringComparison.Ordinal);
         Assert.DoesNotContain("Log winget:", last.Reason, StringComparison.Ordinal);
+    }
+
+    /// <summary>R21 także dla nieudanego pobrania, błędu instalatora i pliku w użyciu: program widać, więc nie „nie wykonano”.</summary>
+    [Theory]
+    [InlineData(0x8A150006u)]
+    [InlineData(0x8A150008u)]
+    [InlineData(0x8A150101u)]
+    public void InstallerFailedButVisible_NotConfirmed(uint raw)
+    {
+        var f = new Fixture();
+        f.Runner.Enqueue(f.Installs("7-Zip 26.05 (x64)", unchecked((int)raw)));
+
+        var item = Assert.Single(f.Install(Zip).Items);
+
+        Assert.Equal(TweakOutcome.NotConfirmed, item.Outcome);
+        Assert.Equal(InstallText.FailedButVisible(unchecked((int)raw), Log("7zip.7zip", 1)), item.Message);
     }
 
     [Fact]

@@ -8,6 +8,11 @@ Instrukcja uruchomienia:
         .\tests\vm\Invoke-VmTests.ps1
     Jedna VM:
         .\tests\vm\Invoke-VmTests.ps1 -VmName DSO-EN-Pro
+    Macierz wydania (najpierw VM z bieżącymi aktualizacjami, potem runner i smoke na jej checkpoincie):
+        .\tests\vm\Update-TestVm.ps1 -VmName DSO-EN-Pro -CheckpointName <nazwa>
+        .\tests\vm\Invoke-VmTests.ps1 -VmName DSO-EN-Pro -CheckpointName <nazwa>
+        .\tests\vm\Invoke-GuiSmoke.ps1 -VmName DSO-EN-Pro -CheckpointName <nazwa> -OutDirectory <katalog>
+    Przebieg na samym 'czysta-26H2' (domyślny -CheckpointName) nie dowodzi działania na Windows z bieżącymi aktualizacjami.
 Opis działania:
     Dla każdej VM: przywraca checkpoint, startuje VM, czeka na PowerShell Direct i zalogowanego użytkownika 'dso',
     kopiuje build i katalog testowy, uruchamia scenariusze Pester (tests\vm\scenarios) przeciw VM i zapisuje raport

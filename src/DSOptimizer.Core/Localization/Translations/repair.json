@@ -314,6 +314,10 @@
       "en": "DISM: the repair files weren't found – an internet connection (Windows Update) or installation media is needed (code {0})."
     },
     {
+      "pl": "DISM: zasady tego komputera nie pozwalają pobrać plików do naprawy z Windows Update. Zapytaj administratora (kod {0}).",
+      "en": "DISM: this computer's policies don't allow downloading the repair files from Windows Update. Ask the administrator (code {0})."
+    },
+    {
       "pl": "DISM: uszkodzenia magazynu składników: wykryto {0}, naprawiono {1}. Szczegóły: {2}.",
       "en": "DISM: component store corruption: {0} detected, {1} repaired. Details: {2}."
     },
@@ -828,6 +832,78 @@
     {
       "pl": "błędna odpowiedź GitHuba",
       "en": "invalid GitHub response"
+    },
+    {
+      "pl": "Sprawdzanie składnika",
+      "en": "Checking the component"
+    },
+    {
+      "pl": "Pobieranie i włączanie",
+      "en": "Downloading and turning on"
+    },
+    {
+      "pl": "Włączanie .NET Framework 3.5 nie zostało uruchomione.",
+      "en": "Turning on .NET Framework 3.5 wasn't started."
+    },
+    {
+      "pl": ".NET Framework 3.5 jest już włączony – nic nie zmieniono.",
+      "en": ".NET Framework 3.5 is already on – nothing was changed."
+    },
+    {
+      "pl": "Włączono .NET Framework 3.5.",
+      "en": ".NET Framework 3.5 is on."
+    },
+    {
+      "pl": "Włączono .NET Framework 3.5 – dokończy się po ponownym uruchomieniu komputera.",
+      "en": ".NET Framework 3.5 is on – it finishes after you restart the computer."
+    },
+    {
+      "pl": "Windows czeka na ponowne uruchomienie po wyłączeniu tego składnika. Uruchom komputer ponownie i spróbuj jeszcze raz.",
+      "en": "Windows is waiting for a restart after this component was turned off. Restart the computer and try again."
+    },
+    {
+      "pl": "W tej wersji Windows .NET Framework 3.5 nie jest składnikiem systemu. Microsoft udostępnia osobny instalator.",
+      "en": "In this version of Windows, .NET Framework 3.5 isn't a system component. Microsoft provides a separate installer."
+    },
+    {
+      "pl": "Nie wykonano – nie udało się odczytać stanu .NET Framework 3.5 (kod {0}). Szczegóły: {1}.",
+      "en": "Not done – couldn't read the state of .NET Framework 3.5 (code {0}). Details: {1}."
+    },
+    {
+      "pl": "Nie wykonano – zasady tego komputera nie pozwalają pobrać składnika z Windows Update. Zapytaj administratora.",
+      "en": "Not done – this computer's policies don't allow downloading the component from Windows Update. Ask the administrator."
+    },
+    {
+      "pl": "Nie wykonano – Windows nie pobrał składnika. Sprawdź połączenie z internetem i spróbuj ponownie.",
+      "en": "Not done – Windows couldn't download the component. Check the internet connection and try again."
+    },
+    {
+      "pl": "Nie wykonano – ten komputer pobiera aktualizacje z serwera firmy, który nie udostępnia tego składnika. Zgłoś to administratorowi.",
+      "en": "Not done – this computer gets updates from a company server that doesn't offer this component. Contact your administrator."
+    },
+    {
+      "pl": "DISM zgłosił sukces, ale .NET Framework 3.5 nadal jest wyłączony. Szczegóły: {0}.",
+      "en": "DISM reported success, but .NET Framework 3.5 is still off. Details: {0}."
+    },
+    {
+      "pl": "DISM zakończył włączanie, ale nie udało się odczytać stanu .NET Framework 3.5. Uruchom tę akcję ponownie, żeby go sprawdzić. Szczegóły: {0}.",
+      "en": "DISM finished, but the state of .NET Framework 3.5 couldn't be read. Run this action again to check it. Details: {0}."
+    },
+    {
+      "pl": "DISM zgłasza, że .NET Framework 3.5 jest włączony, ale rejestr Windows tego nie potwierdza. Sprawdź, czy program, który go wymaga, już się uruchamia. Szczegóły: {0}.",
+      "en": "DISM reports that .NET Framework 3.5 is on, but the Windows registry doesn't confirm it. Check whether the program that requires it now starts. Details: {0}."
+    },
+    {
+      "pl": "netfx35: {0} nie wystartował: {1}",
+      "en": "netfx35: {0} didn't start: {1}"
+    },
+    {
+      "pl": "netfx35: {0} po limicie {1} dalej działa w tle – program przestał czekać.",
+      "en": "netfx35: {0} is still running in the background after the {1} limit – the program stopped waiting."
+    },
+    {
+      "pl": "netfx35: {0} zakończony kodem {1} po {2} s.",
+      "en": "netfx35: {0} ended with code {1} after {2} s."
     }
   ]
 }

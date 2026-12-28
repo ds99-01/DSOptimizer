@@ -282,4 +282,27 @@ public class CliRunnerTests
         Assert.Null(report.TweakId);
         Assert.Equal(2, report.ExitCode);
     }
+
+    [Fact]
+    public void Run_ApplyWithEffectAfter_ReportsItAndRestartsNothing()
+    {
+        var f = new EngineFixture();
+        var tweak = TestTweaks.TwoValues() with { EffectAfter = EffectAfter.ExplorerRestart };
+        var restart = TestTweaks.Action() with { Id = "tools.restart-explorer" };
+
+        var report = CliRunner.Run(
+            Options(CliCommand.Apply, tweak.Id), Catalog(CliCatalog.BuiltInSource, tweak, restart), f.CreateServices(), Array.Empty<string>());
+
+        Assert.Equal(TweakOutcome.Applied, report.Outcome);
+        Assert.Contains("\"effectAfter\": \"ExplorerRestart\"", CliReportSerializer.Serialize(report), StringComparison.Ordinal);
+        Assert.Empty(f.Scripts.Calls);
+        Assert.Empty(f.Launcher.Calls);
+    }
+
+    [Fact]
+    public void Run_ApplyWithoutEffectAfter_HasNoKey()
+    {
+        var report = Run(new EngineFixture(), Options(CliCommand.Apply, "test.two-values"));
+        Assert.DoesNotContain("effectAfter", CliReportSerializer.Serialize(report), StringComparison.Ordinal);
+    }
 }

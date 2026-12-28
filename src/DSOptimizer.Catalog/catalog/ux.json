@@ -10,8 +10,9 @@
     "description": "MenuShowDelay w HKCU\\Control Panel\\Desktop: z 400 ms (domyślnie) na 10 ms, dla zalogowanego użytkownika. Cofnięcie przywraca poprzednią wartość.",
     "risk": "safe",
     "scope": "user",
+    "effectAfter": "signIn",
     "warnings": [
-      "Zmiana może wymagać ponownego zalogowania, zanim zadziała w już uruchomionych programach."
+      "Podmenu przyspieszą po ponownym zalogowaniu; restart Eksploratora nie wystarczy."
     ],
     "registry": [
       { "path": "HKCU\\Control Panel\\Desktop", "name": "MenuShowDelay", "type": "String", "value": "10", "original": "400" }
@@ -43,14 +44,16 @@
     "title": "Przywróć klasyczne menu prawego przycisku myszy",
     "summary": "Prawy przycisk myszy w Eksploratorze i na pulpicie otwiera klasyczne menu Win32 zamiast menu z Windows 11.",
     "benefit": "Prawy klik na pulpicie znowu otwiera klasyczne menu, takie jak w starszych wersjach Windows.",
-    "description": "Tworzy klucz HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32 z pustą wartością domyślną (REG_SZ), dla zalogowanego użytkownika. Wpis przesłania dla tego konta rejestrację menu Windows 11; po zmianie prawy klik otwiera okno menu Win32 (klasa #32768). DSOptimizer sam nie restartuje Eksploratora. Cofnięcie usuwa klucz {86ca1aa0-34aa-4e8b-a509-50c905bae2a2} razem z podkluczem InprocServer32, a po restarcie Eksploratora wraca menu Windows 11.",
+    "description": "Tworzy dwa klucze: HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32 i HKCU\\Software\\Classes\\CLSID\\{51668040-5e31-4023-bbe3-149163bd80f1}\\InprocServer32, oba z pustą wartością domyślną (REG_SZ), dla zalogowanego użytkownika. Wpisy przesłaniają dla tego konta rejestrację menu Windows 11: pierwszy w starszej wersji tego menu, drugi w nowszej. Po zmianie prawy klik otwiera okno menu Win32 (klasa #32768). DSOptimizer sam nie restartuje Eksploratora. Cofnięcie usuwa oba klucze razem z podkluczami InprocServer32, a po restarcie Eksploratora wraca menu Windows 11.",
     "risk": "caution",
     "scope": "user",
+    "effectAfter": "explorerRestart",
     "warnings": [
       "Menu zmieni się po ponownym zalogowaniu (albo po restarcie Eksploratora w „Naprawach i narzędziach”)."
     ],
     "registry": [
-      { "path": "HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32", "name": "", "type": "String", "value": "", "original": "<RemoveEntry>" }
+      { "path": "HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32", "name": "", "type": "String", "value": "", "original": "<RemoveEntry>" },
+      { "path": "HKCU\\Software\\Classes\\CLSID\\{51668040-5e31-4023-bbe3-149163bd80f1}\\InprocServer32", "name": "", "type": "String", "value": "", "original": "<RemoveEntry>" }
     ]
   },
   {
@@ -63,6 +66,7 @@
     "description": "Włącza przełącznik „Zakończ zadanie” (System > Zaawansowane): TaskbarEndTask = 1 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings, dla zalogowanego użytkownika. DSOptimizer sam nie restartuje Eksploratora. Cofnięcie usuwa wartość i klucz utworzony przez zmianę; po restarcie Eksploratora pozycja znika z menu.",
     "risk": "safe",
     "scope": "user",
+    "effectAfter": "explorerRestart",
     "warnings": [
       "Pozycja pojawi się po ponownym zalogowaniu (albo po restarcie Eksploratora w „Naprawach i narzędziach”).",
       "„Zakończ zadanie” kończy proces programu; niezapisane dane w tym programie mogą przepaść."

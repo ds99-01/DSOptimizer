@@ -57,7 +57,7 @@
         "    @($Candidates | Where-Object { $_ -and ([string]$_.OwnerSid -eq $Sid) -and ([string]$_.CommandLine -notmatch '/factory') })",
         "}",
         "$manualHint = Get-DsoText 'Uruchom Menedżer zadań > Uruchom nowe zadanie > explorer.exe (ręcznie; aplikacja niczego nie uruchamia).'",
-        "if ([string]::IsNullOrWhiteSpace($UserSid)) { throw (Get-DsoText 'brak SID zalogowanego użytkownika – nic nie zatrzymano') }",
+        "if ([string]::IsNullOrWhiteSpace($UserSid)) { throw (Get-DsoText 'Nie udało się ustalić zalogowanego użytkownika – nic nie zatrzymano. Uruchom DSOptimizer ponownie w sesji zalogowanego użytkownika. Jeśli nie ma paska zadań, najpierw: Menedżer zadań > Uruchom nowe zadanie > explorer.exe.') }",
         "$autoRestart = Get-DsoAutoRestartShell",
         "# Wymagany DWORD (w PowerShellu [int]) równy 1; REG_SZ '1', QWORD i BINARY nie przechodzą.",
         "if (-not ($autoRestart -is [int] -and $autoRestart -eq 1)) {",
@@ -113,5 +113,23 @@
       "DSOptimizer nie śledzi i nie cofa zmian zrobionych w oknie WinUtil."
     ],
     "handler": "winutil"
+  },
+  {
+    "id": "tools.netfx35",
+    "aliases": [],
+    "category": "tools",
+    "kind": "action",
+    "title": "Włącz .NET Framework 3.5",
+    "summary": "Włącza składnik Windows .NET Framework 3.5 (razem z 2.0 i 3.0), którego wymagają starsze programy.",
+    "benefit": "Starsze programy, które przy starcie proszą o .NET Framework 3.5, uruchomią się bez ręcznego doinstalowywania. Szybkości komputera to nie zmienia.",
+    "description": "Sprawdza stan składnika NetFx3 (dism.exe /Online /English /Get-FeatureInfo /FeatureName:NetFx3); gdy jest włączony, niczego nie uruchamia. Inaczej: dism.exe /Online /English /Enable-Feature /FeatureName:NetFx3 /All /NoRestart z pełnej ścieżki System32 – pliki pobiera Windows z Windows Update. Sukces dopiero po odczycie zwrotnym (stan Enabled i wartość Install w HKLM\\SOFTWARE\\Microsoft\\NET Framework Setup\\NDP\\v3.5). Odmawia startu, gdy działa już dism, sfc albo cleanmgr; trwającego DISM nie przerywa. Bez cofania – składnik wyłącza się w oknie „Funkcje systemu Windows”.",
+    "risk": "safe",
+    "scope": "machine",
+    "timeoutSeconds": 2700,
+    "warnings": [
+      "Wymaga internetu: Windows pobiera składnik z Windows Update. Trwa zwykle kilka minut, czasem kilkanaście.",
+      "Bez cofania w programie – składnik wyłączysz w oknie „Funkcje systemu Windows”."
+    ],
+    "handler": "netfx35"
   }
 ]

@@ -250,6 +250,7 @@ How to read the tables:
 | deinstalator / instalator | uninstaller / installer | "manufacturer's uninstaller" |
 | cichy deinstalator / deinstalator producenta | silent uninstaller / manufacturer's uninstaller | Program removal mode (no window / the program's own window) |
 | wersja próbna | trial version | App group detail: "Suggested for removal (trial version)" |
+| próbna (wydanie DSOptimizera) / Wersja na 2027 rok | preview / 2027 edition | Version shown in the window title and About: "4.0.9 (preview 1)"; "trial version" is only for antivirus apps, a preview build doesn't expire. "2027 edition" is the line under the version number. |
 | Odczyt listy: {0}, {1} | List read: {0}, {1} | Apps page subtitle: "List read: 14:05, 21 apps" |
 | wydawca / producent / producent komputera | publisher / manufacturer / computer manufacturer | "producent sprzętu" → hardware manufacturer (not "maker") |
 | sterownik / sterowniki chipsetu / karta graficzna | driver / chipset drivers / graphics card | "Devices without a driver" (README) |
@@ -258,6 +259,7 @@ How to read the tables:
 | źródło winget | winget source | "the official winget source (Microsoft)" |
 | Zdalna pomoc | Remote support | Install group (RustDesk). Doesn't collide with Windows names: [Solve PC problems over a remote connection](https://support.microsoft.com/en-us/windows/solve-pc-problems-over-a-remote-connection-b077e31a-16f4-2529-1a47-21f6a9040bf3) uses Quick Assist and Windows Remote Assistance. |
 | Przeglądarki | Browsers | Install group |
+| Sprzęt i dyski | Hardware and disks | Install group (CPU-Z, CrystalDiskInfo, WizTree and similar) |
 | Komunikatory / Multimedia / Dokumenty / Gry / Środowiska uruchomieniowe | Messaging / Multimedia / Documents / Games / Runtimes | Install groups (with Browsers, Tools, Remote support) |
 | instalacja (proces) | installation | "The previous installation is still running"; also the Change history state and event: "Installation not confirmed", "Installation started"; only the page, the log component and the entry kind "App install" use "Install" |
 | Pobieranie / Instalowanie / Sprawdzanie instalacji | Downloading / Installing / Verifying the installation | Install batch stages; "Pobieranie (z GitHuba)" = "Downloading (from GitHub)", "Sprawdzanie podpisu" = "Checking the signature" |
@@ -352,7 +354,7 @@ How to read the tables:
 | Aktualizacje / Sprawdzaj przy starcie / Sprawdź aktualizacje | Updates / Check at startup / Check for updates | Settings section, checkbox and button; the program only reads the latest version number and never downloads or installs anything |
 | Dostępna jest nowa wersja: {0}. / Otwórz stronę wydań / Ukryj | A new version is available: {0}. / Open releases page / Hide | New-version banner; "Ukryj" hides it until the next start |
 | Zastosowane ustawienia się zmieniły. / {N} pozycji nie jest już w pełni zastosowanych. / Zaznacz i pokaż | Applied settings have changed. / {N} items are no longer fully applied. / Select and show | Banner at window start: items applied earlier whose current state differs; it never names a cause |
-| Masz najnowszą wersję / Dostępna wersja {0} / Nie udało się sprawdzić | You have the latest version / Version {0} is available / Couldn't check | Result lines of "Sprawdź aktualizacje" |
+| Masz najnowszą wersję / Dostępna wersja {0} / Nie udało się sprawdzić (brak połączenia z GitHubem / GitHub odmówił, spróbuj później / nieczytelna odpowiedź GitHuba) | You have the latest version / Version {0} is available / Couldn't check (no connection to GitHub / GitHub refused, try again later / unreadable response from GitHub) | Result lines of "Sprawdź aktualizacje" |
 | Autor / Licencja / Wersja {0} | Author / License / Version {0} | "About" column in Settings |
 | Otwórz github.com/… | Open github.com/… | Screen reader name of the repository link |
 | grafitowy (pasek marki, menu) | graphite | Theme hint: "The brand bar and the menu stay graphite." |
@@ -439,7 +441,7 @@ separator of the Polish text (">"), and use the English page names exactly.
 | identyfikator reklamowy | advertising ID | Same source as "Recommendations and offers in Settings" |
 | Pokaż powiadomienia w ustawieniach | Show notifications in Settings | Account messages in the Settings app. unverified – only [Eleven Forum](https://www.elevenforum.com/t/enable-or-disable-show-notifications-in-settings-app-in-windows-11.25835); not on [Privacy settings for Recommendations & offers](https://support.microsoft.com/windows/807608ee-3de2-4498-8e7c-eb10d655567f). |
 | Uzyskaj porady i sugestie podczas korzystania z systemu Windows | Get tips and suggestions when using Windows | Checkbox under System > Notifications > Additional settings; [Notifications and Do Not Disturb in Windows](https://support.microsoft.com/help/4014934). |
-| zalecenia (menu Start) / sekcja „Proponowane” | recommendations / "Recommended" section | Start menu section name "Recommended" |
+| porady i propozycje aplikacji (menu Start) / sekcja „Proponowane” („Ostatnie” w nowszym menu) | tips and app suggestions / "Recommended" section ("Recent" in the newer menu) | Start menu section names "Recommended" and "Recent" (VM 26300.10251, en-US and pl-PL) |
 | Windows Spotlight / W centrum uwagi Windows / Obraz | Windows spotlight / "Windows spotlight" / "Picture" | Background options in Personalization > Background; [Windows spotlight](https://learn.microsoft.com/en-us/windows/configuration/windows-spotlight/) |
 | Dowiedz się więcej o tym zdjęciu | Learn about this picture | Desktop icon added by Windows spotlight. unverified – only Microsoft Q&A ([3923647](https://learn.microsoft.com/en-us/answers/questions/3923647/how-to-remove-learn-about-this-picture)). |
 | zdjęcia dnia | pictures of the day | Program's own description of Windows spotlight |
@@ -450,7 +452,7 @@ separator of the Polish text (">"), and use the English page names exactly.
 | Opcjonalne dane diagnostyczne (przełącznik) | Send optional diagnostic data | Toggle on Privacy & security > Diagnostics & feedback: [Choosing your data settings](https://learn.microsoft.com/en-us/windows-insider/data-settings) ("Check the **Send optional diagnostic data** switch"). The documents may also describe it as "the optional diagnostic data toggle". |
 | Pokaż środowisko powitalne / Zaproponuj sposoby… | Show the Windows welcome experience / Suggest ways… | Old notification settings, absent in 26H2 (`privacy.welcome-experience`). First label = start of "Show the Windows welcome experience after updates and when signed in to show what's new and suggested" ([Notifications and Do Not Disturb](https://support.microsoft.com/en-us/windows/notifications-and-do-not-disturb-in-windows-feeca47f-0baf-5680-16f0-8801db1a8466)). Second: unverified – "Suggest ways to get the most out of Windows and finish setting up this device" only in Microsoft Q&A ([1464216](https://learn.microsoft.com/en-us/answers/questions/1464216)); absent in 26H2. |
 | migawki (Recall) | snapshots | Recall term: [Privacy and control over your Recall experience](https://support.microsoft.com/en-us/windows/privacy/privacy-and-control-over-your-recall-experience) (page "Recall & snapshots", toggle "Save snapshots"). |
-| Środowiska użytkownika połączonego i telemetria | Connected User Experiences and Telemetry | Display name of the DiagTrack service in Services |
+| Środowiska i telemetria połączonego użytkownika | Connected User Experiences and Telemetry | Display name of the DiagTrack service in Services |
 | typ startu Wyłączony | startup type Disabled | Services; "startup type" already in Concepts |
 | System > Zaawansowane | System > Advanced | Settings page (formerly For developers); [Advanced Windows Settings](https://learn.microsoft.com/en-us/windows/advanced-settings/) |
 | Zakończ zadanie | End task / End Task | Taskbar menu entry "End task" ([KB5040527](https://support.microsoft.com/en-us/servicing/os/windows-11/2024/07/july-25-2024-kb5040527-os-builds-22621-3958-and-22631-3958-preview)); the toggle on Settings > System > Advanced is "End Task" ([Advanced Windows settings](https://learn.microsoft.com/en-us/windows/advanced-settings/)). |
@@ -577,6 +579,7 @@ Titles of the "Repairs" items (other texts quote them exactly) and the terms of 
 | aktualizacja funkcji | feature update | Windows servicing term |
 | uchwyt / dowiązanie symboliczne / junction | handle / symbolic link / junction | Win32 terms; see also "punkt ponownej analizy" (Concepts) |
 | karencja (`/StartComponentCleanup`) | grace period | The 30-day period of the component store cleanup task |
+| składnik (Windows) / Sprawdzanie składnika / Pobieranie i włączanie | component / Checking the component / Downloading and turning on | .NET Framework 3.5 action; step names in its progress window |
 
 ### Catalog – disk, network, security, tools
 
@@ -761,6 +764,7 @@ come from the template `docs/en/tweaks/README.md`, in the same order as in Polis
 | karta „Zaawansowane” (Właściwości systemu) | "Advanced" tab | `SystemPropertiesAdvanced.exe` ("Advanced system properties", [Executing Control Panel Items](https://learn.microsoft.com/en-us/windows/win32/shell/executing-control-panel-items)); tab label: [Memory allocation errors can be caused by slow page file growth](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/slow-page-file-growth-memory-allocation-errors) ("on the **Advanced** tab", Windows 11). |
 | Usługi kryptograficzne | Cryptographic Services | Service display name (`CryptSvc`); [Security guidelines for system services](https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server) |
 | Centrum sieci i udostępniania / Centrum akcji | Network and Sharing Center / Action Center | [Canonical Names of Control Panel Items](https://learn.microsoft.com/en-us/windows/win32/shell/controlpanel-canonical-names) (`Microsoft.NetworkAndSharingCenter`; `Microsoft.ActionCenter` is Windows 7–8.1) |
+| Funkcje systemu Windows (okno) | Windows Features | Window for turning optional Windows components on and off; [Install .NET Framework 3.5](https://learn.microsoft.com/en-us/dotnet/framework/install/dotnet-35-windows) ("Search for **Windows Features** and open it.") |
 | Odmowa dostępu. / Nie można odnaleźć określonego pliku. | Access is denied. / The system cannot find the file specified. | Windows error messages (`ERROR_ACCESS_DENIED`, `ERROR_FILE_NOT_FOUND`); [System Error Codes (0-499)](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-) |
 | nie można odnaleźć pliku (Uruchamianie, Win+R) | cannot find the file | Short gloss in `panels.visual-effects`. unverified – the Run dialog text "Windows cannot find '…'. Make sure you typed the name correctly, and then try again." only in Microsoft Q&A ([1471857](https://learn.microsoft.com/en-us/answers/questions/1471857)). |
 | Wykonanie serwera nie powiodło się | Server execution failed | COM error 0x80080005 (`CO_E_SERVER_EXEC_FAILURE`); [Error code 80080005 when you start many COM+ applications](https://learn.microsoft.com/en-us/troubleshoot/windows-server/application-management/error-8008005-when-start-complus-applications) ("server execution failed") |

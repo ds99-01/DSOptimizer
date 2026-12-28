@@ -323,6 +323,7 @@ public sealed class GuiSession
         CancellationToken ct)
     {
         var lines = new List<GuiLogLine>();
+        var partialBefore = PartialNow(tweaks);
         var batch = operation == GuiOperation.Apply
             ? ApplyBatchLines(tweaks, lines, steps, stop, ct)
             : UndoBatchSafely(tweaks, steps, stop, ct);
@@ -346,6 +347,7 @@ public sealed class GuiSession
             Refreshed = refreshed,
             RequiresReboot = results.Any(result => result.RequiresReboot),
             SucceededIds = succeeded,
+            PartialBefore = partialBefore,
             Batch = batch,
         };
     }
@@ -464,6 +466,7 @@ public sealed class GuiSession
     private GuiOperationReport RunLocked(TweakDefinition tweak, GuiOperation operation, IProgress<ActionProgress>? progress, CancellationToken ct)
     {
         var lines = new List<GuiLogLine>();
+        var partialBefore = PartialNow(new[] { tweak });
         TweakResult result;
         try
         {
@@ -485,6 +488,7 @@ public sealed class GuiSession
             Lines = lines,
             Refreshed = refreshed,
             RequiresReboot = result.RequiresReboot,
+            PartialBefore = partialBefore,
         };
     }
 
@@ -552,6 +556,15 @@ public sealed class GuiSession
         {
             lines.Add(Line(GuiLogLevel.Warning, L.T("Wymagany restart, żeby zmiana zadziałała.")));
         }
+
+        if (result.EffectAfter is { } effect)
+        {
+            lines.Add(Line(
+                GuiLogLevel.Info,
+                effect == EffectAfter.ExplorerRestart
+                    ? L.T("Efekt będzie widać po ponownym uruchomieniu Eksploratora.")
+                    : L.T("Zmiana zadziała po ponownym zalogowaniu.")));
+        }
     }
 
     private GuiOperationReport Refusal(TweakDefinition tweak, GuiOperation operation, string text) => new()
@@ -578,6 +591,31 @@ public sealed class GuiSession
         }
 
         return states;
+    }
+
+    /// <summary>
+    /// Pozycje zastosowane częściowo tuż przed operacją; sprawdzane tylko te, których skutek na coś czeka. Błąd odczytu = pominięta
+    /// (tylko baner na tym traci), a operacja i tak zgłosi go sama.
+    /// </summary>
+    private List<string> PartialNow(IEnumerable<TweakDefinition> tweaks)
+    {
+        var partial = new List<string>();
+        foreach (var tweak in tweaks.Where(tweak => tweak.EffectAfter is not null))
+        {
+            try
+            {
+                if (_engine.Detect(tweak, CancellationToken.None) == DetectionState.Partial)
+                {
+                    partial.Add(tweak.Id);
+                }
+            }
+            catch (Exception ex)
+            {
+                _services.Log.Fail(Component, L.F("Detekcja {0} przerwana nieoczekiwanym błędem.", tweak.Id), ex);
+            }
+        }
+
+        return partial;
     }
 
     /// <summary>

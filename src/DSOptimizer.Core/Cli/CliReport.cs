@@ -39,6 +39,10 @@ public sealed class CliReport
 
     public bool RequiresReboot { get; init; }
 
+    /// <summary>Kiedy widać skutek zmiany (tylko udane <c>--apply</c>/<c>--undo</c> pozycji z tym polem); inaczej null i pominięte w JSON.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public EffectAfter? EffectAfter { get; init; }
+
     public bool Aborted { get; init; }
 
     public CliRestorePointInfo? RestorePoint { get; init; }

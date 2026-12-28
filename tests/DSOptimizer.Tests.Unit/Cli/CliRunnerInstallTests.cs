@@ -331,9 +331,9 @@ public class CliRunnerInstallTests
         Assert.All(report.InstallItems!, item =>
         {
             Assert.Equal(TweakOutcome.Refused, item.Outcome);
-            Assert.Contains("uruchom DSOptimizer na koncie dso", item.Message, StringComparison.Ordinal);
+            Assert.Contains(InstallTextTests.OtherAccountDso, item.Message, StringComparison.Ordinal);
         });
-        Assert.Contains("uruchom DSOptimizer na koncie dso", report.Message, StringComparison.Ordinal);
+        Assert.Contains(InstallTextTests.OtherAccountDso, report.Message, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -863,7 +863,7 @@ public class CliRunnerInstallTests
         Assert.Equal(CliExitCode.OperationFailed, report.Result);
         Assert.Empty(f.Runner.Calls);
         Assert.Equal(WingetState.OtherAccount, report.Winget!.State);
-        Assert.Contains("uruchom DSOptimizer na koncie dso", report.Message, StringComparison.Ordinal);
+        Assert.Contains(InstallTextTests.OtherAccountDso, report.Message, StringComparison.Ordinal);
         Assert.Null(report.SearchRows);
     }
 

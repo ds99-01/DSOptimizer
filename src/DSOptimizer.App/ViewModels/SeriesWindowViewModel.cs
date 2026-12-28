@@ -46,6 +46,7 @@ public sealed class SeriesWindowViewModel : ObservableObject
     private readonly Action<string>? _copyResult;
     private readonly Func<Task<bool>>? _confirmRestart;
     private readonly IClock _clock;
+    private readonly bool _offerExplorerRestart;
     private readonly BatchStop _stop = new();
     private Func<IProgress<ActionProgress>, CancellationToken, Task<GuiOperationReport>>? _runAction;
     private ActionRun? _action;
@@ -60,12 +61,14 @@ public sealed class SeriesWindowViewModel : ObservableObject
     /// <param name="run">Seria do wykonania po zgodzie; null = samo potwierdzenie (okno zamyka się po zgodzie).</param>
     /// <param name="copyResult">„Kopiuj wynik”: tekst wyniku do schowka i linia w dzienniku.</param>
     /// <param name="confirmRestart">„Uruchom ponownie teraz” w wyniku; null = przycisku nie ma.</param>
+    /// <param name="offerExplorerRestart">„Uruchom ponownie Eksplorator” w wyniku, gdy jakaś zmiana na to czeka.</param>
     public SeriesWindowViewModel(
         SeriesConfirmation confirmation,
         Func<IProgress<BatchStepEvent>, BatchStop, Task<GuiOperationReport>>? run,
         Action<string>? copyResult,
         Func<Task<bool>>? confirmRestart,
-        IClock clock)
+        IClock clock,
+        bool offerExplorerRestart = false)
         : this(
             confirmation?.Title ?? throw new ArgumentNullException(nameof(confirmation)),
             confirmation.Subtitle,
@@ -80,6 +83,7 @@ public sealed class SeriesWindowViewModel : ObservableObject
         _run = run;
         _copyResult = copyResult;
         _confirmRestart = confirmRestart;
+        _offerExplorerRestart = offerExplorerRestart;
     }
 
     private SeriesWindowViewModel(
@@ -105,6 +109,7 @@ public sealed class SeriesWindowViewModel : ObservableObject
         CopyResultCommand = new RelayCommand(CopyResult, () => Phase == SeriesWindowPhase.Result);
         CloseCommand = new RelayCommand(RequestClose, () => Phase == SeriesWindowPhase.Result);
         RestartCommand = new AsyncRelayCommand(RestartAsync, () => ShowRestartButton);
+        RestartExplorerCommand = new RelayCommand(RestartExplorer, () => ShowExplorerRestartButton);
         ContinueCommand = new RelayCommand(() => Answer(true), () => IsAsking);
         DeclineCommand = new RelayCommand(() => Answer(false), () => IsAsking);
     }
@@ -328,11 +333,24 @@ public sealed class SeriesWindowViewModel : ObservableObject
 
     public bool HasReboot => RebootText is not null;
 
-    /// <summary>Linia oddzielająca kroki od ostrzeżeń i bloku restartu.</summary>
-    public bool HasResultNotes => HasWarnings || HasReboot;
+    /// <summary>Blok „Efekt będzie widać po restarcie Eksploratora” w stałej stopce wyniku; null przy restarcie komputera, bo ten go obejmuje.</summary>
+    public string? ExplorerText => IsResult ? _batch?.ExplorerText : null;
+
+    public bool HasExplorer => ExplorerText is not null;
+
+    /// <summary>Blok „Efekt będzie widać po ponownym zalogowaniu” w wyniku; null przy restarcie komputera.</summary>
+    public string? SignInText => IsResult ? _batch?.SignInText : null;
+
+    public bool HasSignIn => SignInText is not null;
+
+    /// <summary>Linia oddzielająca kroki od ostrzeżeń i bloków restartu komputera albo ponownego logowania (Eksplorator jest w stopce).</summary>
+    public bool HasResultNotes => HasWarnings || HasReboot || HasSignIn;
 
     /// <summary>„Uruchom ponownie teraz”: tylko w wyniku z restartem i tylko gdy okno dostało potwierdzenie restartu.</summary>
     public bool ShowRestartButton => IsResult && _confirmRestart is not null && ((_batch?.RebootCount ?? 0) > 0 || _action?.RequiresReboot == true);
+
+    /// <summary>„Uruchom ponownie Eksplorator” jako przycisk główny wyniku („Zamknij” jest wtedy drugorzędne); nigdy razem z restartem komputera.</summary>
+    public bool ShowExplorerRestartButton => _offerExplorerRestart && HasExplorer;
 
     public IAsyncRelayCommand PrimaryCommand { get; }
 
@@ -346,6 +364,8 @@ public sealed class SeriesWindowViewModel : ObservableObject
 
     public IAsyncRelayCommand RestartCommand { get; }
 
+    public IRelayCommand RestartExplorerCommand { get; }
+
     /// <summary>True po kliknięciu przycisku głównego potwierdzenia.</summary>
     public bool Confirmed { get; private set; }
 
@@ -353,6 +373,9 @@ public sealed class SeriesWindowViewModel : ObservableObject
     public GuiOperationReport? Report { get; private set; }
 
     public bool RestartRequested { get; private set; }
+
+    /// <summary>True po kliknięciu „Uruchom ponownie Eksplorator”; sam restart robi wywołujący po zamknięciu okna.</summary>
+    public bool ExplorerRestartRequested { get; private set; }
 
     /// <summary>
     /// Pyta w tym oknie, czy kontynuować serię bez punktu przywracania (wołać na wątku UI w trakcie postępu). Wynik: true =
@@ -542,6 +565,16 @@ public sealed class SeriesWindowViewModel : ObservableObject
         }
     }
 
+    /// <summary>Bez drugiego pytania: tekst nad przyciskiem, w tej samej stopce, mówi, co restart zamknie i przerwie.</summary>
+    private void RestartExplorer()
+    {
+        if (ShowExplorerRestartButton)
+        {
+            ExplorerRestartRequested = true;
+            RequestClose();
+        }
+    }
+
     private void RequestClose() => CloseRequested?.Invoke(this, EventArgs.Empty);
 
     private void Answer(bool proceed)
@@ -629,9 +662,15 @@ public sealed class SeriesWindowViewModel : ObservableObject
         OnPropertyChanged(nameof(HasWarnings));
         OnPropertyChanged(nameof(RebootText));
         OnPropertyChanged(nameof(HasReboot));
+        OnPropertyChanged(nameof(ExplorerText));
+        OnPropertyChanged(nameof(HasExplorer));
+        OnPropertyChanged(nameof(SignInText));
+        OnPropertyChanged(nameof(HasSignIn));
         OnPropertyChanged(nameof(HasResultNotes));
         OnPropertyChanged(nameof(ShowRestartButton));
+        OnPropertyChanged(nameof(ShowExplorerRestartButton));
         RestartCommand.NotifyCanExecuteChanged();
+        RestartExplorerCommand.NotifyCanExecuteChanged();
     }
 }
 

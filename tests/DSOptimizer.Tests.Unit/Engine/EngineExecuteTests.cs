@@ -26,6 +26,19 @@ public class EngineExecuteTests
         Assert.Equal(TweakDefinition.DefaultTimeout, call.Timeout);
     }
 
+    /// <summary>Niepewny użytkownik: SID konta procesu udawałby zalogowanego, więc skrypt akcji dostaje pusty i sam odmawia.</summary>
+    [Fact]
+    public void Execute_UncertainUser_ScriptGetsEmptySid()
+    {
+        var f = new EngineFixture();
+        f.User.IsCertain = false;
+        f.Scripts.On("RUN", 0, "ok");
+
+        f.CreateEngine().Execute(TestTweaks.Action());
+
+        Assert.Equal(string.Empty, Assert.Single(f.Scripts.Calls).UserSid);
+    }
+
     [Fact]
     public void Execute_Success_PutsScriptStdoutInMessage_WithoutTrailingEmptyLines()
     {

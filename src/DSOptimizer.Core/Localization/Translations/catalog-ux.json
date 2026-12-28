@@ -19,8 +19,8 @@
       "en": "MenuShowDelay in HKCU\\Control Panel\\Desktop: from 400 ms (default) to 10 ms, for the signed-in user. Undo restores the previous value."
     },
     {
-      "pl": "Zmiana może wymagać ponownego zalogowania, zanim zadziała w już uruchomionych programach.",
-      "en": "You may need to sign in again before the change works in programs that are already running."
+      "pl": "Podmenu przyspieszą po ponownym zalogowaniu; restart Eksploratora nie wystarczy.",
+      "en": "Submenus open faster after you sign in again; restarting File Explorer isn't enough."
     },
     {
       "pl": "Zablokuj nagrywanie i transmisję gier na całym komputerze",
@@ -59,8 +59,8 @@
       "en": "Right-clicking the desktop opens the classic menu again, like in older versions of Windows."
     },
     {
-      "pl": "Tworzy klucz HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32 z pustą wartością domyślną (REG_SZ), dla zalogowanego użytkownika. Wpis przesłania dla tego konta rejestrację menu Windows 11; po zmianie prawy klik otwiera okno menu Win32 (klasa #32768). DSOptimizer sam nie restartuje Eksploratora. Cofnięcie usuwa klucz {86ca1aa0-34aa-4e8b-a509-50c905bae2a2} razem z podkluczem InprocServer32, a po restarcie Eksploratora wraca menu Windows 11.",
-      "en": "Creates the key HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32 with an empty default value (REG_SZ), for the signed-in user. For this account the entry overrides the registration of the Windows 11 menu; after the change a right-click opens a Win32 menu window (class #32768). DSOptimizer doesn't restart File Explorer by itself. Undo removes the {86ca1aa0-34aa-4e8b-a509-50c905bae2a2} key together with the InprocServer32 subkey, and after File Explorer restarts the Windows 11 menu comes back."
+      "pl": "Tworzy dwa klucze: HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32 i HKCU\\Software\\Classes\\CLSID\\{51668040-5e31-4023-bbe3-149163bd80f1}\\InprocServer32, oba z pustą wartością domyślną (REG_SZ), dla zalogowanego użytkownika. Wpisy przesłaniają dla tego konta rejestrację menu Windows 11: pierwszy w starszej wersji tego menu, drugi w nowszej. Po zmianie prawy klik otwiera okno menu Win32 (klasa #32768). DSOptimizer sam nie restartuje Eksploratora. Cofnięcie usuwa oba klucze razem z podkluczami InprocServer32, a po restarcie Eksploratora wraca menu Windows 11.",
+      "en": "Creates two keys: HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32 and HKCU\\Software\\Classes\\CLSID\\{51668040-5e31-4023-bbe3-149163bd80f1}\\InprocServer32, both with an empty default value (REG_SZ), for the signed-in user. For this account the entries override the registration of the Windows 11 menu: the first in the older version of that menu, the second in the newer one. After the change a right-click opens a Win32 menu window (class #32768). DSOptimizer doesn't restart File Explorer by itself. Undo removes both keys together with their InprocServer32 subkeys, and after File Explorer restarts the Windows 11 menu comes back."
     },
     {
       "pl": "Menu zmieni się po ponownym zalogowaniu (albo po restarcie Eksploratora w „Naprawach i narzędziach”).",

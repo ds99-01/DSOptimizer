@@ -19,6 +19,9 @@ public class RustDeskSourceTests
     private const string SpikeSubject =
         "CN=PURSLANE, O=PURSLANE, S=North West, C=SG, OID.2.5.4.15=Business Entity, OID.1.3.6.1.4.1.311.60.2.1.3=SG, SERIALNUMBER=53481265A";
 
+    private const string Subject155 =
+        "CN=Purslane, O=Purslane, L=Singapore, C=SG, SERIALNUMBER=53481265A, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.3=SG";
+
     private static readonly RustDeskRelease Release150 = new("1.5.0", MsiName, new Uri(MsiUrl), 26345472, MsiHash);
 
     private static JObject Asset(string name, long size, string? digest, string url)
@@ -472,8 +475,35 @@ public class RustDeskSourceTests
         => Assert.False(RustDeskSource.IsTrustedSigner(SpikeSubject.Replace("C=SG", "C=US")));
 
     [Fact]
-    public void IsTrustedSigner_ValueCase_False()
-        => Assert.False(RustDeskSource.IsTrustedSigner(SpikeSubject.Replace("O=PURSLANE", "O=purslane")));
+    public void IsTrustedSigner_Release155Subject_True()
+        => Assert.True(RustDeskSource.IsTrustedSigner(Subject155));
+
+    [Theory]
+    [InlineData("purslane")]
+    [InlineData("PURSLANE")]
+    [InlineData("Purslane Tech Pte. Ltd.")]
+    [InlineData("PURSLANE TECH PTE. LTD.")]
+    // Świadomie przyjęte: dalszy ciąg nazwy jest dowolny, bo tożsamości firmy pilnują C i SERIALNUMBER (numer rejestrowy), nie O.
+    [InlineData("Purslane Evil")]
+    public void IsTrustedSigner_OrganizationVariants_True(string organization)
+        => Assert.True(RustDeskSource.IsTrustedSigner(SubjectWith(organization)));
+
+    [Theory]
+    [InlineData("Purslanex")]
+    [InlineData("Purslane-Tech")]
+    [InlineData("NotPurslane")]
+    [InlineData("Pur slane")]
+    [InlineData("\" Purslane\"")]
+    public void IsTrustedSigner_OtherOrganization_False(string organization)
+        => Assert.False(RustDeskSource.IsTrustedSigner(SubjectWith(organization)));
+
+    [Theory]
+    [InlineData("Purslane", "sg", "53481265A")]
+    [InlineData("Purslane", "US", "53481265A")]
+    [InlineData("Purslane", "SG", "53481265a")]
+    [InlineData("Purslane", "SG", "53481265B")]
+    public void IsTrustedSigner_CountryAndSerialStayExact(string organization, string country, string serial)
+        => Assert.False(RustDeskSource.IsTrustedSigner(SubjectWith(organization, country, serial)));
 
     [Fact]
     public void IsTrustedSigner_DuplicateO_False()
@@ -525,4 +555,7 @@ public class RustDeskSourceTests
     [Fact]
     public void IsTrustedSigner_Null_False()
         => Assert.False(RustDeskSource.IsTrustedSigner(null));
+
+    private static string SubjectWith(string organization, string country = "SG", string serial = "53481265A")
+        => $"CN=x, O={organization}, C={country}, SERIALNUMBER={serial}";
 }

@@ -56,7 +56,7 @@ public partial class MainWindow
         _theme = theme ?? throw new ArgumentNullException(nameof(theme));
         DataContext = viewModel;
         InitializeComponent();
-        Title = $"{ProductInfo.Name} {ProductInfo.Version}";
+        Title = $"{ProductInfo.Name} {ProductInfo.DisplayVersion}";
         _logView = new LogView(LogBox, viewModel.LogLines, shell, protectedRoot, log, saveCopy);
         // Fokus klawiatury zostaje na wierszu po Refresh widoku (detekcja, „Odśwież stan” przy filtrze albo wyszukiwaniu)
         // i wraca na wiersz, gdy „Uruchom” robi się nieaktywne w trakcie operacji.

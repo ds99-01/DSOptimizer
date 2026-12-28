@@ -466,4 +466,19 @@ public class GuiTextTests
 
     [Fact]
     public void DriftTitle_Text() => Assert.Equal("Zastosowane ustawienia się zmieniły.", GuiText.DriftTitle);
+
+    [Theory]
+    [InlineData(1, "1 zmiana czeka na restart Eksploratora.", "1 change is waiting for File Explorer to restart.", "1 zmiana zadziała", "1 change takes effect")]
+    [InlineData(2, "2 zmiany czekają na restart Eksploratora.", "2 changes are waiting for File Explorer to restart.", "2 zmiany zadziałają", "2 changes take effect")]
+    [InlineData(5, "5 zmian czeka na restart Eksploratora.", "5 changes are waiting for File Explorer to restart.", "5 zmian zadziała", "5 changes take effect")]
+    public void EffectAfterTexts_InflectedInBothLanguages(int count, string explorerPl, string explorerEn, string signInPl, string signInEn)
+    {
+        Assert.Equal(explorerPl + " Restart zamknie otwarte okna folderów i przerwie trwające w nich kopiowanie.", GuiText.ExplorerRestartText(count));
+        Assert.Equal(signInPl + " dopiero po wylogowaniu i ponownym zalogowaniu do Windows.", GuiText.SignInText(count));
+        using (L.Use(UiLanguage.English))
+        {
+            Assert.Equal(explorerEn + " The restart closes open folder windows and stops any copying in them.", GuiText.ExplorerRestartText(count));
+            Assert.Equal(signInEn + " only after you sign out of Windows and sign in again.", GuiText.SignInText(count));
+        }
+    }
 }

@@ -10,6 +10,7 @@
     "description": "Polityka AllowNewsAndInterests = 0 w HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh, dla wszystkich kont. Win+W przestaje otwierać tablicę od razu, a przełącznik „Widżety” w Ustawieniach (Personalizacja > Pasek zadań) jest wyszarzony, dopóki nie cofniesz zmiany. DSOptimizer sam nie restartuje Eksploratora. Cofnięcie usuwa wartość, a także klucz Dsh, jeśli powstał przy zmianie.",
     "risk": "safe",
     "scope": "machine",
+    "effectAfter": "explorerRestart",
     "suggested": true,
     "warnings": [
       "Przycisk zniknie po ponownym zalogowaniu (albo po restarcie Eksploratora w „Naprawach i narzędziach”)."
@@ -31,7 +32,6 @@
     "scope": "user",
     "suggested": true,
     "warnings": [
-      "Zmiana zadziała po ponownym zalogowaniu; sam restart Eksploratora może nie wystarczyć.",
       "Z ekranu wyszukiwania znikają też wyróżnienia: obrazek dnia, quiz i popularne wyszukiwania."
     ],
     "registry": [
@@ -94,9 +94,9 @@
     "category": "privacy",
     "group": "start",
     "kind": "tweak",
-    "title": "Wyłącz zalecenia w menu Start",
-    "summary": "Wyłącza w ustawieniach menu Start przełącznik zaleceń, czyli porad i propozycji nowych aplikacji.",
-    "benefit": "Menu Start przestaje podsuwać porady i nowe aplikacje.",
+    "title": "Wyłącz porady i propozycje aplikacji w menu Start",
+    "summary": "Wyłącza w menu Start porady i propozycje nowych aplikacji. Sekcja „Proponowane” („Ostatnie”) z ostatnimi plikami zostaje.",
+    "benefit": "Menu Start przestaje podsuwać porady i nowe aplikacje. Sekcję z ostatnimi plikami ukrywa osobna pozycja obok.",
     "description": "Start_IrisRecommendations = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced, dla zalogowanego użytkownika (Personalizacja > Start). Ustawienia pokazują nowy stan od razu. DSOptimizer sam nie restartuje Eksploratora. Cofnięcie przywraca poprzedni stan przełącznika.",
     "risk": "safe",
     "scope": "user",
@@ -113,16 +113,17 @@
     "category": "privacy",
     "group": "start",
     "kind": "tweak",
-    "title": "Ukryj sekcję „Proponowane” w menu Start",
-    "summary": "Chowa z menu Start sekcję „Proponowane” z polecanymi aplikacjami, plikami i stronami.",
+    "title": "Ukryj całą sekcję „Proponowane” („Ostatnie”) w menu Start",
+    "summary": "Chowa z menu Start całą sekcję „Proponowane” (w nowszym menu „Ostatnie”): polecane i nowe aplikacje, ostatnie pliki i strony.",
     "benefit": "Menu Start jest krótsze: znika sekcja z polecanymi treściami i ostatnio otwieranymi plikami.",
-    "description": "Polityka HideRecommendedSection = 1 w HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer, dla zalogowanego użytkownika. Sekcja znika po ponownym zalogowaniu albo po restarcie komputera. Pozycja nie jest sugerowana, bo ukrywa też ostatnio otwierane pliki. Cofnięcie usuwa wartość, a także klucz Explorer, jeśli powstał przy zmianie.",
+    "description": "Polityka HideRecommendedSection = 1 w HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer, dla zalogowanego użytkownika. Sekcja znika po restarcie Eksploratora, po ponownym zalogowaniu albo po restarcie komputera; w niektórych wersjach Windows 11 może zostać. Pozycja nie jest sugerowana, bo ukrywa też ostatnio otwierane pliki. Cofnięcie usuwa wartość, a także klucz Explorer, jeśli powstał przy zmianie.",
     "risk": "safe",
     "scope": "user",
+    "effectAfter": "explorerRestart",
     "suggested": false,
     "warnings": [
       "Razem z sekcją znikają z menu Start ostatnio otwierane pliki.",
-      "Zmiana zadziała po ponownym zalogowaniu; sam restart Eksploratora może nie wystarczyć."
+      "Zmiana zadziała po ponownym uruchomieniu Eksploratora albo po ponownym zalogowaniu. W niektórych wersjach Windows 11 sekcja może zostać."
     ],
     "registry": [
       { "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer", "name": "HideRecommendedSection", "type": "DWord", "value": 1, "original": "<RemoveEntry>" }
@@ -225,7 +226,7 @@
     "group": "telemetry",
     "kind": "tweak",
     "title": "Wyłącz usługę telemetrii DiagTrack",
-    "summary": "Zatrzymuje usługę „Środowiska użytkownika połączonego i telemetria” (DiagTrack) i nie pozwala jej startować.",
+    "summary": "Zatrzymuje usługę „Środowiska i telemetria połączonego użytkownika” (DiagTrack) i nie pozwala jej startować.",
     "benefit": "Usługa zbierająca dane telemetrii przestaje działać w tle i nie wraca po restarcie komputera.",
     "description": "Usługa DiagTrack (Connected User Experiences and Telemetry): typ startu Wyłączony i zatrzymanie. Stan pozycji zależy od typu startu, a nie od tego, czy usługa akurat działa. Polityki danych diagnostycznych nie zmienia – to osobna pozycja „Ogranicz dane diagnostyczne do wymaganych”. Cofnięcie przywraca poprzedni typ startu i uruchamia usługę, jeśli działała.",
     "risk": "caution",

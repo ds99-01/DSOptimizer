@@ -225,7 +225,7 @@ public sealed class WebDownloader : IWebDownloader
         var remaining = timeout - clock.Elapsed;
         if (remaining <= TimeSpan.Zero)
         {
-            return Exchange.Failed(WebFailure.TimedOut, L.T("Przekroczono limit czasu."));
+            return Exchange.Failed(TimedOut());
         }
 
         var request = CreateRequest(url, accept, _userAgent, remaining, _directConnection);
@@ -241,12 +241,12 @@ public sealed class WebDownloader : IWebDownloader
         {
             ex.Response?.Dispose();
             request.Abort();
-            return Exchange.Failed(Classify(ex.Status == WebExceptionStatus.Timeout, timeout, clock), Describe(ex));
+            return Exchange.Failed(Classify(ex.Status == WebExceptionStatus.Timeout, Describe(ex), timeout, clock));
         }
         catch (IOException ex)
         {
             request.Abort();
-            return Exchange.Failed(Classify(false, timeout, clock), ex.Message);
+            return Exchange.Failed(Classify(false, ex.Message, timeout, clock));
         }
     }
 
@@ -263,7 +263,7 @@ public sealed class WebDownloader : IWebDownloader
             var remaining = timeout - clock.Elapsed;
             if (remaining <= TimeSpan.Zero)
             {
-                return new BodyRead(WebFailure.TimedOut, total, L.T("Przekroczono limit czasu."));
+                return BodyRead.Failed(TimedOut(), total);
             }
 
             int read;
@@ -274,15 +274,15 @@ public sealed class WebDownloader : IWebDownloader
             }
             catch (WebException ex)
             {
-                return new BodyRead(Classify(ex.Status == WebExceptionStatus.Timeout, timeout, clock), total, Describe(ex));
+                return BodyRead.Failed(Classify(ex.Status == WebExceptionStatus.Timeout, Describe(ex), timeout, clock), total);
             }
             catch (IOException ex)
             {
-                return new BodyRead(Classify(false, timeout, clock), total, ex.Message);
+                return BodyRead.Failed(Classify(false, ex.Message, timeout, clock), total);
             }
             catch (ObjectDisposedException ex)
             {
-                return new BodyRead(Classify(false, timeout, clock), total, ex.Message);
+                return BodyRead.Failed(Classify(false, ex.Message, timeout, clock), total);
             }
 
             if (read == 0)
@@ -304,8 +304,11 @@ public sealed class WebDownloader : IWebDownloader
         }
     }
 
-    private static WebFailure Classify(bool timedOut, TimeSpan timeout, Stopwatch clock)
-        => timedOut || clock.Elapsed >= timeout ? WebFailure.TimedOut : WebFailure.Network;
+    /// <summary>Po terminie zawsze nasz tekst: komunikat .NET jest w języku systemu, a nie w języku programu.</summary>
+    private static FailureInfo Classify(bool timedOut, string error, TimeSpan timeout, Stopwatch clock)
+        => timedOut || clock.Elapsed >= timeout ? TimedOut() : new FailureInfo(WebFailure.Network, error);
+
+    private static FailureInfo TimedOut() => new(WebFailure.TimedOut, L.T("Przekroczono limit czasu."));
 
     private static string Describe(WebException ex) => $"{ex.Status}: {ex.Message}";
 
@@ -349,7 +352,10 @@ public sealed class WebDownloader : IWebDownloader
         }
     }
 
-    private readonly record struct BodyRead(WebFailure Kind, long Bytes, string? Error);
+    private readonly record struct BodyRead(WebFailure Kind, long Bytes, string? Error)
+    {
+        public static BodyRead Failed(FailureInfo failure, long bytes) => new(failure.Kind, bytes, failure.Error);
+    }
 
     private readonly record struct FailureInfo(WebFailure Kind, string Error);
 
@@ -373,7 +379,7 @@ public sealed class WebDownloader : IWebDownloader
 
         public FailureInfo? Failure { get; }
 
-        public static Exchange Failed(WebFailure kind, string error) => new(null, null, new FailureInfo(kind, error));
+        public static Exchange Failed(FailureInfo failure) => new(null, null, failure);
 
         public void Dispose()
         {

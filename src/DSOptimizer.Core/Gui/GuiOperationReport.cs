@@ -24,6 +24,12 @@ public sealed class GuiOperationReport
     /// <summary>Wynik serii z silnika (punkt przywracania, zatrzymanie, wyniki pozycji); ustawiany tylko przez <c>RunBatch</c>, przy odmowie null.</summary>
     public BatchResult? Batch { get; init; }
 
+    /// <summary>
+    /// Id pozycji z <see cref="TweakDefinition.EffectAfter"/>, które tuż przed operacją były zastosowane częściowo
+    /// (np. po aktualizacji programu, która dodała ustawienie); potrzebne <see cref="PendingEffects"/>.
+    /// </summary>
+    public IReadOnlyList<string> PartialBefore { get; init; } = Array.Empty<string>();
+
     /// <summary>Id pozycji, których własny wynik w serii był udany (<c>IsSuccess</c>); dla pojedynczej operacji puste.</summary>
     public IReadOnlyList<string> SucceededIds { get; init; } = Array.Empty<string>();
 }

@@ -170,7 +170,7 @@ public sealed class SettingsViewModel : ObservableObject
         }
     }
 
-    public string VersionText { get; } = L.F("Wersja {0}", ProductInfo.Version);
+    public string VersionText { get; } = L.F("Wersja {0}", ProductInfo.DisplayVersion);
 
     /// <summary>Nazwa pozycji w menu (etykieta, podpowiedź w zwiniętym menu, nazwa dla czytnika ekranu).</summary>
     public string Name { get; } = L.T("Ustawienia");

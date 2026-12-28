@@ -406,4 +406,12 @@ public class CatalogValidatorTests
     [Fact]
     public void Editions_Valid_IsOk()
         => Assert.Empty(CatalogValidator.Validate(new[] { Valid() with { Editions = new[] { EditionFamily.Pro, EditionFamily.Business } } }));
+
+    [Fact]
+    public void EffectAfter_OnlyForTweaksWithoutReboot()
+    {
+        Assert.Empty(CatalogValidator.Validate(new[] { Valid() with { EffectAfter = EffectAfter.ExplorerRestart } }));
+        Assert.Equal(new[] { "effect-kind" }, Rules(ValidAction() with { EffectAfter = EffectAfter.SignIn }));
+        Assert.Equal(new[] { "effect-reboot" }, Rules(Valid() with { EffectAfter = EffectAfter.ExplorerRestart, RequiresReboot = true }));
+    }
 }

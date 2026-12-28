@@ -8,6 +8,7 @@ using DSOptimizer.Core.Autostart;
 using DSOptimizer.Core.Engine;
 using DSOptimizer.Core.Install;
 using DSOptimizer.Core.Localization;
+using DSOptimizer.Core.Model;
 
 namespace DSOptimizer.Core.Gui;
 
@@ -147,6 +148,18 @@ public sealed class BatchRun
         : _install ? InstallText.RebootText(RebootCount)
         : _remove ? AppsPageText.RemovalRebootText(RebootCount) : GuiText.RebootBannerText(RebootCount);
 
+    /// <summary>Udane pozycje, których skutek widać dopiero po restarcie Eksploratora.</summary>
+    public int ExplorerRestartCount { get; private set; }
+
+    /// <summary>Blok restartu Eksploratora w wyniku; null także przy restarcie komputera, bo ten go obejmuje.</summary>
+    public string? ExplorerText => ExplorerRestartCount > 0 && RebootCount <= 0 ? GuiText.ExplorerRestartText(ExplorerRestartCount) : null;
+
+    /// <summary>Udane pozycje, których skutek widać dopiero po ponownym zalogowaniu.</summary>
+    public int SignInCount { get; private set; }
+
+    /// <summary>Blok ponownego logowania w wyniku; null także przy restarcie komputera, bo ten je obejmuje.</summary>
+    public string? SignInText => SignInCount > 0 && RebootCount <= 0 ? GuiText.SignInText(SignInCount) : null;
+
     /// <summary>Zdarzenie postępu z silnika. Po <see cref="Complete"/>/<see cref="Fail"/> ignorowane.</summary>
     public void OnStep(BatchStepEvent e)
     {
@@ -259,6 +272,8 @@ public sealed class BatchRun
         RebootCount = _install
             ? batch.Results.Count(r => r.RequiresReboot)
             : batch.Results.Count(r => (r.IsSuccess || r.Outcome == TweakOutcome.NotConfirmed) && r.RequiresReboot);
+        ExplorerRestartCount = batch.Results.Count(r => r.IsSuccess && r.EffectAfter == EffectAfter.ExplorerRestart);
+        SignInCount = batch.Results.Count(r => r.IsSuccess && r.EffectAfter == EffectAfter.SignIn);
         Title = batch.Stopped ? L.T("Zatrzymano") : L.T("Zakończono");
         Subtitle = _install
             ? InstallText.BatchSummary(batch.Results.Count(r => InstallPage.CountsAsInstalled(r.Outcome)), _itemCount)
@@ -290,7 +305,7 @@ public sealed class BatchRun
         RaiseChanged();
     }
 
-    /// <summary>Wynik jako zwykły tekst (do schowka): nagłówek, kroki ze szczegółami, ostrzeżenia, restart.</summary>
+    /// <summary>Wynik jako zwykły tekst (do schowka): nagłówek, kroki ze szczegółami, ostrzeżenia, restart albo kiedy widać efekt.</summary>
     public string ResultText()
     {
         var lines = new List<string> { $"{Title}: {Subtitle}" };
@@ -304,6 +319,16 @@ public sealed class BatchRun
         if (RebootText is not null)
         {
             lines.Add(L.F("Wymagany restart. {0}", RebootText));
+        }
+
+        if (ExplorerText is not null)
+        {
+            lines.Add(ExplorerText);
+        }
+
+        if (SignInText is not null)
+        {
+            lines.Add(SignInText);
         }
 
         return string.Join("\r\n", lines);

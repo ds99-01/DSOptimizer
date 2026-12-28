@@ -267,7 +267,7 @@ public class MainViewModelHistoryUndoTests
             return Task.FromResult(false);
         }
 
-        public async Task<SeriesDialogResult> RunSeriesAsync(SeriesConfirmation confirmation, Func<IProgress<BatchStepEvent>, BatchStop, Task<GuiOperationReport>> run)
+        public async Task<SeriesDialogResult> RunSeriesAsync(SeriesConfirmation confirmation, Func<IProgress<BatchStepEvent>, BatchStop, Task<GuiOperationReport>> run, bool offerExplorerRestart = false)
         {
             Series.Add(confirmation);
             if (!_confirm)

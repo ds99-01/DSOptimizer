@@ -428,7 +428,7 @@ if ($Variant -like 'AppInstall*') {
             Name = 'list-msi'; Flow = 'AppInstall'; Command = 'list-install'; AppsCatalog = 'C:\dso\fixtures\vm-test-apps.json'
             Check = '$true'
             Expect = @{ Exit = 0; WingetState = 'OtherAccount'; Installed = @{ 'install.dso-test-msi' = $true }
-                MessageContains = @(@{ AnyOf = @('Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie {0} (Administrator Protection: program podniesiony działa na ukrytym koncie {1}).', 'Instalacja działa tylko na koncie zalogowanego użytkownika: uruchom DSOptimizer na koncie {0}.') }, 'winget działa (wersja {0}).')
+                MessageContains = @(@{ AnyOf = @('Administrator Protection uruchamia program na ukrytym koncie {1}, a winget instaluje tylko dla zalogowanego konta ({0}). Aplikacje z tej listy zainstaluj ze strony producenta albo poleceniem winget w zwykłym oknie Terminala. Tak samo odmawiają „Napraw winget” i „Napraw Microsoft Store na tym koncie”.', 'Program działa na innym koncie niż zalogowane ({0}), a winget instaluje tylko dla zalogowanego konta. Zaloguj się do Windows na konto administratora i uruchom DSOptimizer z niego. Tak samo odmawiają „Napraw winget” i „Napraw Microsoft Store na tym koncie”.') }, 'winget działa (wersja {0}).')
             }
         }
     )

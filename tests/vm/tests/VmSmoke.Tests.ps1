@@ -248,6 +248,13 @@ Describe 'Sonda: odczyt zdarzeń' {
         $Text | Should -Match 'NoMatchingEventsFound'
         $Text | Should -Match 'EventsError'
     }
+    It 'granica czasu jest lokalna: StartTime w UTC cofa Get-WinEvent o przesunięcie strefy i łapie zdarzenia sprzed startu' {
+        $Line = [regex]::Match((Get-GuiSmokeProbeScript), '(?m)^\s*\$Start = .+$').Value
+        $Since = '2026-12-28T02:40:00.0000000Z'
+        . ([scriptblock]::Create($Line))
+        $Start.Kind | Should -Be 'Local'
+        $Start.ToUniversalTime().ToString('HH:mm') | Should -Be '02:40'
+    }
 }
 
 Describe 'Get-DsoVmResolution' {

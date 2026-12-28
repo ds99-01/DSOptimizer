@@ -133,7 +133,7 @@ $script:PrepSettingsOpenable = $true
 # zgodność z Core pilnuje VmSmokeUi.Tests.ps1. Przycisk serii bez zaznaczenia (sonda niczego nie zaznacza).
 $script:InstallCategoryNames = [ordered]@{
     'browsers' = 'Przeglądarki'; 'messengers' = 'Komunikatory'; 'multimedia' = 'Multimedia'; 'documents' = 'Dokumenty'
-    'tools' = 'Narzędzia'; 'remote-help' = 'Zdalna pomoc'; 'games' = 'Gry'; 'runtimes' = 'Środowiska uruchomieniowe'
+    'tools' = 'Narzędzia'; 'hardware' = 'Sprzęt i dyski'; 'remote-help' = 'Zdalna pomoc'; 'games' = 'Gry'; 'runtimes' = 'Środowiska uruchomieniowe'
 }
 function ConvertTo-GuiProbeLanguage {
     # Jak Get-DsoUiText, ale teksty z $script:UntranslatedTexts (nazwy własne poza L.T) zostają bez zmian w każdym języku.
@@ -582,7 +582,7 @@ public static class DsoUser32 {
     #    wyboru (drugi dwuklik wraca); panel - klik w znacznik uruchomienia (trojkat) uruchamia mmc.exe (nowe okno), dwuklik w niego dokladnie raz.
     function Find-ListText($List, [string]$Title, [int]$FirstWait) {
         # Tekst wiersza listy: najpierw zwykle czekanie ($FirstWait s), potem - gdy go nie ma w drzewie UIA (lista wirtualizowana, strona
-        # "Naprawy i narzedzia" ma ok. 28 wierszy) - przewijanie od 0 do 100 proc. co 10 proc. (11 krokow), po kazdym kroku krotkie czekanie.
+        # "Naprawy i narzedzia" ma ok. 30 wierszy) - przewijanie od 0 do 100 proc. co 10 proc. (11 krokow), po kazdym kroku krotkie czekanie.
         # Koniec po znalezieniu albo po ostatnim kroku (wtedy $null).
         $Type = [System.Windows.Automation.ControlType]::Text
         $Found = Wait-Element $List $Title $Type $FirstWait

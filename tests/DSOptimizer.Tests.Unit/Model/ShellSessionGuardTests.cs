@@ -15,7 +15,7 @@ public class ShellSessionGuardTests
     private const string ShellLine = @"C:\Windows\Explorer.EXE";
     private const string FactoryLine = @"C:\Windows\explorer.exe /factory,{5BD95610-9434-43C2-886C-57852CC8A120} -Embedding";
 
-    private static ExplorerProcessInfo Explorer(int session, string sid, string? commandLine = ShellLine) => new(session, sid, commandLine);
+    private static ExplorerProcessInfo Explorer(int session, string? sid, string? commandLine = ShellLine) => new(session, sid, commandLine);
 
     [Fact]
     public void HasOwnExplorer_SameSessionAndSid_IsTrue()
@@ -40,6 +40,13 @@ public class ShellSessionGuardTests
     [Fact]
     public void HasOwnExplorer_OtherAccount_IsFalse()
         => Assert.False(ShellSessionGuard.HasOwnExplorer(new[] { Explorer(1, Other) }, 1, Me));
+
+    [Fact]
+    public void HasOwnExplorer_UnknownOwner_IsSkipped()
+    {
+        Assert.False(ShellSessionGuard.HasOwnExplorer(new[] { Explorer(1, null) }, 1, Me));
+        Assert.True(ShellSessionGuard.HasOwnExplorer(new[] { Explorer(1, null), Explorer(1, Me) }, 1, Me));
+    }
 
     [Fact]
     public void HasOwnExplorer_EmptyOwnerSid_IsFalse()

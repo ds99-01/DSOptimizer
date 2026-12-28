@@ -1,0 +1,11 @@
+# Ikony z podkładką w ciemnym (dark) albo jasnym (light) motywie; plik zapisuje tools/brand/Build-InstallIcons.ps1
+acrobat-reader dark
+audacity dark
+dotnet dark
+epic-games dark
+foobar2000 light
+hwmonitor dark
+irfanview dark
+libreoffice dark
+obs-studio dark
+teamviewer dark

@@ -58,7 +58,7 @@ $Out = [ordered]@{
     MainWindowHandle = 0; MainWindowTitle = ''; Events = @(); EventsError = $null; ErrorLines = @(); LogFiles = @()
 }
 try {
-    $Start = [datetime]::Parse($Since, [System.Globalization.CultureInfo]::InvariantCulture, [System.Globalization.DateTimeStyles]::RoundtripKind)
+    $Start = [datetime]::Parse($Since, [System.Globalization.CultureInfo]::InvariantCulture, [System.Globalization.DateTimeStyles]::RoundtripKind).ToLocalTime()
     $Processes = @(Get-Process -Name 'DSOptimizer' -ErrorAction SilentlyContinue)
     if ($Processes.Count -gt 0) {
         $Process = $Processes[0]

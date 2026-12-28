@@ -122,7 +122,7 @@
         <TextBlock x:Name="CategoryName" Grid.Column="1" Margin="0,0,8,0" VerticalAlignment="Center" FontSize="14" FontWeight="Normal"
                    Foreground="{StaticResource SideForegroundBrush}" Text="{Binding Name}" ToolTip="{Binding Name}"
                    TextTrimming="CharacterEllipsis" />
-        <TextBlock x:Name="Counter" Grid.Column="2" Margin="0,0,16,0" VerticalAlignment="Center" FontSize="12.5" FontWeight="Normal"
+        <TextBlock x:Name="Counter" Grid.Column="2" Margin="0,0,16,0" VerticalAlignment="Center" FontSize="13" FontWeight="Normal"
                    Foreground="{StaticResource SideCountBrush}" Text="{Binding CounterText}"
                    AutomationProperties.Name="{Binding CounterDescription}">
           <TextBlock.ToolTip>
@@ -172,7 +172,7 @@
                          VerticalAlignment="Center" />
         <TextBlock x:Name="PageName" Grid.Column="1" Margin="0,0,8,0" VerticalAlignment="Center" FontSize="14" FontWeight="Normal"
                    Foreground="{StaticResource SideForegroundBrush}" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
-        <TextBlock x:Name="Counter" Grid.Column="2" Margin="0,0,16,0" VerticalAlignment="Center" FontSize="12.5" FontWeight="Normal"
+        <TextBlock x:Name="Counter" Grid.Column="2" Margin="0,0,16,0" VerticalAlignment="Center" FontSize="13" FontWeight="Normal"
                    Foreground="{StaticResource SideCountBrush}" Text="{Binding CounterText}"
                    AutomationProperties.Name="{Binding CounterDescription}">
           <TextBlock.ToolTip>
@@ -208,7 +208,7 @@
                          VerticalAlignment="Center" />
         <TextBlock x:Name="PageName" Grid.Column="1" Margin="0,0,8,0" VerticalAlignment="Center" FontSize="14" FontWeight="Normal"
                    Foreground="{StaticResource SideForegroundBrush}" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
-        <TextBlock x:Name="Counter" Grid.Column="2" Margin="0,0,16,0" VerticalAlignment="Center" FontSize="12.5" FontWeight="Normal"
+        <TextBlock x:Name="Counter" Grid.Column="2" Margin="0,0,16,0" VerticalAlignment="Center" FontSize="13" FontWeight="Normal"
                    Foreground="{StaticResource SideCountBrush}" Text="{Binding CounterText}"
                    AutomationProperties.Name="{Binding CounterDescription}">
           <TextBlock.ToolTip>
@@ -244,7 +244,7 @@
                          VerticalAlignment="Center" />
         <TextBlock x:Name="PageName" Grid.Column="1" Margin="0,0,8,0" VerticalAlignment="Center" FontSize="14" FontWeight="Normal"
                    Foreground="{StaticResource SideForegroundBrush}" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
-        <TextBlock x:Name="Counter" Grid.Column="2" Margin="0,0,16,0" VerticalAlignment="Center" FontSize="12.5" FontWeight="Normal"
+        <TextBlock x:Name="Counter" Grid.Column="2" Margin="0,0,16,0" VerticalAlignment="Center" FontSize="13" FontWeight="Normal"
                    Foreground="{StaticResource SideCountBrush}" Text="{Binding CounterText}"
                    AutomationProperties.Name="{Binding CounterDescription}">
           <TextBlock.ToolTip>
@@ -280,7 +280,7 @@
                          VerticalAlignment="Center" />
         <TextBlock x:Name="PageName" Grid.Column="1" Margin="0,0,8,0" VerticalAlignment="Center" FontSize="14" FontWeight="Normal"
                    Foreground="{StaticResource SideForegroundBrush}" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
-        <TextBlock x:Name="Counter" Grid.Column="2" Margin="0,0,16,0" VerticalAlignment="Center" FontSize="12.5" FontWeight="Normal"
+        <TextBlock x:Name="Counter" Grid.Column="2" Margin="0,0,16,0" VerticalAlignment="Center" FontSize="13" FontWeight="Normal"
                    Foreground="{StaticResource SideCountBrush}" Text="{Binding CounterText}"
                    AutomationProperties.Name="{Binding CounterDescription}">
           <TextBlock.ToolTip>
@@ -473,8 +473,8 @@
       <RowDefinition x:Name="LogRow" Height="36" />
     </Grid.RowDefinitions>
     <!-- Menu 304 (GuiLayout.NavFullWidth) = najmniejsza wielokrotność 4, przy której „Bezpieczeństwo i szyfrowanie” pogrubione
-         + licznik dwucyfrowy mieszczą się obok ikony 20 px z zapasem ≥ 5 px: Hanken Grotesk SemiBold 14 px 193 + licznik „88/88” 33
-         + ikona z odstępami 48 + odstęp za nazwą 8 + za licznikiem 16 = 298 (pomiar 2026-10-21; dawne 187 było na czcionce zastępczej).
+         + licznik dwucyfrowy mieszczą się obok ikony 20 px z zapasem ≥ 5 px: Segoe UI SemiBold 14 px 187 + licznik „88/88” 33
+         + ikona z odstępami 48 + odstęp za nazwą 8 + za licznikiem 16 = 292 (szerokość wyliczona dla szerszego kroju, 298).
          Poniżej 1100 px szerokości okna menu zwija się do ikon (56 px): szerokość i IsNavCompact ustawia okno (GuiLayout.NavWidth). -->
     <Grid.ColumnDefinitions>
       <ColumnDefinition x:Name="NavColumn" Width="304" />
@@ -497,12 +497,12 @@
         <TextBlock Text="DSOptimizer" FontWeight="Bold" FontSize="16" Foreground="{StaticResource HeadForegroundBrush}"
                    Margin="10,0,0,0" VerticalAlignment="Center" />
       </StackPanel>
-      <TextBlock Grid.Column="1" Text="{Binding MachineText}" FontSize="12.5" FontWeight="Normal"
-                 Foreground="{StaticResource HeadForegroundBrush}" Opacity=".8" Margin="22,1,14,0" VerticalAlignment="Center"
+      <TextBlock Grid.Column="1" Text="{Binding MachineText}" FontSize="13" FontWeight="Normal"
+                 Foreground="{StaticResource HeadSecondaryForegroundBrush}" Margin="22,1,14,0" VerticalAlignment="Center"
                  TextTrimming="CharacterEllipsis" />
       <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
-        <TextBlock Text="{l:T 'Administrator'}" FontSize="12" FontWeight="Normal" Foreground="{StaticResource HeadForegroundBrush}"
-                   Opacity=".8" VerticalAlignment="Center" Margin="14,0,14,0" />
+        <TextBlock Text="{l:T 'Administrator'}" FontSize="12" FontWeight="Normal" Foreground="{StaticResource HeadSecondaryForegroundBrush}"
+                   VerticalAlignment="Center" Margin="14,0,14,0" />
         <Button x:Name="MinimizeButton" Style="{StaticResource CaptionButton}" Content="&#xE921;"
                 AutomationProperties.Name="{l:T 'Minimalizuj'}" ToolTip="{l:T 'Minimalizuj'}" Click="OnMinimizeClick" />
         <Button x:Name="MaximizeButton" Click="OnMaximizeClick">
@@ -530,8 +530,8 @@
          więc zostaje także po ponownym otwarciu programu – do restartu. Tekst zawija się w wąskim oknie, przyciski zostają po prawej.
          „Pokaż które” otwiera stronę „Historia zmian” z filtrem „Czekające na restart”.
          „Uruchom ponownie” zawsze najpierw pyta (ConfirmRestartAsync), w trakcie operacji nieaktywny.
-         Trzy banery leżą w jednym StackPanel „TopBanners” w wierszu 1, widoczne jeden pod drugim w kolejności: restart,
-         zmienione zastosowane ustawienia (strażnik), nowa wersja. -->
+         Cztery banery leżą w jednym StackPanel „TopBanners” w wierszu 1, widoczne jeden pod drugim w kolejności: restart,
+         restart Eksploratora albo ponowne logowanie, zmienione zastosowane ustawienia (strażnik), nowa wersja. -->
     <StackPanel x:Name="TopBanners" Grid.Row="1" Grid.ColumnSpan="2">
     <Border x:Name="RebootBanner" Padding="16,8" BorderThickness="0,0,0,1"
             Background="{DynamicResource SubtleFillColorSecondaryBrush}" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
@@ -549,7 +549,35 @@
         </TextBlock>
       </DockPanel>
     </Border>
-    <!-- Baner strażnika ustawień: pod banerem restartu, ten sam styl. Zastosowane wcześniej pozycje, których świeża detekcja nie daje
+    <!-- Baner „Efekt będzie widać po restarcie Eksploratora”: pod banerem restartu komputera, styl banera strażnika. Liczy zmiany z tego
+         uruchomienia, których skutek na to czeka; „Uruchom ponownie Eksplorator” działa od razu, bo tekst mówi, co restart zamknie
+         (nieaktywny w trakcie operacji i potwierdzenia). Gdy czeka tylko ponowne logowanie: sam tekst i „Ukryj”.
+         „Ukryj” chowa baner do następnej zmiany. -->
+    <Border x:Name="ExplorerBanner" Padding="16,8" BorderThickness="0,0,0,1"
+            Background="{DynamicResource SubtleFillColorSecondaryBrush}" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
+            DataContext="{Binding ExplorerBanner}"
+            Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}">
+      <DockPanel>
+        <views:BrandIcon Kind="Info" Size="16" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"
+                         Margin="0,0,10,0" />
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+          <Button Content="{x:Static gui:GuiText.ExplorerRestartButton}" Style="{StaticResource SecondaryButton}" Margin="0,0,14,0" Command="{Binding RestartCommand}"
+                  AutomationProperties.HelpText="{Binding Text}"
+                  Visibility="{Binding ShowRestart, Converter={StaticResource BoolToVisibility}}" />
+          <Button Content="{l:T 'Ukryj'}" Style="{StaticResource TextLinkButton}" Command="{Binding HideCommand}"
+                  AutomationProperties.HelpText="{l:T 'Ukryj do następnej zmiany'}">
+            <Button.ToolTip>
+              <ToolTip Style="{StaticResource BrandToolTip}" Content="{l:T 'Ukryj do następnej zmiany'}" />
+            </Button.ToolTip>
+          </Button>
+        </StackPanel>
+        <TextBlock Style="{StaticResource BodyText}" VerticalAlignment="Center">
+          <Run FontWeight="SemiBold" Text="{Binding Title, Mode=OneWay}" />
+          <Run Text="{Binding Text, Mode=OneWay}" />
+        </TextBlock>
+      </DockPanel>
+    </Border>
+    <!-- Baner strażnika ustawień: pod banerem Eksploratora, ten sam styl. Zastosowane wcześniej pozycje, których świeża detekcja nie daje
          już „zastosowane”; przeliczany po detekcji i po raporcie tweaków. „Zaznacz i pokaż” tylko zaznacza je i otwiera widok
          „Zaznaczone” (nieaktywne w trakcie operacji), dalej zwykłe „Zastosuj (N)”; „Ukryj” chowa baner do końca uruchomienia. -->
     <Border x:Name="DriftBanner" Padding="16,8" BorderThickness="0,0,0,1"
@@ -711,14 +739,14 @@
               <KeyBinding Key="Escape" Command="{Binding EscapeCommand}" />
             </TextBox.InputBindings>
           </TextBox>
-          <StackPanel Orientation="Horizontal" Margin="0,0,14,0" views:SearchFilterRow.IsShown="{Binding IsShowFilterVisible}">
-            <TextBlock Style="{StaticResource SubText}" Margin="0,0,8,0" VerticalAlignment="Center" Text="{x:Static gui:GuiText.ShowLabel}" />
+          <StackPanel Orientation="Horizontal" Margin="0,0,12,0" views:SearchFilterRow.IsShown="{Binding IsShowFilterVisible}">
+            <TextBlock Style="{StaticResource SubText}" Margin="0,0,6,0" VerticalAlignment="Center" Text="{x:Static gui:GuiText.ShowLabel}" />
             <ComboBox Style="{StaticResource BrandComboBox}" views:ComboBoxSizing.FitWidestOption="True"
                       AutomationProperties.Name="{x:Static gui:GuiText.ShowLabel}" KeyboardNavigation.TabIndex="2"
                       ItemsSource="{Binding ShowFilterOptions}" SelectedValuePath="Value" SelectedValue="{Binding ShowFilter}" />
           </StackPanel>
           <StackPanel Orientation="Horizontal">
-            <TextBlock Style="{StaticResource SubText}" Margin="0,0,8,0" VerticalAlignment="Center" Text="{l:T 'Ryzyko'}" />
+            <TextBlock Style="{StaticResource SubText}" Margin="0,0,6,0" VerticalAlignment="Center" Text="{l:T 'Ryzyko'}" />
             <ComboBox Style="{StaticResource BrandComboBox}" views:ComboBoxSizing.FitWidestOption="True"
                       AutomationProperties.Name="{l:T 'Ryzyko'}" KeyboardNavigation.TabIndex="3"
                       ItemsSource="{Binding RiskFilterOptions}" SelectedValuePath="Value" SelectedValue="{Binding RiskFilter}" />
@@ -805,7 +833,7 @@
           </Grid.RowDefinitions>
           <TextBlock VerticalAlignment="Top" Style="{StaticResource BodyText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                      Text="{Binding EmptyText}" />
-          <ListBox x:Name="ItemList" IsSynchronizedWithCurrentItem="True" ItemTemplate="{StaticResource ItemRowTemplate}"
+          <ListBox x:Name="ItemList" l:ListStart.Version="{Binding ListVersion}" IsSynchronizedWithCurrentItem="True" ItemTemplate="{StaticResource ItemRowTemplate}"
                    AutomationProperties.Name="{l:T 'Pozycje'}" PreviewMouseLeftButtonDown="OnItemListMouseDown" PreviewMouseLeftButtonUp="OnItemListMouseUp" PreviewKeyDown="OnItemListKeyDown">
             <ListBox.Style>
               <Style TargetType="ListBox" BasedOn="{StaticResource ItemListBox}">
@@ -968,7 +996,7 @@
               <ColumnDefinition Width="*" />
               <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock FontSize="13.5" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding SelectionBarTitle}"
+            <TextBlock FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding SelectionBarTitle}"
                        ToolTip="{Binding SelectionBarTitle}" />
             <Button Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Content="{x:Static gui:GuiText.ShowSelectedLink}"
                     Command="{Binding ShowSelectedCommand}">

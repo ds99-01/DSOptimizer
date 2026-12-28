@@ -190,6 +190,7 @@ public class AppsInstallCatalogTests
     [InlineData("multimedia", InstallCategory.Multimedia)]
     [InlineData("documents", InstallCategory.Documents)]
     [InlineData("tools", InstallCategory.Tools)]
+    [InlineData("hardware", InstallCategory.Hardware)]
     [InlineData("remote-help", InstallCategory.RemoteHelp)]
     [InlineData("games", InstallCategory.Games)]
     [InlineData("runtimes", InstallCategory.Runtimes)]
@@ -342,7 +343,7 @@ public class AppsInstallCatalogTests
     public void CategoryName_PolishNamesInUiOrder()
     {
         Assert.Equal(
-            new[] { "Przeglądarki", "Komunikatory", "Multimedia", "Dokumenty", "Narzędzia", "Zdalna pomoc", "Gry", "Środowiska uruchomieniowe" },
+            new[] { "Przeglądarki", "Komunikatory", "Multimedia", "Dokumenty", "Narzędzia", "Sprzęt i dyski", "Zdalna pomoc", "Gry", "Środowiska uruchomieniowe" },
             Enum.GetValues(typeof(InstallCategory)).Cast<InstallCategory>().Select(InstallText.CategoryName));
         Assert.Throws<ArgumentOutOfRangeException>(() => InstallText.CategoryName((InstallCategory)99));
     }
@@ -359,23 +360,35 @@ public class AppsInstallCatalogTests
     private static readonly string[] BuiltInPackageKeysInOrder =
     {
         "Google.Chrome", "Mozilla.Firefox", "Brave.Brave", "Opera.Opera",
-        "Discord.Discord", "Telegram.TelegramDesktop", "OpenWhisperSystems.Signal", "Zoom.Zoom",
+        "Discord.Discord", "Telegram.TelegramDesktop", "OpenWhisperSystems.Signal", "Zoom.Zoom", "Mozilla.Thunderbird",
         "VideoLAN.VLC", "CodecGuide.K-LiteCodecPack.Standard", "PeterPawlowski.foobar2000",
-        "Foxit.FoxitReader", "TheDocumentFoundation.LibreOffice", "Adobe.Acrobat.Reader.64-bit", "SumatraPDF.SumatraPDF",
+        "OBSProject.OBSStudio", "Audacity.Audacity", "HandBrake.HandBrake", "GIMP.GIMP.3", "dotPDN.PaintDotNet", "IrfanSkiljan.IrfanView",
+        "ONLYOFFICE.DesktopEditors", "TheDocumentFoundation.LibreOffice", "Apache.OpenOffice",
+        "Foxit.FoxitReader", "Adobe.Acrobat.Reader.64-bit", "SumatraPDF.SumatraPDF", "geeksoftwareGmbH.PDF24Creator",
         "7zip.7zip", "Notepad++.Notepad++", "voidtools.Everything", "Microsoft.PowerToys", "RARLab.WinRAR", "ShareX.ShareX",
-        "CPUID.CPU-Z", "CPUID.HWMonitor", "TechPowerUp.GPU-Z", "REALiX.HWiNFO",
+        "qBittorrent.qBittorrent", "KeePassXCTeam.KeePassXC", "Ghisler.TotalCommander", "PuTTY.PuTTY", "WinSCP.WinSCP",
+        "Famatech.AdvancedIPScanner", "Google.GoogleDrive",
+        "CPUID.CPU-Z", "CPUID.HWMonitor", "TechPowerUp.GPU-Z", "REALiX.HWiNFO", "Guru3D.Afterburner",
+        "CrystalDewWorld.CrystalDiskInfo", "CrystalDewWorld.CrystalDiskMark", "AntibodySoftware.WizTree", "WinDirStat.WinDirStat",
         "github:rustdesk/rustdesk", "AnyDesk.AnyDesk", "TeamViewer.TeamViewer",
-        "Valve.Steam", "EpicGames.EpicGamesLauncher", "GOG.Galaxy",
-        "Microsoft.VCRedist.2015+.x64", "Microsoft.VCRedist.2015+.x86", "Microsoft.DotNet.DesktopRuntime.8", "Microsoft.DotNet.DesktopRuntime.9", "Microsoft.DotNet.DesktopRuntime.10",
+        "Valve.Steam", "EpicGames.EpicGamesLauncher", "GOG.Galaxy", "ElectronicArts.EADesktop", "Ubisoft.Connect",
+        "Microsoft.VCRedist.2015+.x64", "Microsoft.VCRedist.2015+.x86", "Microsoft.VCRedist.2013.x64", "Microsoft.VCRedist.2013.x86",
+        "Microsoft.DotNet.DesktopRuntime.6", "Microsoft.DotNet.DesktopRuntime.8", "Microsoft.DotNet.DesktopRuntime.9", "Microsoft.DotNet.DesktopRuntime.10",
+        "EclipseAdoptium.Temurin.21.JRE",
     };
 
-    /// <summary>Pozycje z wpisem Uninstall w gałęzi HKU (instalacja per użytkownik, pomiar Pro/Home 2026-10-24).</summary>
+    /// <summary>Pozycje z wpisem Uninstall w gałęzi HKU (instalacja per użytkownik, pomiary Pro/Home 2026-10-24 i 2026-12-28).</summary>
     private static readonly string[] PerUserIds =
     {
         "install.brave", "install.opera", "install.discord", "install.telegram", "install.signal", "install.sumatrapdf", "install.powertoys",
+        "install.gimp", "install.winscp",
     };
 
-    private static readonly string[] RejectedWingetIds = { "Spotify.Spotify", "Microsoft.DirectX", "RustDesk.RustDesk", "Microsoft.Teams" };
+    private static readonly string[] RejectedWingetIds =
+    {
+        "Spotify.Spotify", "Microsoft.DirectX", "RustDesk.RustDesk", "Microsoft.Teams",
+        "Cyanfish.NAPS2", "Blizzard.BattleNet", "AIMP.AIMP", "Rufus.Rufus", "Ventoy.Ventoy", "Microsoft.Sysinternals.Autoruns", "Microsoft.Sysinternals.ProcessExplorer",
+    };
 
     /// <summary>Ostrzeżenie pozycji RustDesk – spec 4, dosłownie (pomiar spike'a VM 2026-10-24).</summary>
     private const string RustDeskWarning =
@@ -418,7 +431,7 @@ public class AppsInstallCatalogTests
             .Split('\n').Where(l => l.StartsWith("| `install.", StringComparison.Ordinal)).ToList();
         var entries = BuiltIn().Entries;
 
-        Assert.Equal(36, entries.Count);
+        Assert.Equal(64, entries.Count);
         Assert.Equal(entries.Count, table.Count);
         Assert.Contains("(" + entries.Count + ")", section.Split('\n')[1], StringComparison.Ordinal);
         foreach (var entry in entries)
@@ -462,8 +475,22 @@ public class AppsInstallCatalogTests
     public void BuiltIn_RuntimesCategoryHasVcRedistAndDotNet()
     {
         Assert.Equal(
-            new[] { "Microsoft.VCRedist.2015+.x64", "Microsoft.VCRedist.2015+.x86", "Microsoft.DotNet.DesktopRuntime.8", "Microsoft.DotNet.DesktopRuntime.9", "Microsoft.DotNet.DesktopRuntime.10" },
+            new[]
+            {
+                "Microsoft.VCRedist.2015+.x64", "Microsoft.VCRedist.2015+.x86", "Microsoft.VCRedist.2013.x64", "Microsoft.VCRedist.2013.x86",
+                "Microsoft.DotNet.DesktopRuntime.6", "Microsoft.DotNet.DesktopRuntime.8", "Microsoft.DotNet.DesktopRuntime.9", "Microsoft.DotNet.DesktopRuntime.10",
+                "EclipseAdoptium.Temurin.21.JRE",
+            },
             BuiltIn().Entries.Where(e => e.Category == InstallCategory.Runtimes).Select(e => e.WingetId));
+    }
+
+    [Fact]
+    public void BuiltIn_OnlyOfficeIsFirstOfficeSuite()
+    {
+        var documents = BuiltIn().Entries.Where(e => e.Category == InstallCategory.Documents).ToList();
+
+        Assert.Equal(new[] { "install.onlyoffice", "install.libreoffice", "install.openoffice" }, documents.Take(3).Select(e => e.Id));
+        Assert.Equal("Pakiet biurowy – alternatywa dla Worda, Excela i PowerPointa; otwiera i zapisuje ich pliki.", documents[0].Summary);
     }
 
     [Fact]
@@ -520,7 +547,21 @@ public class AppsInstallCatalogTests
     [InlineData("install.dotnet-desktop-8")]
     [InlineData("install.dotnet-desktop-9")]
     public void DotNet8And9_WarnAboutEndOfSupport(string id)
-        => Assert.Equal("Wsparcie Microsoftu tylko do 10 listopada 2026. Instaluj tę wersję tylko, gdy wymaga jej konkretny program.", BuiltIn().Entries.Single(e => e.Id == id).Warning);
+        => Assert.Equal("Microsoft zakończył wsparcie tej wersji 10 listopada 2026. Instaluj ją tylko, gdy wymaga jej konkretny program.", BuiltIn().Entries.Single(e => e.Id == id).Warning);
+
+    [Fact]
+    public void DotNet6_WarnsAboutEndOfSupport()
+        => Assert.Equal("Microsoft zakończył wsparcie tej wersji 12 listopada 2024. Instaluj ją tylko, gdy wymaga jej konkretny program.", BuiltIn().Entries.Single(e => e.Id == "install.dotnet-desktop-6").Warning);
+
+    [Theory]
+    [InlineData("install.vcredist-2013-x64")]
+    [InlineData("install.vcredist-2013-x86")]
+    public void VcRedist2013_WarnsAboutEndOfSupport(string id)
+        => Assert.Equal("Microsoft nie wspiera już tej wersji. Instaluj ją tylko, gdy wymaga jej konkretny program.", BuiltIn().Entries.Single(e => e.Id == id).Warning);
+
+    [Fact]
+    public void TemurinJre_WarnsAboutSystemChanges()
+        => Assert.Equal("Ustawia zmienną JAVA_HOME, dopisuje Javę do ścieżki PATH i przejmuje otwieranie plików .jar.", BuiltIn().Entries.Single(e => e.Id == "install.temurin-jre-21").Warning);
 
     [Fact]
     public void DotNet10_HasNoEndOfSupportWarning()
@@ -539,10 +580,41 @@ public class AppsInstallCatalogTests
         }
 
         Assert.Contains("Microsoft Visual C++", entries.Single(e => e.Id == "install.libreoffice").Warning, StringComparison.Ordinal);
+        Assert.Equal("Doinstalowuje też Microsoft Visual C++ v14 Redistributable (x64).", entries.Single(e => e.Id == "install.keepassxc").Warning);
         Assert.Contains("Microsoft GameInput", entries.Single(e => e.Id == "install.epic-games").Warning, StringComparison.Ordinal);
         Assert.Contains("Mozilla Maintenance Service", entries.Single(e => e.Id == "install.firefox").Warning, StringComparison.Ordinal);
         Assert.Contains("Foxit PDF Reader Update Service", entries.Single(e => e.Id == "install.foxit-reader").Warning, StringComparison.Ordinal);
         Assert.Equal(RustDeskWarning, entries.Single(e => e.Id == "install.rustdesk").Warning);
+        Assert.Contains("Microsoft Visual C++ 2015-2022 Redistributable (x86 i x64)", entries.Single(e => e.Id == "install.gog-galaxy").Warning, StringComparison.Ordinal);
+        Assert.Contains("Mozilla Maintenance Service", entries.Single(e => e.Id == "install.thunderbird").Warning, StringComparison.Ordinal);
+        Assert.Contains("Microsoft Visual C++ 2015-2022", entries.Single(e => e.Id == "install.obs-studio").Warning, StringComparison.Ordinal);
+        Assert.Contains("ONLYOFFICE Update Service", entries.Single(e => e.Id == "install.onlyoffice").Warning, StringComparison.Ordinal);
+        Assert.Contains("Microsoft Visual C++ 2015-2022", entries.Single(e => e.Id == "install.onlyoffice").Warning, StringComparison.Ordinal);
+        Assert.Contains("Visual C++ 2008", entries.Single(e => e.Id == "install.openoffice").Warning, StringComparison.Ordinal);
+        Assert.StartsWith("Otwiera pliki .docx, .xlsx i .pptx, ale nie zapisuje w tych formatach. ", entries.Single(e => e.Id == "install.openoffice").Warning, StringComparison.Ordinal);
+        Assert.StartsWith("Na polskim Windows instaluje się po angielsku. ", entries.Single(e => e.Id == "install.thunderbird").Warning, StringComparison.Ordinal);
+        Assert.Contains(".NET Desktop Runtime 10", entries.Single(e => e.Id == "install.handbrake").Warning, StringComparison.Ordinal);
+        Assert.Contains("RivaTuner Statistics Server", entries.Single(e => e.Id == "install.msi-afterburner").Warning, StringComparison.Ordinal);
+        Assert.Contains("Google Updater", entries.Single(e => e.Id == "install.google-drive").Warning, StringComparison.Ordinal);
+        Assert.Contains("EABackgroundService", entries.Single(e => e.Id == "install.ea-app").Warning, StringComparison.Ordinal);
+        Assert.Contains("Ubisoft UPC Elevation Service", entries.Single(e => e.Id == "install.ubisoft-connect").Warning, StringComparison.Ordinal);
+        Assert.Contains("usługę PDF24", entries.Single(e => e.Id == "install.pdf24").Warning, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("install.irfanview", "Do użytku prywatnego darmowy; w firmie wymaga licencji.")]
+    [InlineData("install.wiztree", "Darmowy tylko do użytku prywatnego; w firmie wymaga licencji.")]
+    [InlineData("install.total-commander", "Wersja próbna na 30 dni; potem trzeba kupić licencję albo usunąć program.")]
+    [InlineData("install.paint-net", null)]
+    [InlineData("install.advanced-ip-scanner", null)]
+    public void BuiltIn_LicenseWarningOnlyFromPublisher(string id, string? expected)
+        => Assert.Equal(expected, BuiltIn().Entries.Single(e => e.Id == id).Warning);
+
+    [Fact]
+    public void BuiltIn_WarningsAtMost140Characters()
+    {
+        // Ostrzeżenie RustDesk jest dłuższe celowo (tekst ze spike'a, przypięty wyżej).
+        Assert.All(BuiltIn().Entries.Where(e => e.Id != "install.rustdesk"), e => Assert.True((e.Warning?.Length ?? 0) <= 140, e.Id + ": " + e.Warning));
     }
 
     private static InstalledApp Win32(string name, string? publisher, bool systemComponent = false)
@@ -622,6 +694,53 @@ public class AppsInstallCatalogTests
         // Pomiar VM Pro 2026-11-01: 10.0.14 ma w HKLM32 widoczny wpis bez myślnika (inaczej niż 8 i 9).
         yield return new object?[] { "Microsoft Windows Desktop Runtime 10.0.14 (x64)", "Microsoft Corporation", false, "install.dotnet-desktop-10" };
 
+        // Pomiar VM 2026-12-28 (Home EN i Pro PL, winget v1.11.510): na obu VM ten sam wpis.
+        yield return new object?[] { "Mozilla Thunderbird (x64 en-US)", "Mozilla", false, "install.thunderbird" };
+        yield return new object?[] { "OBS Studio", "OBS Project", false, "install.obs-studio" };
+        yield return new object?[] { "Audacity 4.0", "Audacity", false, "install.audacity" };
+        yield return new object?[] { "GIMP 3.2.8", "The GIMP Team", false, "install.gimp" };
+        yield return new object?[] { "ONLYOFFICE 10.0.0 (x64)", "Ascensio System SIA", false, "install.onlyoffice" };
+        yield return new object?[] { "OpenOffice 4.1.17", "Apache Software Foundation", false, "install.openoffice" };
+        yield return new object?[] { "PDF24 Creator", "geek software GmbH", false, "install.pdf24" };
+        yield return new object?[] { "qBittorrent", "The qBittorrent project", false, "install.qbittorrent" };
+        yield return new object?[] { "KeePassXC", "KeePassXC Team", false, "install.keepassxc" };
+        yield return new object?[] { "PuTTY release 0.85 (64-bit)", "Simon Tatham", false, "install.putty" };
+        yield return new object?[] { "WinSCP 6.7.2", "Martin Prikryl", false, "install.winscp" };
+        yield return new object?[] { "CrystalDiskInfo 9.9.6", "Crystal Dew World", false, "install.crystaldiskinfo" };
+        yield return new object?[] { "CrystalDiskMark 9.0.4", "Crystal Dew World", false, "install.crystaldiskmark" };
+        yield return new object?[] { "WizTree v4.35", "Antibody Software", false, "install.wiztree" };
+        yield return new object?[] { "WinDirStat 2.9.3", "WinDirStat Team", false, "install.windirstat" };
+        yield return new object?[] { "Microsoft Visual C++ 2013 Redistributable (x64) - 12.0.40664", "Microsoft Corporation", false, "install.vcredist-2013-x64" };
+        yield return new object?[] { "Microsoft Visual C++ 2013 Redistributable (x86) - 12.0.40664", "Microsoft Corporation", false, "install.vcredist-2013-x86" };
+        yield return new object?[] { "Microsoft Windows Desktop Runtime - 6.0.36 (x64)", "Microsoft Corporation", false, "install.dotnet-desktop-6" };
+        yield return new object?[] { "Microsoft Windows Desktop Runtime - 6.0.36 (x64)", "Microsoft Corporation", true, "install.dotnet-desktop-6" };
+        yield return new object?[] { "Eclipse Temurin JRE with Hotspot 21.0.13.1+2 (x64)", "Eclipse Adoptium", false, "install.temurin-jre-21" };
+        yield return new object?[] { "HandBrake 1.12.0", null, false, "install.handbrake" };
+        yield return new object?[] { "Paint.NET", "dotPDN LLC", false, "install.paint-net" };
+        yield return new object?[] { "IrfanView 4.76 (64-bit)", "Irfan Skiljan", false, "install.irfanview" };
+        yield return new object?[] { "Total Commander 64-bit (Remove or Repair)", "Ghisler Software GmbH", false, "install.total-commander" };
+        yield return new object?[] { "Advanced IP Scanner 2.5.1", "Famatech", false, "install.advanced-ip-scanner" };
+        yield return new object?[] { "Google Drive", "Google LLC", false, "install.google-drive" };
+        yield return new object?[] { "MSI Afterburner 4.6.6", "MSI Co., LTD", false, "install.msi-afterburner" };
+        yield return new object?[] { "EA app", "Electronic Arts", false, "install.ea-app" };
+        yield return new object?[] { "EA app", "Electronic Arts", true, "install.ea-app" };
+        yield return new object?[] { "Ubisoft Connect", "Ubisoft", false, "install.ubisoft-connect" };
+
+        // Ten sam pomiar: biblioteki doinstalowane przez ONLYOFFICE i OBS Studio (rodzina 14.x) oraz składniki obok, bez własnej pozycji.
+        yield return new object?[] { "Microsoft Visual C++ 2015-2022 Redistributable (x64) - 14.44.35211", "Microsoft Corporation", false, "install.vcredist-x64" };
+        yield return new object?[] { "Microsoft Visual C++ 2015-2022 Redistributable (x64) - 14.40.33810", "Microsoft Corporation", false, "install.vcredist-x64" };
+        yield return new object?[] { "Microsoft Windows Desktop Runtime 10.0.16 (x64)", "Microsoft Corporation", false, "install.dotnet-desktop-10" };
+        yield return new object?[] { "RivaTuner Statistics Server 7.3.7", "Unwinder", false, null };
+        yield return new object?[] { "Microsoft Visual C++ 2010  x86 Redistributable - 10.0.40219", "Microsoft Corporation", false, null };
+        yield return new object?[] { "Microsoft Visual C++ 2012 Redistributable (x86) - 11.0.61030", "Microsoft Corporation", false, null };
+        yield return new object?[] { "Microsoft Visual C++ 2008 Redistributable - x64 9.0.30729.6161", "Microsoft Corporation", false, null };
+        yield return new object?[] { "Microsoft Visual C++ 2008 Redistributable - x86 9.0.30729.6161", "Microsoft Corporation", false, null };
+        yield return new object?[] { "Microsoft Visual C++ 2013 x64 Minimum Runtime - 12.0.40664", "Microsoft Corporation", true, null };
+        yield return new object?[] { "Microsoft Visual C++ 2013 x64 Additional Runtime - 12.0.40664", "Microsoft Corporation", true, null };
+        yield return new object?[] { "Microsoft Visual C++ 2013 x86 Minimum Runtime - 12.0.40664", "Microsoft Corporation", true, null };
+        yield return new object?[] { "Microsoft .NET Runtime - 6.0.36 (x64)", "Microsoft Corporation", true, null };
+        yield return new object?[] { "Microsoft .NET Host FX Resolver - 6.0.36 (x64)", "Microsoft Corporation", true, null };
+
         // Świeży 26H2 (baseline Home i Pro) i składniki doinstalowane obok: żadna reguła nie pasuje.
         yield return new object?[] { "Microsoft Edge", "Microsoft Corporation", false, null };
         yield return new object?[] { "Microsoft Edge Update", null, false, null };
@@ -634,9 +753,9 @@ public class AppsInstallCatalogTests
         yield return new object?[] { "Microsoft Visual C++ 2022 X86 Additional Runtime - 14.51.36247", "Microsoft Corporation", true, null };
         yield return new object?[] { "Microsoft .NET Runtime - 8.0.32 (x64)", "Microsoft Corporation", true, null };
         yield return new object?[] { "Microsoft .NET Host FX Resolver - 9.0.21 (x64)", "Microsoft Corporation", true, null };
-        yield return new object?[] { "PuTTY release 0.85 (64-bit)", "Simon Tatham", false, null };
 
         // Środowisko x86 nie może oznaczać pozycji x64 jako zainstalowanej (wpis zbudowany jak zmierzony x64).
+        yield return new object?[] { "Microsoft Windows Desktop Runtime - 6.0.36 (x86)", "Microsoft Corporation", false, null };
         yield return new object?[] { "Microsoft Windows Desktop Runtime - 8.0.32 (x86)", "Microsoft Corporation", false, null };
         yield return new object?[] { "Microsoft Windows Desktop Runtime - 9.0.21 (x86)", "Microsoft Corporation", false, null };
     }
@@ -647,8 +766,7 @@ public class AppsInstallCatalogTests
     /// </summary>
     public static IEnumerable<object?[]> SyntheticNonMatchingEntries()
     {
-        // Visual C++ spoza rodziny 14.x i składniki Minimum/Additional Runtime (M4).
-        yield return new object?[] { "Microsoft Visual C++ 2013 Redistributable (x64) - 12.0.40664", "Microsoft Corporation" };
+        // Visual C++ spoza rodzin 12.x i 14.x i składniki Minimum/Additional Runtime (M4).
         yield return new object?[] { "Microsoft Visual C++ 2012 Redistributable (x64) - 11.0.61030", "Microsoft Corporation" };
         yield return new object?[] { "Microsoft Visual C++ 2010  x64 Redistributable - 10.0.40219", "Microsoft Corporation" };
         yield return new object?[] { "Microsoft Visual C++ 2022 X64 Minimum Runtime - 14.51.36231", "Microsoft Corporation" };
@@ -666,6 +784,34 @@ public class AppsInstallCatalogTests
 
         // RustDesk: reguła DisplayName dokładnie „RustDesk” – podobna nazwa tego samego wydawcy nie daje statusu.
         yield return new object?[] { "RustDesk Client", "Purslane Tech Pte. Ltd." };
+
+        // Pozycje z 2026-12-28: podobna nazwa tego samego wydawcy (inny produkt, wydanie albo linia wersji).
+        yield return new object?[] { "Mozilla Thunderbird ESR (x64 en-US)", "Mozilla" };
+        yield return new object?[] { "OBS Studio Plugins", "OBS Project" };
+        yield return new object?[] { "AudacityPlugins 1.0", "Audacity" };
+        yield return new object?[] { "GIMP 2.10.38", "The GIMP Team" };
+        yield return new object?[] { "ONLYOFFICE-Docs 10.0.0", "Ascensio System SIA" };
+        yield return new object?[] { "OpenOffice.org 3.3", "Apache Software Foundation" };
+        yield return new object?[] { "PDF24 Editor", "geek software GmbH" };
+        yield return new object?[] { "qBittorrent Enhanced Edition", "The qBittorrent project" };
+        yield return new object?[] { "KeePassXC-Browser", "KeePassXC Team" };
+        yield return new object?[] { "PuTTY development snapshot (64-bit)", "Simon Tatham" };
+        yield return new object?[] { "WinSCPnet 6.7.2", "Martin Prikryl" };
+        yield return new object?[] { "CrystalMark Retro 2.0.4", "Crystal Dew World" };
+        yield return new object?[] { "WizFile v3.10", "Antibody Software" };
+        yield return new object?[] { "WinDirStatPortable 2.9.3", "WinDirStat Team" };
+        yield return new object?[] { "HandBrakeCLI 1.12.0", "HandBrake Team" };
+        yield return new object?[] { "Paint.NET Plugins", "dotPDN LLC" };
+        yield return new object?[] { "IrfanViewThumbnails 4.76", "Irfan Skiljan" };
+        yield return new object?[] { "Total Commander (Remove or Repair)", "Ghisler Software GmbH" };
+        yield return new object?[] { "Advanced Port Scanner 2.5", "Famatech" };
+        yield return new object?[] { "Google Drive File Stream", "Google LLC" };
+        yield return new object?[] { "MSI Center 2.0", "MSI Co., LTD" };
+        yield return new object?[] { "EA app Beta", "Electronic Arts" };
+        yield return new object?[] { "Ubisoft Connect Beta", "Ubisoft" };
+        yield return new object?[] { "Microsoft .NET Runtime - 6.0.36 (x86)", "Microsoft Corporation" };
+        yield return new object?[] { "Eclipse Temurin JDK with Hotspot 21.0.13.1+2 (x64)", "Eclipse Adoptium" };
+        yield return new object?[] { "Eclipse Temurin JRE with Hotspot 17.0.17+10 (x64)", "Eclipse Adoptium" };
     }
 
     [Theory]
@@ -703,6 +849,8 @@ public class AppsInstallCatalogTests
     [InlineData("WinRAR.ShellExtension")]
     [InlineData("AdobeAcrobatReaderCoreApp")]
     [InlineData("Microsoft.PowerToys.SparseApp")]
+    [InlineData("PDF24.ExplorerMenu")]
+    [InlineData("PDF24.Wpp")]
     public void BuiltIn_AppxPackagesFromMeasurement_MatchNothing(string package)
     {
         // Reguły listy są tylko Win32 (widoczny wpis Uninstall); pakiety AppX doinstalowane obok nie dają statusu.

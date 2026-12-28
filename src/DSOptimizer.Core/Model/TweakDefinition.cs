@@ -36,6 +36,9 @@ public sealed record TweakDefinition
 
     public bool RequiresReboot { get; init; }
 
+    /// <summary>Tylko kind=tweak bez <see cref="RequiresReboot"/>: skutek widać dopiero po restarcie Eksploratora albo ponownym zalogowaniu; null = od razu albo nie zmierzono.</summary>
+    public EffectAfter? EffectAfter { get; init; }
+
     /// <summary>Tylko kind=tweak: pozycja jest wstępnie zaznaczana do serii (nigdy nie wykonuje się sama).</summary>
     public bool Suggested { get; init; }
 

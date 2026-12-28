@@ -109,6 +109,7 @@ public class ThirdPartyNoticesEnglishTests
     [InlineData("Newtonsoft.Json")]
     [InlineData("PolySharp")]
     [InlineData("Octicons")]
+    [InlineData("Dashboard Icons")]
     [InlineData("Costura")]
     public void English_NamesEveryComponent(string component)
         => Assert.Contains(component, English);

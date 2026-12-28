@@ -14,7 +14,7 @@
         większe z BrandMarkImage), koduje je jako PNG i zapisuje plik .ico (ICONDIR + wpisy 16-bajtowe + dane PNG).
         Ten sam plik XAML daje zawsze te same bajty .ico.
 
-        -ExportLetters buduje „DŚ” z pliku src\DSOptimizer.App\Assets\Fonts\HankenGrotesk-Bold.ttf (nie z czcionki systemu)
+        -ExportLetters buduje „DŚ” z pliku tools\brand\HankenGrotesk-Bold.ttf (nie z czcionki systemu)
         w układzie kierunku E z renderu 19 (Hanken Grotesk Bold 88 px, pierścień 65 px / kreska 16 px, siatka 256 z kwadratem
         240 px) przeliczonym na siatkę 256 px z kwadratem na całą klatkę. Wypisuje dane ścieżki liter; środek i promienie
         pierścienia „O” z tego samego układu idą do strumienia informacyjnego.
@@ -35,7 +35,7 @@ Add-Type -AssemblyName PresentationCore, PresentationFramework, WindowsBase
 $RepoRoot = (Resolve-Path -LiteralPath (Join-Path -Path $PSScriptRoot -ChildPath '..\..')).Path
 $BrandMarkPath = Join-Path -Path $RepoRoot -ChildPath 'src\DSOptimizer.App\Themes\BrandMark.xaml'
 $IconPath = Join-Path -Path $RepoRoot -ChildPath 'src\DSOptimizer.App\Assets\dsoptimizer.ico'
-$FontDirectory = Join-Path -Path $RepoRoot -ChildPath 'src\DSOptimizer.App\Assets\Fonts'
+$FontDirectory = $PSScriptRoot
 $FontFileName = 'HankenGrotesk-Bold.ttf'
 $Invariant = [System.Globalization.CultureInfo]::InvariantCulture
 

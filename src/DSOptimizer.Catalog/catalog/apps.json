@@ -79,6 +79,16 @@
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/z/Zoom/Zoom"
     },
     {
+      "id": "install.thunderbird",
+      "wingetId": "Mozilla.Thunderbird",
+      "title": "Mozilla Thunderbird",
+      "summary": "Program pocztowy z kalendarzem i książką adresową.",
+      "category": "messengers",
+      "match": { "displayName": "Mozilla Thunderbird (*", "publisher": "Mozilla" },
+      "warning": "Na polskim Windows instaluje się po angielsku. Instaluje też usługę aktualizacji Mozilla Maintenance Service.",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Mozilla/Thunderbird"
+    },
+    {
       "id": "install.vlc",
       "wingetId": "VideoLAN.VLC",
       "title": "VLC media player",
@@ -106,14 +116,72 @@
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/p/PeterPawlowski/foobar2000"
     },
     {
-      "id": "install.foxit-reader",
-      "wingetId": "Foxit.FoxitReader",
-      "title": "Foxit PDF Reader",
-      "summary": "Darmowa przeglądarka plików PDF z wypełnianiem formularzy, komentarzami i podpisem.",
+      "id": "install.obs-studio",
+      "wingetId": "OBSProject.OBSStudio",
+      "title": "OBS Studio",
+      "summary": "Nagrywanie ekranu i transmisje na żywo.",
+      "category": "multimedia",
+      "match": { "displayName": "OBS Studio", "publisher": "OBS Project" },
+      "warning": "Instaluje też Microsoft Visual C++ 2015-2022 Redistributable (x64).",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/o/OBSProject/OBSStudio"
+    },
+    {
+      "id": "install.audacity",
+      "wingetId": "Audacity.Audacity",
+      "title": "Audacity",
+      "summary": "Edytor i rejestrator dźwięku.",
+      "category": "multimedia",
+      "match": { "displayName": "Audacity *", "publisher": "Audacity" },
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/a/Audacity/Audacity"
+    },
+    {
+      "id": "install.handbrake",
+      "wingetId": "HandBrake.HandBrake",
+      "title": "HandBrake",
+      "summary": "Konwerter plików wideo do popularnych formatów.",
+      "category": "multimedia",
+      "match": { "displayName": "HandBrake *" },
+      "warning": "Instaluje też .NET Desktop Runtime 10 (x64).",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/h/HandBrake/HandBrake"
+    },
+    {
+      "id": "install.gimp",
+      "wingetId": "GIMP.GIMP.3",
+      "title": "GIMP",
+      "summary": "Edytor grafiki rastrowej do retuszu zdjęć i tworzenia obrazów.",
+      "category": "multimedia",
+      "match": { "displayName": "GIMP 3.*", "publisher": "The GIMP Team" },
+      "warning": "Instaluje się tylko dla bieżącego konta Windows.",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/GIMP/GIMP/3"
+    },
+    {
+      "id": "install.paint-net",
+      "wingetId": "dotPDN.PaintDotNet",
+      "title": "Paint.NET",
+      "summary": "Prosty edytor zdjęć i grafiki z warstwami.",
+      "category": "multimedia",
+      "match": { "displayName": "Paint.NET", "publisher": "dotPDN LLC" },
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/d/dotPDN/PaintDotNet"
+    },
+    {
+      "id": "install.irfanview",
+      "wingetId": "IrfanSkiljan.IrfanView",
+      "title": "IrfanView",
+      "summary": "Szybka przeglądarka zdjęć z konwersją i obróbką wsadową.",
+      "category": "multimedia",
+      "match": { "displayName": "IrfanView *", "publisher": "Irfan Skiljan" },
+      "warning": "Do użytku prywatnego darmowy; w firmie wymaga licencji.",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/i/IrfanSkiljan/IrfanView"
+    },
+    {
+      "id": "install.onlyoffice",
+      "wingetId": "ONLYOFFICE.DesktopEditors",
+      "title": "ONLYOFFICE Desktop Editors",
+      "summary": "Pakiet biurowy – alternatywa dla Worda, Excela i PowerPointa; otwiera i zapisuje ich pliki.",
       "category": "documents",
-      "match": { "displayName": "Foxit PDF Reader", "publisher": "Foxit Software Inc." },
-      "warning": "Instaluje też usługę Foxit PDF Reader Update Service (automatyczne aktualizacje, startuje z systemem).",
-      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/f/Foxit/FoxitReader"
+      "match": { "displayName": "ONLYOFFICE *", "publisher": "Ascensio System SIA" },
+      "warning": "Instaluje też usługę ONLYOFFICE Update Service (startuje z systemem) i Microsoft Visual C++ 2015-2022 Redistributable (x64).",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/o/ONLYOFFICE/DesktopEditors"
     },
     {
       "id": "install.libreoffice",
@@ -124,6 +192,26 @@
       "match": { "displayName": "LibreOffice*", "publisher": "The Document Foundation" },
       "warning": "Doinstalowuje też Microsoft Visual C++ v14 Redistributable (x64).",
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/t/TheDocumentFoundation/LibreOffice"
+    },
+    {
+      "id": "install.openoffice",
+      "wingetId": "Apache.OpenOffice",
+      "title": "Apache OpenOffice",
+      "summary": "Darmowy pakiet biurowy: edytor tekstu, arkusz kalkulacyjny, prezentacje i baza danych.",
+      "category": "documents",
+      "match": { "displayName": "OpenOffice *", "publisher": "Apache Software Foundation" },
+      "warning": "Otwiera pliki .docx, .xlsx i .pptx, ale nie zapisuje w tych formatach. Instaluje też Visual C++ 2008 (x86 i x64).",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/a/Apache/OpenOffice"
+    },
+    {
+      "id": "install.foxit-reader",
+      "wingetId": "Foxit.FoxitReader",
+      "title": "Foxit PDF Reader",
+      "summary": "Darmowa przeglądarka plików PDF z wypełnianiem formularzy, komentarzami i podpisem.",
+      "category": "documents",
+      "match": { "displayName": "Foxit PDF Reader", "publisher": "Foxit Software Inc." },
+      "warning": "Instaluje też usługę Foxit PDF Reader Update Service (automatyczne aktualizacje, startuje z systemem).",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/f/Foxit/FoxitReader"
     },
     {
       "id": "install.acrobat-reader",
@@ -144,6 +232,16 @@
       "match": { "displayName": "SumatraPDF", "publisher": "Krzysztof Kowalczyk" },
       "warning": "Instaluje się tylko dla bieżącego konta Windows.",
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/SumatraPDF/SumatraPDF"
+    },
+    {
+      "id": "install.pdf24",
+      "wingetId": "geeksoftwareGmbH.PDF24Creator",
+      "title": "PDF24 Creator",
+      "summary": "Tworzenie, łączenie, dzielenie i kompresja plików PDF oraz wirtualna drukarka PDF.",
+      "category": "documents",
+      "match": { "displayName": "PDF24 Creator", "publisher": "geek software GmbH" },
+      "warning": "Instaluje usługę PDF24 (startuje z systemem) i pakiety aplikacji PDF24.ExplorerMenu i PDF24.Wpp, także dla nowych kont.",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/geeksoftwareGmbH/PDF24Creator"
     },
     {
       "id": "install.7zip",
@@ -203,11 +301,78 @@
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/ShareX/ShareX"
     },
     {
+      "id": "install.qbittorrent",
+      "wingetId": "qBittorrent.qBittorrent",
+      "title": "qBittorrent",
+      "summary": "Klient sieci BitTorrent bez reklam.",
+      "category": "tools",
+      "match": { "displayName": "qBittorrent", "publisher": "The qBittorrent project" },
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/q/qBittorrent/qBittorrent"
+    },
+    {
+      "id": "install.keepassxc",
+      "wingetId": "KeePassXCTeam.KeePassXC",
+      "title": "KeePassXC",
+      "summary": "Menedżer haseł z bazą przechowywaną lokalnie w zaszyfrowanym pliku.",
+      "category": "tools",
+      "match": { "displayName": "KeePassXC", "publisher": "KeePassXC Team" },
+      "warning": "Doinstalowuje też Microsoft Visual C++ v14 Redistributable (x64).",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/k/KeePassXCTeam/KeePassXC"
+    },
+    {
+      "id": "install.total-commander",
+      "wingetId": "Ghisler.TotalCommander",
+      "title": "Total Commander",
+      "summary": "Dwupanelowy menedżer plików.",
+      "category": "tools",
+      "match": { "displayName": "Total Commander 64-bit*", "publisher": "Ghisler Software GmbH" },
+      "warning": "Wersja próbna na 30 dni; potem trzeba kupić licencję albo usunąć program.",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/Ghisler/TotalCommander"
+    },
+    {
+      "id": "install.putty",
+      "wingetId": "PuTTY.PuTTY",
+      "title": "PuTTY",
+      "summary": "Klient SSH, Telnet i portu szeregowego.",
+      "category": "tools",
+      "match": { "displayName": "PuTTY release *", "publisher": "Simon Tatham" },
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/p/PuTTY/PuTTY"
+    },
+    {
+      "id": "install.winscp",
+      "wingetId": "WinSCP.WinSCP",
+      "title": "WinSCP",
+      "summary": "Przesyłanie plików przez SFTP, FTP i SCP.",
+      "category": "tools",
+      "match": { "displayName": "WinSCP *", "publisher": "Martin Prikryl" },
+      "warning": "Instaluje się tylko dla bieżącego konta Windows.",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/w/WinSCP/WinSCP"
+    },
+    {
+      "id": "install.advanced-ip-scanner",
+      "wingetId": "Famatech.AdvancedIPScanner",
+      "title": "Advanced IP Scanner",
+      "summary": "Wyszukuje urządzenia w sieci lokalnej i ich udostępnione zasoby.",
+      "category": "tools",
+      "match": { "displayName": "Advanced IP Scanner *", "publisher": "Famatech" },
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/f/Famatech/AdvancedIPScanner"
+    },
+    {
+      "id": "install.google-drive",
+      "wingetId": "Google.GoogleDrive",
+      "title": "Google Drive",
+      "summary": "Dysk Google na komputerze: synchronizacja plików z chmurą (wymaga konta Google).",
+      "category": "tools",
+      "match": { "displayName": "Google Drive", "publisher": "Google LLC" },
+      "warning": "Instaluje też dwie usługi Google Updater (startują z systemem).",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/Google/GoogleDrive"
+    },
+    {
       "id": "install.cpu-z",
       "wingetId": "CPUID.CPU-Z",
       "title": "CPU-Z",
       "summary": "Informacje o procesorze, płycie głównej i pamięci RAM.",
-      "category": "tools",
+      "category": "hardware",
       "match": { "displayName": "CPUID CPU-Z*", "publisher": "CPUID, Inc." },
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/c/CPUID/CPU-Z"
     },
@@ -216,7 +381,7 @@
       "wingetId": "CPUID.HWMonitor",
       "title": "HWMonitor",
       "summary": "Odczyt temperatur, napięć i obrotów wentylatorów z czujników komputera.",
-      "category": "tools",
+      "category": "hardware",
       "match": { "displayName": "CPUID HWMonitor*", "publisher": "CPUID, Inc." },
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/c/CPUID/HWMonitor"
     },
@@ -225,7 +390,7 @@
       "wingetId": "TechPowerUp.GPU-Z",
       "title": "GPU-Z",
       "summary": "Informacje o karcie graficznej i odczyt jej czujników.",
-      "category": "tools",
+      "category": "hardware",
       "match": { "displayName": "TechPowerUp GPU-Z", "publisher": "TechPowerUp" },
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/t/TechPowerUp/GPU-Z"
     },
@@ -234,9 +399,56 @@
       "wingetId": "REALiX.HWiNFO",
       "title": "HWiNFO",
       "summary": "Szczegółowe informacje o sprzęcie i odczyt czujników: temperatury, napięcia, taktowanie.",
-      "category": "tools",
+      "category": "hardware",
       "match": { "displayName": "HWiNFO* 64", "publisher": "Martin Malik, REALiX s.r.o." },
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/r/REALiX/HWiNFO"
+    },
+    {
+      "id": "install.msi-afterburner",
+      "wingetId": "Guru3D.Afterburner",
+      "title": "MSI Afterburner",
+      "summary": "Podgląd i regulacja pracy karty graficznej, licznik klatek w grach.",
+      "category": "hardware",
+      "match": { "displayName": "MSI Afterburner *", "publisher": "MSI Co., LTD" },
+      "warning": "Instaluje też RivaTuner Statistics Server i Microsoft Visual C++ 2015-2022 Redistributable (x86 i x64).",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/Guru3D/Afterburner"
+    },
+    {
+      "id": "install.crystaldiskinfo",
+      "wingetId": "CrystalDewWorld.CrystalDiskInfo",
+      "title": "CrystalDiskInfo",
+      "summary": "Stan i temperatura dysków na podstawie danych S.M.A.R.T.",
+      "category": "hardware",
+      "match": { "displayName": "CrystalDiskInfo *", "publisher": "Crystal Dew World" },
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/c/CrystalDewWorld/CrystalDiskInfo"
+    },
+    {
+      "id": "install.crystaldiskmark",
+      "wingetId": "CrystalDewWorld.CrystalDiskMark",
+      "title": "CrystalDiskMark",
+      "summary": "Sprawdza szybkość odczytu i zapisu dysków.",
+      "category": "hardware",
+      "match": { "displayName": "CrystalDiskMark *", "publisher": "Crystal Dew World" },
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/c/CrystalDewWorld/CrystalDiskMark"
+    },
+    {
+      "id": "install.wiztree",
+      "wingetId": "AntibodySoftware.WizTree",
+      "title": "WizTree",
+      "summary": "Pokazuje, które foldery i pliki zajmują najwięcej miejsca na dysku.",
+      "category": "hardware",
+      "match": { "displayName": "WizTree v*", "publisher": "Antibody Software" },
+      "warning": "Darmowy tylko do użytku prywatnego; w firmie wymaga licencji.",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/a/AntibodySoftware/WizTree"
+    },
+    {
+      "id": "install.windirstat",
+      "wingetId": "WinDirStat.WinDirStat",
+      "title": "WinDirStat",
+      "summary": "Mapa zajętości dysku według folderów i typów plików.",
+      "category": "hardware",
+      "match": { "displayName": "WinDirStat *", "publisher": "WinDirStat Team" },
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/w/WinDirStat/WinDirStat"
     },
     {
       "id": "install.rustdesk",
@@ -292,7 +504,28 @@
       "summary": "Sklep i biblioteka gier GOG.",
       "category": "games",
       "match": { "displayName": "GOG GALAXY", "publisher": "GOG.com" },
+      "warning": "Instaluje też Microsoft Visual C++ 2015-2022 Redistributable (x86 i x64).",
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/GOG/Galaxy"
+    },
+    {
+      "id": "install.ea-app",
+      "wingetId": "ElectronicArts.EADesktop",
+      "title": "EA app",
+      "summary": "Sklep i biblioteka gier Electronic Arts.",
+      "category": "games",
+      "match": { "displayName": "EA app", "publisher": "Electronic Arts" },
+      "warning": "Instaluje też usługę EABackgroundService i starsze biblioteki Microsoft Visual C++ (m.in. 2010).",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/e/ElectronicArts/EADesktop"
+    },
+    {
+      "id": "install.ubisoft-connect",
+      "wingetId": "Ubisoft.Connect",
+      "title": "Ubisoft Connect",
+      "summary": "Sklep i biblioteka gier Ubisoft.",
+      "category": "games",
+      "match": { "displayName": "Ubisoft Connect", "publisher": "Ubisoft" },
+      "warning": "Instaluje też usługę Ubisoft UPC Elevation Service.",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/u/Ubisoft/Connect"
     },
     {
       "id": "install.vcredist-x64",
@@ -313,13 +546,43 @@
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Microsoft/VCRedist/2015+/x86"
     },
     {
+      "id": "install.vcredist-2013-x64",
+      "wingetId": "Microsoft.VCRedist.2013.x64",
+      "title": "Microsoft Visual C++ 2013 (x64)",
+      "summary": "Starsze biblioteki Visual C++ 2013, których wymagają niektóre programy 64-bitowe.",
+      "category": "runtimes",
+      "match": { "displayName": "Microsoft Visual C++ 2013 Redistributable (x64) - 12.*", "publisher": "Microsoft Corporation" },
+      "warning": "Microsoft nie wspiera już tej wersji. Instaluj ją tylko, gdy wymaga jej konkretny program.",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Microsoft/VCRedist/2013/x64"
+    },
+    {
+      "id": "install.vcredist-2013-x86",
+      "wingetId": "Microsoft.VCRedist.2013.x86",
+      "title": "Microsoft Visual C++ 2013 (x86)",
+      "summary": "Starsze biblioteki Visual C++ 2013, których wymagają niektóre programy 32-bitowe.",
+      "category": "runtimes",
+      "match": { "displayName": "Microsoft Visual C++ 2013 Redistributable (x86) - 12.*", "publisher": "Microsoft Corporation" },
+      "warning": "Microsoft nie wspiera już tej wersji. Instaluj ją tylko, gdy wymaga jej konkretny program.",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Microsoft/VCRedist/2013/x86"
+    },
+    {
+      "id": "install.dotnet-desktop-6",
+      "wingetId": "Microsoft.DotNet.DesktopRuntime.6",
+      "title": ".NET Desktop Runtime 6",
+      "summary": "Środowisko .NET 6 potrzebne programom okienkowym napisanym w .NET.",
+      "category": "runtimes",
+      "match": { "displayName": "Microsoft Windows Desktop Runtime - 6.* (x64)", "publisher": "Microsoft Corporation" },
+      "warning": "Microsoft zakończył wsparcie tej wersji 12 listopada 2024. Instaluj ją tylko, gdy wymaga jej konkretny program.",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Microsoft/DotNet/DesktopRuntime/6"
+    },
+    {
       "id": "install.dotnet-desktop-8",
       "wingetId": "Microsoft.DotNet.DesktopRuntime.8",
       "title": ".NET Desktop Runtime 8",
       "summary": "Środowisko .NET 8 potrzebne programom okienkowym napisanym w .NET.",
       "category": "runtimes",
       "match": { "displayName": "Microsoft Windows Desktop Runtime - 8.* (x64)", "publisher": "Microsoft Corporation" },
-      "warning": "Wsparcie Microsoftu tylko do 10 listopada 2026. Instaluj tę wersję tylko, gdy wymaga jej konkretny program.",
+      "warning": "Microsoft zakończył wsparcie tej wersji 10 listopada 2026. Instaluj ją tylko, gdy wymaga jej konkretny program.",
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Microsoft/DotNet/DesktopRuntime/8"
     },
     {
@@ -329,7 +592,7 @@
       "summary": "Środowisko .NET 9 potrzebne programom okienkowym napisanym w .NET.",
       "category": "runtimes",
       "match": { "displayName": "Microsoft Windows Desktop Runtime - 9.* (x64)", "publisher": "Microsoft Corporation" },
-      "warning": "Wsparcie Microsoftu tylko do 10 listopada 2026. Instaluj tę wersję tylko, gdy wymaga jej konkretny program.",
+      "warning": "Microsoft zakończył wsparcie tej wersji 10 listopada 2026. Instaluj ją tylko, gdy wymaga jej konkretny program.",
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Microsoft/DotNet/DesktopRuntime/9"
     },
     {
@@ -340,6 +603,16 @@
       "category": "runtimes",
       "match": { "displayName": "Microsoft Windows Desktop Runtime 10.* (x64)", "publisher": "Microsoft Corporation" },
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Microsoft/DotNet/DesktopRuntime/10"
+    },
+    {
+      "id": "install.temurin-jre-21",
+      "wingetId": "EclipseAdoptium.Temurin.21.JRE",
+      "title": "Eclipse Temurin JRE 21 (Java)",
+      "summary": "Środowisko Java 21 (OpenJDK) potrzebne programom napisanym w Javie.",
+      "category": "runtimes",
+      "match": { "displayName": "Eclipse Temurin JRE with Hotspot 21.* (x64)", "publisher": "Eclipse Adoptium" },
+      "warning": "Ustawia zmienną JAVA_HOME, dopisuje Javę do ścieżki PATH i przejmuje otwieranie plików .jar.",
+      "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/e/EclipseAdoptium/Temurin/21/JRE"
     }
   ]
 }

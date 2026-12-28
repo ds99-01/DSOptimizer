@@ -13,6 +13,8 @@
 
     Opis działania:
         Wersję czyta z <Version> w Directory.Build.props. Podany -Tag inny niż „v<wersja>” = błąd i kod 1, nic nie jest budowane.
+        Wersja próbna: zmienna środowiskowa DsoPreview (np. 1) trafia do MSBuild i okno pokazuje „<wersja> (próbna 1)”; nazwy plików
+        bez zmian. DsoPreview razem z -Tag = błąd i kod 1, nic nie jest budowane.
         Buduje od zera src\DSOptimizer.App w Release (`dotnet build --no-incremental`) do katalogu pośredniego w %TEMP% (usuwanego na końcu):
         SingleExe z /p:DsoSingleExe=true (Costura osadza biblioteki w exe bez kompresji, FodyWeavers.xml), Folder z
         /p:DsoSingleExe=false (zwykły folder exe + DLL). Potem w <OutRoot>\v<wersja>-<wariant>\ zapisuje:
@@ -223,6 +225,10 @@ try {
     $Version = Get-ReleaseVersion -PropsPath (Join-Path -Path $RepoRoot -ChildPath 'Directory.Build.props')
     if ($PSBoundParameters.ContainsKey('Tag') -and $Tag -cne "v$Version") {
         throw "Tag '$Tag' nie zgadza się z wersją z Directory.Build.props (oczekiwano 'v$Version'). Nic nie zbudowano."
+    }
+
+    if ($PSBoundParameters.ContainsKey('Tag') -and $env:DsoPreview) {
+        throw "Ustawiona zmienna DsoPreview ('$($env:DsoPreview)') oznacza wersję próbną, a -Tag to wydanie. Nic nie zbudowano."
     }
 
     $OutRootPath = if ($OutRoot) { Get-FullPath -Path $OutRoot } else { Join-Path -Path $RepoRoot -ChildPath 'wydania' }

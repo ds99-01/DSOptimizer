@@ -160,7 +160,7 @@ public class AppPagesEnglishTests
                 var vm = MainViewModelTests.Create(temp);
                 Assert.Equal("Remove (0)", vm.Apps.RemoveText);
                 Assert.Equal("Settings", vm.Settings.Name);
-                Assert.Equal("Version " + DSOptimizer.Core.ProductInfo.Version, vm.Settings.VersionText);
+                Assert.Equal("Version " + DSOptimizer.Core.ProductInfo.DisplayVersion, vm.Settings.VersionText);
                 Assert.Equal("Specification", vm.Specification.Name);
             }
         });
@@ -310,9 +310,18 @@ public class AppPagesEnglishTests
                 Assert.True(Task.Run(() => current.CheckNowCommand.ExecuteAsync(null)).Wait(TimeSpan.FromSeconds(10)));
                 Assert.Equal("You have the latest version", current.CheckResultText);
                 Assert.True(Task.Run(() => failed.CheckNowCommand.ExecuteAsync(null)).Wait(TimeSpan.FromSeconds(10)));
-                Assert.Equal("Couldn't check", failed.CheckResultText);
+                Assert.Equal("Couldn't check (no connection to GitHub)", failed.CheckResultText);
+                Assert.Equal("Couldn't check (GitHub refused, try again later)", FailedText(shell, new WebText(WebFailure.HttpStatus, 403, null, "403")));
+                Assert.Equal("Couldn't check (unreadable response from GitHub)", FailedText(shell, new WebText(WebFailure.None, 200, "<html>", null)));
             }
         });
+    }
+
+    private static string? FailedText(ShellActions shell, WebText response)
+    {
+        var updates = new UpdatesViewModel(new UpdateChecker(new StubWebDownloader(response), "4.0.2", new CapturingLog()), shell);
+        Assert.True(Task.Run(() => updates.CheckNowCommand.ExecuteAsync(null)).Wait(TimeSpan.FromSeconds(10)));
+        return updates.CheckResultText;
     }
 
     [Fact]

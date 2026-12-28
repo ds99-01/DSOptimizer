@@ -26,6 +26,9 @@ public static class GuiIcons
     /// <summary>Kłódka aplikacji chronionej (zamiast pola wyboru).</summary>
     public const string Lock = "Lock";
 
+    /// <summary>Biblioteka uruchomieniowa bez własnej ikony na stronie „Instalacja” (Visual C++, Java).</summary>
+    public const string Library = "Library";
+
     /// <summary>Kategoria „Naprawy” (klucz płaski dwustronny, wariant A, wybór autora 2026-10-22).</summary>
     public const string Repair = "Repair";
 

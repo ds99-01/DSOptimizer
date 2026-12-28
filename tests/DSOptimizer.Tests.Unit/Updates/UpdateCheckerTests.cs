@@ -27,6 +27,7 @@ public class UpdateCheckerTests
 
         Assert.Equal(UpdateCheckOutcome.NewerAvailable, result.Outcome);
         Assert.Equal("4.0.10", result.LatestVersion);
+        Assert.Equal(UpdateCheckFailure.None, result.Failure);
     }
 
     [Theory]
@@ -58,23 +59,25 @@ public class UpdateCheckerTests
         Assert.Equal("https://api.github.com/repos/ds99-01/DSOptimizer/releases/latest", call.Url.AbsoluteUri);
     }
 
-    public static TheoryData<WebText> Failures => new()
+    public static TheoryData<WebText, UpdateCheckFailure> Failures => new()
     {
-        FakeWebDownloader.Failure(WebFailure.Network),
-        FakeWebDownloader.Failure(WebFailure.TimedOut),
-        FakeWebDownloader.Failure(WebFailure.HttpStatus, 403),
-        FakeWebDownloader.Failure(WebFailure.HttpStatus, 429),
-        FakeWebDownloader.Failure(WebFailure.HttpStatus, 404),
-        FakeWebDownloader.Failure(WebFailure.TooLarge),
+        { FakeWebDownloader.Failure(WebFailure.Network), UpdateCheckFailure.NoConnection },
+        { FakeWebDownloader.Failure(WebFailure.TimedOut), UpdateCheckFailure.NoConnection },
+        { FakeWebDownloader.Failure(WebFailure.HttpStatus, 403), UpdateCheckFailure.Refused },
+        { FakeWebDownloader.Failure(WebFailure.HttpStatus, 429), UpdateCheckFailure.Refused },
+        { FakeWebDownloader.Failure(WebFailure.HttpStatus, 404), UpdateCheckFailure.Refused },
+        { FakeWebDownloader.Failure(WebFailure.RedirectRefused), UpdateCheckFailure.Refused },
+        { FakeWebDownloader.Failure(WebFailure.TooLarge), UpdateCheckFailure.BadResponse },
     };
 
     [Theory]
     [MemberData(nameof(Failures))]
-    public void Check_Network_Limit_Status_AreFailed(WebText response)
+    public void Check_Network_Limit_Status_AreFailed(WebText response, UpdateCheckFailure expected)
     {
         var (result, _, _) = Run(response);
 
         Assert.Equal(UpdateCheckOutcome.Failed, result.Outcome);
+        Assert.Equal(expected, result.Failure);
         Assert.Null(result.LatestVersion);
     }
 
@@ -84,6 +87,7 @@ public class UpdateCheckerTests
         var (result, _, log) = Run(FakeWebDownloader.Ok("<html>tajny-tekst</html>"));
 
         Assert.Equal(UpdateCheckOutcome.Failed, result.Outcome);
+        Assert.Equal(UpdateCheckFailure.BadResponse, result.Failure);
         Assert.NotEmpty(log.Lines);
         Assert.DoesNotContain(log.Lines, l => l.Contains("tajny-tekst"));
     }

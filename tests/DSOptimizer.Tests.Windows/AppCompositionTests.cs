@@ -11,6 +11,7 @@ using DSOptimizer.Core.Catalog;
 using DSOptimizer.Core.Engine;
 using DSOptimizer.Core.Journal;
 using DSOptimizer.Core.Localization;
+using DSOptimizer.Core.Repair;
 using DSOptimizer.Core.Storage;
 using DSOptimizer.Core.Tools;
 using DSOptimizer.Tests.Windows.Support;
@@ -95,6 +96,17 @@ public class AppCompositionTests
         Assert.Same(composition.Services.Launcher, winUtil.Services.Launcher);
         Assert.Same(composition.Log, winUtil.Services.Log);
         Assert.False(Directory.Exists(temp.AppRoot.DownloadsDirectory));
+    }
+
+    // Tylko składanie: handler .NET 3.5 nie jest uruchamiany – DISM nie startuje na hoście, także do odczytu.
+    [Fact]
+    public void AppComposition_HandlersContainNetFx35()
+    {
+        using var temp = new TempDirectory();
+        var composition = AppComposition.Create(temp.AppRoot, null);
+
+        Assert.True(composition.Services.Handlers.TryGet(ActionHandlerNames.NetFx35, out var handler));
+        Assert.IsType<NetFx35Handler>(handler);
     }
 
     [Fact]

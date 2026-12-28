@@ -14,7 +14,7 @@ internal static class TweakParser
 {
     private static readonly HashSet<string> TweakFields = new(StringComparer.Ordinal)
     {
-        "id", "aliases", "category", "group", "kind", "title", "summary", "benefit", "description", "risk", "scope", "requiresReboot", "suggested", "editions",
+        "id", "aliases", "category", "group", "kind", "title", "summary", "benefit", "description", "risk", "scope", "requiresReboot", "effectAfter", "suggested", "editions",
         "minBuild", "maxBuild", "timeoutSeconds", "reversible", "warnings", "conflicts", "registry", "services", "script", "launch", "handler",
     };
 
@@ -55,6 +55,7 @@ internal static class TweakParser
             Risk = RequiredEnum<RiskLevel>(obj, "risk", source),
             Scope = RequiredEnum<TweakScope>(obj, "scope", source),
             RequiresReboot = OptionalBool(obj, "requiresReboot", source) ?? false,
+            EffectAfter = OptionalEnum<EffectAfter>(obj, "effectAfter", source),
             Suggested = OptionalBool(obj, "suggested", source) ?? false,
             Editions = EditionList(obj, "editions", source),
             MinBuild = OptionalInt(obj, "minBuild", source),

@@ -538,4 +538,44 @@ public class EngineApplyTests
         Assert.DoesNotContain(f.Registry.WriteLog, line => line.StartsWith(TestTweaks.Path + @"\B=", StringComparison.Ordinal));
         Assert.Equal(JournalEntryStatus.Aborted, Assert.Single(f.Journal.Current.Entries).Status);
     }
+
+    private static TweakDefinition ExplorerItem() => TestTweaks.TwoValues() with { EffectAfter = EffectAfter.ExplorerRestart };
+
+    [Fact]
+    public void EffectAfter_OnlyRealChangeCarriesIt()
+    {
+        var f = new EngineFixture();
+        var engine = f.CreateEngine();
+
+        var applied = engine.Apply(ExplorerItem());
+        var again = engine.Apply(ExplorerItem());
+
+        Assert.Equal(TweakOutcome.Applied, applied.Outcome);
+        Assert.Equal(EffectAfter.ExplorerRestart, applied.EffectAfter);
+        Assert.Equal(TweakOutcome.AlreadyApplied, again.Outcome);
+        Assert.Null(again.EffectAfter);
+        Assert.Null(new EngineFixture().CreateEngine().Apply(TestTweaks.TwoValues()).EffectAfter);
+    }
+
+    [Fact]
+    public void EffectAfter_FailedOrUnsupported_IsNull()
+    {
+        var denied = new EngineFixture();
+        denied.Registry.DenyRead(TestTweaks.Path, "B");
+        var failed = denied.CreateEngine().Apply(ExplorerItem());
+        Assert.Equal(TweakOutcome.Failed, failed.Outcome);
+        Assert.Null(failed.EffectAfter);
+
+        var broken = new EngineFixture();
+        broken.Registry.FailWrite(TestTweaks.Path, "B");
+        var rolledBack = broken.CreateEngine().Apply(ExplorerItem());
+        Assert.Equal(TweakOutcome.FailedRolledBack, rolledBack.Outcome);
+        Assert.Null(rolledBack.EffectAfter);
+
+        var old = new EngineFixture();
+        old.SystemInfo.Build = 19045;
+        var unsupported = old.CreateEngine().Apply(ExplorerItem() with { MinBuild = 22000 });
+        Assert.Equal(TweakOutcome.NotSupported, unsupported.Outcome);
+        Assert.Null(unsupported.EffectAfter);
+    }
 }

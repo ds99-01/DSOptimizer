@@ -432,6 +432,21 @@ public static class GuiText
     public static string RebootBannerText(int count)
         => L.P("{0} zmiana zadziała dopiero po ponownym uruchomieniu komputera.", "{0} zmiany zadziałają dopiero po ponownym uruchomieniu komputera.", "{0} zmian zadziała dopiero po ponownym uruchomieniu komputera.", count);
 
+    /// <summary>Wynik serii i baner: skutek zmian widać dopiero po restarcie Eksploratora.</summary>
+    public static string ExplorerRestartTitle => L.T("Efekt będzie widać po restarcie Eksploratora.");
+
+    /// <summary>Ile zmian czeka na restart Eksploratora i co ten restart przerwie (kliknięcie przycisku obok jest zgodą, bez drugiego pytania).</summary>
+    public static string ExplorerRestartText(int count)
+        => L.P("{0} zmiana czeka na restart Eksploratora. Restart zamknie otwarte okna folderów i przerwie trwające w nich kopiowanie.", "{0} zmiany czekają na restart Eksploratora. Restart zamknie otwarte okna folderów i przerwie trwające w nich kopiowanie.", "{0} zmian czeka na restart Eksploratora. Restart zamknie otwarte okna folderów i przerwie trwające w nich kopiowanie.", count);
+
+    public static string ExplorerRestartButton => L.T("Uruchom ponownie Eksplorator");
+
+    /// <summary>Wynik serii i baner: skutek zmian widać dopiero po ponownym zalogowaniu.</summary>
+    public static string SignInTitle => L.T("Efekt będzie widać po ponownym zalogowaniu.");
+
+    public static string SignInText(int count)
+        => L.P("{0} zmiana zadziała dopiero po wylogowaniu i ponownym zalogowaniu do Windows.", "{0} zmiany zadziałają dopiero po wylogowaniu i ponownym zalogowaniu do Windows.", "{0} zmian zadziała dopiero po wylogowaniu i ponownym zalogowaniu do Windows.", count);
+
     /// <summary>Baner strażnika ustawień: tytuł. Nie nazywa przyczyny zmiany.</summary>
     public static string DriftTitle => L.T("Zastosowane ustawienia się zmieniły.");
 
@@ -445,15 +460,15 @@ public static class GuiText
     /// <summary>Etap przed pierwszym zdarzeniem postępu z handlera.</summary>
     public static string ActionStarting => L.T("Przygotowanie…");
 
-    /// <summary>Podpowiedź pod paskiem postępu (bez obietnic czasu – czas trwania jest w ostrzeżeniach pozycji).</summary>
-    public static string ActionProgressHint => L.T("Nie wyłączaj komputera, dopóki naprawa trwa.");
+    /// <summary>Podpowiedź pod paskiem postępu; „operacja”, bo długie akcje to nie tylko naprawy (bez obietnic czasu – czas trwania jest w ostrzeżeniach pozycji).</summary>
+    public static string ActionProgressHint => L.T("Nie wyłączaj komputera, dopóki operacja trwa.");
 
     public static string ActionStopText => L.T("Zatrzymaj po tym kroku");
 
     public static string ActionStoppingText => L.T("Zatrzymam po bieżącym kroku…");
 
     /// <summary>Blok restartu w wyniku długiej naprawy (handler zgłosił <c>RequiresReboot</c> przy <c>Executed</c>).</summary>
-    public static string ActionRebootText => L.T("Naprawa zadziała w pełni dopiero po ponownym uruchomieniu komputera.");
+    public static string ActionRebootText => L.T("Pełny efekt będzie dopiero po ponownym uruchomieniu komputera.");
 
     /// <summary>„Dalej: SFC – …” obok „Krok N z M” (nazwa następnego kroku z handlera).</summary>
     public static string ActionNextStageText(string nextStage) => L.F("Dalej: {0}", nextStage);

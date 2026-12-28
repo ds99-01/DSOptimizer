@@ -6,6 +6,7 @@ using System.Text;
 using DSOptimizer.Catalog;
 using DSOptimizer.Core.Apps;
 using DSOptimizer.Core.Catalog;
+using DSOptimizer.Core.Gui;
 using DSOptimizer.Core.Install;
 using DSOptimizer.Core.Model;
 using DSOptimizer.Tests.Unit.Support;
@@ -80,7 +81,7 @@ public class BuiltInCatalogTests
         var definitions = CatalogLoader.Load(BuiltInCatalog.Sources).Definitions;
         var withBenefit = definitions.Where(d => d.Kind != TweakKind.Panel).ToList();
 
-        Assert.Equal(59, withBenefit.Count);
+        Assert.Equal(60, withBenefit.Count);
         Assert.All(withBenefit, d => Assert.False(string.IsNullOrWhiteSpace(d.Benefit), $"{d.Id}: brak benefit"));
         Assert.All(withBenefit, d => Assert.True(d.Benefit!.Length <= CatalogValidator.BenefitMaxLength, $"{d.Id}: benefit ma {d.Benefit.Length} znaków"));
         Assert.All(definitions.Where(d => d.Kind == TweakKind.Panel), d => Assert.Null(d.Benefit));
@@ -263,5 +264,26 @@ public class BuiltInCatalogTests
         var sources = BuiltInCatalog.ReadSources(typeof(BuiltInCatalogTests).Assembly, "DSOptimizer.Tests.Unit.Resources.");
         Assert.Equal(new[] { "a.json", "b.json" }, sources.Select(s => s.Name));
         Assert.Contains("zażółć", sources[1].Json, StringComparison.Ordinal);
+    }
+
+    /// <summary>Pole dostają tylko pozycje, przy których pomiar pokazał, kiedy widać skutek: po restarcie Eksploratora albo po zalogowaniu.</summary>
+    [Fact]
+    public void BuiltIn_ExplorerRestartAndSignInItems_AreExactlyMeasured()
+    {
+        var definitions = CatalogLoader.Load(BuiltInCatalog.Sources).Definitions;
+
+        Assert.Equal(
+            new[] { "privacy.start-recommended-section", "privacy.widgets", "ux.classic-context-menu", "ux.taskbar-end-task" },
+            definitions.Where(d => d.EffectAfter == EffectAfter.ExplorerRestart).Select(d => d.Id).OrderBy(id => id, StringComparer.Ordinal));
+        // Pomiar 2026-12-28 (Pro i Home): po restarcie Eksploratora dalej 400 ms, 10 ms dopiero po ponownym zalogowaniu.
+        Assert.Equal(new[] { "ux.menu-delay" }, definitions.Where(d => d.EffectAfter == EffectAfter.SignIn).Select(d => d.Id));
+    }
+
+    /// <summary>Przycisk w oknie woła akcję po tym id; zmiana id w katalogu nie może go po cichu wyłączyć.</summary>
+    [Fact]
+    public void BuiltIn_RestartExplorerAction_Exists()
+    {
+        var action = Assert.Single(CatalogLoader.Load(BuiltInCatalog.Sources).Definitions, d => d.Id == PendingEffects.RestartExplorerId);
+        Assert.Equal(TweakKind.Action, action.Kind);
     }
 }

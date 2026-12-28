@@ -15,9 +15,9 @@ public static class GuiLayout
     public const double WorkAreaShare = 0.9;
 
     /// <summary>
-    /// Pełne menu: mieści „Bezpieczeństwo i szyfrowanie” pogrubione z licznikiem dwucyfrowym obok ikony 20 px. Hanken Grotesk
-    /// SemiBold 14 px: 193 (Display 100%) + licznik „88/88” 33 + ikona i odstępy 72 = 298 (najgorzej przy 125%: 298,4);
-    /// 304 = najmniejsza wielokrotność 4 z zapasem ≥ 5 px. Pilnuje tego NavMenuWidthTests (Tests.Windows).
+    /// Pełne menu: mieści „Bezpieczeństwo i szyfrowanie” pogrubione z licznikiem dwucyfrowym obok ikony 20 px. Segoe UI
+    /// SemiBold 14 px: 187 (Display 100%) + licznik „88/88” 33 + ikona i odstępy 72 = 292. Wartość 304 jest wyliczona
+    /// dla szerszego kroju (298) i zostaje. Pilnuje tego NavMenuWidthTests (Tests.Windows).
     /// </summary>
     public const double NavFullWidth = 304;
 
@@ -34,7 +34,7 @@ public static class GuiLayout
     public const double BrandBarHeight = 44;
 
     /// <summary>Najmniejsza czytelna szerokość wyszukiwarki obok list „Pokaż” i „Ryzyko” (decyzja P1, wariant b).</summary>
-    public const double SearchMinWidth = 150;
+    public const double SearchMinWidth = 170;
 
     /// <summary>Odstęp między wyszukiwarką a listami, gdy stoją w jednym wierszu.</summary>
     public const double SearchFiltersGap = 14;

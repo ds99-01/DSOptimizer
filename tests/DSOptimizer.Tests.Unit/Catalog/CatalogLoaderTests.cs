@@ -329,4 +329,21 @@ public class CatalogLoaderTests
         var notBool = Assert.Throws<CatalogLoadException>(() => LoadOne(Minimal.Replace("\"summary\": \"s\"", "\"summary\": \"s\", \"suggested\": 1")));
         Assert.Contains("suggested", notBool.Message);
     }
+
+    [Theory]
+    [InlineData("explorerRestart", EffectAfter.ExplorerRestart)]
+    [InlineData("signIn", EffectAfter.SignIn)]
+    public void Load_EffectAfter_IsParsed(string text, EffectAfter expected)
+    {
+        Assert.Equal(expected, Assert.Single(LoadOne(Minimal.Replace("\"kind\"", $"\"effectAfter\": \"{text}\", \"kind\"")).Definitions).EffectAfter);
+        Assert.Null(Assert.Single(LoadOne(Minimal).Definitions).EffectAfter);
+    }
+
+    [Fact]
+    public void Load_EffectAfterUnknownValue_ReportsLine()
+    {
+        var ex = Assert.Throws<CatalogLoadException>(() => LoadOne(Minimal.Replace("\"kind\"", "\n\"effectAfter\": \"reboot\", \"kind\"")));
+        Assert.Contains("core.json (linia 2)", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("reboot", ex.Message, StringComparison.Ordinal);
+    }
 }

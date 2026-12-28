@@ -7,10 +7,10 @@ using DSOptimizer.Core.Abstractions;
 namespace DSOptimizer.Windows;
 
 /// <summary>
-/// Procesy <c>explorer.exe</c> z sesją i SID właściciela przez WMI (<c>Win32_Process</c>, metoda <c>GetOwnerSid</c>) – ten sam mechanizm,
-/// którego używa <see cref="InteractiveUserContext"/>, więc bez nowych pakietów i bez P/Invoke tokenów (odczyt SID z tokenu
+/// Procesy <c>explorer.exe</c> z sesją i SID właściciela przez WMI (<c>Win32_Process</c>, metoda <c>GetOwnerSid</c>) – jedyne takie zapytanie,
+/// wspólne dla strażnika powłoki i <see cref="InteractiveUserContext"/>; bez nowych pakietów i bez P/Invoke tokenów (odczyt SID z tokenu
 /// cudzego procesu wymagałby OpenProcess/OpenProcessToken, a przy procesach innych kont także uprawnień, które WMI ma w usłudze).
-/// Proces, którego właściciela WMI nie zwróci (np. już zakończony), jest pomijany.
+/// Proces, który zniknął w trakcie pytania, jest pomijany; każdy inny brak odpowiedzi = wpis z nieznanym właścicielem.
 /// </summary>
 public sealed class WindowsExplorerProcessQuery : IExplorerProcessQuery
 {
@@ -26,21 +26,40 @@ public sealed class WindowsExplorerProcessQuery : IExplorerProcessQuery
         {
             using (process)
             {
-                try
+                var sessionId = Convert.ToInt32(process["SessionId"], CultureInfo.InvariantCulture);
+                if (ReadOwner(sessionId, process["CommandLine"] as string, () => AskOwner(process)) is { } info)
                 {
-                    using var result = process.InvokeMethod("GetOwnerSid", null, null);
-                    if (result?[OwnerSidParameter] is string sid && Convert.ToUInt32(result["ReturnValue"], CultureInfo.InvariantCulture) == 0)
-                    {
-                        found.Add(new ExplorerProcessInfo(Convert.ToInt32(process["SessionId"], CultureInfo.InvariantCulture), sid, process["CommandLine"] as string));
-                    }
-                }
-                catch (ManagementException)
-                {
-                    // Proces zniknął między wyliczeniem a pytaniem o właściciela – nie liczy się jako powłoka.
+                    found.Add(info);
                 }
             }
         }
 
         return found;
+    }
+
+    /// <summary>Wpis procesu z odpowiedzi <c>GetOwnerSid</c>; <c>null</c> = proces zniknął między wyliczeniem a pytaniem.</summary>
+    internal static ExplorerProcessInfo? ReadOwner(int sessionId, string? commandLine, Func<(uint ReturnValue, string? Sid)> askOwner)
+    {
+        try
+        {
+            var (returnValue, sid) = askOwner();
+            return new ExplorerProcessInfo(sessionId, returnValue == 0 && !string.IsNullOrEmpty(sid) ? sid : null, commandLine);
+        }
+        catch (ManagementException ex) when (ex.ErrorCode == ManagementStatus.NotFound)
+        {
+            return null;
+        }
+        catch (ManagementException)
+        {
+            return new ExplorerProcessInfo(sessionId, null, commandLine);
+        }
+    }
+
+    private static (uint ReturnValue, string? Sid) AskOwner(ManagementObject process)
+    {
+        using var result = process.InvokeMethod("GetOwnerSid", null, null);
+        return result is null
+            ? (uint.MaxValue, null)
+            : (Convert.ToUInt32(result["ReturnValue"], CultureInfo.InvariantCulture), result[OwnerSidParameter] as string);
     }
 }

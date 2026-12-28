@@ -174,8 +174,16 @@
       "en": "Version {0} is available"
     },
     {
-      "pl": "Nie udało się sprawdzić",
-      "en": "Couldn't check"
+      "pl": "Nie udało się sprawdzić (brak połączenia z GitHubem)",
+      "en": "Couldn't check (no connection to GitHub)"
+    },
+    {
+      "pl": "Nie udało się sprawdzić (GitHub odmówił, spróbuj później)",
+      "en": "Couldn't check (GitHub refused, try again later)"
+    },
+    {
+      "pl": "Nie udało się sprawdzić (nieczytelna odpowiedź GitHuba)",
+      "en": "Couldn't check (unreadable response from GitHub)"
     },
     {
       "pl": "Wesprzyj projekt",

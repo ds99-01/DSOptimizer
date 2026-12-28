@@ -129,7 +129,33 @@ Describe 'Build-Release.ps1 – sprawdzenie tagu i parametrów' {
     BeforeEach {
         $script:Repo = New-FakeRepo -Version '4.0.0'
         $script:OutRoot = Join-Path -Path $TestDrive -ChildPath ('out-' + [guid]::NewGuid().ToString('N'))
+        $script:SavedPreview = $env:DsoPreview
+        $env:DsoPreview = $null
         Mock dotnet { Write-FakeBuildOutput -Arguments $args; $global:LASTEXITCODE = 0 }
+    }
+
+    AfterEach {
+        $env:DsoPreview = $script:SavedPreview
+    }
+
+    It 'wersja próbna (DsoPreview) z tagiem = kod 1 i dotnet niewywołany' {
+        $env:DsoPreview = '1'
+        $global:LASTEXITCODE = 0
+        $Result = & (Get-ScriptPath -Repo $Repo) -Variant SingleExe -Tag 'v4.0.0' -OutRoot $OutRoot 2>$null
+
+        $LASTEXITCODE | Should -Be 1
+        $Result | Should -BeNullOrEmpty
+        Should -Invoke dotnet -Times 0 -Exactly
+        Test-Path -LiteralPath $OutRoot | Should -BeFalse
+    }
+
+    It 'wersja próbna (DsoPreview) bez tagu buduje się normalnie' {
+        $env:DsoPreview = '1'
+        $Result = & (Get-ScriptPath -Repo $Repo) -Variant SingleExe -OutRoot $OutRoot
+
+        $LASTEXITCODE | Should -Be 0
+        $Result | Should -Be (Join-Path -Path $OutRoot -ChildPath 'v4.0.0-SingleExe\DSOptimizer-4.0.0.exe')
+        Should -Invoke dotnet -Times 1 -Exactly
     }
 
     It 'tag inny niż v + Version z Directory.Build.props = kod 1 i dotnet niewywołany' {
