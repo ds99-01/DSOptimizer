@@ -97,7 +97,7 @@ window opens, it asks GitHub (api.github.com) for the latest version number, and
 turn this off in Settings; command-line mode never checks. Apart from that, it connects to the network only when you
 ask it to: it downloads WinUtil and RustDesk from their authors' GitHub, and installing and searching for apps goes
 through winget from the Microsoft source. The "Preparation" page opens manufacturers' pages and
-Google in your browser, but sends nothing by itself. The measurement of the program's connections is in the [network report for version 4.0.6](../zrodla/2026-11-08-v4-0-6-pomiar-sieci.md) (in Polish).
+Google in your browser, but sends nothing by itself. The measurement of the program's connections is in the [network report for version 4.0.9](../zrodla/2026-12-28-v4-0-9-pomiar-sieci.md) (in Polish).
 
 Change history and logs stay on the computer, in the `%ProgramData%\DSOptimizer` folder. Every account on this computer
 can browse it and read the logs, but only administrators can write to it, and only they can open the change history and

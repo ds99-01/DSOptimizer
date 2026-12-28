@@ -94,7 +94,7 @@ Program nie ma telemetrii i nie aktualizuje się sam: niczego sam nie pobiera an
 pyta GitHuba (api.github.com) o numer najnowszej wersji, a GitHub widzi przy tym Twój adres IP. Możesz to wyłączyć
 w Ustawieniach; tryb wiersza poleceń nigdy tego nie sprawdza. Poza tym łączy się z siecią tylko na Twoje żądanie: WinUtil
 i RustDesk pobiera z GitHuba ich autorów, a instalacja i wyszukiwanie aplikacji idą przez winget ze źródła
-Microsoftu. Strona „Przygotowanie” otwiera w przeglądarce strony producentów i Google, ale sama niczego nie wysyła. Pomiar połączeń programu jest w [raporcie sieciowym wersji 4.0.6](../zrodla/2026-11-08-v4-0-6-pomiar-sieci.md).
+Microsoftu. Strona „Przygotowanie” otwiera w przeglądarce strony producentów i Google, ale sama niczego nie wysyła. Pomiar połączeń programu jest w [raporcie sieciowym wersji 4.0.9](../zrodla/2026-12-28-v4-0-9-pomiar-sieci.md).
 
 Historia zmian i logi zostają na komputerze, w folderze `%ProgramData%\DSOptimizer`. Każde konto na tym komputerze może
 go przeglądać i czytać logi, ale zapisywać w nim mogą tylko administratorzy i tylko oni otworzą pliki historii zmian i
