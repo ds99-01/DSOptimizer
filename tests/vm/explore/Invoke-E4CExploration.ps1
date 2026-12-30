@@ -1603,6 +1603,9 @@ function Invoke-E4CVmRun {
     if ($NeedsBuild -and ([string]::IsNullOrWhiteSpace($BuildDirectory) -or [string]::IsNullOrWhiteSpace($CatalogPath))) {
         throw "Faza cli-install wymaga -BuildDirectory i -CatalogPath (build DSOptimizera kopiowany do VM); VM '$VmName' nie została ruszona."
     }
+    # Przed try: cudzego przebiegu nie wolno cofnąć ani wyłączyć.
+    $State = [string](Get-VM -Name $VmName -ErrorAction Stop).State
+    if ($State -ne 'Off') { throw "VM '$VmName' jest w stanie '$State', a nie 'Off'. Może trwać na niej inny przebieg, więc nic nie zostało zmienione." }
     $Credential = Get-DsoVmCredential -VmName $VmName
     $Session = $null
     $StartedAt = Get-Date

@@ -1409,6 +1409,39 @@ Describe 'Etap 4c T7: AppInstall w Import-VmCases' {
         $Msi.Cleanup | Should -BeLike '*/x*'
         ($Inst | Where-Object Name -eq 'list-install-other-account').Expect.WingetState | Should -Be 'OtherAccount'
     }
+    It 'prawdziwe cases.psd1: repair-store-staged-dso krok 3 czeka do 30 s na zejście wpisu dso z Installed; porażka niesie store-remove-result.txt' {
+        $Cases = Import-VmCases -CasesPath "$script:VmRoot\cases.psd1" -CatalogPath $script:CatalogPath
+        $Step = [scriptblock]::Create((@($Cases | Where-Object Name -EQ 'repair-store-staged-dso')[0].Setup[2]))
+        # Atrapy w zakresie potomnym: konto dso, pakiet Sklepu, plik wyniku i czekanie (bez prawdziwych odczytów i przerw).
+        $Run = {
+            param([int]$InstalledReads)
+            $State = @{ Reads = 0; Slept = 0.0; Left = $InstalledReads }
+            function New-Object { $Account = [pscustomobject]@{}; $Account | Add-Member -MemberType ScriptMethod -Name Translate -Value { [pscustomobject]@{ Value = 'S-1-5-21-1-1001' } }; $Account }
+            function Get-AppxPackage { $State.Reads++; $Now = if ($State.Reads -le $State.Left) { 'Installed' } else { 'Staged' }; [pscustomobject]@{ PackageUserInformation = @([pscustomobject]@{ UserSecurityId = [pscustomobject]@{ Sid = 'S-1-5-21-1-1001' }; InstallState = $Now }) } }
+            function Start-Sleep { param($Seconds, $Milliseconds) $State.Slept += [double]$Seconds + [double]$Milliseconds / 1000 }
+            function Get-Content { 'OK' + [Environment]::NewLine }
+            $Message = $null
+            try { & $Step } catch { $Message = $_.Exception.Message }
+            [pscustomobject]@{ Message = $Message; Reads = $State.Reads; Slept = $State.Slept }
+        }
+        $Late = & $Run 3
+        $Late.Message | Should -BeNullOrEmpty
+        $Late.Reads | Should -Be 4
+        $Never = & $Run 1000
+        $Never.Message | Should -BeLike 'Wpis dso nadal Installed po Remove-AppxPackage*store-remove-result.txt: OK'
+        $Never.Slept | Should -Be 30
+    }
+    It 'prawdziwe cases.psd1: privacy-start-account-notifications-prev-value – wartość zastana 1 wraca po cofnięciu' {
+        $Cases = Import-VmCases -CasesPath "$script:VmRoot\cases.psd1" -CatalogPath $script:CatalogPath
+        $Case = @($Cases | Where-Object Name -EQ 'privacy-start-account-notifications-prev-value')
+        $Case.Count | Should -Be 1
+        $Case[0].TweakId | Should -Be 'privacy.start-account-notifications'
+        $Case[0].Flow | Should -Be 'Full'
+        @($Case[0].Setup) -join ';' | Should -Match "-Name 'Start_AccountNotifications' -Value 1 -Type DWord"
+        $Case[0].Snapshot.Registry[0].Name | Should -Be 'Start_AccountNotifications'
+        $Case[0].Expect.AfterApplySnapshot.Registry[0].Data | Should -Be '0'
+        $Case[0].Expect.AfterUndo | Should -Be 'NotApplied'
+    }
     It 'prawdziwe cases.psd1: RustDesk bez sieci (plan RustDesk, Task 6) – sam RustDesk i RustDesk + Steam jako dso, nic nie pobrane ani zainstalowane' {
         $Cases = Import-VmCases -CasesPath "$script:VmRoot\cases.psd1" -CatalogPath $script:CatalogPath
         $Alone = $Cases | Where-Object Name -eq 'install-rustdesk-offline-dso'

@@ -282,6 +282,11 @@ Describe 'Bezpieczniki (VM-only, mock-only)' {
         $Definition | Should -Not -Match 'Not now|Got it|No, thanks|Nie teraz|Rozumiem'
         @([regex]::Matches($Definition, 'InvokePattern\]::Pattern\)\.Invoke\(\)')).Count | Should -Be 1
     }
+    It 'funkcje K2 klikające w UI zaczynają od Assert-B5InsideVm: <_>' -ForEach @('Open-B5K2Settings', 'Get-B5K2Start', 'Get-B5K2Taskbar', 'Set-B5K2Toggle') {
+        # Sprawdzenie drzewa składni, nie wywołanie: bez bezpiecznika funkcja otwierałaby okna na komputerze z testami.
+        $Body = (Get-Command -Name $_ -CommandType Function).ScriptBlock.Ast.Body
+        $Body.EndBlock.Statements[0].Extent.Text | Should -BeExactly 'Assert-B5InsideVm'
+    }
     It 'Get-B5K2Settings: zamyka otwarte okno Ustawień przed adresem (samo ms-settings: nie zmienia otwartej strony)' {
         $script:Calls = New-Object System.Collections.Generic.List[string]
         Mock Close-B5K2Settings { $script:Calls.Add('close') }

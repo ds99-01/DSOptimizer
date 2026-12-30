@@ -1159,8 +1159,15 @@ Describe 'Orkiestracja hosta (mocki Hyper-V)' -Skip:(-not $script:HasHyperV) {
         $script:Calls.IndexOf('phase ap-restore') | Should -BeLessThan $script:Calls.IndexOf('phase final')
         $script:Calls | Should -Contain 'revert DSO-EN-Pro'
     }
-    It 'stan końcowy niezgodny z kontraktem (VM nie Off, karta na przełączniku): zapisany i zgłoszony' {
+    It 'VM nie jest wyłączona przed przebiegiem: odmowa bez revertu, startu i odłączania karty' {
         Mock Get-VM { [pscustomobject]@{ Name = $Name; State = 'Running' } }
+        { Invoke-E4CVmRun -VmName 'DSO-EN-Home' -OutDirectory $TestDrive -Phases @('baseline') 6>$null } | Should -Throw "*DSO-EN-Home*'Running'*'Off'*nic nie zostało zmienione*"
+        @($script:Calls) | Should -BeNullOrEmpty
+    }
+    It 'stan końcowy niezgodny z kontraktem (VM nie Off, karta na przełączniku): zapisany i zgłoszony' {
+        # Przed przebiegiem VM jest wyłączona, dopiero po nim zostaje włączona.
+        $script:StateReads = 0
+        Mock Get-VM { $script:StateReads++; [pscustomobject]@{ Name = $Name; State = $(if ($script:StateReads -eq 1) { 'Off' } else { 'Running' }) } }
         Mock Get-VMNetworkAdapter { [pscustomobject]@{ VMName = $VMName; Name = 'Network Adapter'; SwitchName = 'Default Switch' } }
         { Invoke-E4CVmRun -VmName 'DSO-EN-Home' -OutDirectory $TestDrive -Phases @('baseline') 3>$null 6>$null } | Should -Throw '*stan końcowy*'
         ($script:SavedResult.cleanup.Violations -join ' ') | Should -Match 'Running'

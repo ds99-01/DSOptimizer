@@ -43,7 +43,7 @@ Opis działania:
     Zrzuty ekranu (Msvm_VirtualSystemManagementService.
     GetVirtualSystemThumbnailImage) po starcie i po sondzie UI oraz wynik (gui-smoke-<VM>.json) trafiają do -OutDirectory.
     Jedyna operacja to ta jedna bezpieczna pozycja (VM i tak wraca do checkpointu). Błąd uwierzytelnienia PowerShell Direct przerywa
-    przebieg od razu (bez ponawiania). Bez -KeepRunning na końcu revert i VM Off. Kod wyjścia: 0 gdy wszystkie sprawdzenia
+    przebieg od razu (bez ponawiania). Bez -KeepRunning na końcu revert do czysta-26H2 (także po -CheckpointName) i VM Off. Kod wyjścia: 0 gdy wszystkie sprawdzenia
     przeszły, 1 w przeciwnym razie. Dotyka wyłącznie VM DSO z listy `Get-DsoVmDefinitions` (VmCommon) (inne nazwy są odrzucane).
 #>
 [CmdletBinding()]

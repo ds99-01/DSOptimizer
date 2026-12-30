@@ -729,6 +729,7 @@ function Open-B5K2Settings {
         [Parameter(Mandatory)][ValidatePattern('^ms-settings:[a-z0-9-]*\z')][string]$Uri,
         [switch]$ExpandAll
     )
+    Assert-B5InsideVm
     Start-Process $Uri
     $Window = $null
     for ($Poll = 0; $Poll -lt 20 -and $null -eq $Window; $Poll++) { Start-Sleep -Milliseconds 500; $Window = Get-B5K2SettingsWindow }
@@ -851,6 +852,7 @@ function Set-B5K2Toggle {
         [Parameter(Mandatory)][ValidateSet('On', 'Off')][string]$Want,
         [Parameter(Mandatory)][string]$Label
     )
+    Assert-B5InsideVm
     $Out = [ordered]@{ Op = 'Toggle'; Uri = $Uri; Id = $Id; Want = $Want; Found = $false; Name = $null; Enabled = $null; Before = $null; After = $null; Shot = $null; Error = $null }
     try {
         if (-not $Id) { throw 'brak AutomationId – uruchom discover' }
@@ -900,6 +902,7 @@ function Get-B5K2Start {
     # Operacja Start: klawisz Win, 4 s, zrzut (sekcja polecanych, przypięte, konto), Esc.
     [CmdletBinding()]
     param([Parameter(Mandatory)][string]$Label)
+    Assert-B5InsideVm
     $Out = [ordered]@{ Op = 'Start'; Shot = $null; Error = $null }
     try {
         $Out.Error = Close-B5K2Settings
@@ -915,6 +918,7 @@ function Get-B5K2Taskbar {
     # Operacja Taskbar: przyciski paska (UIA Shell_TrayWnd: AutomationId i nazwa) + zrzut.
     [CmdletBinding()]
     param([Parameter(Mandatory)][string]$Label)
+    Assert-B5InsideVm
     $Out = [ordered]@{ Op = 'Taskbar'; Buttons = @(); Shot = $null; Error = $null }
     try {
         $AE = [System.Windows.Automation.AutomationElement]

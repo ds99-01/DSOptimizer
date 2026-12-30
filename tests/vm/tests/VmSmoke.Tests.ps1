@@ -806,6 +806,18 @@ Describe 'Invoke-DsoGuiSmoke (orkiestracja na mockach)' -Skip:(-not $script:HasH
         $Result.keepRunning | Should -BeTrue
         Should -Invoke -ModuleName VmSmoke Restore-VmCleanState -Times 1 -Exactly
     }
+    It '-CheckpointName: start z niego, a po pracy powrót do czysta-26H2' {
+        $script:Reverts = [System.Collections.Generic.List[string]]::new()
+        Mock -ModuleName VmSmoke Restore-VmCleanState { $script:Reverts.Add($CheckpointName) }
+        $null = Invoke-DsoGuiSmoke -VmName 'DSO-EN-Pro' -OutDirectory $script:Out -BuildDirectory $script:Build -CatalogPath 'C:\k.json' -CheckpointName 'z-danymi'
+        @($script:Reverts) | Should -Be @('z-danymi', 'czysta-26H2')
+    }
+    It '-CheckpointName z -KeepRunning: tylko revert na początku, VM zostaje po przebiegu' {
+        $script:Reverts = [System.Collections.Generic.List[string]]::new()
+        Mock -ModuleName VmSmoke Restore-VmCleanState { $script:Reverts.Add($CheckpointName) }
+        $null = Invoke-DsoGuiSmoke -VmName 'DSO-EN-Pro' -OutDirectory $script:Out -BuildDirectory $script:Build -CatalogPath 'C:\k.json' -CheckpointName 'z-danymi' -KeepRunning
+        @($script:Reverts) | Should -Be @('z-danymi')
+    }
     It 'zapisuje JSON z wynikiem i ścieżką zrzutu w OutDirectory' {
         $Result = Invoke-DsoGuiSmoke -VmName 'DSO-EN-Home' -OutDirectory $script:Out -BuildDirectory $script:Build -CatalogPath 'C:\k.json'
         $Result.resultPath | Should -Exist

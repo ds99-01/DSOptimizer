@@ -732,8 +732,9 @@ function Invoke-DsoGuiSmoke {
     finally {
         if ($null -ne $Session) { Remove-PSSession -Session $Session -ErrorAction SilentlyContinue }
         if (-not $KeepRunning) {
-            try { Restore-VmCleanState -VmName $VmName -CheckpointName $CheckpointName }
-            catch { $RevertError = "Przywracanie checkpointu '$CheckpointName' VM '$VmName' nie powiodło się: $($_.Exception.Message). VM może nie być w czystym stanie." }
+            # Zawsze czysty checkpoint, także po przebiegu z innego -CheckpointName: VM nie zostaje na użytym stanie.
+            try { Restore-VmCleanState -VmName $VmName -CheckpointName 'czysta-26H2' }
+            catch { $RevertError = "Przywracanie checkpointu 'czysta-26H2' VM '$VmName' nie powiodło się: $($_.Exception.Message). VM może nie być w czystym stanie." }
         }
     }
     # Bez wyniku drugiego odczytu (błąd, limit czasu) liczby są $null, więc AutostartPage jest niezaliczone z powodem w opisie.
