@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/perf.sysmain.md sha256: c5769b381da49f704c858e2ab8eba609f3bc1b2181fa77aaf4d7cdf4a093b8b8 -->
+<!-- source: docs/tweaks/perf.sysmain.md sha256: b39ad0e17109f3b4368a74718c2f19f0d4fe302a523d234f8dcf4369811e34fa -->
 
 # perf.sysmain – Turn off the SysMain service (Superfetch)
 
 ## Verdict for 26H2
-Port as experimental: the mechanism (service startup type plus stopping) is ordinary and fully reversible, but Microsoft doesn't give any effect or benefit of turning it off ("No guidance"). The description and warnings don't promise a speed-up; whether the item makes sense is up to the user.
+In the program as a setting, risk: experimental. The mechanism (service startup type plus stopping) is ordinary and fully reversible, but Microsoft doesn't give any effect or benefit of turning it off ("No guidance"). The description and warnings don't promise a speed-up; whether the item makes sense is up to the user.
 
 ## What it changes
 - Service `SysMain` (display name "Superfetch"): startup type `Automatic` -> `Disabled`, and the running service is stopped (`services[]`: `{ name: "SysMain", startType: "Disabled", stop: true, original: "Automatic" }`). `scope=machine`, services API in C# (`ChangeServiceConfig`), without a script and without the tweak writing to the registry.

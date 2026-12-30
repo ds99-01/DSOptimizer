@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.welcome-experience.md sha256: 68921fe66901307aaed8eaa0b3d00af8da42cf0dca9e639b4cb8fc0a270b022d -->
+<!-- source: docs/tweaks/privacy.welcome-experience.md sha256: 6e1b51ecd5b3b13465ffd6ee9767d2220411970d1473c831401b7abb9468b456 -->
 
 # privacy.welcome-experience – "Show the Windows welcome experience" and "Suggest ways…" (removed settings)
 
 ## Verdict for 26H2
-Not ported: these settings don't exist in 26H2. "Additional settings" (System > Notifications) has only the tips checkbox (`privacy.windows-tips`). So there is nothing to switch and nothing to observe.
+Not in the program: these settings don't exist in 26H2. "Additional settings" (System > Notifications) has only the tips checkbox (`privacy.windows-tips`). So there is nothing to switch and nothing to observe.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered: the "Show the Windows welcome experience" and "Suggest ways…" settings (they don't exist in 26H2, so there is no value to write).

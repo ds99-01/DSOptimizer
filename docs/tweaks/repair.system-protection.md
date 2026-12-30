@@ -1,7 +1,7 @@
 # repair.system-protection – Ochrona systemu
 
 ## Werdykt 26H2
-Portować jako `kind=tweak`, `risk=safe` (kategoria „Naprawy”): na świeżej 26H2 Home i Pro ochrona systemu jest wyłączona, więc żaden punkt przywracania nie powstaje; `Enable-ComputerRestore -Drive 'C:\'` włącza ją tak samo jak okno „Ochrona systemu”, a skutek da się odczytać z rejestru. Cofnięcie wyłącza ochronę tylko wtedy, gdy włączył ją program, i nie usuwa istniejących punktów.
+Jest w programie jako ustawienie, ryzyko: bezpieczne (kategoria „Naprawy”). Na świeżej 26H2 Home i Pro ochrona systemu jest wyłączona, więc żaden punkt przywracania nie powstaje; `Enable-ComputerRestore -Drive 'C:\'` włącza ją tak samo jak okno „Ochrona systemu”, a skutek da się odczytać z rejestru. Cofnięcie wyłącza ochronę tylko wtedy, gdy włączył ją program, i nie usuwa istniejących punktów.
 
 ## Co zmienia
 - Apply: `Enable-ComputerRestore -Drive 'C:\'`. Undo: `Disable-ComputerRestore -Drive 'C:\'`. Limit miejsca ustawia Windows sam (3% woluminu, ta sama wartość co przy włączeniu z okna); program nie uruchamia `vssadmin`.

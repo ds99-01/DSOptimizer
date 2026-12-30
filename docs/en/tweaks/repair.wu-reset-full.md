@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/repair.wu-reset-full.md sha256: 9bdff0dc16ca82647cf2503b993d29b12969a0081f7cda0093eccc9357c227fd -->
+<!-- source: docs/tweaks/repair.wu-reset-full.md sha256: 2b83fe69dce0a9ac5aaba81a92bba7344f49312c7934aee4e17403d710cc4763 -->
 
 # repair.wu-reset-full – Reset Windows Update and remove blocks
 
 ## Verdict for 26H2
-Port as `kind=action`, `risk=experimental` ("Repairs" category): everything from `repair.wu-reset` plus exporting and removing the Windows Update policies and restoring the startup types of the WU services to the values of a fresh 26H2. On Pro, the full set of test policies makes Settings say that your organization manages the Windows Update settings, with an inactive button, and after the key is removed the message disappears.
+In the program as an action, risk: experimental ("Repairs" category). Everything from `repair.wu-reset` plus exporting and removing the Windows Update policies and restoring the startup types of the WU services to the values of a fresh 26H2. On Pro, the full set of test policies makes Settings say that your organization manages the Windows Update settings, with an inactive button, and after the key is removed the message disappears.
 
 ## What it changes
 Steps on top of `repair.wu-reset`:

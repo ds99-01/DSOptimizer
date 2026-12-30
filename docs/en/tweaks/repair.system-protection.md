@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/repair.system-protection.md sha256: 2d046a471516f79e7960220fcf311a218a8b2f69ee394eb77a4f935ec3ee8742 -->
+<!-- source: docs/tweaks/repair.system-protection.md sha256: 017fb65c65f486b0382bbf81b579ce137e27447947ec7c7b722335109bfc9185 -->
 
 # repair.system-protection – System Protection
 
 ## Verdict for 26H2
-Port as `kind=tweak`, `risk=safe` ("Repairs" category): on a fresh 26H2 Home and Pro, System Protection is turned off, so no restore point is created; `Enable-ComputerRestore -Drive 'C:\'` turns it on the same way as the "System Protection" window, and the effect can be read from the registry. Undo turns protection off only if the program turned it on, and doesn't delete existing points.
+In the program as a setting, risk: safe ("Repairs" category). On a fresh 26H2 Home and Pro, System Protection is turned off, so no restore point is created; `Enable-ComputerRestore -Drive 'C:\'` turns it on the same way as the "System Protection" window, and the effect can be read from the registry. Undo turns protection off only if the program turned it on, and doesn't delete existing points.
 
 ## What it changes
 - Apply: `Enable-ComputerRestore -Drive 'C:\'`. Undo: `Disable-ComputerRestore -Drive 'C:\'`. Windows sets the space limit itself (3% of the volume, the same value as when turned on from the window); the program doesn't run `vssadmin`.

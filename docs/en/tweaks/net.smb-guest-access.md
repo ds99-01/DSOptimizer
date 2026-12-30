@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/net.smb-guest-access.md sha256: 776c001248858173bcc4f263500eff7df0f122fb9f9892e57f5f2c7783adaa2d -->
+<!-- source: docs/tweaks/net.smb-guest-access.md sha256: c4d6908c5ae61b4451c47e8e0ab43a910696cb80260b03b8cd9b8559cf7290c4 -->
 
 # net.smb-guest-access – Allow guest logons to network shares
 
 ## Verdict for 26H2
-Port with a restriction, as `risk=caution`: the mechanism is documented by Microsoft (`Set-SmbClientConfiguration -EnableInsecureGuestLogons`, the "Enable insecure guest logons" policy), but MS explicitly advises against enabling guest access. The item lowers the security of the computer, so the warnings are based on the MS documentation. The description from the previous version ("computers visible on the network") doesn't go in: MS doesn't link guest access with the visibility of computers on the LAN. The guest and signing settings are separate items (`net.smb-signing-client-off`); discovery services, NetBIOS, the network profile and the SMB server side don't go in (no MS evidence that they're needed).
+In the program as a setting, risk: caution, in a limited form. The mechanism is documented by Microsoft (`Set-SmbClientConfiguration -EnableInsecureGuestLogons`, the "Enable insecure guest logons" policy), but MS explicitly advises against enabling guest access. The item lowers the security of the computer, so the warnings are based on the MS documentation. The description from the previous version ("computers visible on the network") doesn't go in: MS doesn't link guest access with the visibility of computers on the LAN. The guest and signing settings are separate items (`net.smb-signing-client-off`); discovery services, NetBIOS, the network profile and the SMB server side don't go in (no MS evidence that they're needed).
 
 ## What it changes
 - Registry (`registry[]`, written through the C# API): `HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters`, value `AllowInsecureGuestAuth`, **DWord**, `1`. `scope=machine`, no `requiresReboot` (a write through the registry API is visible in `Get-SmbClientConfiguration` without a restart: confirmed by the VM run of 2026-10-18, see "VM test"). The path and type were established by a reading on the VM after a change with the official cmdlet `Set-SmbClientConfiguration -EnableInsecureGuestLogons` (MS Learn doesn't give the key, see Sources).

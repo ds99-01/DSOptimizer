@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.settings-suggestions.md sha256: 31eafb46909813e828e239af6895a1e0459502076be982731d4899dfe4ede90a -->
+<!-- source: docs/tweaks/privacy.settings-suggestions.md sha256: 661bbabc140515d1358533fe86bb9bdc5d2841b9cc130c924a4d2ead04df6445 -->
 
 # privacy.settings-suggestions – Turn off recommendations and offers in Settings
 
 ## Verdict for 26H2
-Port: the "Recommendations and offers in Settings" toggle (Privacy & security) is switched with three values; a test on a 26H2 VM (Home and Pro) confirmed the toggle state. Evidence: toggle state in Settings; the content itself wasn't observed.
+In the program as a setting, risk: safe. The "Recommendations and offers in Settings" toggle (Privacy & security) is switched with three values; a test on a 26H2 VM (Home and Pro) confirmed the toggle state. Evidence: toggle state in Settings; the content itself wasn't observed.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` (in the engine `HKU\<SID of the signed-in user>`), three **DWord** values set to `0`: `SubscribedContent-338393Enabled`, `SubscribedContent-353694Enabled`, `SubscribedContent-353696Enabled`; `scope=user`.

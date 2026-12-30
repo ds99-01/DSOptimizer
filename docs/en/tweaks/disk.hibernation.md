@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/disk.hibernation.md sha256: 6551a708e27c244652550698f78dde355f0ae381c7573797929917890e15f351 -->
+<!-- source: docs/tweaks/disk.hibernation.md sha256: c55bfb9cd5536f997607bd71b39630170a0f2ab589f273dfb0adc23ffec1691b -->
 
 # disk.hibernation – Turn off hibernation
 
 ## Verdict for 26H2
-Port as `risk=experimental`: the mechanism (`powercfg /hibernate off|on`) is documented by MS, but apply and undo haven't been checked on any machine that supports hibernation (Hyper-V VMs don't support it), so the item stays experimental until it is verified on real hardware.
+In the program as a setting, risk: experimental. The mechanism (`powercfg /hibernate off|on`) is documented by MS, but apply and undo haven't been checked on any machine that supports hibernation (Hyper-V VMs don't support it), so the item stays experimental until it is verified on real hardware.
 
 ## What it changes
 - Apply: `powercfg.exe /hibernate off`, only when detection says `NotApplied`. On a machine without hibernation support (`NotSupported`) the engine refuses apply, and the script also fails on its own without calling `powercfg` (nothing is written).

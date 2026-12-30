@@ -1,7 +1,7 @@
 # ux.file-extensions – Pokazuj rozszerzenia nazw plików
 
 ## Werdykt 26H2
-Portować: na Windows 11 26H2 (Home i Pro) jedna wartość rejestru daje widoczny skutek (sekcja „Obserwacja skutku”). Pozycja jest ręczna: `suggested=false`.
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Na Windows 11 26H2 (Home i Pro) jedna wartość rejestru daje widoczny skutek (sekcja „Obserwacja skutku”). Pozycja jest ręczna: `suggested=false`.
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`, wartość `HideFileExt`, **DWord**, ustawiana na `0` (`0` pokazuje rozszerzenia, `1` ukrywa); `scope=user`, czyli ustawienie zalogowanego użytkownika.

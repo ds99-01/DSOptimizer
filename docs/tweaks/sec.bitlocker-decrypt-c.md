@@ -1,7 +1,7 @@
 # sec.bitlocker-decrypt-c – Wyłącz szyfrowanie BitLocker na dysku C:
 
 ## Werdykt 26H2
-Portować jako `kind=action`, `risk=caution`. Blokada automatycznego szyfrowania to osobna pozycja `sec.bitlocker-prevent-auto`. Zasady działania:
+Jest w programie jako akcja, ryzyko: ostrożnie. Blokada automatycznego szyfrowania to osobna pozycja `sec.bitlocker-prevent-auto`. Zasady działania:
 - Akcja nie ma detekcji, journala ani undo. Jedyny dowód skutku to **odczyt zwrotny** `ConversionStatus` po `Decrypt`; rozjazd odczytu daje kod wyjścia ≠ 0 (`Failed`), a nie zielone `Executed`.
 - `Decrypt` wraca od razu, a Windows odszyfrowuje w tle (także po restarcie), więc akcja **nie czeka** na koniec. Sukces to „odszyfrowywanie rozpoczęte lub w toku”, a nie „dysk odszyfrowany”.
 - Klucze automatycznego odblokowania innych dysków (`FVE_E_AUTOUNLOCK_ENABLED`) to `Failed`; akcja ich sama nie usuwa (zmieniłoby to inne dyski, decyzja użytkownika).

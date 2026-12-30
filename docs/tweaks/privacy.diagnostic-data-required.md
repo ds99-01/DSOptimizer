@@ -1,7 +1,7 @@
 # privacy.diagnostic-data-required – Ogranicz dane diagnostyczne do wymaganych
 
 ## Werdykt 26H2
-Portować: test na VM 26H2 (Home i Pro) pokazał realny skutek (baner „zarządza organizacja”, wyszarzony przełącznik opcjonalnych danych). Opis mówi „ograniczenie do wymaganych danych diagnostycznych”, nie „wyłączenie telemetrii”.
+Jest w programie jako ustawienie, ryzyko: ostrożnie. Test na VM 26H2 (Home i Pro) pokazał realny skutek (baner „zarządza organizacja”, wyszarzony przełącznik opcjonalnych danych). Opis mówi „ograniczenie do wymaganych danych diagnostycznych”, nie „wyłączenie telemetrii”.
 
 ## Co zmienia
 - `HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection`, wartość `AllowTelemetry`, **DWord**, ustawiana na `1`; `scope=machine`.

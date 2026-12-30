@@ -1,7 +1,7 @@
 # privacy.copilot-policy – polityka TurnOffWindowsCopilot
 
 ## Werdykt 26H2
-nie wchodzi: polityka `TurnOffWindowsCopilot` nie daje skutku na 26H2 (brak dowodu). Usunięcie aplikacji `Microsoft.Copilot` to osobna sprawa (kategoria Aplikacje), nie ta pozycja.
+Nie ma w programie: polityka `TurnOffWindowsCopilot` nie daje skutku na 26H2 (brak dowodu). Usunięcie aplikacji `Microsoft.Copilot` to osobna sprawa (kategoria Aplikacje), nie ta pozycja.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis: `HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot`, wartość `TurnOffWindowsCopilot`, DWord, `1` (`scope=user`; na VM `HKU\<SID>\...`).
@@ -19,7 +19,7 @@ Nie dotyczy (pozycja nie jest w katalogu).
 Nie dotyczy. Pozycja nie weszła do katalogu. Powrót możliwy, gdy test na VM pokaże skutek.
 
 ## Test VM
-Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
+Nie dotyczy: pozycji nie ma w katalogu, więc nie ma przypadku VM.
 
 ## Obserwacja skutku
 - **Home** (polski Windows), 2026-10-21. Metoda: zapis polityki przez API rejestru, restart Eksploratora, klawisz Win+C i przycisk na pasku. Wynik: **brak skutku**, aplikacja Copilot (preinstalowana i przypięta) dalej otwiera się przez Win+C, a przycisk zostaje.

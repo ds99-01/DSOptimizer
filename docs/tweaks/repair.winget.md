@@ -1,7 +1,7 @@
 # repair.winget – Napraw winget (Instalator aplikacji)
 
 ## Werdykt 26H2
-Portować jako `kind=action`, `risk=safe` (kategoria „Naprawy”): na świeżej instalacji `winget` bywa niedostępny, bo brakuje aliasu `winget.exe` w profilu konta. Rejestracja istniejącego pakietu „Instalator aplikacji” dla konta przywraca alias bez pobierania czegokolwiek i działa na 26H2 Home i Pro. Bez cofnięcia.
+Jest w programie jako akcja, ryzyko: bezpieczne (kategoria „Naprawy”). Na świeżej instalacji `winget` bywa niedostępny, bo brakuje aliasu `winget.exe` w profilu konta. Rejestracja istniejącego pakietu „Instalator aplikacji” dla konta przywraca alias bez pobierania czegokolwiek i działa na 26H2 Home i Pro. Bez cofnięcia.
 
 ## Co zmienia
 Skrypt (`script.apply`), tylko dla konta, które uruchomiło DSOptimizer:

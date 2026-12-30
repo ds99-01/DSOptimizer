@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/sec.bitlocker-decrypt-c.md sha256: 4ae43d33460deb7ea796efbd930d5d8b1ac7024157bece0b0e971d0372577436 -->
+<!-- source: docs/tweaks/sec.bitlocker-decrypt-c.md sha256: 006b6f2891dcc2c723ed2abdaa8ebaa2d9cefc0d150f288dfddcd7882ac53d1f -->
 
 # sec.bitlocker-decrypt-c – Turn off BitLocker encryption on the C: drive
 
 ## Verdict for 26H2
-Port as `kind=action`, `risk=caution`. The block on automatic encryption is a separate item, `sec.bitlocker-prevent-auto`. How it works:
+In the program as an action, risk: caution. The block on automatic encryption is a separate item, `sec.bitlocker-prevent-auto`. How it works:
 - The action has no detection, journal or undo. The only evidence of the effect is the **verification** of `ConversionStatus` after `Decrypt`; a mismatched reading gives an exit code ≠ 0 (`Failed`), not a green `Executed`.
 - `Decrypt` returns right away, and Windows decrypts in the background (even after a restart), so the action **doesn't wait** for the end. Success means "decryption started or in progress", not "drive decrypted".
 - Auto-unlock keys of other drives (`FVE_E_AUTOUNLOCK_ENABLED`) are `Failed`; the action doesn't remove them itself (that would change other drives, a user decision).

@@ -1,7 +1,7 @@
 # privacy.welcome-experience – „Pokaż środowisko powitalne” i „Zaproponuj sposoby…” (usunięte ustawienia)
 
 ## Werdykt 26H2
-Nie wchodzi: brak tych ustawień w 26H2. W „Ustawieniach dodatkowych” (System > Powiadomienia) jest tylko pole porad (`privacy.windows-tips`). Nie ma więc czego przełączać ani czego obserwować.
+Nie ma w programie: brak tych ustawień w 26H2. W „Ustawieniach dodatkowych” (System > Powiadomienia) jest tylko pole porad (`privacy.windows-tips`). Nie ma więc czego przełączać ani czego obserwować.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis: ustawienia „Pokaż środowisko powitalne” i „Zaproponuj sposoby…” (w 26H2 ich nie ma, więc nie ma wartości do zapisu).

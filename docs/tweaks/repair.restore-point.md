@@ -1,7 +1,7 @@
 # repair.restore-point – Utwórz punkt przywracania teraz
 
 ## Werdykt 26H2
-Portować jako `kind=action`, `risk=safe` (kategoria „Naprawy”): punkt na żądanie, tworzony tak samo jak punkty przed zmianami, działa na 26H2 Home i Pro, gdy ochrona systemu jest włączona. Bez cofnięcia.
+Jest w programie jako akcja, ryzyko: bezpieczne (kategoria „Naprawy”). Punkt na żądanie, tworzony tak samo jak punkty przed zmianami, działa na 26H2 Home i Pro, gdy ochrona systemu jest włączona. Bez cofnięcia.
 
 ## Co zmienia
 Program wywołuje `IRestorePointService.Create("DSOptimizer – punkt ręczny")`. Na czas wywołania zeruje `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore\SystemRestorePointCreationFrequency` (24-godzinny limit), wywołuje `SystemRestore.CreateRestorePoint`, czeka (do 10 s), aż punkt pojawi się na liście, i przywraca poprzednią wartość limitu. Wyniki:

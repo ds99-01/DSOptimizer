@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/repair.network-reset.md sha256: cb76a102047813a9966709a36c575aa82584e3bc1f18c11a3372578e8bc2cb6c -->
+<!-- source: docs/tweaks/repair.network-reset.md sha256: 029a9dc6bb66e0227cda903e87d02783c01256889e51cf89af54d3447b37c1ad -->
 
 # repair.network-reset – Reset network settings
 
 ## Verdict for 26H2
-Port as `kind=action`, `risk=caution`, `requiresReboot=true`: `netsh winsock reset` and `netsh int ip reset` work on 26H2 Home and Pro, but the effect shows only after a restart, and on a fresh system `netsh int ip reset` always ends with code 1 and one access denial on a protected key. That's why the result isn't judged by "code ≠ 0 = error", but by the measured pattern (below).
+In the program as an action, risk: caution. It requires a restart. `netsh winsock reset` and `netsh int ip reset` work on 26H2 Home and Pro, but the effect shows only after a restart, and on a fresh system `netsh int ip reset` always ends with code 1 and one access denial on a protected key. That's why the result isn't judged by "code ≠ 0 = error", but by the measured pattern (below).
 
 ## What it changes
 The script runs, in this order:

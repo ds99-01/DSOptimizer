@@ -1,7 +1,7 @@
 # perf.sysmain – Wyłącz usługę SysMain (Superfetch)
 
 ## Werdykt 26H2
-Portować jako eksperymentalne: mechanizm (typ startu usługi plus zatrzymanie) jest zwykły i w pełni odwracalny, ale Microsoft nie podaje żadnego skutku wyłączenia ani korzyści („No guidance”). Opis i ostrzeżenia nie obiecują przyspieszenia; to, czy pozycja ma sens, decyduje użytkownik.
+Jest w programie jako ustawienie, ryzyko: eksperymentalne. Mechanizm (typ startu usługi plus zatrzymanie) jest zwykły i w pełni odwracalny, ale Microsoft nie podaje żadnego skutku wyłączenia ani korzyści („No guidance”). Opis i ostrzeżenia nie obiecują przyspieszenia; to, czy pozycja ma sens, decyduje użytkownik.
 
 ## Co zmienia
 - Usługa `SysMain` (nazwa wyświetlana „Superfetch”): typ startu `Automatic` -> `Disabled`, a działająca usługa jest zatrzymywana (`services[]`: `{ name: "SysMain", startType: "Disabled", stop: true, original: "Automatic" }`). `scope=machine`, API usług w C# (`ChangeServiceConfig`), bez skryptu i bez zapisu w rejestrze przez tweak.

@@ -1,7 +1,7 @@
 # privacy.lockscreen-spotlight – Wyłącz Windows Spotlight na ekranie blokady
 
 ## Werdykt 26H2
-Portować jako pozycję **niesugerowaną** (`risk=caution`): zapis jednej wartości przełącza listę „Personalizuj ekran blokady” z „W centrum uwagi Windows” na zwykły obraz; test na VM 26H2 (Home i Pro) potwierdził stan listy, a cofnięcie przywróciło „W centrum uwagi Windows”. Samego obrazu ekranu blokady nie obserwowano.
+Jest w programie jako ustawienie, ryzyko: ostrożnie. Nie należy do sugerowanych. Zapis jednej wartości przełącza listę „Personalizuj ekran blokady” z „W centrum uwagi Windows” na zwykły obraz; test na VM 26H2 (Home i Pro) potwierdził stan listy, a cofnięcie przywróciło „W centrum uwagi Windows”. Samego obrazu ekranu blokady nie obserwowano.
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` (w silniku `HKU\<SID zalogowanego>`), wartość `SubscribedContent-338387Enabled`, **DWord**, ustawiana na `0`; `scope=user`.

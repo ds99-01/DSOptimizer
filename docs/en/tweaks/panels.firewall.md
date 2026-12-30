@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/panels.firewall.md sha256: aed2a9110aecacb11f687444f8fd452283b4ff00950d0bd1c72f9bf1387908c1 -->
+<!-- source: docs/tweaks/panels.firewall.md sha256: 20f6aee2f4b3cfb3f4b41146f4a7a5b4d57d12f585c53d76adefb35202eab560 -->
 
 # panels.firewall – Windows Defender Firewall
 
 ## Verdict for 26H2
-Port as `kind=panel`, `risk=safe`: on the 26H2 Home and Pro VMs the command opens the classic Windows Defender Firewall window, not Settings. The item only starts a program and changes nothing.
+In the program as a system panel, risk: safe. On the 26H2 Home and Pro VMs the command opens the classic Windows Defender Firewall window, not Settings. The item only starts a program and changes nothing.
 
 ## What it changes
 Nothing: `kind=panel` opens a window and doesn't write to the registry, services or files. `launch` field: `file` = `control.exe`, `arguments` = `/name Microsoft.WindowsFirewall`.

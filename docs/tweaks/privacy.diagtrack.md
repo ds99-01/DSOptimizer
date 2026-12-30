@@ -1,7 +1,7 @@
 # privacy.diagtrack – Wyłącz usługę telemetrii DiagTrack
 
 ## Werdykt 26H2
-Portować jako `risk=caution`, `suggested=true`: test na VM 26H2 (Home i Pro) pokazał, że usługa zostaje zatrzymana i nie startuje po restarcie, a wyszukiwanie Windows Update po restarcie z wyłączoną usługą działa. Brak dokumentacji MS dla wyłączania tej usługi, dowód: test na VM. Pozycja nie obiecuje, że Windows przestanie wysyłać dane diagnostyczne.
+Jest w programie jako ustawienie, ryzyko: ostrożnie. Należy do sugerowanych. Test na VM 26H2 (Home i Pro) pokazał, że usługa zostaje zatrzymana i nie startuje po restarcie, a wyszukiwanie Windows Update po restarcie z wyłączoną usługą działa. Brak dokumentacji MS dla wyłączania tej usługi, dowód: test na VM. Pozycja nie obiecuje, że Windows przestanie wysyłać dane diagnostyczne.
 
 ## Co zmienia
 - Usługa `DiagTrack` (`services[]`): `startType=Disabled`, `stop=true`; `scope=machine`. Bez wpisów rejestru i bez skryptu (API usług w C#).

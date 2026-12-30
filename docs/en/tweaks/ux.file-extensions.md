@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/ux.file-extensions.md sha256: 775e08f9bddb52b01f973b535c541451b753b740c1f8e8ae253917b0c9cd9ea2 -->
+<!-- source: docs/tweaks/ux.file-extensions.md sha256: 1fa5eae19a65f2915cea3950bd31f47bddac800f46cd4ba1058571546dcd6ffe -->
 
 # ux.file-extensions – Show file name extensions
 
 ## Verdict for 26H2
-Port: on Windows 11 26H2 (Home and Pro) one registry value gives a visible effect (section "Observed effect"). The item is manual: `suggested=false`.
+In the program as a setting, risk: safe. On Windows 11 26H2 (Home and Pro) one registry value gives a visible effect (section "Observed effect"). The item is manual: `suggested=false`.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`, value `HideFileExt`, **DWord**, set to `0` (`0` shows extensions, `1` hides them); `scope=user`, which means the signed-in user's setting.

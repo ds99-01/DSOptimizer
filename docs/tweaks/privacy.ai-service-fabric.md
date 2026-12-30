@@ -1,7 +1,7 @@
 # privacy.ai-service-fabric – Usługa Windows AI Components Host na ręczny (WSAIFabricSvc)
 
 ## Werdykt 26H2
-nie wchodzi: zysk pomijalny. Usługa po 4 min bezczynności zajmuje 1,8 MB pamięci prywatnej przy 0,0 s czasu CPU, więc zmiana typu uruchomienia daje pomijalny zysk; samej zmiany na ręczny nie sprawdzono (nie wiadomo, czy usługa i tak startuje na żądanie ani czy coś przestaje działać).
+Nie ma w programie: zysk pomijalny. Usługa po 4 min bezczynności zajmuje 1,8 MB pamięci prywatnej przy 0,0 s czasu CPU, więc zmiana typu uruchomienia daje pomijalny zysk; samej zmiany na ręczny nie sprawdzono (nie wiadomo, czy usługa i tak startuje na żądanie ani czy coś przestaje działać).
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis:
@@ -23,7 +23,7 @@ Nie dotyczy (pozycja nie jest w katalogu).
 Nie dotyczy. Pozycja nie weszła do katalogu.
 
 ## Test VM
-Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
+Nie dotyczy: pozycji nie ma w katalogu, więc nie ma przypadku VM.
 
 ## Obserwacja skutku
 - **Home** (angielski Windows), 2026-11-07. Metoda: tylko odczyt stanu usługi oraz pamięci i czasu CPU jej procesu po 4 min bezczynności, bez zapisu. Wynik: usługa Auto, Running; **1,8 MB** pamięci prywatnej (zestaw roboczy 9,4 MB), **0,0 s** czasu CPU (liczby pamięci i CPU zapisane raz dla obu VM, bez rozbicia na Home i Pro).

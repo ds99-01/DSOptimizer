@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/net.smb-signing-client-off.md sha256: 6143fc223d84da4e9deb82540a653c75ceb1b6624cf98bd2bdf3bd0ab7f2be11 -->
+<!-- source: docs/tweaks/net.smb-signing-client-off.md sha256: f870580a378ca51446c2eeb5243241bc5cd79f93ff43a2c927aa40fe7391efa5 -->
 
 # net.smb-signing-client-off – Don't require SMB signing on the client
 
 ## Verdict for 26H2
-Port with a restriction, as `risk=caution`. MS describes signing and guest access as separate settings, and on Windows 11 24H2 Pro/Enterprise/Education guest access also requires turning off the signing requirement ("Requiring SMB signing also disables guest access to shares"). At the same time, MS advises against turning off signing. Affects only the SMB client (outgoing connections); the SMB server isn't touched.
+In the program as a setting, risk: caution, in a limited form. MS describes signing and guest access as separate settings, and on Windows 11 24H2 Pro/Enterprise/Education guest access also requires turning off the signing requirement ("Requiring SMB signing also disables guest access to shares"). At the same time, MS advises against turning off signing. Affects only the SMB client (outgoing connections); the SMB server isn't touched.
 
 ## What it changes
 - Registry (`registry[]`, written through the C# API): `HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters`, value `RequireSecuritySignature`, **DWord**, `0`. `scope=machine`, no `requiresReboot` (MS: a change of the signing policy takes effect without a restart; a write through the registry API is visible in `Get-SmbClientConfiguration` without a restart: confirmed by the VM run of 2026-10-18, see "VM test"). The path and type were established by a reading on the VM after a change with the official cmdlet `Set-SmbClientConfiguration -RequireSecuritySignature $false`.

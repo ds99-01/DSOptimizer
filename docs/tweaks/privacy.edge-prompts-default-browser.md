@@ -1,7 +1,7 @@
 # privacy.edge-prompts-default-browser – Monity Edge o przeglądarce domyślnej (DefaultBrowserSettingEnabled)
 
 ## Werdykt 26H2
-nie wchodzi: nieobserwowalne na VM (brak monitu o przeglądarkę domyślną). Monitu nie było w żadnej fazie, także bez polityk, więc nie dowiedziono ani działania, ani braku działania obu polityk. Edge był na VM przeglądarką domyślną i był uruchamiany z flagą `--no-first-run`, która sama może tłumić monity.
+Nie ma w programie: nieobserwowalne na VM (brak monitu o przeglądarkę domyślną). Monitu nie było w żadnej fazie, także bez polityk, więc nie dowiedziono ani działania, ani braku działania obu polityk. Edge był na VM przeglądarką domyślną i był uruchamiany z flagą `--no-first-run`, która sama może tłumić monity.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważane wpisy:
@@ -25,7 +25,7 @@ Nie dotyczy (pozycja nie jest w katalogu).
 Nie dotyczy. Pozycja nie weszła do katalogu.
 
 ## Test VM
-Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
+Nie dotyczy: pozycji nie ma w katalogu, więc nie ma przypadku VM.
 
 ## Obserwacja skutku
 - **Home** (angielski Windows), 2026-11-07. Metoda: zapis obu polityk przez API rejestru; Edge 157.0.4341.42 uruchamiany od nowa w każdej fazie z flagą `--no-first-run` (bez niej ekran powitalny zasłaniał stronę); strony `edge://settings/defaultBrowser` i `edge://policy` przed zapisem, po zapisie i po cofnięciu. Wynik: **nieobserwowalne**. Monitu o przeglądarkę domyślną nie było w żadnej fazie; Edge był na VM przeglądarką domyślną, a test nie rozstrzyga, czy polityki działają. Obie polityki miały w `edge://policy` status OK.

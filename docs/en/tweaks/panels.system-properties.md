@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/panels.system-properties.md sha256: 278f95cf88b7d36b29159c836dfe0c5d8e3cda8bb67d3eeb45c4c43c54d0f986 -->
+<!-- source: docs/tweaks/panels.system-properties.md sha256: e1ced4567b6684ac0d7a2a84da58dbbd07c9bfed617d13a3c1bf8511f2dbfd7d -->
 
 # panels.system-properties – System Properties
 
 ## Verdict for 26H2
-Port as `kind=panel`, `risk=safe`: on the 26H2 Home and Pro VMs the command opens the classic System Properties window, not Settings. The tab shown in the window is an inference from the process name (`SystemPropertiesComputerName.exe`), not a reading of the tab title.
+In the program as a system panel, risk: safe. On the 26H2 Home and Pro VMs the command opens the classic System Properties window, not Settings. The tab shown in the window is an inference from the process name (`SystemPropertiesComputerName.exe`), not a reading of the tab title.
 
 ## What it changes
 Nothing: `kind=panel` opens a window and doesn't write to the registry, services or files. `launch` field: `file` = `control.exe`, `arguments` = `sysdm.cpl`.

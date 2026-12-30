@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/panels.network-connections.md sha256: 82d922a3bd53fe91d2cede7caca836e073b2e5e6c69631af58ebc89adaf809e0 -->
+<!-- source: docs/tweaks/panels.network-connections.md sha256: f7ffe9669c63864611dacb29473dba612c3b2dba6414346c034177cb07d02293 -->
 
 # panels.network-connections – Network Connections
 
 ## Verdict for 26H2
-Port as `kind=panel`, `risk=safe`: on the 26H2 Home and Pro VMs the command opens the classic Network Connections window, not Settings. The item only starts a program and changes nothing.
+In the program as a system panel, risk: safe. On the 26H2 Home and Pro VMs the command opens the classic Network Connections window, not Settings. The item only starts a program and changes nothing.
 
 ## What it changes
 Nothing: `kind=panel` opens a window and doesn't write to the registry, services or files. `launch` field: `file` = `control.exe`, `arguments` = `netconnections`.

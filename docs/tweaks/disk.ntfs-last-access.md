@@ -1,7 +1,7 @@
 # disk.ntfs-last-access – Wyłącz zapisywanie czasu ostatniego dostępu do plików
 
 ## Werdykt 26H2
-Portować: wartość rejestru istnieje na świeżym 26H2 i zmienia się dokładnie tak, jak opisuje `fsutil` (zaobserwowane na VM); skutek na plikach nie był mierzony. Detekcja rozpoznaje też tryb 3 (po masce dolnych 2 bitów).
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Wartość rejestru istnieje na świeżym 26H2 i zmienia się dokładnie tak, jak opisuje `fsutil` (zaobserwowane na VM); skutek na plikach nie był mierzony. Detekcja rozpoznaje też tryb 3 (po masce dolnych 2 bitów).
 
 ## Co zmienia
 - `HKLM\SYSTEM\CurrentControlSet\Control\FileSystem`, wartość `NtfsDisableLastAccessUpdate`, **DWord**: `0x80000002` (2147483650) -> `0x80000001` (2147483649). `scope=machine`. Pozycja jest skryptem (`script`, nie `registry[]`), bo detekcja wymaga maski bitów, a silnik porównuje w `registry[]` tylko całe wartości, więc API C# samo nie wystarcza (patrz sekcja o wykrywaniu i cofaniu). Skrypt czyta i zapisuje wartość wyłącznie przez .NET (`Microsoft.Win32.RegistryKey.OpenBaseKey(LocalMachine, Registry64)`) w funkcjach pomocniczych `Get-/Set-/Remove-DsoLastAccessValue`, bez `reg.exe`, `fsutil` i `HKLM:`.

@@ -1,7 +1,7 @@
 # perf.paging-executive – Trzymaj kod jądra i sterowników w pamięci
 
 ## Werdykt 26H2
-Portować jako eksperymentalne: wartość jest udokumentowana przez MS, ale tylko w źródłach archiwalnych (Windows Server 2003, blog z 2007). Brak dowodu korzyści na 26H2: MS nie wypowiada się o Windows 10/11, a na VM nie ma wskaźnika, który skutek by pokazał.
+Jest w programie jako ustawienie, ryzyko: eksperymentalne. Wartość jest udokumentowana przez MS, ale tylko w źródłach archiwalnych (Windows Server 2003, blog z 2007). Brak dowodu korzyści na 26H2: MS nie wypowiada się o Windows 10/11, a na VM nie ma wskaźnika, który skutek by pokazał.
 
 ## Co zmienia
 - `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management`, wartość `DisablePagingExecutive`, **DWord**: `0` -> `1`. `scope=machine`, zapis przez API rejestru w C#, bez skryptu.

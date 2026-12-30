@@ -1,7 +1,7 @@
 # privacy.copilot-taskbar-button – Przycisk Copilot na pasku zadań (ShowCopilotButton)
 
 ## Werdykt 26H2
-nie wchodzi: brak obserwowanego skutku na Home i Pro. Osobnego przycisku Copilot na pasku zadań 26H2 nie ma, więc nie dowiedziono, że wartość cokolwiek zmienia; przypięta aplikacja Copilot to inna rzecz (jej usunięcie jest w kategorii Aplikacje).
+Nie ma w programie: brak obserwowanego skutku na Home i Pro. Osobnego przycisku Copilot na pasku zadań 26H2 nie ma, więc nie dowiedziono, że wartość cokolwiek zmienia; przypięta aplikacja Copilot to inna rzecz (jej usunięcie jest w kategorii Aplikacje).
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis:
@@ -23,7 +23,7 @@ Nie dotyczy (pozycja nie jest w katalogu).
 Nie dotyczy. Pozycja nie weszła do katalogu.
 
 ## Test VM
-Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
+Nie dotyczy: pozycji nie ma w katalogu, więc nie ma przypadku VM.
 
 ## Obserwacja skutku
 - **Home** (angielski Windows), 2026-11-07. Metoda: zapis wartości przez API rejestru, pasek zadań przed zapisem, po zapisie, po restarcie Eksploratora i po cofnięciu. Wynik: **brak skutku**. Osobnego przycisku Copilot na pasku nie ma w żadnej fazie; przypięta aplikacja „Copilot” (po polsku „Copilot — przypięto”) zostaje po zapisie i po restarcie Eksploratora.

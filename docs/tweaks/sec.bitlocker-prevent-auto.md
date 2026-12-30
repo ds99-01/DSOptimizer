@@ -1,7 +1,7 @@
 # sec.bitlocker-prevent-auto – Zablokuj automatyczne szyfrowanie dysku (BitLocker)
 
 ## Werdykt 26H2
-Portować jako `caution`: mechanizm i typ wartości są wprost udokumentowane przez MS (dokument dla OEM), ale **skutek na działającym systemie nie jest opisany**. Auto-szyfrowanie startuje w OOBE, więc pozycja nie odszyfrowuje dysku i nie wiadomo z dokumentacji, czy zatrzyma szyfrowanie już rozpoczęte. Opis pozycji obiecuje tylko zapis wartości, którą MS podaje jako blokadę. Odszyfrowanie dysku to osobna akcja `sec.bitlocker-decrypt-c`.
+Jest w programie jako ustawienie, ryzyko: ostrożnie. Mechanizm i typ wartości są wprost udokumentowane przez MS (dokument dla OEM), ale **skutek na działającym systemie nie jest opisany**. Auto-szyfrowanie startuje w OOBE, więc pozycja nie odszyfrowuje dysku i nie wiadomo z dokumentacji, czy zatrzyma szyfrowanie już rozpoczęte. Opis pozycji obiecuje tylko zapis wartości, którą MS podaje jako blokadę. Odszyfrowanie dysku to osobna akcja `sec.bitlocker-decrypt-c`.
 
 **Ostrzeżenie – licencja:** MS pisze, że wyłączanie szyfrowania urządzenia poza scenariuszem OEM „is prohibited as it violates the Windows 11 licensing requirements” (pełny cytat niżej). Zdanie występuje w dokumencie „for OEMs”, więc dotyczy producentów; dla użytkownika końcowego Windows ma w Ustawieniach przełącznik „Szyfrowanie urządzenia”. To interpretacja, nie porada prawna.
 

@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.widgets-taskbar-da.md sha256: f0578ffef76345d11ec78387a2b93d1c55cbb61e29a128077058076e7f87c629 -->
+<!-- source: docs/tweaks/privacy.widgets-taskbar-da.md sha256: d1059eff28cab0a81a3f200b4c66280c9ca3b15e3ea48eef3caa91584b60e480 -->
 
 # privacy.widgets-taskbar-da – Widgets button through TaskbarDa (user)
 
 ## Verdict for 26H2
-Not ported: the system blocks writing `TaskbarDa` (UCPD driver) for every one of our processes. Widgets are turned off by the `privacy.widgets` item (machine policy).
+Not in the program: the system blocks writing `TaskbarDa` (UCPD driver) for every one of our processes. Widgets are turned off by the `privacy.widgets` item (machine policy).
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered: `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`, `TaskbarDa`, DWord, `0` (`scope=user`). The toggle in Settings writes this value (0/1) and hides the button right away, but our write ends with `UnauthorizedAccessException`.

@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/ux.taskbar-search.md sha256: f07dd3ac88b04bc619cca109eb78486130e9359ace14b16da5163d2b1a31e8f4 -->
+<!-- source: docs/tweaks/ux.taskbar-search.md sha256: 81e00d2f55231ee98f447fdc0f99684dd5d54a148b034655c960c7b1d9d90625 -->
 
 # ux.taskbar-search – Hide search on the taskbar
 
 ## Verdict for 26H2
-Port: on Windows 11 26H2 (Home and Pro) one registry value gives a visible effect (section "Observed effect"). The item is manual: `suggested=false`. No Microsoft documentation was found for this value.
+In the program as a setting, risk: safe. On Windows 11 26H2 (Home and Pro) one registry value gives a visible effect (section "Observed effect"). The item is manual: `suggested=false`. No Microsoft documentation was found for this value.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Search`, value `SearchboxTaskbarMode`, **DWord**, set to `0` (`0` hides it, `1` icon, `2` box, `3` icon with a label); `scope=user`, which means the signed-in user's setting.

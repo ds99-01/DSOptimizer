@@ -1,7 +1,7 @@
 # tools.netfx35 – Włącz .NET Framework 3.5
 
 ## Werdykt 26H2
-Portować jako `kind=action`, `risk=safe` (kategoria „Narzędzia”, długa akcja z oknem postępu). Na świeżym 26H2 składnik `NetFx3` jest wyłączony, a jego plików nie ma na dysku. Po włączeniu przez DISM program dla .NET 3.5 kompiluje się i działa (zmierzone na Home).
+Jest w programie jako akcja, ryzyko: bezpieczne (kategoria „Narzędzia”, długa akcja z oknem postępu). Na świeżym 26H2 składnik `NetFx3` jest wyłączony, a jego plików nie ma na dysku. Po włączeniu przez DISM program dla .NET 3.5 kompiluje się i działa (zmierzone na Home).
 
 ## Co zmienia
 1. Gdy działa już proces `dism`, `sfc` albo `cleanmgr`, program odmawia (`Refused`): „Poprzednia operacja serwisowania jeszcze trwa – spróbuj za chwilę.” Nic nie startuje.

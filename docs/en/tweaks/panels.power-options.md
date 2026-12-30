@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/panels.power-options.md sha256: d9ae45cb6ddd9cb63ef5b5ab7e56d27c6a7ab18ed2383da1ea0feabae9a7d22f -->
+<!-- source: docs/tweaks/panels.power-options.md sha256: 6281c40c7506e0203d8f667490ad8d524269c13fb893385fd406a3a1f551b437 -->
 
 # panels.power-options – Power Options
 
 ## Verdict for 26H2
-Port as `kind=panel`, `risk=safe`: on the 26H2 Home and Pro VMs the command opens the classic Power Options window, not Settings. The item only starts a program and changes nothing.
+In the program as a system panel, risk: safe. On the 26H2 Home and Pro VMs the command opens the classic Power Options window, not Settings. The item only starts a program and changes nothing.
 
 ## What it changes
 Nothing: `kind=panel` opens a window and doesn't write to the registry, services or files. `launch` field: `file` = `control.exe`, `arguments` = `/name Microsoft.PowerOptions`.

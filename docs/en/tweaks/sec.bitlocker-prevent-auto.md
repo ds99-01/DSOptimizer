@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/sec.bitlocker-prevent-auto.md sha256: 832668e6433d59244871b9f6f97ff36457cae37656bc9b64a32bed6765264c8e -->
+<!-- source: docs/tweaks/sec.bitlocker-prevent-auto.md sha256: c0036aba521e0823eda7676beaf5a4690aafb37897686ddd8ac2e88391ba5de7 -->
 
 # sec.bitlocker-prevent-auto – Block automatic drive encryption (BitLocker)
 
 ## Verdict for 26H2
-Port as `caution`: the mechanism and the value type are explicitly documented by MS (a document for OEMs), but **the effect on a running system isn't described**. Automatic encryption starts in OOBE, so the item doesn't decrypt the drive, and the documentation doesn't say whether it stops encryption that has already started. The item description promises only writing the value that MS gives as the block. Decrypting the drive is a separate action, `sec.bitlocker-decrypt-c`.
+In the program as a setting, risk: caution. The mechanism and the value type are explicitly documented by MS (a document for OEMs), but **the effect on a running system isn't described**. Automatic encryption starts in OOBE, so the item doesn't decrypt the drive, and the documentation doesn't say whether it stops encryption that has already started. The item description promises only writing the value that MS gives as the block. Decrypting the drive is a separate action, `sec.bitlocker-decrypt-c`.
 
 **Warning – license:** MS writes that turning off device encryption outside the OEM scenario "is prohibited as it violates the Windows 11 licensing requirements" (full quote below). The sentence appears in a document "for OEMs", so it applies to manufacturers; for the end user, Windows has a "Device encryption" toggle in Settings. This is an interpretation, not legal advice.
 

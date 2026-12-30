@@ -1,7 +1,7 @@
 # perf.vbs-hvci – Wyłącz integralność pamięci (HVCI)
 
 ## Werdykt 26H2
-Portować z ograniczeniem, jako `risk=experimental`: tylko wąski wariant (memory integrity, `Scenarios\HypervisorEnforcedCodeIntegrity\Enabled` = 0), którego wartość „wyłączone” podaje Microsoft. Wariant z poprzedniej wersji (dodatkowo `EnableVirtualizationBasedSecurity` = 0) nie wchodzi: MS nie potwierdza tej wartości jako „wyłączone”, a wyłączałby też podstawę Credential Guard. Wyłączenie memory integrity obniża ochronę jądra, więc to świadoma decyzja użytkownika, nie „optymalizacja”.
+Jest w programie jako ustawienie, ryzyko: eksperymentalne, w ograniczonym zakresie. Tylko wąski wariant (memory integrity, `Scenarios\HypervisorEnforcedCodeIntegrity\Enabled` = 0), którego wartość „wyłączone” podaje Microsoft. Wariant z poprzedniej wersji (dodatkowo `EnableVirtualizationBasedSecurity` = 0) nie wchodzi: MS nie potwierdza tej wartości jako „wyłączone”, a wyłączałby też podstawę Credential Guard. Wyłączenie memory integrity obniża ochronę jądra, więc to świadoma decyzja użytkownika, nie „optymalizacja”.
 
 ## Co zmienia
 - Rejestr (`registry[]`, zapis przez API C#): `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity`, wartość `Enabled`, **DWord**, `0`. `scope=machine`, `requiresReboot=true`. Na świeżym 26H2 klucz i wartość nie istnieją, więc `original` = `<RemoveEntry>`.

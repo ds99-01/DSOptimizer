@@ -1,7 +1,7 @@
 # ux.taskbar-left – Wyrównaj ikony na pasku zadań do lewej
 
 ## Werdykt 26H2
-Portować: na Windows 11 26H2 (Home i Pro) jedna wartość rejestru daje widoczny skutek (sekcja „Obserwacja skutku”). Pozycja jest ręczna: `suggested=false`. Microsoft podaje nazwę wartości rejestru (sekcja „Źródła”); skutek potwierdza test.
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Na Windows 11 26H2 (Home i Pro) jedna wartość rejestru daje widoczny skutek (sekcja „Obserwacja skutku”). Pozycja jest ręczna: `suggested=false`. Microsoft podaje nazwę wartości rejestru (sekcja „Źródła”); skutek potwierdza test.
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`, wartość `TaskbarAl`, **DWord**, ustawiana na `0` (`0` wyrównuje do lewej, `1` do środka); `scope=user`, czyli ustawienie zalogowanego użytkownika.

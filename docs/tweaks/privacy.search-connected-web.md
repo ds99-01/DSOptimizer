@@ -1,7 +1,7 @@
 # privacy.search-connected-web – polityka ConnectedSearchUseWeb
 
 ## Werdykt 26H2
-Nie wchodzi: brak skutku na 26H2. Po ustawieniu `ConnectedSearchUseWeb` = 0 Bing dalej jest w wynikach wyszukiwania. Działające mechanizmy opisuje `privacy.search-web-results.md`.
+Nie ma w programie: brak skutku na 26H2. Po ustawieniu `ConnectedSearchUseWeb` = 0 Bing dalej jest w wynikach wyszukiwania. Działające mechanizmy opisuje `privacy.search-web-results.md`.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis: `HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search`, `ConnectedSearchUseWeb`, DWord, `0`.

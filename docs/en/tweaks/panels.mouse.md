@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/panels.mouse.md sha256: ba303897e74d8f3e2b6bc49475eb26fb31414fe07346451e48980a3a24436ff9 -->
+<!-- source: docs/tweaks/panels.mouse.md sha256: 074b6317ee83a1396abb4d18c80b5cc46d3b8f5274d9176479188462f15aa580 -->
 
 # panels.mouse – Mouse Properties
 
 ## Verdict for 26H2
-Port as `kind=panel`, `risk=safe`: on the 26H2 Home and Pro VMs the command opens the classic Mouse Properties window, not Settings. The item only starts a program and changes nothing.
+In the program as a system panel, risk: safe. On the 26H2 Home and Pro VMs the command opens the classic Mouse Properties window, not Settings. The item only starts a program and changes nothing.
 
 ## What it changes
 Nothing: `kind=panel` opens a window and doesn't write to the registry, services or files. `launch` field: `file` = `control.exe`, `arguments` = `/name Microsoft.Mouse`.

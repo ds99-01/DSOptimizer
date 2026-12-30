@@ -5,7 +5,7 @@ Każda pozycja katalogu ma plik `docs/tweaks/<id>.md`, gdzie `<id>` to dokładni
 poniżej, w tej kolejności. Ten plik jest szablonem: skopiuj nagłówki do nowego `<id>.md` i zastąp jednolinijkowe instrukcje treścią.
 
 ## Werdykt 26H2
-Jedno zdanie: czy pozycja ma sens na Windows 11 26H2 (portować / nie portować / placebo) i dlaczego.
+Jedno zdanie: czy pozycja ma sens na Windows 11 26H2 (jest w programie / nie ma w programie / placebo) i dlaczego. Pozycję, która jest w programie, zacznij od zdania w rodzaju „Jest w programie jako ustawienie, ryzyko: bezpieczne.” (rodzaj: ustawienie, akcja albo panel systemowy; ryzyko: bezpieczne, ostrożnie albo eksperymentalne).
 
 ## Co zmienia
 Wypisz dokładnie, co jest dotykane: klucze rejestru (ścieżka, nazwa, typ, wartość), usługi, komendy i skrypty.

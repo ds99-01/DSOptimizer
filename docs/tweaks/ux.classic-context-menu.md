@@ -1,7 +1,7 @@
 # ux.classic-context-menu – Przywróć klasyczne menu prawego przycisku myszy
 
 ## Werdykt 26H2
-Portować: test na VM 26H2 (Home i Pro) pokazał realny skutek. Brak dokumentacji MS dla tych kluczy w naszym źródle, dowód: test na VM (obserwacja niżej). Od wersji 4.0.9 pozycja zapisuje dwa klucze, bo nowsze menu Windows 11 nie reaguje na sam pierwszy. Pozycja jest ręczna: `suggested=false`.
+Jest w programie jako ustawienie, ryzyko: ostrożnie. Test na VM 26H2 (Home i Pro) pokazał realny skutek. Brak dokumentacji MS dla tych kluczy w naszym źródle, dowód: test na VM (obserwacja niżej). Od wersji 4.0.9 pozycja zapisuje dwa klucze, bo nowsze menu Windows 11 nie reaguje na sam pierwszy. Pozycja jest ręczna: `suggested=false`.
 
 ## Co zmienia
 - `HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32`, **wartość domyślna** (pusta nazwa), **String** (REG_SZ), pusty ciąg; `scope=user` (hive zalogowanego użytkownika, nie konta Administratora).

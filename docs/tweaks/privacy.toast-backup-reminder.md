@@ -1,7 +1,7 @@
 # privacy.toast-backup-reminder – Wyłącz systemowe przypomnienia o kopii zapasowej
 
 ## Werdykt 26H2
-Portować jako pozycję **niesugerowaną**: zapis jednej wartości dodaje do listy nadawców powiadomień (System > Powiadomienia) systemowego nadawcę przypomnień o kopii zapasowej („Backup settings” w angielskim Windows) z wyłączonym przełącznikiem; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano). Niesugerowana, bo przestają działać przypomnienia o kopii zapasowej.
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Nie należy do sugerowanych. Zapis jednej wartości dodaje do listy nadawców powiadomień (System > Powiadomienia) systemowego nadawcę przypomnień o kopii zapasowej („Backup settings” w angielskim Windows) z wyłączonym przełącznikiem; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano). Niesugerowana, bo przestają działać przypomnienia o kopii zapasowej.
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.BackupReminder` (w silniku `HKU\<SID zalogowanego>`), wartość `Enabled`, **DWord**, ustawiana na `0`; `scope=user`.

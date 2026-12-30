@@ -1,7 +1,7 @@
 # privacy.spotlight-settings – Spotlight w Ustawieniach (DisableWindowsSpotlightOnSettings)
 
 ## Werdykt 26H2
-Nie wchodzi: brak skutku do pokazania.
+Nie ma w programie: brak skutku do pokazania.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis: `HKCU\Software\Policies\Microsoft\Windows\CloudContent`, `DisableWindowsSpotlightOnSettings`, DWord, `1`.

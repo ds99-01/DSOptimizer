@@ -1,7 +1,7 @@
 # privacy.start-recommendations – Wyłącz porady i propozycje aplikacji w menu Start
 
 ## Werdykt 26H2
-Portować: przełącznik zaleceń w Start zmienia się zapisem jednej wartości; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano). W menu Start nie było treści tego typu, więc zmiany w menu nie widać.
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Przełącznik zaleceń w Start zmienia się zapisem jednej wartości; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano). W menu Start nie było treści tego typu, więc zmiany w menu nie widać.
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` (w silniku `HKU\<SID zalogowanego>`), wartość `Start_IrisRecommendations`, **DWord**, ustawiana na `0`; `scope=user`.

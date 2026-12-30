@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/repair.winget.md sha256: 9c8d6b4a24d73f5c9733be2f0fbe3fc47b1c86aa77634d4e860dff3c6adc67ca -->
+<!-- source: docs/tweaks/repair.winget.md sha256: 3833855802349581f033600cd4a1005ad421d34d491bb6d39746e93ed4da346b -->
 
 # repair.winget – Repair winget (App Installer)
 
 ## Verdict for 26H2
-Port as `kind=action`, `risk=safe` ("Repairs" category): on a fresh installation `winget` is sometimes unavailable because the `winget.exe` alias is missing from the account profile. Registering the existing "App Installer" package for the account restores the alias without downloading anything and works on 26H2 Home and Pro. No undo.
+In the program as an action, risk: safe ("Repairs" category). On a fresh installation `winget` is sometimes unavailable because the `winget.exe` alias is missing from the account profile. Registering the existing "App Installer" package for the account restores the alias without downloading anything and works on 26H2 Home and Pro. No undo.
 
 ## What it changes
 Script (`script.apply`), only for the account that started DSOptimizer:

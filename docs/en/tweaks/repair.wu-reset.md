@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/repair.wu-reset.md sha256: a5e26c3afa433aed79c0ed1f41f69141a9aa31fb5a6d68b94d1e5c02fa435e71 -->
+<!-- source: docs/tweaks/repair.wu-reset.md sha256: d54abd740efda39f0de58a282da2802eac76d62a56529bdb64c93ac4242a8ea5 -->
 
 # repair.wu-reset – Reset Windows Update
 
 ## Verdict for 26H2
-Port as `kind=action`, `risk=caution` ("Repairs" category): on 26H2 Home and Pro the Windows Update services can be stopped and restored, both working folders (`SoftwareDistribution`, `catroot2`) can be moved, and Windows creates new ones right away. The effect is visible in Settings (update history cleared, updates download again and install).
+In the program as an action, risk: caution ("Repairs" category). On 26H2 Home and Pro the Windows Update services can be stopped and restored, both working folders (`SoftwareDistribution`, `catroot2`) can be moved, and Windows creates new ones right away. The effect is visible in Settings (update history cleared, updates download again and install).
 
 ## What it changes
 1. Reading the services `wuauserv`, `bits`, `cryptsvc`. A missing service = skipped with a warning; access denied or a read error = `Failed` "… Nothing was changed." before any changes.

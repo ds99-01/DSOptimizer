@@ -1,7 +1,7 @@
 # repair.dns-flush – Wyczyść pamięć DNS
 
 ## Werdykt 26H2
-Portować jako `kind=action`, `risk=safe` (kategoria „Naprawy”): czyszczenie pamięci podręcznej rozwiązywania nazw (`Clear-DnsClientCache`) działa na 26H2 Home i Pro, a skutek da się potwierdzić odczytem zwrotnym (`Get-DnsClientCache`). Bez cofnięcia: pamięć odbudowuje się sama.
+Jest w programie jako akcja, ryzyko: bezpieczne (kategoria „Naprawy”). Czyszczenie pamięci podręcznej rozwiązywania nazw (`Clear-DnsClientCache`) działa na 26H2 Home i Pro, a skutek da się potwierdzić odczytem zwrotnym (`Get-DnsClientCache`). Bez cofnięcia: pamięć odbudowuje się sama.
 
 ## Co zmienia
 Czyści pamięć podręczną klienta DNS (usługa `Dnscache`). Nie zmienia ustawień DNS, pliku `hosts`, rejestru ani konfiguracji kart. Skrypt:

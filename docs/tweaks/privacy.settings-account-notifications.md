@@ -1,7 +1,7 @@
 # privacy.settings-account-notifications – Wyłącz powiadomienia o koncie w Ustawieniach
 
 ## Werdykt 26H2
-Portować: przełącznik „Pokaż powiadomienia w ustawieniach” zmienia się zapisem jednej wartości; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano).
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Przełącznik „Pokaż powiadomienia w ustawieniach” zmienia się zapisem jednej wartości; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano).
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\SystemSettings\AccountNotifications` (w silniku `HKU\<SID zalogowanego>`), wartość `EnableAccountNotifications`, **DWord**, ustawiana na `0`; `scope=user`.

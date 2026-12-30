@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/panels.computer-management.md sha256: e742ff18142dfc95f459f4c675606a3416fca5e2b5f864bcaf40b19fa35ab98f -->
+<!-- source: docs/tweaks/panels.computer-management.md sha256: 09fd88c12704cf1338b36f0c7651c32162213ac9a3cc81836fd91f3126694b28 -->
 
 # panels.computer-management – Computer Management
 
 ## Verdict for 26H2
-Port as `kind=panel`, `risk=safe`: on the 26H2 Home and Pro VMs the command opens the classic Computer Management window, not Settings. The item only starts a program and changes nothing.
+In the program as a system panel, risk: safe. On the 26H2 Home and Pro VMs the command opens the classic Computer Management window, not Settings. The item only starts a program and changes nothing.
 
 ## What it changes
 Nothing: `kind=panel` opens a window and doesn't write to the registry, services or files. `launch` field: `file` = `compmgmt.msc`, `arguments` = empty.

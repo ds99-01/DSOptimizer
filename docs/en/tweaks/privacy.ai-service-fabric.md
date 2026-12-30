@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.ai-service-fabric.md sha256: f9200e2208a62ed5de2ce6d449fa794d50c51bf860f129b4a3a0024038eb4545 -->
+<!-- source: docs/tweaks/privacy.ai-service-fabric.md sha256: 02747550922c0579b7c204870e432d3d528261dd9c2970f32bfe45e407d6863c -->
 
 # privacy.ai-service-fabric – Windows AI Components Host service set to manual (WSAIFabricSvc)
 
 ## Verdict for 26H2
-Not ported: negligible gain. After 4 minutes idle the service uses 1.8 MB of private memory with 0.0 s of CPU time, so changing its startup type gives a negligible gain; the change to manual itself wasn't tested (it isn't known whether the service starts on demand anyway or whether anything stops working).
+Not in the program: negligible gain. After 4 minutes idle the service uses 1.8 MB of private memory with 0.0 s of CPU time, so changing its startup type gives a negligible gain; the change to manual itself wasn't tested (it isn't known whether the service starts on demand anyway or whether anything stops working).
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered:
@@ -25,7 +25,7 @@ Not applicable (the item isn't in the catalog).
 Not applicable. The item didn't make it into the catalog.
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no VM case.
 
 ## Observed effect
 - **Home** (English Windows), 2026-11-07. Method: reading only the service state and its process's memory and CPU time after 4 minutes idle, without any write. Result: the service is Auto, Running; **1.8 MB** of private memory (working set 9.4 MB), **0.0 s** of CPU time (the memory and CPU figures were recorded once for both VMs, not split into Home and Pro).

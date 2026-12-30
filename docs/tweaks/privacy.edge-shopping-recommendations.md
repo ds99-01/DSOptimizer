@@ -1,7 +1,7 @@
 # privacy.edge-shopping-recommendations – Wyłącz zakupy i rekomendacje w Edge
 
 ## Werdykt 26H2
-Portować jako pozycję **niesugerowaną**: trzy polityki Edge zapisane razem; test na VM 26H2 (Home i Pro) pokazał skutek w ustawieniach Edge (ustawienie zakupów wyłączone i zablokowane, z informacją o zarządzaniu przez organizację). Osobny skutek widać tylko dla `EdgeShoppingAssistantEnabled`; `ShowRecommendationsEnabled` i `SpotlightExperiencesAndRecommendationsEnabled` nie miały osobnej obserwacji, ich działanie opisują strony Microsoftu. Niesugerowana, bo Edge pokazuje ustawienie jako zarządzane przez organizację.
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Nie należy do sugerowanych. Trzy polityki Edge zapisane razem; test na VM 26H2 (Home i Pro) pokazał skutek w ustawieniach Edge (ustawienie zakupów wyłączone i zablokowane, z informacją o zarządzaniu przez organizację). Osobny skutek widać tylko dla `EdgeShoppingAssistantEnabled`; `ShowRecommendationsEnabled` i `SpotlightExperiencesAndRecommendationsEnabled` nie miały osobnej obserwacji, ich działanie opisują strony Microsoftu. Niesugerowana, bo Edge pokazuje ustawienie jako zarządzane przez organizację.
 
 ## Co zmienia
 - `HKLM\SOFTWARE\Policies\Microsoft\Edge`, trzy wartości **DWord** ustawiane na `0`: `EdgeShoppingAssistantEnabled`, `ShowRecommendationsEnabled`, `SpotlightExperiencesAndRecommendationsEnabled`; `scope=machine`.

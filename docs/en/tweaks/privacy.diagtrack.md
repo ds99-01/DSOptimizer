@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.diagtrack.md sha256: 13d7045c85debc473025ad623df14e9db3bed758c4f0e741a3235c209387c2c5 -->
+<!-- source: docs/tweaks/privacy.diagtrack.md sha256: 208cbdb1104f11d7bdf1c5a34243508ec7d6aa866db714d446bff660f5a80635 -->
 
 # privacy.diagtrack – Turn off the DiagTrack telemetry service
 
 ## Verdict for 26H2
-Port as `risk=caution`, `suggested=true`: a test on a 26H2 VM (Home and Pro) showed that the service is stopped and doesn't start after a restart, and that a Windows Update search after a restart with the service disabled works. No Microsoft documentation for disabling this service; evidence: VM test. The item doesn't promise that Windows stops sending diagnostic data.
+In the program as a setting, risk: caution. It is one of the suggested items. A test on a 26H2 VM (Home and Pro) showed that the service is stopped and doesn't start after a restart, and that a Windows Update search after a restart with the service disabled works. No Microsoft documentation for disabling this service; evidence: VM test. The item doesn't promise that Windows stops sending diagnostic data.
 
 ## What it changes
 - The `DiagTrack` service (`services[]`): `startType=Disabled`, `stop=true`; `scope=machine`. No registry entries and no script (service API in C#).

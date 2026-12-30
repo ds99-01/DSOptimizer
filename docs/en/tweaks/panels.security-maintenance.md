@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/panels.security-maintenance.md sha256: 3f86692816603285f6110e0c5ce7c55871b84d9e3ff03263810de98039d96575 -->
+<!-- source: docs/tweaks/panels.security-maintenance.md sha256: 838beb1e7ec95f00306767d4961316797dec73c34f21d55f77521c1b65f99103 -->
 
 # panels.security-maintenance – Security and Maintenance
 
 ## Verdict for 26H2
-Port as `kind=panel`, `risk=safe`: on the 26H2 Home and Pro VMs the command opens the classic Security and Maintenance window, not Settings. The item only starts a program and changes nothing.
+In the program as a system panel, risk: safe. On the 26H2 Home and Pro VMs the command opens the classic Security and Maintenance window, not Settings. The item only starts a program and changes nothing.
 
 ## What it changes
 Nothing: `kind=panel` opens a window and doesn't write to the registry, services or files. `launch` field: `file` = `control.exe`, `arguments` = `wscui.cpl`.

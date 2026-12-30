@@ -1,7 +1,7 @@
 # privacy.edge-diagnostic-data – Wyłącz dane diagnostyczne i opinie w Edge
 
 ## Werdykt 26H2
-Portować jako pozycję **niesugerowaną**: trzy polityki Edge; test na VM 26H2 (Home i Pro) pokazał skutek w ustawieniach Edge: ustawienie wymaganych danych diagnostycznych wyłączone i zablokowane (`DiagnosticData`) oraz ustawienie opinii zablokowane (`UserFeedbackAllowed`, osobna obserwacja), oba z informacją o zarządzaniu przez organizację. `PersonalizationReportingEnabled` nie miało osobnej obserwacji, jego działanie opisuje strona Microsoftu. Niesugerowana, bo `DiagnosticData` = 0 wyłącza też wymagane dane diagnostyczne Edge, czego Microsoft nie zaleca, a Edge pokazuje ustawienia jako zarządzane przez organizację.
+Jest w programie jako ustawienie, ryzyko: ostrożnie. Nie należy do sugerowanych. Trzy polityki Edge; test na VM 26H2 (Home i Pro) pokazał skutek w ustawieniach Edge: ustawienie wymaganych danych diagnostycznych wyłączone i zablokowane (`DiagnosticData`) oraz ustawienie opinii zablokowane (`UserFeedbackAllowed`, osobna obserwacja), oba z informacją o zarządzaniu przez organizację. `PersonalizationReportingEnabled` nie miało osobnej obserwacji, jego działanie opisuje strona Microsoftu. Niesugerowana, bo `DiagnosticData` = 0 wyłącza też wymagane dane diagnostyczne Edge, czego Microsoft nie zaleca, a Edge pokazuje ustawienia jako zarządzane przez organizację.
 
 ## Co zmienia
 - `HKLM\SOFTWARE\Policies\Microsoft\Edge`, trzy wartości **DWord** ustawiane na `0`: `DiagnosticData`, `PersonalizationReportingEnabled`, `UserFeedbackAllowed`; `scope=machine`.

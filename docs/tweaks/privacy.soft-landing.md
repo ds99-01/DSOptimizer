@@ -1,7 +1,7 @@
 # privacy.soft-landing – Porady Windows, polityka (DisableSoftLanding)
 
 ## Werdykt 26H2
-Nie wchodzi: brak skutku, pole porad dalej aktywne i zaznaczone. Porady wyłącza pozycja `privacy.windows-tips` (pole w ustawieniach powiadomień).
+Nie ma w programie: brak skutku, pole porad dalej aktywne i zaznaczone. Porady wyłącza pozycja `privacy.windows-tips` (pole w ustawieniach powiadomień).
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis: `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent`, `DisableSoftLanding`, DWord, `1`.

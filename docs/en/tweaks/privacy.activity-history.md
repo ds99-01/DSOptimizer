@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.activity-history.md sha256: 79dd5fe6c21a1e833462669b82c8ca6adf80fed00bd39443bb02d39990353b5b -->
+<!-- source: docs/tweaks/privacy.activity-history.md sha256: 61bcefc6e5bcbc01cdb89481b8c476a30926da098454ddad49b1ec82d693407f -->
 
 # privacy.activity-history – Activity history (EnableActivityFeed, PublishUserActivities, UploadUserActivities)
 
 ## Verdict for 26H2
-Not ported: not observable on the VM (no Activity history page). Settings in 26H2 has no page on which the policies could change anything, so neither an effect nor the lack of one was proven for the three values.
+Not in the program: not observable on the VM (no Activity history page). Settings in 26H2 has no page on which the policies could change anything, so neither an effect nor the lack of one was proven for the three values.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entries considered:
@@ -27,7 +27,7 @@ Not applicable (the item isn't in the catalog).
 Not applicable. The item didn't make it into the catalog.
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no VM case.
 
 ## Observed effect
 - **Home** (English Windows), 2026-11-07. Method: writing the three policies through the registry API, the `ms-settings:privacy-activityhistory` page and the "Privacy & security" list in a new Settings window before the write, after the write and after undo, then a repeat with a VM restart after the write and after undo. Result: **not observable**. `ms-settings:privacy-activityhistory` opens the Settings home page, and the "Privacy & security" list has no "Activity history" entry; the same in all phases, also after a VM restart.

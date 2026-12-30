@@ -1,7 +1,7 @@
 # privacy.settings-suggestions – Wyłącz rekomendacje i oferty w Ustawieniach
 
 ## Werdykt 26H2
-Portować: przełącznik „Rekomendacje i oferty w ustawieniach” (Prywatność) przełącza się trzema wartościami; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano).
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Przełącznik „Rekomendacje i oferty w ustawieniach” (Prywatność) przełącza się trzema wartościami; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano).
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` (w silniku `HKU\<SID zalogowanego>`), trzy wartości **DWord** ustawiane na `0`: `SubscribedContent-338393Enabled`, `SubscribedContent-353694Enabled`, `SubscribedContent-353696Enabled`; `scope=user`.

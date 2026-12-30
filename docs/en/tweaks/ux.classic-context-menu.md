@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/ux.classic-context-menu.md sha256: fb475a3ba655b97cb98058f5804a015eec4bce1f502bdbc019ad4eb74c782f96 -->
+<!-- source: docs/tweaks/ux.classic-context-menu.md sha256: 9432a581ff7f09388ed9233df0be99ccb4b6201aab202da2a7d671740c43a4cb -->
 
 # ux.classic-context-menu – Bring back the classic right-click menu
 
 ## Verdict for 26H2
-Port: a test on a 26H2 VM (Home and Pro) showed a real effect. There is no MS documentation for these keys in our source; the evidence is the VM test (observation below). Since version 4.0.9 the item writes two keys, because the newer Windows 11 menu doesn't react to the first one alone. The item is manual: `suggested=false`.
+In the program as a setting, risk: caution. A test on a 26H2 VM (Home and Pro) showed a real effect. There is no MS documentation for these keys in our source; the evidence is the VM test (observation below). Since version 4.0.9 the item writes two keys, because the newer Windows 11 menu doesn't react to the first one alone. The item is manual: `suggested=false`.
 
 ## What it changes
 - `HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32`, **default value** (empty name), **String** (REG_SZ), empty string; `scope=user` (the signed-in user's hive, not the Administrator account's).

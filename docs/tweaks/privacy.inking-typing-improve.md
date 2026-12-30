@@ -1,7 +1,7 @@
 # privacy.inking-typing-improve – Wyłącz słownik niestandardowy pisania i pisma odręcznego
 
 ## Werdykt 26H2
-Portować: przełącznik „Niestandardowe pisanie odręczne i słownik pisania” (strona `ms-settings:privacy-speechtyping`) przechodzi na wyłączony po zapisie czterech wartości, tych samych, które zapisuje sam przełącznik; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika. dowód: stan przełącznika w Ustawieniach, treści nie obserwowano.
+Jest w programie jako ustawienie, ryzyko: ostrożnie. Przełącznik „Niestandardowe pisanie odręczne i słownik pisania” (strona `ms-settings:privacy-speechtyping`) przechodzi na wyłączony po zapisie czterech wartości, tych samych, które zapisuje sam przełącznik; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika. dowód: stan przełącznika w Ustawieniach, treści nie obserwowano.
 
 ## Co zmienia
 - Cztery wartości **DWord** dla zalogowanego użytkownika (w silniku `HKU\<SID zalogowanego>`), `scope=user`:

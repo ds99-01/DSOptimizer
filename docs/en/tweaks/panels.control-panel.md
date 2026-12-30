@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/panels.control-panel.md sha256: 713ee9b2d440f408ddd82910dd29b35c77ff8e1f46921725e4fa8e3a4cb2aa51 -->
+<!-- source: docs/tweaks/panels.control-panel.md sha256: c4ccccd5065bdd1e536b0c179e8a7e8dacacbc562287cd7a148d51b2a9c6f66d -->
 
 # panels.control-panel – Control Panel
 
 ## Verdict for 26H2
-Port as `kind=panel`, `risk=safe`: on the 26H2 Home and Pro VMs the command opens the classic Control Panel window, not Settings. The item only starts a program and changes nothing.
+In the program as a system panel, risk: safe. On the 26H2 Home and Pro VMs the command opens the classic Control Panel window, not Settings. The item only starts a program and changes nothing.
 
 ## What it changes
 Nothing: `kind=panel` opens a window and doesn't write to the registry, services or files. `launch` field: `file` = `control.exe`, `arguments` = empty.

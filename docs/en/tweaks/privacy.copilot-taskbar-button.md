@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.copilot-taskbar-button.md sha256: 11caaa2a9ebbb040cffe828d95899853fdd06e3a6f65db30e1fcbb8668c8a752 -->
+<!-- source: docs/tweaks/privacy.copilot-taskbar-button.md sha256: fe4e1e91c34fe417bf3a46794b6dcb12806adc1c286630629002a824e2f18378 -->
 
 # privacy.copilot-taskbar-button – Copilot button on the taskbar (ShowCopilotButton)
 
 ## Verdict for 26H2
-Not ported: no observed effect on Home and Pro. The 26H2 taskbar has no separate Copilot button, so it wasn't proven that the value changes anything; the pinned Copilot app is a different thing (removing it is in the Apps category).
+Not in the program: no observed effect on Home and Pro. The 26H2 taskbar has no separate Copilot button, so it wasn't proven that the value changes anything; the pinned Copilot app is a different thing (removing it is in the Apps category).
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered:
@@ -25,7 +25,7 @@ Not applicable (the item isn't in the catalog).
 Not applicable. The item didn't make it into the catalog.
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no VM case.
 
 ## Observed effect
 - **Home** (English Windows), 2026-11-07. Method: writing the value through the registry API, the taskbar before the write, after the write, after restarting Explorer and after undo. Result: **no effect**. There is no separate Copilot button on the taskbar in any phase; the pinned "Copilot" app (in Polish "Copilot — przypięto") stays after the write and after restarting Explorer.

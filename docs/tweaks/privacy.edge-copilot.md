@@ -1,7 +1,7 @@
 # privacy.edge-copilot – Ukryj przycisk Copilota w Edge
 
 ## Werdykt 26H2
-Portować jako pozycję **niesugerowaną**: sześć polityk Edge zapisywanych razem; test na VM 26H2 (Home i Pro) pokazał, że z paska narzędzi Edge znika przycisk „Chat” / „Czat” (Copilot). Której z sześciu polityk to zasługa, nie rozdzielano; pozostałe nie miały osobnej obserwacji, ich działanie opisują strony Microsoftu. Niesugerowana, bo Edge traktuje te ustawienia jako polityki zarządzane przez organizację.
+Jest w programie jako ustawienie, ryzyko: ostrożnie. Nie należy do sugerowanych. Sześć polityk Edge zapisywanych razem; test na VM 26H2 (Home i Pro) pokazał, że z paska narzędzi Edge znika przycisk „Chat” / „Czat” (Copilot). Której z sześciu polityk to zasługa, nie rozdzielano; pozostałe nie miały osobnej obserwacji, ich działanie opisują strony Microsoftu. Niesugerowana, bo Edge traktuje te ustawienia jako polityki zarządzane przez organizację.
 
 ## Co zmienia
 - `HKLM\SOFTWARE\Policies\Microsoft\Edge`, sześć wartości **DWord** ustawianych na `0`: `CopilotPageContext`, `EdgeEntraCopilotPageContext`, `Microsoft365CopilotChatIconEnabled`, `NewTabPageBingChatEnabled`, `EdgeHistoryAISearchEnabled`, `ComposeInlineEnabled`; `scope=machine`.

@@ -1,7 +1,7 @@
 # privacy.limit-dump-collection – LimitDumpCollection
 
 ## Werdykt 26H2
-nie wchodzi: brak skutku do pokazania.
+Nie ma w programie: brak skutku do pokazania.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis: `HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection`, `LimitDumpCollection`, DWord, `1` (polityka MS: Windows Error Reporting wysyła tylko mini zrzuty jądra i zrzuty „triage” trybu użytkownika; dotyczy tylko ścieżki opcjonalnych danych diagnostycznych).
@@ -20,7 +20,7 @@ Nie dotyczy (pozycja nie jest w katalogu).
 Nie dotyczy. Pozycja nie weszła do katalogu.
 
 ## Test VM
-Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
+Nie dotyczy: pozycji nie ma w katalogu, więc nie ma przypadku VM.
 
 ## Obserwacja skutku
 - **Home** (polski Windows), 2026-10-21. Metoda: zapis polityki i przegląd strony Diagnostyka i opinie w Ustawieniach. Wynik: **brak skutku**.

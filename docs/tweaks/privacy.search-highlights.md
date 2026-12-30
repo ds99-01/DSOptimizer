@@ -1,7 +1,7 @@
 # privacy.search-highlights – wyróżnienia wyszukiwania (EnableDynamicContentInWSB)
 
 ## Werdykt 26H2
-Nie wchodzi: brak skutku do pokazania. Strona główna wyszukiwania (Win+S) nie ma wyróżnień już przed zmianą, a w Ustawieniach nie ma przełącznika.
+Nie ma w programie: brak skutku do pokazania. Strona główna wyszukiwania (Win+S) nie ma wyróżnień już przed zmianą, a w Ustawieniach nie ma przełącznika.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis: `HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search`, `EnableDynamicContentInWSB`, DWord, `0`.

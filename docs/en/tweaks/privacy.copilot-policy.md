@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.copilot-policy.md sha256: d35016bdfde7ebf54c244029744bbfa08cdcbf6528745d8d5b396644c196e60b -->
+<!-- source: docs/tweaks/privacy.copilot-policy.md sha256: 5cb65725d6ca21753d520fdf55f4f185373a25e5a27c72abb908b9c3737a425d -->
 
 # privacy.copilot-policy – TurnOffWindowsCopilot policy
 
 ## Verdict for 26H2
-Not ported: the `TurnOffWindowsCopilot` policy has no effect on 26H2 (no evidence). Removing the `Microsoft.Copilot` app is a separate matter (the Apps category), not this item.
+Not in the program: the `TurnOffWindowsCopilot` policy has no effect on 26H2 (no evidence). Removing the `Microsoft.Copilot` app is a separate matter (the Apps category), not this item.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered: `HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot`, value `TurnOffWindowsCopilot`, DWord, `1` (`scope=user`; on the VM `HKU\<SID>\...`).
@@ -21,7 +21,7 @@ Not applicable (the item isn't in the catalog).
 Not applicable. The item didn't make it into the catalog. It can come back if a VM test shows an effect.
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no VM case.
 
 ## Observed effect
 - **Home** (Polish Windows), 2026-10-21. Method: writing the policy through the registry API, restarting File Explorer, the Win+C key and the taskbar button. Result: **no effect**, the Copilot app (preinstalled and pinned) still opens with Win+C, and the button stays.

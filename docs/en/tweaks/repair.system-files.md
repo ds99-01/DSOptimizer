@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/repair.system-files.md sha256: 202e4599e974c5e69bd2ba70f98313eb4463183ff2e10d25a2cdbac7815ccc40 -->
+<!-- source: docs/tweaks/repair.system-files.md sha256: 6cff5798a77845eaabac90b21ac9dd40f5c925efec6129693232b5f26c6d2c89 -->
 
 # repair.system-files – Check and repair system files
 
 ## Verdict for 26H2
-Port as `kind=action`, `risk=safe` ("Repairs" category, a long repair with a progress window): `DISM /Online /Cleanup-Image /RestoreHealth`, followed by `sfc /scannow` – the order from the MS documentation. On a healthy 26H2 Home and Pro VM both tools end with code 0, and the result can be read honestly from `CBS.log` (measured). The verdicts "repaired", "couldn't repair some files" and "repair waiting for a restart" are **not measured** (no deliberate damage to protected files on the VM) and are based on the MS documentation.
+In the program as an action, risk: safe ("Repairs" category, a long repair with a progress window). `DISM /Online /Cleanup-Image /RestoreHealth`, followed by `sfc /scannow` – the order from the MS documentation. On a healthy 26H2 Home and Pro VM both tools end with code 0, and the result can be read honestly from `CBS.log` (measured). The verdicts "repaired", "couldn't repair some files" and "repair waiting for a restart" are **not measured** (no deliberate damage to protected files on the VM) and are based on the MS documentation.
 
 ## What it changes
 The program runs two Windows tools one after the other and reads their result:

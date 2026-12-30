@@ -1,7 +1,7 @@
 # privacy.recommended-personalized-sites – Personalizowane witryny w Polecanych (HideRecommendedPersonalizedSites)
 
 ## Werdykt 26H2
-Nie wchodzi: nie do zaobserwowania (konto lokalne, brak witryn w sekcji), a skutek zawiera się w pozycji `privacy.start-recommended-section`, która chowa całą sekcję „Proponowane”.
+Nie ma w programie: nie do zaobserwowania (konto lokalne, brak witryn w sekcji), a skutek zawiera się w pozycji `privacy.start-recommended-section`, która chowa całą sekcję „Proponowane”.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis: `HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer`, `HideRecommendedPersonalizedSites`, DWord, `1`.

@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/panels.visual-effects.md sha256: 0fc56ab12d53de40574466de5d2c0daef9ca7bf6bba9c5a6a9ff92307c66df5c -->
+<!-- source: docs/tweaks/panels.visual-effects.md sha256: 74dbc5d0d20ed93f30366cf820f4b9a89a0435402f423533c04cc2ff54b02337 -->
 
 # panels.visual-effects – Visual effects (Performance Options)
 
 ## Verdict for 26H2
-Port as `kind=panel`, `risk=safe`: on the 26H2 Home and Pro VMs the command opens the classic Performance Options window, not Settings. The item only starts a program and changes nothing.
+In the program as a system panel, risk: safe. On the 26H2 Home and Pro VMs the command opens the classic Performance Options window, not Settings. The item only starts a program and changes nothing.
 
 ## What it changes
 Nothing: `kind=panel` opens a window and doesn't write to the registry, services or files. `launch` field: `file` = `SystemPropertiesPerformance.exe`, `arguments` = empty.

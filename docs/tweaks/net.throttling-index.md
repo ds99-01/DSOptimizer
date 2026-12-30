@@ -1,7 +1,7 @@
-# net.throttling-index – NetworkThrottlingIndex / SystemResponsiveness (nieportowane)
+# net.throttling-index – NetworkThrottlingIndex / SystemResponsiveness (nie ma w programie)
 
 ## Werdykt 26H2
-Nieportowane (decyzja z 2026-10-18): `NetworkThrottlingIndex` nie ma dokumentacji MS, a `SystemResponsiveness` = 0 z poprzedniej wersji według MS jest traktowane jak 20, więc nic nie zmienia.
+Nie ma w programie (decyzja z 2026-10-18): `NetworkThrottlingIndex` nie ma dokumentacji MS, a `SystemResponsiveness` = 0 z poprzedniej wersji według MS jest traktowane jak 20, więc nic nie zmienia.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis (poprzednia wersja): `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile`, `NetworkThrottlingIndex` = 0xFFFFFFFF i `SystemResponsiveness` = 0 (oba DWord).
@@ -24,10 +24,10 @@ Odczyt z VM Home i Pro (build 26300.9457), 2026-10-18 (Home = Pro, tylko odczyt)
 - Nie rozstrzygnięto: skutku zapisu 0xFFFFFFFF ani trwałości po restarcie (nie testowano), skutku sieciowego (VM bez sieci).
 
 ## Detekcja i undo
-Nie dotyczy, pozycja nie jest portowana. Gdyby wróciła do rozważenia: tylko `NetworkThrottlingIndex` = 0xFFFFFFFF w `registry[]` (`original` = 10 według odczytu VM), `risk=experimental`, bez wpisu `SystemResponsiveness`.
+Nie dotyczy, pozycji nie ma w programie. Gdyby wróciła do rozważenia: tylko `NetworkThrottlingIndex` = 0xFFFFFFFF w `registry[]` (`original` = 10 według odczytu VM), `risk=experimental`, bez wpisu `SystemResponsiveness`.
 
 ## Ryzyka i ostrzeżenia
 Powody w sekcji „Co zmienia”. Gdyby pozycja kiedyś weszła, musiałaby mówić, że wartość pochodzi z nieoficjalnych poradników, MS jej nie dokumentuje, a skutek jest niezmierzony.
 
 ## Test VM
-Nie dotyczy (pozycja nie jest portowana). Wykonano tylko odczyt wartości domyślnych na VM Home i Pro 2026-10-18 (10 i 20, patrz „Wartości domyślne na świeżym 26H2”). Zapisu 0xFFFFFFFF, trwałości po restarcie ani skutku sieciowego nie sprawdzono.
+Nie dotyczy (pozycji nie ma w programie). Wykonano tylko odczyt wartości domyślnych na VM Home i Pro 2026-10-18 (10 i 20, patrz „Wartości domyślne na świeżym 26H2”). Zapisu 0xFFFFFFFF, trwałości po restarcie ani skutku sieciowego nie sprawdzono.

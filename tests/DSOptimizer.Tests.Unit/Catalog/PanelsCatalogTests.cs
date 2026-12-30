@@ -112,8 +112,8 @@ public class PanelsCatalogTests
             Assert.True(File.Exists(path), $"Brak docs/tweaks/{d.Id}.md");
             var text = File.ReadAllText(path, Encoding.UTF8);
             Assert.Contains(d.Launch!.File, text, StringComparison.Ordinal);
-            Assert.Contains("## Werdykt 26H2\nPortować jako `kind=panel`, `risk=safe`", text.Replace("\r\n", "\n"), StringComparison.Ordinal);
-            Assert.DoesNotContain("nieportowane", text, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("## Werdykt 26H2\nJest w programie jako panel systemowy, ryzyko: bezpieczne.", text.Replace("\r\n", "\n"), StringComparison.Ordinal);
+            Assert.DoesNotContain("nie ma w programie", text, StringComparison.OrdinalIgnoreCase);
         });
     }
 

@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/ux.menu-delay.md sha256: a2e5da16f7ab685602aee619a429d245ad49a7c98025b7b171bae1b16d1d65ce -->
+<!-- source: docs/tweaks/ux.menu-delay.md sha256: 615bc729705a70317adfc5baae3be6d981065cfe9d0ccb2e24b5023ee4aa6e4c -->
 
 # ux.menu-delay – Open submenus faster
 
 ## Verdict for 26H2
-Port: the `MenuShowDelay` value exists on a fresh 26H2 as `REG_SZ "400"` (VM), so the tweak has a real, readable state. The effect was measured on 2026-12-28 on Pro and Home: after signing in again a submenu opens after about 0.03 s instead of about 0.4 s (section "Observed effect").
+In the program as a setting, risk: safe. The `MenuShowDelay` value exists on a fresh 26H2 as `REG_SZ "400"` (VM), so the tweak has a real, readable state. The effect was measured on 2026-12-28 on Pro and Home: after signing in again a submenu opens after about 0.03 s instead of about 0.4 s (section "Observed effect").
 
 ## What it changes
 - `HKCU\Control Panel\Desktop`, value `MenuShowDelay`, type **String** (REG_SZ, text with a number of milliseconds), `400` -> `10`.

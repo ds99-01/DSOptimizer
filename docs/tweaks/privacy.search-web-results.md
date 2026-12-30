@@ -1,7 +1,7 @@
 # privacy.search-web-results – Wyłącz wyniki z internetu w wyszukiwaniu Windows
 
 ## Werdykt 26H2
-Portować: test na VM 26H2 (Home i Pro) pokazał realny skutek. Brak dokumentacji MS dla obu wartości, dowód: test na VM (obserwacja niżej).
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Test na VM 26H2 (Home i Pro) pokazał realny skutek. Brak dokumentacji MS dla obu wartości, dowód: test na VM (obserwacja niżej).
 
 W wydaniach po 4.0.8 pozycja ustawia dwie wartości. Do 4.0.8 była tylko `IsGlobalWebSearchProviderToggleEnabled`, a ta steruje przełącznikiem, który Windows pokazuje w Europejskim Obszarze Gospodarczym (EOG). Na VM z regionem USA nic nie zmieniała, także po ponownym uruchomieniu. `BingSearchEnabled` = 0 wyłącza wyniki Bing w regionie USA i PL.
 

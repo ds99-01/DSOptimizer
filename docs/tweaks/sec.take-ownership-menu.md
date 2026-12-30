@@ -1,7 +1,7 @@
 # sec.take-ownership-menu – Dodaj „Przejmij na własność” do menu kontekstowego
 
 ## Werdykt 26H2
-Portować jako `caution`: mechanizm (statyczne verby w `HKLM\SOFTWARE\Classes`, podmenu z `ExtendedSubCommandsKey`, `Extended`, `AppliesTo`) jest opisany przez MS, a **konkretną strukturę, która działa na 26H2, rozstrzygnęły VM i ręczny test z UAC** (niżej). Pozycja dodaje wyłącznie wpisy menu; sama niczego nie przejmuje. Całość w `registry[]` (API C#), bez skryptu, bez `reg.exe`, bez klucza `runas` na najwyższym poziomie.
+Jest w programie jako ustawienie, ryzyko: ostrożnie. Mechanizm (statyczne verby w `HKLM\SOFTWARE\Classes`, podmenu z `ExtendedSubCommandsKey`, `Extended`, `AppliesTo`) jest opisany przez MS, a **konkretną strukturę, która działa na 26H2, rozstrzygnęły VM i ręczny test z UAC** (niżej). Pozycja dodaje wyłącznie wpisy menu; sama niczego nie przejmuje. Całość w `registry[]` (API C#), bez skryptu, bez `reg.exe`, bez klucza `runas` na najwyższym poziomie.
 
 ## Co zmienia
 Pod każdą z dwóch klas powłoki: `*` (pliki) i `Directory` (foldery). Wszystko REG_SZ, ścieżki w `HKLM\SOFTWARE\Classes\<Klasa>\shell\DSOptimizer.TakeOwnership` (nie `HKCR\`, bo `HKCR` to widok łączony `HKLM\Software\Classes` i `HKCU\Software\Classes`, a tweak ma `scope=machine`):

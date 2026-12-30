@@ -1,7 +1,7 @@
 # ux.taskbar-search – Ukryj wyszukiwanie na pasku zadań
 
 ## Werdykt 26H2
-Portować: na Windows 11 26H2 (Home i Pro) jedna wartość rejestru daje widoczny skutek (sekcja „Obserwacja skutku”). Pozycja jest ręczna: `suggested=false`. Dokumentacji Microsoftu dla tej wartości nie znaleziono.
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Na Windows 11 26H2 (Home i Pro) jedna wartość rejestru daje widoczny skutek (sekcja „Obserwacja skutku”). Pozycja jest ręczna: `suggested=false`. Dokumentacji Microsoftu dla tej wartości nie znaleziono.
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Search`, wartość `SearchboxTaskbarMode`, **DWord**, ustawiana na `0` (`0` ukrywa, `1` ikona, `2` pole, `3` ikona z napisem); `scope=user`, czyli ustawienie zalogowanego użytkownika.

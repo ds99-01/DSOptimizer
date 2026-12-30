@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.spotlight-settings.md sha256: ac2abb3751e14c66b23e8a033cbd20f539652e5bc7e5b397ff5b88bf222e5212 -->
+<!-- source: docs/tweaks/privacy.spotlight-settings.md sha256: 708219f01dab361fe9e442ddb45d1868f4557b16b2369086387f1062ff4f80b5 -->
 
 # privacy.spotlight-settings – Spotlight in Settings (DisableWindowsSpotlightOnSettings)
 
 ## Verdict for 26H2
-Not ported: no effect to show.
+Not in the program: no effect to show.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered: `HKCU\Software\Policies\Microsoft\Windows\CloudContent`, `DisableWindowsSpotlightOnSettings`, DWord, `1`.

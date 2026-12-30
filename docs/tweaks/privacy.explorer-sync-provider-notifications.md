@@ -1,7 +1,7 @@
 # privacy.explorer-sync-provider-notifications – Wyłącz powiadomienia dostawcy synchronizacji
 
 ## Werdykt 26H2
-Portować: pole „Pokaż powiadomienia dostawcy synchronizacji” w Opcjach Eksploratora plików przechodzi zapisem jednej wartości na odznaczone; test na VM 26H2 (Home i Pro) potwierdził stan pola. Samych powiadomień w Eksploratorze nie obserwowano.
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Pole „Pokaż powiadomienia dostawcy synchronizacji” w Opcjach Eksploratora plików przechodzi zapisem jednej wartości na odznaczone; test na VM 26H2 (Home i Pro) potwierdził stan pola. Samych powiadomień w Eksploratorze nie obserwowano.
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` (w silniku `HKU\<SID zalogowanego>`), wartość `ShowSyncProviderNotifications`, **DWord**, ustawiana na `0`; `scope=user`.

@@ -1,7 +1,7 @@
 # ux.hidden-files – Pokazuj ukryte pliki i foldery
 
 ## Werdykt 26H2
-Portować: na Windows 11 26H2 (Home i Pro) jedna wartość rejestru daje widoczny skutek (sekcja „Obserwacja skutku”). Pozycja jest ręczna: `suggested=false`.
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Na Windows 11 26H2 (Home i Pro) jedna wartość rejestru daje widoczny skutek (sekcja „Obserwacja skutku”). Pozycja jest ręczna: `suggested=false`.
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`, wartość `Hidden`, **DWord**, ustawiana na `1` (`1` pokazuje ukryte pliki, `2` nie pokazuje); `scope=user`, czyli ustawienie zalogowanego użytkownika.

@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/net.network-private.md sha256: 329b8040086c8338ca804d434ce391ea531252e4eaed3962ce0cc1e989ab2d5a -->
+<!-- source: docs/tweaks/net.network-private.md sha256: 6dddd1988e7b33720afb2e7da1a1a49b8288ed66f17bf86435c9b9b7ef23bc25 -->
 
 # net.network-private – Change the active network from public to private
 
 ## Verdict for 26H2
-Port with a restriction, as `kind=action`, `risk=caution`. Only **active `Public` profiles** are changed (never `DomainAuthenticated`, `Private` or profiles without connectivity; the previous version changed **all** profiles). When there's no such profile, the action ends with an error and a message ("Failed"), not a green `Executed` with no effect.
+In the program as an action, risk: caution, in a limited form. Only **active `Public` profiles** are changed (never `DomainAuthenticated`, `Private` or profiles without connectivity; the previous version changed **all** profiles). When there's no such profile, the action ends with an error and a message ("Failed"), not a green `Executed` with no effect.
 
 The action has no detection, journal or undo. The only evidence of the effect is the **verification** of the category after the change (exit code 0 only when every changed profile is now `Private`).
 

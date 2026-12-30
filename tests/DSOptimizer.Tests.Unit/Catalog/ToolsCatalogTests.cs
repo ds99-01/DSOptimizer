@@ -98,7 +98,7 @@ public class ToolsCatalogTests
     public void Docs_ExistWithManualTaskManagerFindingAndTechNetSource()
     {
         var text = File.ReadAllText(RepoRoot.Combine("docs", "tweaks", Id + ".md"), Encoding.UTF8).Replace("\r\n", "\n");
-        Assert.Contains("## Werdykt 26H2\nPortować jako `kind=action`, `risk=safe`", text, StringComparison.Ordinal);
+        Assert.Contains("## Werdykt 26H2\nJest w programie jako akcja, ryzyko: bezpieczne", text, StringComparison.Ordinal);
         Assert.Contains("AutoRestartShell", text, StringComparison.Ordinal);
         Assert.Contains("Zakończ zadanie", text, StringComparison.Ordinal);
         Assert.Contains("NIE dało powrotu", text, StringComparison.Ordinal);
@@ -408,7 +408,7 @@ public class ToolsWinUtilCatalogTests
     public void Docs_DescribeGitHubSource_MeasurementAndVmCase()
     {
         var text = File.ReadAllText(RepoRoot.Combine("docs", "tweaks", Id + ".md"), Encoding.UTF8).Replace("\r\n", "\n");
-        Assert.Contains("## Werdykt 26H2\nPortować jako `kind=action`, `risk=caution`", text, StringComparison.Ordinal);
+        Assert.Contains("## Werdykt 26H2\nJest w programie jako akcja, ryzyko: ostrożnie.", text, StringComparison.Ordinal);
         Assert.Contains("releases/latest", text, StringComparison.Ordinal);
         Assert.Contains("digest", text, StringComparison.Ordinal);
         Assert.Contains("RemoteSigned", text, StringComparison.Ordinal);

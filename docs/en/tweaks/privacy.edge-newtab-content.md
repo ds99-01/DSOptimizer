@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.edge-newtab-content.md sha256: 57404acaa625f382d9cc631b61c7fcd00595107b8ed5870a1e6febacb78104f0 -->
+<!-- source: docs/tweaks/privacy.edge-newtab-content.md sha256: 449a8884815759a3592b89955e6583e7852b037f776c9fa9275c7506fb2060f0 -->
 
 # privacy.edge-newtab-content – Hide MSN content and default tiles on the Edge new tab page
 
 ## Verdict for 26H2
-Port as a **non-suggested** item: two Edge policies, each with a separately observed effect; a test on a 26H2 VM (Home and Pro) showed that the MSN feed disappears from the new tab page (`NewTabPageContentEnabled`) and that of the default tiles only Microsoft 365 remains (`NewTabPageHideDefaultTopSites`). Not suggested, because Edge treats these settings as policies managed by your organization.
+In the program as a setting, risk: safe. It is not one of the suggested items. Two Edge policies, each with a separately observed effect; a test on a 26H2 VM (Home and Pro) showed that the MSN feed disappears from the new tab page (`NewTabPageContentEnabled`) and that of the default tiles only Microsoft 365 remains (`NewTabPageHideDefaultTopSites`). Not suggested, because Edge treats these settings as policies managed by your organization.
 
 ## What it changes
 - `HKLM\SOFTWARE\Policies\Microsoft\Edge`, two **DWord** values: `NewTabPageContentEnabled` set to `0` and `NewTabPageHideDefaultTopSites` set to `1`; `scope=machine`.

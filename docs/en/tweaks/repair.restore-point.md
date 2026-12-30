@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/repair.restore-point.md sha256: f676796110b4f25957beffef1816701bc843bdc76d90455a4d53892642af93e2 -->
+<!-- source: docs/tweaks/repair.restore-point.md sha256: 30a0d59985f4395e0201486b4ec6cefba46ce2a052f6bf6fe6c191489aeae15b -->
 
 # repair.restore-point – Create a restore point now
 
 ## Verdict for 26H2
-Port as `kind=action`, `risk=safe` ("Repairs" category): an on-demand point, created the same way as the points before changes, works on 26H2 Home and Pro when System Protection is turned on. No undo.
+In the program as an action, risk: safe ("Repairs" category). An on-demand point, created the same way as the points before changes, works on 26H2 Home and Pro when System Protection is turned on. No undo.
 
 ## What it changes
 The program calls `IRestorePointService.Create("DSOptimizer – manual restore point")` (the name follows the program language; in Polish it is "DSOptimizer – punkt ręczny"). For the duration of the call, it sets `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore\SystemRestorePointCreationFrequency` (the 24-hour limit) to zero, calls `SystemRestore.CreateRestorePoint`, waits (up to 10 s) until the point appears in the list, and restores the previous value of the limit. Results:

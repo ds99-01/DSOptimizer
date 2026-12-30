@@ -1,7 +1,7 @@
 # ux.explorer-this-pc – Otwieraj Eksplorator na „Ten komputer”
 
 ## Werdykt 26H2
-Portować: na Windows 11 26H2 (Home i Pro) jedna wartość rejestru daje widoczny skutek (sekcja „Obserwacja skutku”). Pozycja jest ręczna: `suggested=false`. Microsoft opisuje samą opcję, ale nie podaje nazwy wartości rejestru; potwierdza ją test.
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Na Windows 11 26H2 (Home i Pro) jedna wartość rejestru daje widoczny skutek (sekcja „Obserwacja skutku”). Pozycja jest ręczna: `suggested=false`. Microsoft opisuje samą opcję, ale nie podaje nazwy wartości rejestru; potwierdza ją test.
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`, wartość `LaunchTo`, **DWord**, ustawiana na `1` (`1` to „Ten komputer”); `scope=user`, czyli ustawienie zalogowanego użytkownika.

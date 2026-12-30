@@ -1,7 +1,7 @@
 # privacy.feedback-notifications – Wyłącz powiadomienia o opiniach
 
 ## Werdykt 26H2
-Portować: test na VM 26H2 (Home i Pro) pokazał zmianę stanu strony „Diagnostyka i opinie” w Ustawieniach (baner, lista „Częstotliwość opinii” znika). Samych powiadomień o opinie nie obserwowano.
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Test na VM 26H2 (Home i Pro) pokazał zmianę stanu strony „Diagnostyka i opinie” w Ustawieniach (baner, lista „Częstotliwość opinii” znika). Samych powiadomień o opinie nie obserwowano.
 
 ## Co zmienia
 - `HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection`, wartość `DoNotShowFeedbackNotifications`, **DWord**, ustawiana na `1`; `scope=machine`.

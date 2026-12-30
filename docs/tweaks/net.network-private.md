@@ -1,7 +1,7 @@
 # net.network-private – Zmień aktywną sieć z publicznej na prywatną
 
 ## Werdykt 26H2
-Portować z ograniczeniem, jako `kind=action`, `risk=caution`. Zmieniane są wyłącznie **aktywne profile `Public`** (nigdy `DomainAuthenticated`, `Private` ani profile bez łączności; poprzednia wersja zmieniała **wszystkie** profile). Gdy takiego profilu nie ma, akcja kończy się błędem z komunikatem („Failed”), a nie zielonym `Executed` bez efektu.
+Jest w programie jako akcja, ryzyko: ostrożnie, w ograniczonym zakresie. Zmieniane są wyłącznie **aktywne profile `Public`** (nigdy `DomainAuthenticated`, `Private` ani profile bez łączności; poprzednia wersja zmieniała **wszystkie** profile). Gdy takiego profilu nie ma, akcja kończy się błędem z komunikatem („Failed”), a nie zielonym `Executed` bez efektu.
 
 Akcja nie ma detekcji, journala ani undo. Jedyny dowód skutku to **odczyt zwrotny** kategorii po zmianie (kod wyjścia 0 tylko wtedy, gdy każdy zmieniony profil jest teraz `Private`).
 

@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.start-recommendations.md sha256: 29917c350340bcdc403251461c339cfe5fa18c1f3dd571909a7c4b53f875c75d -->
+<!-- source: docs/tweaks/privacy.start-recommendations.md sha256: 5d835149a3e407c5de77e98f48576ec898139c963320c96181e0afa3fef613c8 -->
 
 # privacy.start-recommendations – Turn off tips and app suggestions in the Start menu
 
 ## Verdict for 26H2
-Port: the Start recommendations toggle is changed by writing one value; a test on a 26H2 VM (Home and Pro) confirmed the toggle state. Evidence: toggle state in Settings; the content itself wasn't observed. The Start menu had no content of this type, so no change is visible in the menu.
+In the program as a setting, risk: safe. The Start recommendations toggle is changed by writing one value; a test on a 26H2 VM (Home and Pro) confirmed the toggle state. Evidence: toggle state in Settings; the content itself wasn't observed. The Start menu had no content of this type, so no change is visible in the menu.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` (in the engine `HKU\<SID of the signed-in user>`), value `Start_IrisRecommendations`, **DWord**, set to `0`; `scope=user`.

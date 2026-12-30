@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.recommended-personalized-sites.md sha256: 5903bd6fd1a62a2f2d8a171a6de1fa1efdb18fe1560634656c043fd39ca35207 -->
+<!-- source: docs/tweaks/privacy.recommended-personalized-sites.md sha256: 032fcf327326e294203ed4326684df557f7b71f1b571b807e120a0a34d2875f8 -->
 
 # privacy.recommended-personalized-sites – Personalized websites in Recommended (HideRecommendedPersonalizedSites)
 
 ## Verdict for 26H2
-Not ported: can't be observed (local account, no websites in the section), and the effect is included in the `privacy.start-recommended-section` item, which hides the whole "Recommended" section.
+Not in the program: can't be observed (local account, no websites in the section), and the effect is included in the `privacy.start-recommended-section` item, which hides the whole "Recommended" section.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered: `HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer`, `HideRecommendedPersonalizedSites`, DWord, `1`.

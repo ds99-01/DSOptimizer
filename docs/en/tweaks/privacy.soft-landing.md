@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.soft-landing.md sha256: 12f902cf4a8cbad3c49a5aa877a2710ab6240416ce02094585347dad6debe8ce -->
+<!-- source: docs/tweaks/privacy.soft-landing.md sha256: fe1b1d9258fdd50d103ce55b90ab16cd910cc172504ad00c4802fc81b28b2f4e -->
 
 # privacy.soft-landing – Windows tips, policy (DisableSoftLanding)
 
 ## Verdict for 26H2
-Not ported: no effect, the tips checkbox is still active and selected. Tips are turned off by the `privacy.windows-tips` item (the checkbox in the notification settings).
+Not in the program: no effect, the tips checkbox is still active and selected. Tips are turned off by the `privacy.windows-tips` item (the checkbox in the notification settings).
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered: `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent`, `DisableSoftLanding`, DWord, `1`.

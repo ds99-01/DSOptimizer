@@ -1,7 +1,7 @@
 # net.smb-harden – Wyłącz logowanie gościa i wymagaj podpisywania SMB
 
 ## Werdykt 26H2
-Portować z ograniczeniem, jako `kind=action`, `risk=caution`. Dotyczy tylko klienta SMB. Akcja ustawia dwa ustawienia klienta SMB na wartości, które Microsoft podaje jako bezpieczne: niezabezpieczone logowanie gościa wyłączone, podpisywanie wymagane. Pozycja `lan_panic` z poprzedniej wersji robiła więcej (wszystkie profile sieci na Public, zatrzymanie usług odnajdywania, NetBIOS), czego Microsoft nie opisuje jako utwardzania, więc tego nie przenosimy.
+Jest w programie jako akcja, ryzyko: ostrożnie, w ograniczonym zakresie. Dotyczy tylko klienta SMB. Akcja ustawia dwa ustawienia klienta SMB na wartości, które Microsoft podaje jako bezpieczne: niezabezpieczone logowanie gościa wyłączone, podpisywanie wymagane. Pozycja `lan_panic` z poprzedniej wersji robiła więcej (wszystkie profile sieci na Public, zatrzymanie usług odnajdywania, NetBIOS), czego Microsoft nie opisuje jako utwardzania, więc tego nie przenosimy.
 
 Akcja nie ma detekcji, journala ani undo. Jedynym dowodem skutku jest **odczyt zwrotny** w samym skrypcie: gdy nie zgadza się z oczekiwanym, skrypt kończy się kodem ≠ 0 i silnik zwraca `Failed` z komunikatem, a nie zielone `Executed`.
 

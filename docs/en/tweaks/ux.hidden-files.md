@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/ux.hidden-files.md sha256: bdc06fdeb2b30f7492242bd228dc661f9e950842c1061309616fa697a0239285 -->
+<!-- source: docs/tweaks/ux.hidden-files.md sha256: e2836658f20569180f433f9d113f914bbb05a6ca4447e51ce8bcae602597ad27 -->
 
 # ux.hidden-files – Show hidden files and folders
 
 ## Verdict for 26H2
-Port: on Windows 11 26H2 (Home and Pro) one registry value gives a visible effect (section "Observed effect"). The item is manual: `suggested=false`.
+In the program as a setting, risk: safe. On Windows 11 26H2 (Home and Pro) one registry value gives a visible effect (section "Observed effect"). The item is manual: `suggested=false`.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`, value `Hidden`, **DWord**, set to `1` (`1` shows hidden files, `2` doesn't); `scope=user`, which means the signed-in user's setting.

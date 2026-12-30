@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/disk.ntfs-8dot3.md sha256: da267f5545a11ed2758000817533093ea6ab68eeecff6376d34c5e634ddce59c -->
+<!-- source: docs/tweaks/disk.ntfs-8dot3.md sha256: 80ef9e295ccf0aab3f2a9774851e1d56269adf275fd3618876161b25ba51fdfd -->
 
 # disk.ntfs-8dot3 – Turn off creating 8.3 short file names
 
 ## Verdict for 26H2
-Port with a warning: the policy value is documented by MS and is 2 (per volume) on 26H2, but the tweak changes the global policy for new volumes, **not the C: volume**, which already has 8.3 names turned off on a fresh image.
+In the program as a setting, risk: caution, with a warning. The policy value is documented by MS and is 2 (per volume) on 26H2, but the tweak changes the global policy for new volumes, **not the C: volume**, which already has 8.3 names turned off on a fresh image.
 
 ## What it changes
 - `HKLM\SYSTEM\CurrentControlSet\Control\FileSystem`, value `NtfsDisable8dot3NameCreation`, **DWord**: `2` -> `1` (off for all volumes). `scope=machine`, written through the registry API in C#, without a script.

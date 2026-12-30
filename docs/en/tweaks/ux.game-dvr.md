@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/ux.game-dvr.md sha256: 557750c85befc173d21f2ca13849171ded2886dabcde78c4a6461e32208692bb -->
+<!-- source: docs/tweaks/ux.game-dvr.md sha256: 4b5e75137a095fadaa288439781ad3f01a58657d3ec9c5b9c82251f40f390c68 -->
 
 # ux.game-dvr – Game DVR background recording (per user)
 
 ## Verdict for 26H2
-Not ported: there is no MS source for the effect of `GameDVR_Enabled = 0` (the VM confirmed only that the key exists, the DWORD type and the default value 1), and a mechanism documented by MS is required; instead, the `ux_gamedvr` alias from the previous version points to `ux.game-dvr-policy`.
+Not in the program: there is no MS source for the effect of `GameDVR_Enabled = 0` (the VM confirmed only that the key exists, the DWORD type and the default value 1), and a mechanism documented by MS is required; instead, the `ux_gamedvr` alias from the previous version points to `ux.game-dvr-policy`.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered: `HKCU\System\GameConfigStore`, value `GameDVR_Enabled`, DWord, `1` -> `0` (`scope=user`).
@@ -32,4 +32,4 @@ Not applicable (the item isn't in the catalog).
 Not applicable. The item was rejected. It can come back when an MS source appears or the effect is measured on a VM with an official tool (for example the toggle in Settings -> reading `GameDVR_Enabled`).
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there was no VM test.
+Not applicable: the item isn't in the catalog, so there was no VM test.

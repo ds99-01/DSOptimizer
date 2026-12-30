@@ -1,7 +1,7 @@
 # disk.reserved-storage – Wyłącz rezerwę miejsca na aktualizacje
 
 ## Werdykt 26H2
-Portować z ostrzeżeniem: mechanizm (cmdlety DISM) jest udokumentowany przez MS i działa w Windows PowerShell 5.1 na Home i Pro (VM), a stan da się odczytać enumem bez parsowania tekstu.
+Jest w programie jako ustawienie, ryzyko: ostrożnie, z ostrzeżeniem. Mechanizm (cmdlety DISM) jest udokumentowany przez MS i działa w Windows PowerShell 5.1 na Home i Pro (VM), a stan da się odczytać enumem bez parsowania tekstu.
 
 ## Co zmienia
 - Apply: `Set-WindowsReservedStorageState -State Disabled` (moduł `Dism`), potem weryfikacja `(Get-WindowsReservedStorageState).ReservedStorageState`; jeśli stan nie jest `Disabled`, skrypt kończy się błędem.

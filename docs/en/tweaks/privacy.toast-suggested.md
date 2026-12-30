@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.toast-suggested.md sha256: 1a8cb223f18feb5a04d71fdf4fc4e4f87a865f93aafae97a3a5714c5f958f8fb -->
+<!-- source: docs/tweaks/privacy.toast-suggested.md sha256: 6303dc012da9821c57e507664006de873477facb81cb373b8e0927438d473feb -->
 
 # privacy.toast-suggested – Turn off system suggestion notifications
 
 ## Verdict for 26H2
-Port: writing one value adds the system suggestion sender ("Suggested" in English Windows) to the notification sender list (System > Notifications) with its toggle off; a test on a 26H2 VM (Home and Pro) confirmed the toggle state. Evidence: toggle state in Settings; the content itself wasn't observed.
+In the program as a setting, risk: safe. Writing one value adds the system suggestion sender ("Suggested" in English Windows) to the notification sender list (System > Notifications) with its toggle off; a test on a 26H2 VM (Home and Pro) confirmed the toggle state. Evidence: toggle state in Settings; the content itself wasn't observed.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.Suggested` (in the engine `HKU\<SID of the signed-in user>`), value `Enabled`, **DWord**, set to `0`; `scope=user`.

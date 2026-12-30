@@ -1,7 +1,7 @@
 # repair.disk-cleanup – Wyczyść dysk
 
 ## Werdykt 26H2
-Portować jako `kind=action`, `risk=safe` (kategoria „Naprawy”, długa naprawa z oknem postępu). Stały zestaw kroków; sposób wykonania każdego wybrano pomiarem na VM 26H2 Home i Pro: bezpośrednie usuwanie plików, cmdlet dla Optymalizacji dostarczania, DISM dla magazynu składników. **Bez `cleanmgr`**: na VM Home i Pro „Temporary Files” uruchomione poza sesją użytkownika nie zakończyło się w limicie 1200 s, zwolniło netto ok. 18 MB i usunęło tylko plik sprzed 10 dni, nie ten sprzed 2 dni. Zysk z Optymalizacji dostarczania na VM był mały (pliki pobierane w tej chwili zostają); duży zysk po zakończonych pobraniach jest **do potwierdzenia na sprzęcie**.
+Jest w programie jako akcja, ryzyko: bezpieczne (kategoria „Naprawy”, długa naprawa z oknem postępu). Stały zestaw kroków; sposób wykonania każdego wybrano pomiarem na VM 26H2 Home i Pro: bezpośrednie usuwanie plików, cmdlet dla Optymalizacji dostarczania, DISM dla magazynu składników. **Bez `cleanmgr`**: na VM Home i Pro „Temporary Files” uruchomione poza sesją użytkownika nie zakończyło się w limicie 1200 s, zwolniło netto ok. 18 MB i usunęło tylko plik sprzed 10 dni, nie ten sprzed 2 dni. Zysk z Optymalizacji dostarczania na VM był mały (pliki pobierane w tej chwili zostają); duży zysk po zakończonych pobraniach jest **do potwierdzenia na sprzęcie**.
 
 ## Co zmienia
 1. Gdy działa już proces `dism`, `sfc` albo `cleanmgr`, program odmawia (`Refused`): „Poprzednia operacja serwisowania jeszcze trwa – spróbuj za chwilę.” Nic nie startuje. Potem odczytuje wolne miejsce na dysku systemowym.

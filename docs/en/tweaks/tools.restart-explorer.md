@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/tools.restart-explorer.md sha256: 6ec809032bc50b6b693078cce5c50e9654f37bfc0dab371c1c72e1a20d7b0655 -->
+<!-- source: docs/tweaks/tools.restart-explorer.md sha256: 56de84ca7fadb71b61c81f9b449a876ed52769b6322215fdaeb8e6acf8452133 -->
 
 # tools.restart-explorer – Restart the taskbar and File Explorer
 
 ## Verdict for 26H2
-Port as `kind=action`, `risk=safe` (alias from the previous version `tool_restart_explorer`): on 26H2 Home and Pro VMs, after the shell is stopped with `Stop-Process -Force`, Windows (winlogon) restarts it by itself in no more than 1.42 s, with the user's ordinary rights (token `Limited`). The previous version started `explorer.exe` itself and got a File Explorer with administrator rights.
+In the program as an action, risk: safe (alias from the previous version `tool_restart_explorer`). On 26H2 Home and Pro VMs, after the shell is stopped with `Stop-Process -Force`, Windows (winlogon) restarts it by itself in no more than 1.42 s, with the user's ordinary rights (token `Limited`). The previous version started `explorer.exe` itself and got a File Explorer with administrator rights.
 
 ## What it changes
 It doesn't write the registry, services or files. It stops the File Explorer shell of the signed-in user in that user's session and checks whether a new one has come back:

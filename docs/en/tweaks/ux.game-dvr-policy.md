@@ -1,15 +1,15 @@
-<!-- source: docs/tweaks/ux.game-dvr-policy.md sha256: 7c63efb05f03eb238fa645171ecd798abff1c9bf0ff7858411a3fb4f8b85d85c -->
+<!-- source: docs/tweaks/ux.game-dvr-policy.md sha256: 8ffe60788b1b280e4bd10b4c14c2084a547f3a0d53be69f9b751a5c6eee587af -->
 
 # ux.game-dvr-policy – Block game recording and broadcasting on the whole computer
 
 ## Verdict for 26H2
-Port with a warning: the mechanism is documented by MS (Policy CSP / ADMX), but the documentation talks about enforcement on Windows 10 and doesn't list the Home edition, so its effectiveness on 26H2 is unconfirmed.
+In the program as a setting, risk: caution, with a warning. The mechanism is documented by MS (Policy CSP / ADMX), but the documentation talks about enforcement on Windows 10 and doesn't list the Home edition, so its effectiveness on 26H2 is unconfirmed.
 
 ## What it changes
 - `HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR`, value `AllowGameDVR`, **DWord**, set to `0` (Not allowed); `scope=machine`.
 - On a fresh 26H2 neither the value nor the `GameDVR` key exists. Apply creates the key; undo deletes the value **and** the empty `GameDVR` key created by apply (the engine mechanism for `registry[]`), and the parent key `...\Policies\Microsoft\Windows` stays.
 
-**Change from the previous version:** `ux_gamedvr` was a per-user switch (HKCU keys). That name now points to this item, that is, a machine policy for all users. The per-user equivalent (`GameDVR_Enabled`) wasn't ported (see `ux.game-dvr.md`: no MS source).
+**Change from the previous version:** `ux_gamedvr` was a per-user switch (HKCU keys). That name now points to this item, that is, a machine policy for all users. The per-user equivalent (`GameDVR_Enabled`) isn't in the program (see `ux.game-dvr.md`: no MS source).
 
 ## Sources
 - https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-applicationmanagement – MS, accessed 2026-10-17 (page with updated_at 2026-02-28), section AllowGameDVR: type `int`, 0 = Not allowed, 1 = Allowed (default); GP mapping: `Software\Policies\Microsoft\Windows\GameDVR`, value `AllowGameDVR`, file GameDVR.admx; editions: Pro, Enterprise, Education, IoT Enterprise (Home not listed); MS note "The policy is only enforced in Windows 10 for desktop".

@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/disk.ntfs-last-access.md sha256: 56e61fa896658e26162448ad0d4a8cbe8a3d5d6b32ab5840bdb15e4c56f264c3 -->
+<!-- source: docs/tweaks/disk.ntfs-last-access.md sha256: 3fc48f5e8ff2506e305afaf1df550369ac08cbc6332d1b259599a30b910fbbd5 -->
 
 # disk.ntfs-last-access – Turn off recording the last access time of files
 
 ## Verdict for 26H2
-Port: the registry value exists on a fresh 26H2 and changes exactly as `fsutil` describes (observed on the VM); the effect on files wasn't measured. Detection also recognizes mode 3 (through a mask of the lowest 2 bits).
+In the program as a setting, risk: safe. The registry value exists on a fresh 26H2 and changes exactly as `fsutil` describes (observed on the VM); the effect on files wasn't measured. Detection also recognizes mode 3 (through a mask of the lowest 2 bits).
 
 ## What it changes
 - `HKLM\SYSTEM\CurrentControlSet\Control\FileSystem`, value `NtfsDisableLastAccessUpdate`, **DWord**: `0x80000002` (2147483650) -> `0x80000001` (2147483649). `scope=machine`. The item is a script (`script`, not `registry[]`), because detection needs a bit mask, and the engine compares only whole values in `registry[]`, so the C# API alone isn't enough (see "Detection and undo"). The script reads and writes the value only through .NET (`Microsoft.Win32.RegistryKey.OpenBaseKey(LocalMachine, Registry64)`) in the helper functions `Get-/Set-/Remove-DsoLastAccessValue`, without `reg.exe`, `fsutil` and `HKLM:`.

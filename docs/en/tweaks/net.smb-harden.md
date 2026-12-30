@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/net.smb-harden.md sha256: 0f75db88a8b5c63cb587844c3fe9f2154ed68ebd14a1e4ef96b086181afba03f -->
+<!-- source: docs/tweaks/net.smb-harden.md sha256: cbd19e062bccba49573d456f3785ff8fcdff90fb6be0e87f52ed1212076bed5c -->
 
 # net.smb-harden – Turn off guest logons and require SMB signing
 
 ## Verdict for 26H2
-Port with a restriction, as `kind=action`, `risk=caution`. It covers only the SMB client. The action sets two SMB client settings to the values Microsoft gives as secure: insecure guest logons off, signing required. The `lan_panic` item from the previous version did more (all network profiles to Public, stopping discovery services, NetBIOS), which Microsoft doesn't describe as hardening, so we don't carry it over.
+In the program as an action, risk: caution, in a limited form. It covers only the SMB client. The action sets two SMB client settings to the values Microsoft gives as secure: insecure guest logons off, signing required. The `lan_panic` item from the previous version did more (all network profiles to Public, stopping discovery services, NetBIOS), which Microsoft doesn't describe as hardening, so we don't carry it over.
 
 The action has no detection, journal or undo. The only evidence of the effect is the **verification** in the script itself: when it doesn't match the expected values, the script ends with code ≠ 0 and the engine returns `Failed` with a message, not a green `Executed`.
 

@@ -1,7 +1,7 @@
 # disk.ntfs-8dot3 – Wyłącz tworzenie krótkich nazw plików 8.3
 
 ## Werdykt 26H2
-Portować z ostrzeżeniem: wartość polityki jest udokumentowana przez MS i na 26H2 wynosi 2 (per wolumin), ale tweak zmienia politykę globalną dla nowych woluminów, a **nie wolumin C:**, który na świeżym obrazie ma nazwy 8.3 już wyłączone.
+Jest w programie jako ustawienie, ryzyko: ostrożnie, z ostrzeżeniem. Wartość polityki jest udokumentowana przez MS i na 26H2 wynosi 2 (per wolumin), ale tweak zmienia politykę globalną dla nowych woluminów, a **nie wolumin C:**, który na świeżym obrazie ma nazwy 8.3 już wyłączone.
 
 ## Co zmienia
 - `HKLM\SYSTEM\CurrentControlSet\Control\FileSystem`, wartość `NtfsDisable8dot3NameCreation`, **DWord**: `2` -> `1` (wyłączone dla wszystkich woluminów). `scope=machine`, zapis przez API rejestru w C#, bez skryptu.

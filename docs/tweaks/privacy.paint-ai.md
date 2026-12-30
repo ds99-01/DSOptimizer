@@ -1,7 +1,7 @@
 # privacy.paint-ai – Funkcje AI w Paincie (DisableCocreator, DisableGenerativeFill, DisableImageCreator)
 
 ## Werdykt 26H2
-nie wchodzi: nieobserwowalne na VM (funkcje AI Painta wymagają aktualizacji aplikacji). Paint w wersji z obrazu nie udostępnia funkcji AI bez aktualizacji, więc nie dowiedziono, że polityki je wyłączają; nie sprawdzono nowszej wersji Painta.
+Nie ma w programie: nieobserwowalne na VM (funkcje AI Painta wymagają aktualizacji aplikacji). Paint w wersji z obrazu nie udostępnia funkcji AI bez aktualizacji, więc nie dowiedziono, że polityki je wyłączają; nie sprawdzono nowszej wersji Painta.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważane wpisy:
@@ -25,7 +25,7 @@ Nie dotyczy (pozycja nie jest w katalogu).
 Nie dotyczy. Pozycja nie weszła do katalogu.
 
 ## Test VM
-Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
+Nie dotyczy: pozycji nie ma w katalogu, więc nie ma przypadku VM.
 
 ## Obserwacja skutku
 - **Home** (angielski Windows), 2026-11-07. Metoda: zapis trzech wartości przez API rejestru; Paint 11.2601.440.0 uruchamiany od nowa przed zapisem, po zapisie i po cofnięciu i zamykany po odczycie. Wynik: **nieobserwowalne**. W każdej fazie Paint pokazuje „Download updates to use AI features – You need the latest updates to use new AI features.”, a przycisk „Copilot” jest przed zapisem, po zapisie i po cofnięciu. Jedyna różnica: przycisk „Sign in” znika po zapisie i wraca po cofnięciu, co nie dowodzi wyłączenia funkcji AI. Paint uruchomił się i działał po 10 s w każdej fazie.

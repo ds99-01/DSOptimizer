@@ -3,7 +3,7 @@
 Dawne id `tools.store-repair` i alias `tool_msstore` z poprzedniej wersji nadal działają.
 
 ## Werdykt 26H2
-Portować jako `kind=action`, `risk=caution` (kategoria „Naprawy”): akcja ponownie rejestruje z manifestu pakiet `Microsoft.WindowsStore`, który jest już na dysku, dla konta uruchamiającego DSOptimizer (mechanizm z dokumentacji MS), i uznaje sukces dopiero po odczycie zwrotnym. Nie instaluje Microsoft Store i nie obiecuje go na LTSC. Poprzednia wersja używała `wsreset.exe -i`, które zawodziło (zmierzone: kod wyjścia 0 przy błędzie).
+Jest w programie jako akcja, ryzyko: ostrożnie (kategoria „Naprawy”). Akcja ponownie rejestruje z manifestu pakiet `Microsoft.WindowsStore`, który jest już na dysku, dla konta uruchamiającego DSOptimizer (mechanizm z dokumentacji MS), i uznaje sukces dopiero po odczycie zwrotnym. Nie instaluje Microsoft Store i nie obiecuje go na LTSC. Poprzednia wersja używała `wsreset.exe -i`, które zawodziło (zmierzone: kod wyjścia 0 przy błędzie).
 
 ## Co zmienia
 Zmienia rejestrację pakietu aplikacji `Microsoft.WindowsStore` dla jednego konta (tego, które uruchomiło DSOptimizer). Pliki pakietu w `C:\Program Files\WindowsApps\…` zostają bez zmian; nic nie jest pobierane. Przebieg:

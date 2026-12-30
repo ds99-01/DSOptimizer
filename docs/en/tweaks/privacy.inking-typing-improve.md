@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.inking-typing-improve.md sha256: e9045664db4c71dd6f8901287850609a465849f200c4a3d98cec9d3bac89882b -->
+<!-- source: docs/tweaks/privacy.inking-typing-improve.md sha256: e61b0c7c94d6318a017371da053ed7ee6912b9ea392170caeb171fee0341a7e6 -->
 
 # privacy.inking-typing-improve – Turn off the custom inking and typing dictionary
 
 ## Verdict for 26H2
-Port: the "Custom inking and typing dictionary" toggle (the `ms-settings:privacy-speechtyping` page) turns off after writing four values, the same ones the toggle itself writes; a test on a 26H2 VM (Home and Pro) confirmed the toggle state. Evidence: toggle state in Settings; the content itself wasn't observed.
+In the program as a setting, risk: caution. The "Custom inking and typing dictionary" toggle (the `ms-settings:privacy-speechtyping` page) turns off after writing four values, the same ones the toggle itself writes; a test on a 26H2 VM (Home and Pro) confirmed the toggle state. Evidence: toggle state in Settings; the content itself wasn't observed.
 
 ## What it changes
 - Four **DWord** values for the signed-in user (in the engine `HKU\<SID of the signed-in user>`), `scope=user`:

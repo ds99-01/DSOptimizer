@@ -1,7 +1,7 @@
-# perf.spectre-mitigations – wyłączenie mitygacji Spectre/Meltdown (nieportowane)
+# perf.spectre-mitigations – wyłączenie mitygacji Spectre/Meltdown (nie ma w programie)
 
 ## Werdykt 26H2
-Nieportowane: strona kliencka MS (KB4073119) kończy się na Windows 11 23H2, wyłączenie mitygacji obniża ochronę na cudzym komputerze bez zmierzonej korzyści, a detekcja widzi tylko rejestr, nie rzeczywisty stan mitygacji. Decyzja z 2026-10-18.
+Nie ma w programie: strona kliencka MS (KB4073119) kończy się na Windows 11 23H2, wyłączenie mitygacji obniża ochronę na cudzym komputerze bez zmierzonej korzyści, a detekcja widzi tylko rejestr, nie rzeczywisty stan mitygacji. Decyzja z 2026-10-18.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis (poprzednia wersja i MS): `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management`, wartości `FeatureSettingsOverride` = 3 i `FeatureSettingsOverrideMask` = 3 (oba DWord), wymagany restart.
@@ -18,7 +18,7 @@ Powody odrzucenia:
 - https://support.microsoft.com/help/4073119 – MS (KB4073119, Windows client guidance for IT Pros), dostęp 2026-10-18: wartości wyłączające 3/3 i 1/3, restart, ostrzeżenia, Applies-to do Windows 11 23H2, change-log do 2024-04-16.
 - https://support.microsoft.com/en-us/topic/windows-server-guidance-to-protect-against-speculative-execution-side-channel-vulnerabilities-2f965763-00e2-8f98-b632-0d96f30c8c8e – MS (wersja serwerowa), dostęp 2026-10-18: sekcje „To disable…”, ostrzeżenia dla Hyper-V, RDS i niezaufanego kodu.
 - KB4074629 (wyjście `Get-SpeculationControlSettings`) – wskazane przez stronę MS, niepobierane osobno.
-- Wartości 3/3 i 1/3 pochodzą ze streszczenia strony; przed ewentualnym portem trzeba je ręcznie porównać z oryginałem KB4073119.
+- Wartości 3/3 i 1/3 pochodzą ze streszczenia strony; przed ewentualnym dodaniem pozycji trzeba je ręcznie porównać z oryginałem KB4073119.
 
 ## Wartości domyślne na świeżym 26H2
 Odczyt z VM Home i Pro (build 26300.9457), 2026-10-18 (Home = Pro, tylko odczyt):
@@ -27,10 +27,10 @@ Odczyt z VM Home i Pro (build 26300.9457), 2026-10-18 (Home = Pro, tylko odczyt)
 - `FeatureSettings` (wartość pokrewna, nie z KB): DWORD 0; jej znaczenia nie ma w źródłach MS, więc nie jest interpretowana.
 
 ## Detekcja i undo
-Nie dotyczy, pozycja nie jest portowana. Gdyby wróciła do rozważenia: dwa wpisy `registry[]` (oba == 3 -> `Applied`), `original` = `<RemoveEntry>` (na świeżym 26H2 obu wartości brak). Otwarte: czy usunięcie wartości daje ten sam stan co jawne 0/3 (MS opisuje „przywróć domyślne” jako 0/3) i czy system nie nadpisuje wartości po restarcie.
+Nie dotyczy, pozycji nie ma w programie. Gdyby wróciła do rozważenia: dwa wpisy `registry[]` (oba == 3 -> `Applied`), `original` = `<RemoveEntry>` (na świeżym 26H2 obu wartości brak). Otwarte: czy usunięcie wartości daje ten sam stan co jawne 0/3 (MS opisuje „przywróć domyślne” jako 0/3) i czy system nie nadpisuje wartości po restarcie.
 
 ## Ryzyka i ostrzeżenia
 Powody w sekcji „Co zmienia”. Gdyby pozycja kiedyś weszła, musiałaby mieć `risk=experimental`, ostrzeżenie o utracie ochrony i o hostach wielodostępnych oraz niezaufanym kodzie (zdania z MS), bez obietnic wydajności.
 
 ## Test VM
-Nie dotyczy (pozycja nie jest portowana). Wykonano tylko odczyt wartości domyślnych, patrz wyżej.
+Nie dotyczy (pozycji nie ma w programie). Wykonano tylko odczyt wartości domyślnych, patrz wyżej.

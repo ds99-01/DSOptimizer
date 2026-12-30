@@ -1,7 +1,7 @@
 # privacy.advertising-id – Wyłącz identyfikator reklamowy
 
 ## Werdykt 26H2
-Portować: przełącznik identyfikatora reklamowego zmienia się dwiema wartościami; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika (zapis `1`/`1` włącza go, `0`/`0` wyłącza). dowód: stan przełącznika w Ustawieniach, treści nie obserwowano.
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Przełącznik identyfikatora reklamowego zmienia się dwiema wartościami; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika (zapis `1`/`1` włącza go, `0`/`0` wyłącza). dowód: stan przełącznika w Ustawieniach, treści nie obserwowano.
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo` (w silniku `HKU\<SID zalogowanego>`), wartość `Enabled`, **DWord**, `0`.

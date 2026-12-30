@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.explorer-sync-provider-notifications.md sha256: 9a56a4e9832bae5c4a01ed0111c0169d54235c2cb657473e40eba9949fbcf0a3 -->
+<!-- source: docs/tweaks/privacy.explorer-sync-provider-notifications.md sha256: f9c2356143bba47ddf818d7a5b01056c29a9fd68ccb85da9b18878ba864bcfb0 -->
 
 # privacy.explorer-sync-provider-notifications – Turn off sync provider notifications
 
 ## Verdict for 26H2
-Port: writing one value clears the "Show sync provider notifications" checkbox in File Explorer Options; a test on a 26H2 VM (Home and Pro) confirmed the state of the checkbox. The notifications themselves in File Explorer weren't observed.
+In the program as a setting, risk: safe. Writing one value clears the "Show sync provider notifications" checkbox in File Explorer Options; a test on a 26H2 VM (Home and Pro) confirmed the state of the checkbox. The notifications themselves in File Explorer weren't observed.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` (in the engine `HKU\<SID of the signed-in user>`), value `ShowSyncProviderNotifications`, **DWord**, set to `0`; `scope=user`.

@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/tools.winutil.md sha256: bdf59579c0fefacab04344f1ccc303982e8f79fc392f6a21b9ed059d752e483f -->
+<!-- source: docs/tweaks/tools.winutil.md sha256: 8bd403b2c4201c600c3bcc790bcdfa4cb001d61dac07e4195f832f38cbc86961 -->
 
 # tools.winutil – Open WinUtil (Chris Titus)
 
 ## Verdict for 26H2
-Port as `kind=action`, `risk=caution`: the item downloads the official `winutil.ps1` from the latest stable GitHub release, checks its SHA256 and opens it in a separate PowerShell window. It does nothing more. This is someone else's code from the internet, run as administrator, and DSOptimizer doesn't assess its content.
+In the program as an action, risk: caution. The item downloads the official `winutil.ps1` from the latest stable GitHub release, checks its SHA256 and opens it in a separate PowerShell window. It does nothing more. This is someone else's code from the internet, run as administrator, and DSOptimizer doesn't assess its content.
 
 This is the **second exception** to the rule "the program doesn't download anything by itself" (the first: RustDesk from GitHub). Scope: one file (`winutil.ps1`), one repo (`ChrisTitusTech/winutil`), one source (`releases/latest`).
 

@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.edge-diagnostic-data.md sha256: 506e0657fa62b5589f89da47e717a02f11ae15c7978b9fc72fda817306a32c79 -->
+<!-- source: docs/tweaks/privacy.edge-diagnostic-data.md sha256: 822b9f9c86c5d8528e58465710e9e46bd9cd7a80c324c56deca4bf7a8fdc4fbb -->
 
 # privacy.edge-diagnostic-data – Turn off diagnostic data and feedback in Edge
 
 ## Verdict for 26H2
-Port as a **non-suggested** item: three Edge policies; a test on a 26H2 VM (Home and Pro) showed an effect in Edge settings: the required diagnostic data setting off and locked (`DiagnosticData`) and the feedback setting locked (`UserFeedbackAllowed`, separate observation), both with a notice that your organization manages them. `PersonalizationReportingEnabled` had no separate observation; what it does is described on Microsoft's page. Not suggested, because `DiagnosticData` = 0 also turns off Edge's required diagnostic data, which Microsoft doesn't recommend, and Edge shows the settings as managed by your organization.
+In the program as a setting, risk: caution. It is not one of the suggested items. Three Edge policies; a test on a 26H2 VM (Home and Pro) showed an effect in Edge settings: the required diagnostic data setting off and locked (`DiagnosticData`) and the feedback setting locked (`UserFeedbackAllowed`, separate observation), both with a notice that your organization manages them. `PersonalizationReportingEnabled` had no separate observation; what it does is described on Microsoft's page. Not suggested, because `DiagnosticData` = 0 also turns off Edge's required diagnostic data, which Microsoft doesn't recommend, and Edge shows the settings as managed by your organization.
 
 ## What it changes
 - `HKLM\SOFTWARE\Policies\Microsoft\Edge`, three **DWord** values set to `0`: `DiagnosticData`, `PersonalizationReportingEnabled`, `UserFeedbackAllowed`; `scope=machine`.

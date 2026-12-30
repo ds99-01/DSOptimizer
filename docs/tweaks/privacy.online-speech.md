@@ -1,7 +1,7 @@
 # privacy.online-speech – Wyłącz rozpoznawanie mowy online
 
 ## Werdykt 26H2
-Portować jako pozycję **niesugerowaną**, na podstawie dowodu odwrotnego: na czystej VM 26H2 (Home i Pro) przełącznik rozpoznawania mowy online jest już wyłączony, więc zapis `0` niczego nie zmienia na ekranie; test z wartością przeciwną pokazał, że `HasAccepted` steruje przełącznikiem w obie strony (`1` = włączony, `0` = wyłączony). Pozycja ma sens, gdy użytkownik wcześniej włączył rozpoznawanie mowy online. dowód: stan przełącznika w Ustawieniach, treści nie obserwowano.
+Jest w programie jako ustawienie, ryzyko: ostrożnie. Nie należy do sugerowanych. Dowód jest odwrotny: na czystej VM 26H2 (Home i Pro) przełącznik rozpoznawania mowy online jest już wyłączony, więc zapis `0` niczego nie zmienia na ekranie; test z wartością przeciwną pokazał, że `HasAccepted` steruje przełącznikiem w obie strony (`1` = włączony, `0` = wyłączony). Pozycja ma sens, gdy użytkownik wcześniej włączył rozpoznawanie mowy online. dowód: stan przełącznika w Ustawieniach, treści nie obserwowano.
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy` (w silniku `HKU\<SID zalogowanego>`), wartość `HasAccepted`, **DWord**, ustawiana na `0`; `scope=user`.

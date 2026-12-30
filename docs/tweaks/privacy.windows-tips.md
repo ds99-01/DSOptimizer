@@ -1,7 +1,7 @@
 # privacy.windows-tips – Wyłącz porady i sugestie Windows
 
 ## Werdykt 26H2
-Portować: pole „Uzyskaj porady i sugestie podczas korzystania z systemu Windows” zmienia się zapisem jednej wartości; test na VM 26H2 (Home i Pro) potwierdził stan pola (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano).
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Pole „Uzyskaj porady i sugestie podczas korzystania z systemu Windows” zmienia się zapisem jednej wartości; test na VM 26H2 (Home i Pro) potwierdził stan pola (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano).
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` (w silniku `HKU\<SID zalogowanego>`), wartość `SubscribedContent-338389Enabled`, **DWord**, ustawiana na `0`; `scope=user`.

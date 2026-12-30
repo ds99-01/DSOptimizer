@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/disk.reserved-storage.md sha256: 987add059fdab78117a722ed7a341ab86547b344893539a4925245b8e550582f -->
+<!-- source: docs/tweaks/disk.reserved-storage.md sha256: 2cc7a9b4a9fe1977d38b6cca2e9fcd5e4a50c4f60f51b5a571105be82ff9320a -->
 
 # disk.reserved-storage – Turn off reserved storage for updates
 
 ## Verdict for 26H2
-Port with a warning: the mechanism (DISM cmdlets) is documented by MS and works in Windows PowerShell 5.1 on Home and Pro (VM), and the state can be read from an enum without parsing text.
+In the program as a setting, risk: caution, with a warning. The mechanism (DISM cmdlets) is documented by MS and works in Windows PowerShell 5.1 on Home and Pro (VM), and the state can be read from an enum without parsing text.
 
 ## What it changes
 - Apply: `Set-WindowsReservedStorageState -State Disabled` (module `Dism`), then verification with `(Get-WindowsReservedStorageState).ReservedStorageState`; if the state isn't `Disabled`, the script fails.

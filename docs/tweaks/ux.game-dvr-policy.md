@@ -1,13 +1,13 @@
 # ux.game-dvr-policy – Zablokuj nagrywanie i transmisję gier na całym komputerze
 
 ## Werdykt 26H2
-Portować z ostrzeżeniem: mechanizm jest udokumentowany przez MS (Policy CSP / ADMX), ale dokumentacja mówi o egzekwowaniu na Windows 10 i nie wymienia edycji Home, więc skuteczność na 26H2 jest niepotwierdzona.
+Jest w programie jako ustawienie, ryzyko: ostrożnie, z ostrzeżeniem. Mechanizm jest udokumentowany przez MS (Policy CSP / ADMX), ale dokumentacja mówi o egzekwowaniu na Windows 10 i nie wymienia edycji Home, więc skuteczność na 26H2 jest niepotwierdzona.
 
 ## Co zmienia
 - `HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR`, wartość `AllowGameDVR`, **DWord**, ustawiana na `0` (Not allowed); `scope=machine`.
 - Na świeżym 26H2 nie istnieje ani wartość, ani klucz `GameDVR`. Apply tworzy klucz; undo usuwa wartość **i** pusty klucz `GameDVR` utworzony przez apply (mechanizm silnika dla `registry[]`), a klucz nadrzędny `...\Policies\Microsoft\Windows` zostaje.
 
-**Zmiana względem poprzedniej wersji:** `ux_gamedvr` było przełącznikiem użytkownika (klucze HKCU). Teraz ta nazwa wskazuje na tę pozycję, czyli politykę maszynową dla wszystkich użytkowników. Odpowiednik użytkownika (`GameDVR_Enabled`) nie został zportowany (patrz `ux.game-dvr.md`: brak źródła MS).
+**Zmiana względem poprzedniej wersji:** `ux_gamedvr` było przełącznikiem użytkownika (klucze HKCU). Teraz ta nazwa wskazuje na tę pozycję, czyli politykę maszynową dla wszystkich użytkowników. Odpowiednika użytkownika (`GameDVR_Enabled`) w programie nie ma (patrz `ux.game-dvr.md`: brak źródła MS).
 
 ## Źródła
 - https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-applicationmanagement – MS, dostęp 2026-10-17 (strona z updated_at 2026-02-28), sekcja AllowGameDVR: typ `int`, 0 = Not allowed, 1 = Allowed (domyślnie); mapowanie GP: `Software\Policies\Microsoft\Windows\GameDVR`, wartość `AllowGameDVR`, plik GameDVR.admx; edycje: Pro, Enterprise, Education, IoT Enterprise (Home niewymieniony); uwaga MS „The policy is only enforced in Windows 10 for desktop”.

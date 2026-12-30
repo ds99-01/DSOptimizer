@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.search-web-results.md sha256: 4ea07feeb85107c03ad8fca2df1cefe6ede8a9375603422742f467ba677893db -->
+<!-- source: docs/tweaks/privacy.search-web-results.md sha256: 50e035fb45f16765daff6cc922fded36c67df16c9b8167e59886a5a1af6ec978 -->
 
 # privacy.search-web-results – Turn off web results in Windows search
 
 ## Verdict for 26H2
-Port: a test on a 26H2 VM (Home and Pro) showed a real effect. No Microsoft documentation for either value; evidence: VM test (observation below).
+In the program as a setting, risk: safe. A test on a 26H2 VM (Home and Pro) showed a real effect. No Microsoft documentation for either value; evidence: VM test (observation below).
 
 In releases after 4.0.8 the item sets two values. Up to 4.0.8 it set only `IsGlobalWebSearchProviderToggleEnabled`, which controls a toggle that Windows shows in the European Economic Area (EEA). On a VM with the region set to the United States it changed nothing, also after a restart. `BingSearchEnabled` = 0 turns off Bing results in the US and PL regions.
 

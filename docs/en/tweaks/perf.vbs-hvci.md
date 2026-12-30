@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/perf.vbs-hvci.md sha256: 2f37e8d4f7c1a6ec0b07a0633b32e57f0259456acabd3e91ea4701ee5f4f2a54 -->
+<!-- source: docs/tweaks/perf.vbs-hvci.md sha256: 0985d7d76b8a9bab9f7da6fd5225697aab16bf3e0cee07f48a90b41fe88ca229 -->
 
 # perf.vbs-hvci – Turn off memory integrity (HVCI)
 
 ## Verdict for 26H2
-Port with a restriction, as `risk=experimental`: only the narrow variant (memory integrity, `Scenarios\HypervisorEnforcedCodeIntegrity\Enabled` = 0), whose "off" value Microsoft gives. The previous version's variant (additionally `EnableVirtualizationBasedSecurity` = 0) doesn't go in: MS doesn't confirm this value as "off", and it would also turn off the foundation of Credential Guard. Turning off memory integrity lowers kernel protection, so this is a conscious decision by the user, not an "optimization".
+In the program as a setting, risk: experimental, in a limited form. Only the narrow variant (memory integrity, `Scenarios\HypervisorEnforcedCodeIntegrity\Enabled` = 0), whose "off" value Microsoft gives. The previous version's variant (additionally `EnableVirtualizationBasedSecurity` = 0) doesn't go in: MS doesn't confirm this value as "off", and it would also turn off the foundation of Credential Guard. Turning off memory integrity lowers kernel protection, so this is a conscious decision by the user, not an "optimization".
 
 ## What it changes
 - Registry (`registry[]`, written through the C# API): `HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity`, value `Enabled`, **DWord**, `0`. `scope=machine`, `requiresReboot=true`. On a fresh 26H2 the key and the value don't exist, so `original` = `<RemoveEntry>`.

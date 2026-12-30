@@ -1,7 +1,7 @@
 # privacy.start-track-progs – Wyłącz poprawianie wyników Start i wyszukiwania
 
 ## Werdykt 26H2
-Portować: przełącznik „Popraw wyniki uruchamiania i wyszukiwania” (strona `ms-settings:privacy-general`) zmienia się zapisem jednej wartości; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika, a pole „Pokaż najczęściej używane aplikacje” (Personalizacja > Start) robi się nieaktywne (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano).
+Jest w programie jako ustawienie, ryzyko: ostrożnie. Przełącznik „Popraw wyniki uruchamiania i wyszukiwania” (strona `ms-settings:privacy-general`) zmienia się zapisem jednej wartości; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika, a pole „Pokaż najczęściej używane aplikacje” (Personalizacja > Start) robi się nieaktywne (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano).
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` (w silniku `HKU\<SID zalogowanego>`), wartość `Start_TrackProgs`, **DWord**, ustawiana na `0`; `scope=user`.

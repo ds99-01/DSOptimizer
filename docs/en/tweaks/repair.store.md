@@ -1,11 +1,11 @@
-<!-- source: docs/tweaks/repair.store.md sha256: 6fd31d92cbd6e6d32635e26e2c4e297db5f6ef346fde9023f26375cd7b039bca -->
+<!-- source: docs/tweaks/repair.store.md sha256: 748563cd7c60aaa931f2ab4d31737d3a61f4feaedec2a9283526c3e8ddfed340 -->
 
 # repair.store – Repair Microsoft Store on this account
 
 The old ID `tools.store-repair` and the previous version's alias `tool_msstore` still work.
 
 ## Verdict for 26H2
-Port as `kind=action`, `risk=caution` ("Repairs" category): the action registers again, from its manifest, the `Microsoft.WindowsStore` package that is already on the disk, for the account running DSOptimizer (a mechanism from the MS documentation), and counts it as a success only after verification. It doesn't install Microsoft Store and doesn't promise it on LTSC. The previous version used `wsreset.exe -i`, which was unreliable (measured: exit code 0 on an error).
+In the program as an action, risk: caution ("Repairs" category). The action registers again, from its manifest, the `Microsoft.WindowsStore` package that is already on the disk, for the account running DSOptimizer (a mechanism from the MS documentation), and counts it as a success only after verification. It doesn't install Microsoft Store and doesn't promise it on LTSC. The previous version used `wsreset.exe -i`, which was unreliable (measured: exit code 0 on an error).
 
 ## What it changes
 Changes the registration of the `Microsoft.WindowsStore` app package for one account (the one that started DSOptimizer). The package files in `C:\Program Files\WindowsApps\…` stay unchanged; nothing is downloaded. Flow:

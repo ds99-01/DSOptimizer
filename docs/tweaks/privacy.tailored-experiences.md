@@ -1,7 +1,7 @@
 # privacy.tailored-experiences – Wyłącz spersonalizowane oferty
 
 ## Werdykt 26H2
-Portować: przełącznik „Spersonalizowane oferty” zmienia się zapisem jednej wartości; test na VM 26H2 (Home i Pro) potwierdził zgodność przełącznika z wartością (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano).
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Przełącznik „Spersonalizowane oferty” zmienia się zapisem jednej wartości; test na VM 26H2 (Home i Pro) potwierdził zgodność przełącznika z wartością (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano).
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy` (w silniku `HKU\<SID zalogowanego>`), wartość `PersonalizedOffersEnabled`, **DWord**, ustawiana na `0`; `scope=user`.

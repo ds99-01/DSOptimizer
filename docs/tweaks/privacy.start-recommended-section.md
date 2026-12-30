@@ -1,7 +1,7 @@
 # privacy.start-recommended-section – Ukryj całą sekcję „Proponowane” („Ostatnie”) w menu Start
 
 ## Werdykt 26H2
-Portować: polityka `HideRecommendedSection` chowa sekcję „Proponowane” w Start (w nowszym menu Start nazywa się „Ostatnie”); testy na VM 26H2 (Home i Pro, dwa buildy) pokazały realny skutek. Pozycja niesugerowana: sekcja pokazuje także ostatnio otwierane pliki, z których można korzystać na co dzień.
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Polityka `HideRecommendedSection` chowa sekcję „Proponowane” w Start (w nowszym menu Start nazywa się „Ostatnie”); testy na VM 26H2 (Home i Pro, dwa buildy) pokazały realny skutek. Pozycja niesugerowana: sekcja pokazuje także ostatnio otwierane pliki, z których można korzystać na co dzień.
 
 ## Co zmienia
 - `HKCU\Software\Policies\Microsoft\Windows\Explorer` (w silniku `HKU\<SID zalogowanego>`), wartość `HideRecommendedSection`, **DWord**, ustawiana na `1`; `scope=user`.

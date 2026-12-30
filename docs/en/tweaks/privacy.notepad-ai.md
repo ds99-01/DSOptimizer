@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.notepad-ai.md sha256: a1c3306a0e76078017cd17d63585d6ff3f868a0e58d77556fdabeeb9b42443ce -->
+<!-- source: docs/tweaks/privacy.notepad-ai.md sha256: 961be15e00820477c9b0a3e8117b869a84a728fc6c653ffa51000f2e55aebe63 -->
 
 # privacy.notepad-ai – Turn off AI features in Notepad
 
 ## Verdict for 26H2
-Port as a **non-suggested** item: one value described by Microsoft; a test on a 26H2 VM (Home and Pro) showed that the "Writing tools" / "Narzędzia do pisania" button (AI features) disappears from Notepad, and that after the change Notepad starts and works. `risk=caution`, because a Notepad feature disappears.
+In the program as a setting, risk: caution. It is not one of the suggested items. One value described by Microsoft; a test on a 26H2 VM (Home and Pro) showed that the "Writing tools" / "Narzędzia do pisania" button (AI features) disappears from Notepad, and that after the change Notepad starts and works. `risk=caution`, because a Notepad feature disappears.
 
 ## What it changes
 - `HKLM\SOFTWARE\Policies\WindowsNotepad`, **DWord** value `DisableAIFeatures` set to `1`; `scope=machine`.

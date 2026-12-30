@@ -1,7 +1,7 @@
 # disk.hibernation – Wyłącz hibernację
 
 ## Werdykt 26H2
-Portować jako `risk=experimental`: mechanizm (`powercfg /hibernate off|on`) jest udokumentowany przez MS, ale apply i undo nie były sprawdzone na żadnej maszynie z obsługą hibernacji (VM Hyper-V jej nie obsługują), więc pozycja zostaje eksperymentalna do weryfikacji na sprzęcie.
+Jest w programie jako ustawienie, ryzyko: eksperymentalne. Mechanizm (`powercfg /hibernate off|on`) jest udokumentowany przez MS, ale apply i undo nie były sprawdzone na żadnej maszynie z obsługą hibernacji (VM Hyper-V jej nie obsługują), więc pozycja zostaje eksperymentalna do weryfikacji na sprzęcie.
 
 ## Co zmienia
 - Apply: `powercfg.exe /hibernate off`, tylko gdy detekcja mówi `NotApplied`. Na maszynie bez obsługi hibernacji (`NotSupported`) silnik odmawia apply, a skrypt dodatkowo sam kończy się błędem bez wywołania `powercfg` (nic nie jest zapisywane).

@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.edge-copilot.md sha256: b1eb3539c0a189b00d563212fbd3281ac90ff8c6942d1cdeaaf590d06e3d97eb -->
+<!-- source: docs/tweaks/privacy.edge-copilot.md sha256: f9e50102480cf058bc5861f4423c71716ec84b56accc2bab98be31bab377a975 -->
 
 # privacy.edge-copilot – Hide the Copilot button in Edge
 
 ## Verdict for 26H2
-Port as a **non-suggested** item: six Edge policies written together; a test on a 26H2 VM (Home and Pro) showed that the "Chat" / "Czat" (Copilot) button disappears from the Edge toolbar. Which of the six policies does it wasn't separated; the others had no separate observation, and Microsoft's pages describe what they do. Not suggested, because Edge treats these settings as policies managed by your organization.
+In the program as a setting, risk: caution. It is not one of the suggested items. Six Edge policies written together; a test on a 26H2 VM (Home and Pro) showed that the "Chat" / "Czat" (Copilot) button disappears from the Edge toolbar. Which of the six policies does it wasn't separated; the others had no separate observation, and Microsoft's pages describe what they do. Not suggested, because Edge treats these settings as policies managed by your organization.
 
 ## What it changes
 - `HKLM\SOFTWARE\Policies\Microsoft\Edge`, six **DWord** values set to `0`: `CopilotPageContext`, `EdgeEntraCopilotPageContext`, `Microsoft365CopilotChatIconEnabled`, `NewTabPageBingChatEnabled`, `EdgeHistoryAISearchEnabled`, `ComposeInlineEnabled`; `scope=machine`.

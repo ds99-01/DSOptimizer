@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/ux.explorer-this-pc.md sha256: 1182f7074f823dd2905754d70b773df33a510bf4339d7477785f1210af900c27 -->
+<!-- source: docs/tweaks/ux.explorer-this-pc.md sha256: c90d91aa53bcd04188f95e6ba70555100493ee878942c79e98284b5129d7f767 -->
 
 # ux.explorer-this-pc – Open File Explorer to "This PC"
 
 ## Verdict for 26H2
-Port: on Windows 11 26H2 (Home and Pro) one registry value gives a visible effect (section "Observed effect"). The item is manual: `suggested=false`. Microsoft describes the option itself but doesn't give the registry value name; the test confirms it.
+In the program as a setting, risk: safe. On Windows 11 26H2 (Home and Pro) one registry value gives a visible effect (section "Observed effect"). The item is manual: `suggested=false`. Microsoft describes the option itself but doesn't give the registry value name; the test confirms it.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`, value `LaunchTo`, **DWord**, set to `1` (`1` is "This PC"); `scope=user`, which means the signed-in user's setting.

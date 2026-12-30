@@ -1,7 +1,7 @@
 # privacy.limit-diagnostic-log-collection – LimitDiagnosticLogCollection
 
 ## Werdykt 26H2
-nie wchodzi: brak powtarzalnego skutku.
+Nie ma w programie: brak powtarzalnego skutku.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis: `HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection`, `LimitDiagnosticLogCollection`, DWord, `1` (polityka MS dotyczy tylko ścieżki opcjonalnych danych diagnostycznych).
@@ -20,7 +20,7 @@ Nie dotyczy (pozycja nie jest w katalogu).
 Nie dotyczy. Pozycja nie weszła do katalogu.
 
 ## Test VM
-Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
+Nie dotyczy: pozycji nie ma w katalogu, więc nie ma przypadku VM.
 
 ## Obserwacja skutku
 - **Home** (polski Windows), 2026-10-21. Metoda: zapis polityki i przegląd strony Diagnostyka i opinie w Ustawieniach. Wynik: **brak powtarzalnego skutku** (w odczycie „po” nic; jeden niejednoznaczny odczyt po cofnięciu: wyszarzony przełącznik).

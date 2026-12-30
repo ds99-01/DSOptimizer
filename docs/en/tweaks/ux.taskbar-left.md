@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/ux.taskbar-left.md sha256: bef97f57d26379838fb29e893162faf5eb0307fac085cfbeebbc339868c0dfbe -->
+<!-- source: docs/tweaks/ux.taskbar-left.md sha256: 728dc8f1c28e238c8a32a9e37ef17720ddaf69b49771c75b4704f8fc5869e045 -->
 
 # ux.taskbar-left – Align taskbar icons to the left
 
 ## Verdict for 26H2
-Port: on Windows 11 26H2 (Home and Pro) one registry value gives a visible effect (section "Observed effect"). The item is manual: `suggested=false`. Microsoft gives the registry value name (section "Sources"); the test confirms the effect.
+In the program as a setting, risk: safe. On Windows 11 26H2 (Home and Pro) one registry value gives a visible effect (section "Observed effect"). The item is manual: `suggested=false`. Microsoft gives the registry value name (section "Sources"); the test confirms the effect.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`, value `TaskbarAl`, **DWord**, set to `0` (`0` aligns to the left, `1` to the center); `scope=user`, which means the signed-in user's setting.

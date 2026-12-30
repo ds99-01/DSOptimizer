@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.start-track-progs.md sha256: 69f29f47e08a0f498c9969ef0df38b06bf633b29d511a903f2264198a3245eb8 -->
+<!-- source: docs/tweaks/privacy.start-track-progs.md sha256: 2c86c51526d0bc2c1896ecb0c1efd735255a58eb7ccfe900eda0df2b5edda5e1 -->
 
 # privacy.start-track-progs – Turn off improving Start and search results
 
 ## Verdict for 26H2
-Port: the "Improve Start and search results" toggle (the `ms-settings:privacy-general` page) is changed by writing one value; a test on a 26H2 VM (Home and Pro) confirmed the toggle state, and the "Show most used apps" setting (Personalization > Start) becomes inactive. Evidence: toggle state in Settings; the content itself wasn't observed.
+In the program as a setting, risk: caution. The "Improve Start and search results" toggle (the `ms-settings:privacy-general` page) is changed by writing one value; a test on a 26H2 VM (Home and Pro) confirmed the toggle state, and the "Show most used apps" setting (Personalization > Start) becomes inactive. Evidence: toggle state in Settings; the content itself wasn't observed.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` (in the engine `HKU\<SID of the signed-in user>`), value `Start_TrackProgs`, **DWord**, set to `0`; `scope=user`.

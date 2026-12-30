@@ -1,7 +1,7 @@
 # net.ipv6-prefer-ipv4 – Preferuj IPv4 przed IPv6
 
 ## Werdykt 26H2
-Portować jako `caution`: wartość 0x20 jest wprost udokumentowana przez MS jako „Prefer IPv4 over IPv6” i polecana zamiast wyłączania IPv6. Skutek sieciowy (kolejność adresów w ruchu) nie jest mierzony, bo VM nie mają sieci. Pełne wyłączenie to osobna pozycja `net.ipv6-disable`.
+Jest w programie jako ustawienie, ryzyko: ostrożnie. Wartość 0x20 jest wprost udokumentowana przez MS jako „Prefer IPv4 over IPv6” i polecana zamiast wyłączania IPv6. Skutek sieciowy (kolejność adresów w ruchu) nie jest mierzony, bo VM nie mają sieci. Pełne wyłączenie to osobna pozycja `net.ipv6-disable`.
 
 ## Co zmienia
 - `HKLM\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters`, wartość `DisabledComponents`, **DWord**: brak -> `0x20` (32). `scope=machine`, zapis przez API rejestru w C#, bez skryptu.

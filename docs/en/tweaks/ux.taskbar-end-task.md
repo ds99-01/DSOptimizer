@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/ux.taskbar-end-task.md sha256: 895b92812c73ff5a9bb8abfaa275c7a9fab2c8eb0a86bb6a2158049b8299a62d -->
+<!-- source: docs/tweaks/ux.taskbar-end-task.md sha256: a3de48c29fc4a68d2dc96e8a2c0fc929fc66d0ad99055459aa345ad8182e97fa -->
 
 # ux.taskbar-end-task – Add "End task" to the taskbar menu
 
 ## Verdict for 26H2
-Port: a test on a 26H2 VM (Home and Pro) showed a real effect. MS source for the toggle: MS Learn "Advanced Windows Settings" (System > Advanced, item Taskbar – End Task); the page doesn't give the registry value name, which the VM test confirms. The item is manual: `suggested=false`.
+In the program as a setting, risk: safe. A test on a 26H2 VM (Home and Pro) showed a real effect. MS source for the toggle: MS Learn "Advanced Windows Settings" (System > Advanced, item Taskbar – End Task); the page doesn't give the registry value name, which the VM test confirms. The item is manual: `suggested=false`.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings`, value `TaskbarEndTask`, **DWord**, set to `1`; `scope=user` (the signed-in user's hive).

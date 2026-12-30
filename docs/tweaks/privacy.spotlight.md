@@ -1,7 +1,7 @@
 # privacy.spotlight – Wyłącz Windows Spotlight (zdjęcia dnia)
 
 ## Werdykt 26H2
-Portować jako pozycję **niesugerowaną** z ostrzeżeniem. Skutek jest: tło pulpitu przestaje być zdjęciem dnia. Cofnięcie usuwa politykę, ale tła „W centrum uwagi Windows” nie przywraca. Ostrzeżenie w katalogu mówi, że zdjęcia dnia trzeba wybrać ponownie w Ustawienia > Personalizacja > Tło.
+Jest w programie jako ustawienie, ryzyko: ostrożnie, z ostrzeżeniem. Nie należy do sugerowanych. Skutek jest: tło pulpitu przestaje być zdjęciem dnia. Cofnięcie usuwa politykę, ale tła „W centrum uwagi Windows” nie przywraca. Ostrzeżenie w katalogu mówi, że zdjęcia dnia trzeba wybrać ponownie w Ustawienia > Personalizacja > Tło.
 
 ## Co zmienia
 - `HKCU\Software\Policies\Microsoft\Windows\CloudContent` (w silniku `HKU\<SID zalogowanego>`), wartość `DisableWindowsSpotlightFeatures`, **DWord**, ustawiana na `1`; `scope=user`.

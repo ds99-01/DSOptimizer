@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/panels.system-restore.md sha256: 49bca317513f0ccdd049b9bce6601a8136b7f76485007863c8b107631d42b73f -->
+<!-- source: docs/tweaks/panels.system-restore.md sha256: 163a89784beb9b8549a754e8a93d7e1033ea8aa9d54267d03a2d1f196a671383 -->
 
 # panels.system-restore – System Restore
 
 ## Verdict for 26H2
-Port as `kind=panel`, `risk=safe`: on the 26H2 Home and Pro VMs the command opens the classic System Restore window, not Settings. The item only starts a program and changes nothing.
+In the program as a system panel, risk: safe. On the 26H2 Home and Pro VMs the command opens the classic System Restore window, not Settings. The item only starts a program and changes nothing.
 
 ## What it changes
 Nothing: `kind=panel` opens a window and doesn't write to the registry, services or files. `launch` field: `file` = `rstrui.exe`, `arguments` = empty.

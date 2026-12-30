@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.online-speech.md sha256: e5503754c00e7ef9a9365a53da8236e3359702edad28e8e5b37a44d9a1ca143f -->
+<!-- source: docs/tweaks/privacy.online-speech.md sha256: 4af98b9b295f2b5534b236cba4072ca6ae8dbe38dde8a52a864f7d0d4aefcad9 -->
 
 # privacy.online-speech – Turn off online speech recognition
 
 ## Verdict for 26H2
-Port as a **non-suggested** item, based on reverse evidence: on a clean 26H2 VM (Home and Pro) the online speech recognition toggle is already off, so writing `0` changes nothing on screen; a test with the opposite value showed that `HasAccepted` controls the toggle both ways (`1` = on, `0` = off). The item makes sense when the user turned online speech recognition on earlier. Evidence: toggle state in Settings; the content itself wasn't observed.
+In the program as a setting, risk: caution. It is not one of the suggested items. The evidence is reversed: on a clean 26H2 VM (Home and Pro) the online speech recognition toggle is already off, so writing `0` changes nothing on screen; a test with the opposite value showed that `HasAccepted` controls the toggle both ways (`1` = on, `0` = off). The item makes sense when the user turned online speech recognition on earlier. Evidence: toggle state in Settings; the content itself wasn't observed.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy` (in the engine `HKU\<SID of the signed-in user>`), value `HasAccepted`, **DWord**, set to `0`; `scope=user`.

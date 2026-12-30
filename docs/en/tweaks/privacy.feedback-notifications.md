@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.feedback-notifications.md sha256: 80b516f5076ebb1928887f66219e426193b7a9914bcbad572b09615390e4626a -->
+<!-- source: docs/tweaks/privacy.feedback-notifications.md sha256: 236ce92335ee7b289f94aae1a3385464ec3e3bba3442e3280cbe70f63ce2b2b3 -->
 
 # privacy.feedback-notifications – Turn off feedback notifications
 
 ## Verdict for 26H2
-Port: a test on a 26H2 VM (Home and Pro) showed a change in the state of the "Diagnostics & feedback" page in Settings (a banner, the "Feedback frequency" list disappears). The feedback notifications themselves weren't observed.
+In the program as a setting, risk: safe. A test on a 26H2 VM (Home and Pro) showed a change in the state of the "Diagnostics & feedback" page in Settings (a banner, the "Feedback frequency" list disappears). The feedback notifications themselves weren't observed.
 
 ## What it changes
 - `HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection`, value `DoNotShowFeedbackNotifications`, **DWord**, set to `1`; `scope=machine`.

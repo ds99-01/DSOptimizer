@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.search-highlights.md sha256: ad35d9ed69c828ebcfa5366cca40dfece1c40b45bfc38293664556731b020409 -->
+<!-- source: docs/tweaks/privacy.search-highlights.md sha256: b90c8985682dddf04c30418bef2949f6e4e90db592444775b21c5a9a33916d23 -->
 
 # privacy.search-highlights – search highlights (EnableDynamicContentInWSB)
 
 ## Verdict for 26H2
-Not ported: no effect to show. The search home page (Win+S) has no highlights even before the change, and Settings has no toggle.
+Not in the program: no effect to show. The search home page (Win+S) has no highlights even before the change, and Settings has no toggle.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered: `HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search`, `EnableDynamicContentInWSB`, DWord, `0`.

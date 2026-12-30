@@ -1,7 +1,7 @@
 # privacy.click-to-do – polityka DisableClickToDo
 
 ## Werdykt 26H2
-nie wchodzi: nie dowiedziono (VM bez NPU, funkcja niedostępna). To nie jest dowód braku skutku na sprzęcie z NPU, tylko brak możliwości sprawdzenia na naszych VM.
+Nie ma w programie: nie dowiedziono (VM bez NPU, funkcja niedostępna). To nie jest dowód braku skutku na sprzęcie z NPU, tylko brak możliwości sprawdzenia na naszych VM.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis: `DisableClickToDo`, DWord, `1`, w `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI` i `HKCU\Software\Policies\Microsoft\Windows\WindowsAI` (na VM `HKU\<SID>\...`).
@@ -19,7 +19,7 @@ Nie dotyczy (pozycja nie jest w katalogu).
 Nie dotyczy. Pozycja nie weszła do katalogu.
 
 ## Test VM
-Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
+Nie dotyczy: pozycji nie ma w katalogu, więc nie ma przypadku VM.
 
 ## Obserwacja skutku
 - **Home** (polski Windows), 2026-10-21. Metoda: poszukiwanie punktu wejścia, procesu i strony w Ustawieniach przed i po zapisie polityki oraz restarcie Eksploratora. Wynik: **brak skutku do pokazania**, funkcja jest niedostępna już przed zmianą (VM bez NPU).

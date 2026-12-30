@@ -1,7 +1,7 @@
 # panels.system-properties – Właściwości systemu
 
 ## Werdykt 26H2
-Portować jako `kind=panel`, `risk=safe`: w VM 26H2 Home i Pro polecenie otwiera klasyczne okno „Właściwości systemu”, a nie Ustawienia. Karta w oknie to wniosek z nazwy procesu (`SystemPropertiesComputerName.exe`), nie odczyt tytułu karty.
+Jest w programie jako panel systemowy, ryzyko: bezpieczne. W VM 26H2 Home i Pro polecenie otwiera klasyczne okno „Właściwości systemu”, a nie Ustawienia. Karta w oknie to wniosek z nazwy procesu (`SystemPropertiesComputerName.exe`), nie odczyt tytułu karty.
 
 ## Co zmienia
 Nic: `kind=panel` otwiera okno i nie zapisuje ani rejestru, ani usług, ani plików. Pole `launch`: `file` = `control.exe`, `arguments` = `sysdm.cpl`.

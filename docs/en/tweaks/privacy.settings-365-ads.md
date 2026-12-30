@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.settings-365-ads.md sha256: 5d4e07f75d1a13a9e5c6e1eb6c3e85b08aa1eb7112d40b958202f44b38b148bf -->
+<!-- source: docs/tweaks/privacy.settings-365-ads.md sha256: aba8aed131dccc4cedbad9b98a9eac6211501bcec65c2c2938a258c55bbfbe18 -->
 
 # privacy.settings-365-ads – Microsoft account cards on the Settings home page (DisableConsumerAccountStateContent)
 
 ## Verdict for 26H2
-Not ported: no observed effect on Home and Pro. The Microsoft account cards on the Settings home page stayed after the policy was written and after a VM restart. The Enterprise and Education editions, for which Microsoft lists this policy, weren't checked. The "Back up your PC to Microsoft account" card after a VM restart wasn't checked either, because in the trial with a restart it didn't appear in any phase.
+Not in the program: no observed effect on Home and Pro. The Microsoft account cards on the Settings home page stayed after the policy was written and after a VM restart. The Enterprise and Education editions, for which Microsoft lists this policy, weren't checked. The "Back up your PC to Microsoft account" card after a VM restart wasn't checked either, because in the trial with a restart it didn't appear in any phase.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered:

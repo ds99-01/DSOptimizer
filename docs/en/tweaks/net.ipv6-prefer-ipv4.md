@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/net.ipv6-prefer-ipv4.md sha256: b269dacd9f286bbadb8a5bd43db59cf121ed75277fa34e95bc4d2b6fa46b0686 -->
+<!-- source: docs/tweaks/net.ipv6-prefer-ipv4.md sha256: c0b188234aebf238dadd68f81b8810d58312b56691131f77f989ddb4d8284e07 -->
 
 # net.ipv6-prefer-ipv4 – Prefer IPv4 over IPv6
 
 ## Verdict for 26H2
-Port as `caution`: the value 0x20 is explicitly documented by MS as "Prefer IPv4 over IPv6" and recommended instead of disabling IPv6. The network effect (address order in traffic) isn't measured, because the VMs have no network. Full disabling is a separate item, `net.ipv6-disable`.
+In the program as a setting, risk: caution. The value 0x20 is explicitly documented by MS as "Prefer IPv4 over IPv6" and recommended instead of disabling IPv6. The network effect (address order in traffic) isn't measured, because the VMs have no network. Full disabling is a separate item, `net.ipv6-disable`.
 
 ## What it changes
 - `HKLM\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters`, value `DisabledComponents`, **DWord**: none -> `0x20` (32). `scope=machine`, written through the registry API in C#, no script.

@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.limit-diagnostic-log-collection.md sha256: 70111e1b3a5ca36a2ee463e75c910e57999e4c76ca904828ee166dc39734a1a7 -->
+<!-- source: docs/tweaks/privacy.limit-diagnostic-log-collection.md sha256: 936087a37c6a32b7e4a6f8b377febf39465c01d773b32fb1e2f41c8f02eac358 -->
 
 # privacy.limit-diagnostic-log-collection – LimitDiagnosticLogCollection
 
 ## Verdict for 26H2
-Not ported: no repeatable effect.
+Not in the program: no repeatable effect.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered: `HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection`, `LimitDiagnosticLogCollection`, DWord, `1` (the Microsoft policy applies only to the optional diagnostic data path).
@@ -22,7 +22,7 @@ Not applicable (the item isn't in the catalog).
 Not applicable. The item didn't make it into the catalog.
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no VM case.
 
 ## Observed effect
 - **Home** (Polish Windows), 2026-10-21. Method: writing the policy and checking the Diagnostics & feedback page in Settings. Result: **no repeatable effect** (nothing in the "after" reading; one ambiguous reading after undo: a grayed-out toggle).

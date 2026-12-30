@@ -1,7 +1,7 @@
 # repair.system-files – Sprawdź i napraw pliki systemowe
 
 ## Werdykt 26H2
-Portować jako `kind=action`, `risk=safe` (kategoria „Naprawy”, długa naprawa z oknem postępu): `DISM /Online /Cleanup-Image /RestoreHealth`, a po nim `sfc /scannow` – kolejność z dokumentacji MS. Na zdrowej VM 26H2 Home i Pro oba narzędzia kończą się kodem 0, a wynik da się uczciwie odczytać z `CBS.log` (zmierzone). Werdykty „naprawiono”, „nie udało się naprawić części plików” i „naprawa czeka na restart” są **niezmierzone** (bez celowego uszkadzania plików chronionych na VM) i opierają się na dokumentacji MS.
+Jest w programie jako akcja, ryzyko: bezpieczne (kategoria „Naprawy”, długa naprawa z oknem postępu). `DISM /Online /Cleanup-Image /RestoreHealth`, a po nim `sfc /scannow` – kolejność z dokumentacji MS. Na zdrowej VM 26H2 Home i Pro oba narzędzia kończą się kodem 0, a wynik da się uczciwie odczytać z `CBS.log` (zmierzone). Werdykty „naprawiono”, „nie udało się naprawić części plików” i „naprawa czeka na restart” są **niezmierzone** (bez celowego uszkadzania plików chronionych na VM) i opierają się na dokumentacji MS.
 
 ## Co zmienia
 Program uruchamia kolejno dwa narzędzia Windows i czyta ich wynik:

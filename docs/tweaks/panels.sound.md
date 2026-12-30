@@ -1,7 +1,7 @@
 # panels.sound – Dźwięk
 
 ## Werdykt 26H2
-Portować jako `kind=panel`, `risk=safe`: w VM 26H2 Home i Pro polecenie otwiera klasyczne okno „Dźwięk”, a nie Ustawienia. Okno potwierdzają pomiar na VM i kliknięcie w programie (Pro, angielski Windows); wyniku wcześniejszej ręcznej próby przez Win+R nie ustalono.
+Jest w programie jako panel systemowy, ryzyko: bezpieczne. W VM 26H2 Home i Pro polecenie otwiera klasyczne okno „Dźwięk”, a nie Ustawienia. Okno potwierdzają pomiar na VM i kliknięcie w programie (Pro, angielski Windows); wyniku wcześniejszej ręcznej próby przez Win+R nie ustalono.
 
 ## Co zmienia
 Nic: `kind=panel` otwiera okno i nie zapisuje ani rejestru, ani usług, ani plików. Pole `launch`: `file` = `control.exe`, `arguments` = `/name Microsoft.Sound`.

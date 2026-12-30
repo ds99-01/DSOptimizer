@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.lockscreen-spotlight.md sha256: 5701976080394a2ef83ddf22ec923f37e374b5f12efd7d43ec6a32926723a746 -->
+<!-- source: docs/tweaks/privacy.lockscreen-spotlight.md sha256: 7401a80f9e0516b304f7a8d8f2172ecefb3c38fb593d242eba6b871fdb36ea6b -->
 
 # privacy.lockscreen-spotlight – Turn off Windows spotlight on the lock screen
 
 ## Verdict for 26H2
-Port as a **non-suggested** item (`risk=caution`): writing one value switches the "Personalize your lock screen" list from "Windows spotlight" to "Picture"; a test on a 26H2 VM (Home and Pro) confirmed the state of the list, and undo brought back "Windows spotlight". The lock screen picture itself wasn't observed.
+In the program as a setting, risk: caution. It is not one of the suggested items. Writing one value switches the "Personalize your lock screen" list from "Windows spotlight" to "Picture"; a test on a 26H2 VM (Home and Pro) confirmed the state of the list, and undo brought back "Windows spotlight". The lock screen picture itself wasn't observed.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` (in the engine `HKU\<SID of the signed-in user>`), value `SubscribedContent-338387Enabled`, **DWord**, set to `0`; `scope=user`.

@@ -1,7 +1,7 @@
 # privacy.toast-suggested – Wyłącz systemowe powiadomienia z sugestiami
 
 ## Werdykt 26H2
-Portować: zapis jednej wartości dodaje do listy nadawców powiadomień (System > Powiadomienia) systemowego nadawcę z sugestiami („Suggested” w angielskim Windows) z wyłączonym przełącznikiem; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano).
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Zapis jednej wartości dodaje do listy nadawców powiadomień (System > Powiadomienia) systemowego nadawcę z sugestiami („Suggested” w angielskim Windows) z wyłączonym przełącznikiem; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano).
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.Suggested` (w silniku `HKU\<SID zalogowanego>`), wartość `Enabled`, **DWord**, ustawiana na `0`; `scope=user`.

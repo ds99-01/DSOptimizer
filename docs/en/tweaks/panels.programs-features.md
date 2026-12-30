@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/panels.programs-features.md sha256: e14825259533bc88e77e478ed47a371a6f7182dac7e5a8ce493f04b26bfc501b -->
+<!-- source: docs/tweaks/panels.programs-features.md sha256: 5f602c6a8843e3e0d3bfd3b993cdf187b0d45222349d6a20a00d9a14b8a3bdf2 -->
 
 # panels.programs-features – Programs and Features
 
 ## Verdict for 26H2
-Port as `kind=panel`, `risk=safe`: on the 26H2 Home and Pro VMs the command opens the classic Programs and Features window, not Settings. The item only starts a program and changes nothing.
+In the program as a system panel, risk: safe. On the 26H2 Home and Pro VMs the command opens the classic Programs and Features window, not Settings. The item only starts a program and changes nothing.
 
 ## What it changes
 Nothing: `kind=panel` opens a window and doesn't write to the registry, services or files. `launch` field: `file` = `control.exe`, `arguments` = `/name Microsoft.ProgramsAndFeatures`.

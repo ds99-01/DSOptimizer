@@ -1,7 +1,7 @@
 # privacy.settings-365-ads – Karty konta Microsoft na stronie głównej Ustawień (DisableConsumerAccountStateContent)
 
 ## Werdykt 26H2
-Nie wchodzi: brak obserwowanego skutku na Home i Pro. Karty konta Microsoft na stronie głównej Ustawień zostały po zapisie polityki i po restarcie VM. Nie sprawdzono edycji Enterprise i Education, dla których Microsoft podaje tę politykę. Nie sprawdzono też karty „Back up your PC to Microsoft account” po restarcie VM, bo w próbie z restartem nie było jej w żadnej fazie.
+Nie ma w programie: brak obserwowanego skutku na Home i Pro. Karty konta Microsoft na stronie głównej Ustawień zostały po zapisie polityki i po restarcie VM. Nie sprawdzono edycji Enterprise i Education, dla których Microsoft podaje tę politykę. Nie sprawdzono też karty „Back up your PC to Microsoft account” po restarcie VM, bo w próbie z restartem nie było jej w żadnej fazie.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis:

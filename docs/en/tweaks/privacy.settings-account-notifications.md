@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.settings-account-notifications.md sha256: 9ff0a13aa8bd7a9b386a184e4a82a5da4fe236dd1e585bcb34d04cb95e134834 -->
+<!-- source: docs/tweaks/privacy.settings-account-notifications.md sha256: 7d43495a665427cce90dc24841bd1ebc96758f4d635656a9ac90ff2967bf921f -->
 
 # privacy.settings-account-notifications – Turn off account notifications in Settings
 
 ## Verdict for 26H2
-Port: the "Show notifications in Settings" toggle is changed by writing one value; a test on a 26H2 VM (Home and Pro) confirmed the toggle state. Evidence: toggle state in Settings; the content itself wasn't observed.
+In the program as a setting, risk: safe. The "Show notifications in Settings" toggle is changed by writing one value; a test on a 26H2 VM (Home and Pro) confirmed the toggle state. Evidence: toggle state in Settings; the content itself wasn't observed.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\SystemSettings\AccountNotifications` (in the engine `HKU\<SID of the signed-in user>`), value `EnableAccountNotifications`, **DWord**, set to `0`; `scope=user`.

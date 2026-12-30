@@ -1,7 +1,7 @@
 # ux.taskbar-task-view – Ukryj przycisk „Widok zadań” na pasku zadań
 
 ## Werdykt 26H2
-Portować: na Windows 11 26H2 (Home i Pro) jedna wartość rejestru daje widoczny skutek (sekcja „Obserwacja skutku”). Pozycja jest ręczna: `suggested=false`. Microsoft podaje nazwę wartości rejestru (sekcja „Źródła”); skutek potwierdza test.
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Na Windows 11 26H2 (Home i Pro) jedna wartość rejestru daje widoczny skutek (sekcja „Obserwacja skutku”). Pozycja jest ręczna: `suggested=false`. Microsoft podaje nazwę wartości rejestru (sekcja „Źródła”); skutek potwierdza test.
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`, wartość `ShowTaskViewButton`, **DWord**, ustawiana na `0` (`0` ukrywa przycisk, `1` pokazuje); `scope=user`, czyli ustawienie zalogowanego użytkownika.

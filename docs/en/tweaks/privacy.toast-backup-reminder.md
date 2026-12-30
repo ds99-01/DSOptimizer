@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.toast-backup-reminder.md sha256: f4601a28bec7dbb40bab6b157225aee53a20a5b83d93d76d083752e000b65751 -->
+<!-- source: docs/tweaks/privacy.toast-backup-reminder.md sha256: e4c4d3473bbb57b55ece8f332a96124dea13f9cd0e155b82af396761efe7be9d -->
 
 # privacy.toast-backup-reminder – Turn off system backup reminders
 
 ## Verdict for 26H2
-Port as a **non-suggested** item: writing one value adds the system backup reminder sender ("Backup settings" in English Windows) to the notification sender list (System > Notifications) with its toggle off; a test on a 26H2 VM (Home and Pro) confirmed the toggle state. Evidence: toggle state in Settings; the content itself wasn't observed. Not suggested, because backup reminders stop working.
+In the program as a setting, risk: safe. It is not one of the suggested items. Writing one value adds the system backup reminder sender ("Backup settings" in English Windows) to the notification sender list (System > Notifications) with its toggle off; a test on a 26H2 VM (Home and Pro) confirmed the toggle state. Evidence: toggle state in Settings; the content itself wasn't observed. Not suggested, because backup reminders stop working.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.BackupReminder` (in the engine `HKU\<SID of the signed-in user>`), value `Enabled`, **DWord**, set to `0`; `scope=user`.

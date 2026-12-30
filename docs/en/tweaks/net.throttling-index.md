@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/net.throttling-index.md sha256: c06e6962c2231c7b230ce27728ef2d6a4dc19202e6968dd309958f5f3a1d8a45 -->
+<!-- source: docs/tweaks/net.throttling-index.md sha256: 222de860a9e2830a8b7344fb1cfa2a02d717f053e3a6c2bf6c6a2df947fcd4e3 -->
 
-# net.throttling-index – NetworkThrottlingIndex / SystemResponsiveness (not ported)
+# net.throttling-index – NetworkThrottlingIndex / SystemResponsiveness (not in the program)
 
 ## Verdict for 26H2
-Not ported (decision of 2026-10-18): `NetworkThrottlingIndex` has no MS documentation, and `SystemResponsiveness` = 0 from the previous version is treated as 20 according to MS, so it changes nothing.
+Not in the program (decision of 2026-10-18): `NetworkThrottlingIndex` has no MS documentation, and `SystemResponsiveness` = 0 from the previous version is treated as 20 according to MS, so it changes nothing.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered (previous version): `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile`, `NetworkThrottlingIndex` = 0xFFFFFFFF and `SystemResponsiveness` = 0 (both DWord).
@@ -26,10 +26,10 @@ Read from the Home and Pro VMs (build 26300.9457), 2026-10-18 (Home = Pro, read 
 - Not settled: the effect of writing 0xFFFFFFFF or its persistence after a restart (not tested), the network effect (VM without a network).
 
 ## Detection and undo
-Not applicable, the item isn't ported. If it were ever reconsidered: only `NetworkThrottlingIndex` = 0xFFFFFFFF in `registry[]` (`original` = 10 according to the VM reading), `risk=experimental`, without a `SystemResponsiveness` entry.
+Not applicable, the item isn't in the program. If it were ever reconsidered: only `NetworkThrottlingIndex` = 0xFFFFFFFF in `registry[]` (`original` = 10 according to the VM reading), `risk=experimental`, without a `SystemResponsiveness` entry.
 
 ## Risks and warnings
 Reasons in the "What it changes" section. If the item were ever added, it would have to say that the value comes from unofficial guides, that MS doesn't document it, and that the effect is unmeasured.
 
 ## VM test
-Not applicable (the item isn't ported). Only the reading of the defaults on the Home and Pro VMs was done on 2026-10-18 (10 and 20, see "Defaults on a fresh 26H2"). Writing 0xFFFFFFFF, persistence after a restart and the network effect weren't checked.
+Not applicable (the item isn't in the program). Only the reading of the defaults on the Home and Pro VMs was done on 2026-10-18 (10 and 20, see "Defaults on a fresh 26H2"). Writing 0xFFFFFFFF, persistence after a restart and the network effect weren't checked.

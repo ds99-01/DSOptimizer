@@ -1,7 +1,7 @@
 # tools.restart-explorer – Uruchom ponownie pasek zadań i Eksploratora
 
 ## Werdykt 26H2
-Portować jako `kind=action`, `risk=safe` (alias z poprzedniej wersji `tool_restart_explorer`): na VM 26H2 Home i Pro po zatrzymaniu powłoki przez `Stop-Process -Force` Windows (winlogon) sam wznawia ją w nie więcej niż 1,42 s, ze zwykłymi uprawnieniami użytkownika (token `Limited`). Poprzednia wersja sama uruchamiała `explorer.exe` i dostawała Eksplorator z uprawnieniami administratora.
+Jest w programie jako akcja, ryzyko: bezpieczne (alias z poprzedniej wersji `tool_restart_explorer`). Na VM 26H2 Home i Pro po zatrzymaniu powłoki przez `Stop-Process -Force` Windows (winlogon) sam wznawia ją w nie więcej niż 1,42 s, ze zwykłymi uprawnieniami użytkownika (token `Limited`). Poprzednia wersja sama uruchamiała `explorer.exe` i dostawała Eksplorator z uprawnieniami administratora.
 
 ## Co zmienia
 Nie zapisuje rejestru, usług ani plików. Zatrzymuje powłokę Eksploratora zalogowanego użytkownika w jego sesji i sprawdza, czy wróciła nowa:

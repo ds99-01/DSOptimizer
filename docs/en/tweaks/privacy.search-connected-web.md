@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.search-connected-web.md sha256: 7cbb9c6bdd01a1a8b86b1ef041f9def57ae63496ff08baebabb9300d8136cfca -->
+<!-- source: docs/tweaks/privacy.search-connected-web.md sha256: ffd15dd1ac0d025e12187caee2955d0adaf4ae73a70f3e929f6dbc5fcd57054b -->
 
 # privacy.search-connected-web – ConnectedSearchUseWeb policy
 
 ## Verdict for 26H2
-Not ported: no effect on 26H2. After setting `ConnectedSearchUseWeb` = 0, Bing is still in the search results. The working mechanisms are described in `privacy.search-web-results.md`.
+Not in the program: no effect on 26H2. After setting `ConnectedSearchUseWeb` = 0, Bing is still in the search results. The working mechanisms are described in `privacy.search-web-results.md`.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered: `HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search`, `ConnectedSearchUseWeb`, DWord, `0`.

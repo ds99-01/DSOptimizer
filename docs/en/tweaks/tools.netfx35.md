@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/tools.netfx35.md sha256: 523670fe4ab702989a19cf52ee09f771e93d7ba25285e3f3dab9eed5c36566b4 -->
+<!-- source: docs/tweaks/tools.netfx35.md sha256: ba49e970cdbd8105055a9936e3daa30ae6fd96cad1a87fe90a3c9c715c65bf06 -->
 
 # tools.netfx35 – Turn on .NET Framework 3.5
 
 ## Verdict for 26H2
-Port as `kind=action`, `risk=safe` ("Tools" category, a long action with a progress window). On a fresh 26H2 the `NetFx3` component is off and its files aren't on the disk. After it's turned on with DISM, a program for .NET 3.5 compiles and runs (measured on Home).
+In the program as an action, risk: safe ("Tools" category, a long action with a progress window). On a fresh 26H2 the `NetFx3` component is off and its files aren't on the disk. After it's turned on with DISM, a program for .NET 3.5 compiles and runs (measured on Home).
 
 ## What it changes
 1. When a `dism`, `sfc` or `cleanmgr` process is already running, the program refuses (`Refused`): "The previous servicing operation is still in progress – try again in a moment." Nothing starts.

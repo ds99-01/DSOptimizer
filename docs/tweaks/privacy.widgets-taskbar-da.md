@@ -1,7 +1,7 @@
 # privacy.widgets-taskbar-da – przycisk Widżetów przez TaskbarDa (użytkownik)
 
 ## Werdykt 26H2
-Nie wchodzi: system blokuje zapis `TaskbarDa` (sterownik UCPD) dla każdego naszego procesu. Widżety wyłącza pozycja `privacy.widgets` (polityka maszynowa).
+Nie ma w programie: system blokuje zapis `TaskbarDa` (sterownik UCPD) dla każdego naszego procesu. Widżety wyłącza pozycja `privacy.widgets` (polityka maszynowa).
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis: `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`, `TaskbarDa`, DWord, `0` (`scope=user`). Przełącznik w Ustawieniach zapisuje tę wartość (0/1) i chowa przycisk od razu, ale nasz zapis kończy się `UnauthorizedAccessException`.

@@ -1,7 +1,7 @@
 # privacy.recall – Recall: AllowRecallEnablement i DisableAIDataAnalysis (migawki)
 
 ## Werdykt 26H2
-Nie wchodzi: nie dowiedziono (VM bez NPU, funkcja niedostępna). Dotyczy obu wartości: `AllowRecallEnablement` i `DisableAIDataAnalysis` (migawki). To nie jest dowód braku skutku na sprzęcie z NPU, tylko brak możliwości sprawdzenia na naszych VM.
+Nie ma w programie: nie dowiedziono (VM bez NPU, funkcja niedostępna). Dotyczy obu wartości: `AllowRecallEnablement` i `DisableAIDataAnalysis` (migawki). To nie jest dowód braku skutku na sprzęcie z NPU, tylko brak możliwości sprawdzenia na naszych VM.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważane wpisy:

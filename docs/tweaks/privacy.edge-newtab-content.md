@@ -1,7 +1,7 @@
 # privacy.edge-newtab-content – Ukryj treści MSN i domyślne kafelki na nowej karcie Edge
 
 ## Werdykt 26H2
-Portować jako pozycję **niesugerowaną**: dwie polityki Edge, każda z osobno obserwowanym skutkiem; test na VM 26H2 (Home i Pro) pokazał, że z nowej karty znika kanał MSN (`NewTabPageContentEnabled`), a z domyślnych kafelków zostaje tylko Microsoft 365 (`NewTabPageHideDefaultTopSites`). Niesugerowana, bo Edge traktuje te ustawienia jako polityki zarządzane przez organizację.
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Nie należy do sugerowanych. Dwie polityki Edge, każda z osobno obserwowanym skutkiem; test na VM 26H2 (Home i Pro) pokazał, że z nowej karty znika kanał MSN (`NewTabPageContentEnabled`), a z domyślnych kafelków zostaje tylko Microsoft 365 (`NewTabPageHideDefaultTopSites`). Niesugerowana, bo Edge traktuje te ustawienia jako polityki zarządzane przez organizację.
 
 ## Co zmienia
 - `HKLM\SOFTWARE\Policies\Microsoft\Edge`, dwie wartości **DWord**: `NewTabPageContentEnabled` ustawiana na `0` i `NewTabPageHideDefaultTopSites` ustawiana na `1`; `scope=machine`.

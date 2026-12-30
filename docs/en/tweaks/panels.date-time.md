@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/panels.date-time.md sha256: 8e7c881a4507f7e759c1c121d738673487384f45b37dbd42b9cb8128cd190c2c -->
+<!-- source: docs/tweaks/panels.date-time.md sha256: 65257f1e7a26259b7c3413f71f61611e5b3e88244320e0609848be26191f1d8b -->
 
 # panels.date-time – Date and Time
 
 ## Verdict for 26H2
-Port as `kind=panel`, `risk=safe`: on the 26H2 Home and Pro VMs the command opens the classic Date and Time window, not Settings. The item only starts a program and changes nothing.
+In the program as a system panel, risk: safe. On the 26H2 Home and Pro VMs the command opens the classic Date and Time window, not Settings. The item only starts a program and changes nothing.
 
 ## What it changes
 Nothing: `kind=panel` opens a window and doesn't write to the registry, services or files. `launch` field: `file` = `control.exe`, `arguments` = `/name Microsoft.DateAndTime`.

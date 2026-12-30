@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.recall.md sha256: e8954fa42e09ef49373847bc983238586b7cb78eb40c349bb2e67f6f24f72324 -->
+<!-- source: docs/tweaks/privacy.recall.md sha256: a7a3bfcff98ca40bb6abf1e0276968ca1341f97c9ac7a1419701f6f3b9b4c2cb -->
 
 # privacy.recall – Recall: AllowRecallEnablement and DisableAIDataAnalysis (snapshots)
 
 ## Verdict for 26H2
-Not ported: not proven (VM without an NPU, feature unavailable). This applies to both values: `AllowRecallEnablement` and `DisableAIDataAnalysis` (snapshots). This isn't evidence that there is no effect on hardware with an NPU, only that it couldn't be checked on our VMs.
+Not in the program: not proven (VM without an NPU, feature unavailable). This applies to both values: `AllowRecallEnablement` and `DisableAIDataAnalysis` (snapshots). This isn't evidence that there is no effect on hardware with an NPU, only that it couldn't be checked on our VMs.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entries considered:

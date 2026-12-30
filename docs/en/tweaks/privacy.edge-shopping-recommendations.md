@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.edge-shopping-recommendations.md sha256: f6d51c57c4bff425ce051934cc1caa0178692a9bc16efb0c3618afc3ea57d86f -->
+<!-- source: docs/tweaks/privacy.edge-shopping-recommendations.md sha256: 68ae1cba13b7d4b8a5d08208ca4cd8c5b1a8ee74697e2e28a9f093c7b967c7c5 -->
 
 # privacy.edge-shopping-recommendations – Turn off shopping and recommendations in Edge
 
 ## Verdict for 26H2
-Port as a **non-suggested** item: three Edge policies written together; a test on a 26H2 VM (Home and Pro) showed an effect in Edge settings (the shopping setting off and locked, with a notice that your organization manages it). A separate effect is visible only for `EdgeShoppingAssistantEnabled`; `ShowRecommendationsEnabled` and `SpotlightExperiencesAndRecommendationsEnabled` had no separate observation, and what they do is described on Microsoft's pages. Not suggested, because Edge shows the setting as managed by your organization.
+In the program as a setting, risk: safe. It is not one of the suggested items. Three Edge policies written together; a test on a 26H2 VM (Home and Pro) showed an effect in Edge settings (the shopping setting off and locked, with a notice that your organization manages it). A separate effect is visible only for `EdgeShoppingAssistantEnabled`; `ShowRecommendationsEnabled` and `SpotlightExperiencesAndRecommendationsEnabled` had no separate observation, and what they do is described on Microsoft's pages. Not suggested, because Edge shows the setting as managed by your organization.
 
 ## What it changes
 - `HKLM\SOFTWARE\Policies\Microsoft\Edge`, three **DWord** values set to `0`: `EdgeShoppingAssistantEnabled`, `ShowRecommendationsEnabled`, `SpotlightExperiencesAndRecommendationsEnabled`; `scope=machine`.

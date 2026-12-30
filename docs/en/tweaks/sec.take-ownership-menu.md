@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/sec.take-ownership-menu.md sha256: 6f534020dab05c37d0f65a6ee87102a5092b7f3754e02a259576906edbb039ad -->
+<!-- source: docs/tweaks/sec.take-ownership-menu.md sha256: 4d558c1fd938d1539973e0f1bde5a936be4d6497ebee04e9fe3418bf3af0edd9 -->
 
 # sec.take-ownership-menu – Add "Take ownership" to the context menu
 
 ## Verdict for 26H2
-Port as `caution`: the mechanism (static verbs in `HKLM\SOFTWARE\Classes`, a submenu with `ExtendedSubCommandsKey`, `Extended`, `AppliesTo`) is described by MS, and **the specific structure that works on 26H2 was settled by the VMs and the manual test with UAC** (below). The item only adds menu entries; it doesn't take ownership of anything itself. Everything in `registry[]` (C# API), no script, no `reg.exe`, no top-level `runas` key.
+In the program as a setting, risk: caution. The mechanism (static verbs in `HKLM\SOFTWARE\Classes`, a submenu with `ExtendedSubCommandsKey`, `Extended`, `AppliesTo`) is described by MS, and **the specific structure that works on 26H2 was settled by the VMs and the manual test with UAC** (below). The item only adds menu entries; it doesn't take ownership of anything itself. Everything in `registry[]` (C# API), no script, no `reg.exe`, no top-level `runas` key.
 
 ## What it changes
 Under each of the two shell classes: `*` (files) and `Directory` (folders). All REG_SZ, paths in `HKLM\SOFTWARE\Classes\<Class>\shell\DSOptimizer.TakeOwnership` (not `HKCR\`, because `HKCR` is the merged view of `HKLM\Software\Classes` and `HKCU\Software\Classes`, and the tweak has `scope=machine`):

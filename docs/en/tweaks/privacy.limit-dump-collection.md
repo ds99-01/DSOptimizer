@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.limit-dump-collection.md sha256: 204e2dedb61ce8f4df673daa7c678e3e89a16127544bb5a99cf574a0071ffd23 -->
+<!-- source: docs/tweaks/privacy.limit-dump-collection.md sha256: 4cc6a323e16b96b9a166df4826f50cd35102492f34ce50df4a8cd782d591cbd5 -->
 
 # privacy.limit-dump-collection – LimitDumpCollection
 
 ## Verdict for 26H2
-Not ported: no effect to show.
+Not in the program: no effect to show.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered: `HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection`, `LimitDumpCollection`, DWord, `1` (Microsoft policy: Windows Error Reporting sends only kernel mini dumps and user mode "triage" dumps; applies only to the optional diagnostic data path).
@@ -22,7 +22,7 @@ Not applicable (the item isn't in the catalog).
 Not applicable. The item didn't make it into the catalog.
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no VM case.
 
 ## Observed effect
 - **Home** (Polish Windows), 2026-10-21. Method: writing the policy and checking the Diagnostics & feedback page in Settings. Result: **no effect**.

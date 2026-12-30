@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.search-disable-web-search.md sha256: bddea8f565717f3f394c0b32da729897e05fc32adb8de35eb14413c436cd6ae9 -->
+<!-- source: docs/tweaks/privacy.search-disable-web-search.md sha256: b01c6b905a6b0bd6098b71ef0f7452d8d25b2cb18e71520ce60ae0c4017034fb -->
 
 # privacy.search-disable-web-search – DisableWebSearch policy
 
 ## Verdict for 26H2
-Not ported: no effect on 26H2. After setting `DisableWebSearch` = 1, Bing is still in the search results. The working mechanisms are described in `privacy.search-web-results.md`.
+Not in the program: no effect on 26H2. After setting `DisableWebSearch` = 1, Bing is still in the search results. The working mechanisms are described in `privacy.search-web-results.md`.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered: `HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search`, `DisableWebSearch`, DWord, `1`.

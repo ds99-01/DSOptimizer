@@ -1,7 +1,7 @@
 # repair.wu-reset-full – Zresetuj Windows Update i usuń blokady
 
 ## Werdykt 26H2
-Portować jako `kind=action`, `risk=experimental` (kategoria „Naprawy”): wszystko z `repair.wu-reset` plus eksport i usunięcie polityk Windows Update oraz przywrócenie typów startu usług WU do wartości świeżej 26H2. Na Pro komplet polityk testowych daje w Ustawieniach „Ustawieniami usługi Windows Update zarządza Twoja organizacja.” i nieaktywny przycisk, a po usunięciu klucza komunikat znika.
+Jest w programie jako akcja, ryzyko: eksperymentalne (kategoria „Naprawy”). Wszystko z `repair.wu-reset` plus eksport i usunięcie polityk Windows Update oraz przywrócenie typów startu usług WU do wartości świeżej 26H2. Na Pro komplet polityk testowych daje w Ustawieniach „Ustawieniami usługi Windows Update zarządza Twoja organizacja.” i nieaktywny przycisk, a po usunięciu klucza komunikat znika.
 
 ## Co zmienia
 Kroki ponad `repair.wu-reset`:

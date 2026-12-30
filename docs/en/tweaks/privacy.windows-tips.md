@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.windows-tips.md sha256: dd34eed649bfba9cc74e1e72d88315e8f58f361e1f8311262eb2669073fb9e3f -->
+<!-- source: docs/tweaks/privacy.windows-tips.md sha256: 0580aed50ab864d66f1643b344f1c3e2c26ec6d991f5d91b105718875522a887 -->
 
 # privacy.windows-tips – Turn off Windows tips and suggestions
 
 ## Verdict for 26H2
-Port: the "Get tips and suggestions when using Windows" checkbox is changed by writing one value; a test on a 26H2 VM (Home and Pro) confirmed the checkbox state. Evidence: toggle state in Settings; the content itself wasn't observed.
+In the program as a setting, risk: safe. The "Get tips and suggestions when using Windows" checkbox is changed by writing one value; a test on a 26H2 VM (Home and Pro) confirmed the checkbox state. Evidence: toggle state in Settings; the content itself wasn't observed.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` (in the engine `HKU\<SID of the signed-in user>`), value `SubscribedContent-338389Enabled`, **DWord**, set to `0`; `scope=user`.

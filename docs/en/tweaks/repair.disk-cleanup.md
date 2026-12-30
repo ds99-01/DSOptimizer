@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/repair.disk-cleanup.md sha256: c18fbea4557c934626e59fa5733ec85792d57a37e11e9c4a3ae5b548a30085d6 -->
+<!-- source: docs/tweaks/repair.disk-cleanup.md sha256: e87d502c48c66737ffeaca99507546ba13c32e881e9ca242ef214b469b4d7ee7 -->
 
 # repair.disk-cleanup – Clean up the disk
 
 ## Verdict for 26H2
-Port as `kind=action`, `risk=safe` ("Repairs" category, a long repair with a progress window). A fixed set of steps, with the way each one is done chosen by measurement on 26H2 Home and Pro VMs: direct deletion for files, a cmdlet for Delivery Optimization, DISM for the component store. **No `cleanmgr`**: on the Home and Pro VMs "Temporary Files" started outside the user session didn't finish within the 1,200 s limit, freed about 18 MB net and deleted only the 10-day-old file, not the 2-day-old one. The gain from Delivery Optimization on the VM was small (files being downloaded at that moment stay); a large gain after finished downloads is **to be confirmed on hardware**.
+In the program as an action, risk: safe ("Repairs" category, a long repair with a progress window). A fixed set of steps, with the way each one is done chosen by measurement on 26H2 Home and Pro VMs: direct deletion for files, a cmdlet for Delivery Optimization, DISM for the component store. **No `cleanmgr`**: on the Home and Pro VMs "Temporary Files" started outside the user session didn't finish within the 1,200 s limit, freed about 18 MB net and deleted only the 10-day-old file, not the 2-day-old one. The gain from Delivery Optimization on the VM was small (files being downloaded at that moment stay); a large gain after finished downloads is **to be confirmed on hardware**.
 
 ## What it changes
 1. When a `dism`, `sfc` or `cleanmgr` process is already running, the program refuses (`Refused`): "The previous servicing operation is still in progress – try again in a moment." Nothing starts. Then it reads the free space of the system drive.

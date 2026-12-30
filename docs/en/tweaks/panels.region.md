@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/panels.region.md sha256: ae8ec428221317ba105ca861b617d2632831d09be81bba125a1f68e44a91a861 -->
+<!-- source: docs/tweaks/panels.region.md sha256: a588882c656dceb96742ff7b5cb790ceaf40c9c9d7e0c85cdf9dd5ec9afad765 -->
 
 # panels.region – Region
 
 ## Verdict for 26H2
-Port as `kind=panel`, `risk=safe`: on the 26H2 Home and Pro VMs the command opens the classic Region window, not Settings. The item only starts a program and changes nothing.
+In the program as a system panel, risk: safe. On the 26H2 Home and Pro VMs the command opens the classic Region window, not Settings. The item only starts a program and changes nothing.
 
 ## What it changes
 Nothing: `kind=panel` opens a window and doesn't write to the registry, services or files. `launch` field: `file` = `control.exe`, `arguments` = `/name Microsoft.RegionAndLanguage`.

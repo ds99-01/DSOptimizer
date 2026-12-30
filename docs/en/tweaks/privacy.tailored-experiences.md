@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.tailored-experiences.md sha256: 353e0b5bfa6525e798cd93e205c6b2527a5109b9d36aa11f0e2a05829f19a900 -->
+<!-- source: docs/tweaks/privacy.tailored-experiences.md sha256: 1a3ab2524291a317d8544ef670f60167abb34d5bedc6afc27e628cbf82b0339b -->
 
 # privacy.tailored-experiences – Turn off personalized offers
 
 ## Verdict for 26H2
-Port: the "Personalized offers" toggle is changed by writing one value; a test on a 26H2 VM (Home and Pro) confirmed that the toggle matches the value. Evidence: toggle state in Settings; the content itself wasn't observed.
+In the program as a setting, risk: safe. The "Personalized offers" toggle is changed by writing one value; a test on a 26H2 VM (Home and Pro) confirmed that the toggle matches the value. Evidence: toggle state in Settings; the content itself wasn't observed.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy` (in the engine `HKU\<SID of the signed-in user>`), value `PersonalizedOffersEnabled`, **DWord**, set to `0`; `scope=user`.

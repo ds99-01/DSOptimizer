@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/panels.devices-printers.md sha256: 197e2249faab09e22025ac1e4e20ecd2c4a7d8e570e64d655a76b8c791151cb9 -->
+<!-- source: docs/tweaks/panels.devices-printers.md sha256: 3e3e02a8df005a351e9d92ad48a180a3e439b5a6a0015c33c621051e1c729eee -->
 
 # panels.devices-printers – Devices and Printers
 
 ## Verdict for 26H2
-Port as `kind=panel`, `risk=safe`: on the 26H2 Home and Pro VMs the command opens the classic Devices and Printers window in File Explorer, not Settings. Caveat: it needs File Explorer of the same account running in the current session; without it, it refuses instead of leaving an elevated File Explorer behind.
+In the program as a system panel, risk: safe. On the 26H2 Home and Pro VMs the command opens the classic Devices and Printers window in File Explorer, not Settings. Caveat: it needs File Explorer of the same account running in the current session; without it, it refuses instead of leaving an elevated File Explorer behind.
 
 ## What it changes
 Nothing: `kind=panel` opens a window and doesn't write to the registry, services or files. `launch` field: `file` = `shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}`, `arguments` = empty.

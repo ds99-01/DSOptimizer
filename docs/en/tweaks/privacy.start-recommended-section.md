@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.start-recommended-section.md sha256: d74d04f5f01170a55b52b860b91345ff463925e749b500e9caabc5eb9d2d4eb4 -->
+<!-- source: docs/tweaks/privacy.start-recommended-section.md sha256: 7b6c9be55b66d44e6350e9bd42dd845f676804a652c52b486fec91c8adec0217 -->
 
 # privacy.start-recommended-section – Hide the whole "Recommended" ("Recent") section in Start
 
 ## Verdict for 26H2
-Port: the `HideRecommendedSection` policy hides the "Recommended" section in Start (called "Recent" in the newer Start menu); tests on 26H2 VMs (Home and Pro, two builds) showed a real effect. Non-suggested item: the section also shows recently opened files, which can be useful every day.
+In the program as a setting, risk: safe. The `HideRecommendedSection` policy hides the "Recommended" section in Start (called "Recent" in the newer Start menu); tests on 26H2 VMs (Home and Pro, two builds) showed a real effect. Non-suggested item: the section also shows recently opened files, which can be useful every day.
 
 ## What it changes
 - `HKCU\Software\Policies\Microsoft\Windows\Explorer` (in the engine `HKU\<SID of the signed-in user>`), value `HideRecommendedSection`, **DWord**, set to `1`; `scope=user`.

@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.advertising-id.md sha256: 103b9d101fde678b1f38c1e2e3b5ab88e668c631965965004ff7897123b37c46 -->
+<!-- source: docs/tweaks/privacy.advertising-id.md sha256: 473749deb15a90314bdf587b3b7fc542c46568d8ed168c3b2815c9a3da9cd53b -->
 
 # privacy.advertising-id – Turn off the advertising ID
 
 ## Verdict for 26H2
-Port: the advertising ID toggle is changed with two values; a test on a 26H2 VM (Home and Pro) confirmed the toggle state (writing `1`/`1` turns it on, `0`/`0` turns it off). Evidence: toggle state in Settings; the content itself wasn't observed.
+In the program as a setting, risk: safe. The advertising ID toggle is changed with two values; a test on a 26H2 VM (Home and Pro) confirmed the toggle state (writing `1`/`1` turns it on, `0`/`0` turns it off). Evidence: toggle state in Settings; the content itself wasn't observed.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo` (in the engine `HKU\<SID of the signed-in user>`), value `Enabled`, **DWord**, `0`.

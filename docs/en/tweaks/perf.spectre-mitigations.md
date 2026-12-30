@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/perf.spectre-mitigations.md sha256: b284b335dcaaf875ddc0832f125ae717136acc1332b0224793c42dabc902109b -->
+<!-- source: docs/tweaks/perf.spectre-mitigations.md sha256: e7fba6ff083420401326533e0ebdd7c13bd40fed974616c1d97a5a9b17df7eed -->
 
-# perf.spectre-mitigations – turning off Spectre/Meltdown mitigations (not ported)
+# perf.spectre-mitigations – turning off Spectre/Meltdown mitigations (not in the program)
 
 ## Verdict for 26H2
-Not ported: the MS client page (KB4073119) ends at Windows 11 23H2, turning off the mitigations lowers protection on someone else's computer with no measured benefit, and detection sees only the registry, not the real state of the mitigations. The decision of 2026-10-18.
+Not in the program: the MS client page (KB4073119) ends at Windows 11 23H2, turning off the mitigations lowers protection on someone else's computer with no measured benefit, and detection sees only the registry, not the real state of the mitigations. The decision of 2026-10-18.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered (previous version and MS): `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management`, values `FeatureSettingsOverride` = 3 and `FeatureSettingsOverrideMask` = 3 (both DWord), restart required.
@@ -20,7 +20,7 @@ Reasons for rejection:
 - https://support.microsoft.com/help/4073119 – MS (KB4073119, Windows client guidance for IT Pros), accessed 2026-10-18: disabling values 3/3 and 1/3, restart, warnings, Applies-to up to Windows 11 23H2, change-log up to 2024-04-16.
 - https://support.microsoft.com/en-us/topic/windows-server-guidance-to-protect-against-speculative-execution-side-channel-vulnerabilities-2f965763-00e2-8f98-b632-0d96f30c8c8e – MS (server version), accessed 2026-10-18: "To disable…" sections, warnings for Hyper-V, RDS and untrusted code.
 - KB4074629 (output of `Get-SpeculationControlSettings`) – referenced by the MS page, not downloaded separately.
-- The values 3/3 and 1/3 come from a summary of the page; before any port, they must be compared by hand with the original KB4073119.
+- The values 3/3 and 1/3 come from a summary of the page; before the item is ever added, they must be compared by hand with the original KB4073119.
 
 ## Defaults on a fresh 26H2
 Reading from the Home and Pro VMs (build 26300.9457), 2026-10-18 (Home = Pro, read-only):
@@ -29,10 +29,10 @@ Reading from the Home and Pro VMs (build 26300.9457), 2026-10-18 (Home = Pro, re
 - `FeatureSettings` (a related value, not from the KB): DWORD 0; its meaning isn't in the MS sources, so it isn't interpreted.
 
 ## Detection and undo
-Not applicable, the item isn't ported. If it were reconsidered: two `registry[]` entries (both == 3 -> `Applied`), `original` = `<RemoveEntry>` (on a fresh 26H2 both values are missing). Open: whether deleting the values gives the same state as an explicit 0/3 (MS describes "restore defaults" as 0/3) and whether the system overwrites the values after a restart.
+Not applicable, the item isn't in the program. If it were reconsidered: two `registry[]` entries (both == 3 -> `Applied`), `original` = `<RemoveEntry>` (on a fresh 26H2 both values are missing). Open: whether deleting the values gives the same state as an explicit 0/3 (MS describes "restore defaults" as 0/3) and whether the system overwrites the values after a restart.
 
 ## Risks and warnings
 Reasons in the "What it changes" section. If the item ever went in, it would need `risk=experimental`, a warning about the loss of protection and about multi-user hosts and untrusted code (sentences from MS), with no performance promises.
 
 ## VM test
-Not applicable (the item isn't ported). Only the defaults were read, see above.
+Not applicable (the item isn't in the program). Only the defaults were read, see above.

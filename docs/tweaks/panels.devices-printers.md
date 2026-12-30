@@ -1,7 +1,7 @@
 # panels.devices-printers – Urządzenia i drukarki
 
 ## Werdykt 26H2
-Portować jako `kind=panel`, `risk=safe`: w VM 26H2 Home i Pro polecenie otwiera klasyczne okno „Urządzenia i drukarki — Eksplorator plików”, a nie Ustawienia. Zastrzeżenie: wymaga działającego Eksploratora tego samego konta w bieżącej sesji; bez niego odmawia, zamiast zostawić Eksplorator z uprawnieniami administratora.
+Jest w programie jako panel systemowy, ryzyko: bezpieczne. W VM 26H2 Home i Pro polecenie otwiera klasyczne okno „Urządzenia i drukarki — Eksplorator plików”, a nie Ustawienia. Zastrzeżenie: wymaga działającego Eksploratora tego samego konta w bieżącej sesji; bez niego odmawia, zamiast zostawić Eksplorator z uprawnieniami administratora.
 
 ## Co zmienia
 Nic: `kind=panel` otwiera okno i nie zapisuje ani rejestru, ani usług, ani plików. Pole `launch`: `file` = `shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}`, `arguments` = puste.

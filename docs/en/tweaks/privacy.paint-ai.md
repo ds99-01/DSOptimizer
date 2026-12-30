@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.paint-ai.md sha256: 0aa22d848fc39bd9d826363867a2d8f1552096893604d97403b6979cc4631e4a -->
+<!-- source: docs/tweaks/privacy.paint-ai.md sha256: 7e20d23b07b08f232cef3009e0cfbb5c13041b20128276c28a9dc0d584c3cf2c -->
 
 # privacy.paint-ai – AI features in Paint (DisableCocreator, DisableGenerativeFill, DisableImageCreator)
 
 ## Verdict for 26H2
-Not ported: not observable on the VM (Paint's AI features need an app update). The Paint version in the image doesn't offer AI features without an update, so it wasn't proven that the policies turn them off; a newer Paint version wasn't checked.
+Not in the program: not observable on the VM (Paint's AI features need an app update). The Paint version in the image doesn't offer AI features without an update, so it wasn't proven that the policies turn them off; a newer Paint version wasn't checked.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entries considered:
@@ -27,7 +27,7 @@ Not applicable (the item isn't in the catalog).
 Not applicable. The item didn't make it into the catalog.
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no VM case.
 
 ## Observed effect
 - **Home** (English Windows), 2026-11-07. Method: writing the three values through the registry API; Paint 11.2601.440.0 started again before the write, after the write and after undo and closed after reading. Result: **not observable**. In every phase Paint shows "Download updates to use AI features – You need the latest updates to use new AI features.", and the "Copilot" button is there before the write, after the write and after undo. The only difference: the "Sign in" button disappears after the write and comes back after undo, which doesn't prove the AI features are off. Paint started and was running after 10 s in every phase.

@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/repair.windows-old.md sha256: e3686881ff21c33031be86baecd157416b2a4416eca3adbe1f6e57e362ef9c41 -->
+<!-- source: docs/tweaks/repair.windows-old.md sha256: b74b12f0c1f5d5563cd89fcb7d120b184e6dfcc03aad82f9270c3e48679257ec -->
 
 # repair.windows-old – Remove the previous Windows installation
 
 ## Verdict for 26H2
-Port as `kind=action`, `risk=caution` ("Repairs" category, a long repair with a progress window). Mechanism measured on 26H2 Home and Pro VMs: the "Previous Installations" handler of Disk Cleanup (`cleanmgr /sagerun`) recognizes a prepared `C:\Windows.old` folder and deletes it. DSOptimizer doesn't take ownership of the files and doesn't change their permissions. The prepared folder is ordinary files owned by `BUILTIN\Administratorzy` (BUILTIN\Administrators on English Windows); a real `Windows.old` after a feature update has files with a `TrustedInstaller` ACL and thousands of items – this scenario is **to be confirmed on hardware**.
+In the program as an action, risk: caution ("Repairs" category, a long repair with a progress window). Mechanism measured on 26H2 Home and Pro VMs: the "Previous Installations" handler of Disk Cleanup (`cleanmgr /sagerun`) recognizes a prepared `C:\Windows.old` folder and deletes it. DSOptimizer doesn't take ownership of the files and doesn't change their permissions. The prepared folder is ordinary files owned by `BUILTIN\Administratorzy` (BUILTIN\Administrators on English Windows); a real `Windows.old` after a feature update has files with a `TrustedInstaller` ACL and thousands of items – this scenario is **to be confirmed on hardware**.
 
 ## What it changes
 1. When a `dism`, `sfc` or `cleanmgr` process is already running, the program refuses (`Refused`): "The previous servicing operation is still in progress – try again in a moment." Nothing starts.

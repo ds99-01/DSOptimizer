@@ -1,7 +1,7 @@
 # privacy.start-account-notifications – Wyłącz powiadomienia o koncie w menu Start
 
 ## Werdykt 26H2
-Portować: przełącznik „Pokaż powiadomienia związane z kontem” (Personalizacja > Start) zmienia się zapisem jednej wartości; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano).
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Przełącznik „Pokaż powiadomienia związane z kontem” (Personalizacja > Start) zmienia się zapisem jednej wartości; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano).
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` (w silniku `HKU\<SID zalogowanego>`), wartość `Start_AccountNotifications`, **DWord**, ustawiana na `0`; `scope=user`.

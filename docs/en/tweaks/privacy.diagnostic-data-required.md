@@ -1,17 +1,17 @@
-<!-- source: docs/tweaks/privacy.diagnostic-data-required.md sha256: 2eb0434da4633376485606e33f037f78323f68dc63719da5a891a41b6b6a63f0 -->
+<!-- source: docs/tweaks/privacy.diagnostic-data-required.md sha256: 9bf65dc9744535c6d7bcb9e8ad2a0bc5c47d2eeb16ccae291de34b49dbc8cb81 -->
 
 # privacy.diagnostic-data-required – Limit diagnostic data to required data
 
 ## Verdict for 26H2
-Port: a test on a 26H2 VM (Home and Pro) showed a real effect (a banner saying the settings are managed by your organization, the optional data toggle grayed out). The description says "limit diagnostic data to required data", not "turn off telemetry".
+In the program as a setting, risk: caution. A test on a 26H2 VM (Home and Pro) showed a real effect (a banner saying the settings are managed by your organization, the optional data toggle grayed out). The description says "limit diagnostic data to required data", not "turn off telemetry".
 
 ## What it changes
 - `HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection`, value `AllowTelemetry`, **DWord**, set to `1`; `scope=machine`.
 - The `DataCollection` key **exists on a fresh installation** (it has no `AllowTelemetry` value). Undo deletes only the value, the key stays (the VM test checks this, condition `KeyPresentAfterUndo`).
 - Level 1 = required data. The item doesn't turn off sending diagnostic data.
-- `AllowTelemetry=0` **is not ported**: according to Microsoft, the "Security" level is available only in Windows Enterprise/Education, and the VMs don't have these editions, so there is no evidence. On Home/Pro Microsoft describes 0 the same way as 1.
+- `AllowTelemetry=0` **is not in the program**: according to Microsoft, the "Security" level is available only in Windows Enterprise/Education, and the VMs don't have these editions, so there is no evidence. On Home/Pro Microsoft describes 0 the same way as 1.
 - The user mechanism (the optional diagnostic data toggle: `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection`, `AllowTelemetry` and `MaxTelemetryAllowed`, 1/1 by default) isn't changed; the item uses the policy.
-- The policy locks the optional data toggle in Settings (the `ConfigureTelemetryOptInSettingsUx` and `DisableDiagnosticDataViewer` policies aren't ported).
+- The policy locks the optional data toggle in Settings (the `ConfigureTelemetryOptInSettingsUx` and `DisableDiagnosticDataViewer` policies aren't included).
 
 ## Sources
 - Microsoft documentation: the Diagnostic Data page (data levels), the `System/AllowTelemetry` policy (Windows 10 1507+; Pro, Enterprise, Education), "Manage connections from Windows operating system components to Microsoft services" (registry: `HKLM\Software\Policies\Microsoft\Windows\DataCollection\AllowTelemetry`).

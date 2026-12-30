@@ -1,7 +1,7 @@
 # repair.windows-old – Usuń poprzednią instalację Windows
 
 ## Werdykt 26H2
-Portować jako `kind=action`, `risk=caution` (kategoria „Naprawy”, długa naprawa z oknem postępu). Mechanizm zmierzony na VM 26H2 Home i Pro: program obsługi „Previous Installations” Oczyszczania dysku (`cleanmgr /sagerun`) rozpoznaje przygotowany folder `C:\Windows.old` i go usuwa. DSOptimizer nie przejmuje własności plików i nie zmienia ich uprawnień. Przygotowany folder to zwykłe pliki z właścicielem `BUILTIN\Administratorzy`; prawdziwy `Windows.old` po aktualizacji funkcji ma pliki z ACL `TrustedInstaller` i tysiące elementów – ten scenariusz jest **do potwierdzenia na sprzęcie**.
+Jest w programie jako akcja, ryzyko: ostrożnie (kategoria „Naprawy”, długa naprawa z oknem postępu). Mechanizm zmierzony na VM 26H2 Home i Pro: program obsługi „Previous Installations” Oczyszczania dysku (`cleanmgr /sagerun`) rozpoznaje przygotowany folder `C:\Windows.old` i go usuwa. DSOptimizer nie przejmuje własności plików i nie zmienia ich uprawnień. Przygotowany folder to zwykłe pliki z właścicielem `BUILTIN\Administratorzy`; prawdziwy `Windows.old` po aktualizacji funkcji ma pliki z ACL `TrustedInstaller` i tysiące elementów – ten scenariusz jest **do potwierdzenia na sprzęcie**.
 
 ## Co zmienia
 1. Gdy działa już proces `dism`, `sfc` albo `cleanmgr`, program odmawia (`Refused`): „Poprzednia operacja serwisowania jeszcze trwa – spróbuj za chwilę.” Nic nie startuje.

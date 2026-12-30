@@ -1,15 +1,15 @@
-<!-- source: docs/tweaks/privacy.widgets.md sha256: f839082e0b4edc9cb66c9ecb8d2c74d47cf632f472fe8bff13bc6717451c899e -->
+<!-- source: docs/tweaks/privacy.widgets.md sha256: 591e31c64f3cf53ffd1eaf58c94129dc98eee382bfbff6561c827f2a2bdcaec7 -->
 
 # privacy.widgets – Turn off Widgets
 
 ## Verdict for 26H2
-Port: a test on a 26H2 VM (Home and Pro) showed a real effect. Documented by Microsoft in Policy CSP (Pro and higher, Home isn't listed); on Home the evidence is the VM test.
+In the program as a setting, risk: safe. A test on a 26H2 VM (Home and Pro) showed a real effect. Documented by Microsoft in Policy CSP (Pro and higher, Home isn't listed); on Home the evidence is the VM test.
 
 ## What it changes
 - `HKLM\SOFTWARE\Policies\Microsoft\Dsh`, value `AllowNewsAndInterests`, **DWord**, set to `0`; `scope=machine`.
 - On a fresh 26H2 neither the value nor the `Dsh` key exists. Apply creates the key, undo deletes the value and the empty `Dsh` key created by apply.
 - Apply doesn't restart File Explorer. The Widgets button disappears from the taskbar after File Explorer restarts: use the `tools.restart-explorer` action or sign in again. The board is blocked right away.
-- The user variant considered, `HKCU\...\Explorer\Advanced\TaskbarDa`, isn't ported, because the system blocks the write (see `privacy.widgets-taskbar-da.md`).
+- The user variant considered, `HKCU\...\Explorer\Advanced\TaskbarDa`, isn't in the program, because the system blocks the write (see `privacy.widgets-taskbar-da.md`).
 
 ## Sources
 - Test on 26H2 Home and Pro VMs, 2026-10-21 (build 26300.9457): mechanism read from the toggle in Settings and from changing the policy through the registry API (.NET `RegistryKey`).

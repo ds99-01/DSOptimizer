@@ -1,7 +1,7 @@
 # repair.network-reset – Zresetuj ustawienia sieci
 
 ## Werdykt 26H2
-Portować jako `kind=action`, `risk=caution`, `requiresReboot=true`: `netsh winsock reset` i `netsh int ip reset` działają na 26H2 Home i Pro, ale skutek widać dopiero po restarcie, a `netsh int ip reset` na świeżym systemie zawsze kończy się kodem 1 z jedną odmową dostępu przy chronionym kluczu. Dlatego ocena wyniku nie opiera się na „kod ≠ 0 = błąd”, tylko na zmierzonym wzorcu (niżej).
+Jest w programie jako akcja, ryzyko: ostrożnie. Wymaga restartu. `netsh winsock reset` i `netsh int ip reset` działają na 26H2 Home i Pro, ale skutek widać dopiero po restarcie, a `netsh int ip reset` na świeżym systemie zawsze kończy się kodem 1 z jedną odmową dostępu przy chronionym kluczu. Dlatego ocena wyniku nie opiera się na „kod ≠ 0 = błąd”, tylko na zmierzonym wzorcu (niżej).
 
 ## Co zmienia
 Skrypt uruchamia kolejno:

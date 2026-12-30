@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.spotlight-third-party.md sha256: 4ad632bd6060e7055136386e6d889e064f4b50a457d444224d504210363fb0d0 -->
+<!-- source: docs/tweaks/privacy.spotlight-third-party.md sha256: aed7b4813d88b11c90a5ecfb720f043977ea773d350463eaa9830aafbab1ab53 -->
 
 # privacy.spotlight-third-party – Third-party Spotlight suggestions (DisableThirdPartySuggestions)
 
 ## Verdict for 26H2
-Not ported: no effect to show.
+Not in the program: no effect to show.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered: `HKCU\Software\Policies\Microsoft\Windows\CloudContent`, `DisableThirdPartySuggestions`, DWord, `1`.

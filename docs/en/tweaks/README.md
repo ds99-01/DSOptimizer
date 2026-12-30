@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/README.md sha256: d51dd1a0a2fe88636ce4bab050a1ac4e1031eb09822af4837b76b97e7de15097 -->
+<!-- source: docs/tweaks/README.md sha256: ed9bda45482c6bf3b77a3ff665c90165e88a54f5cb48a8b4605301fc6b8d61aa -->
 
 # Catalog item documentation
 
@@ -8,7 +8,7 @@ shows up in `tools/i18n/Get-MissingTranslations.ps1`). The file layout is fixed:
 below, in this order. This file is the template: copy the headings into a new `<id>.md` and replace the one-line instructions with content.
 
 ## Verdict for 26H2
-One sentence: whether the item makes sense on Windows 11 26H2 (port / don't port / placebo) and why.
+One sentence: whether the item makes sense on Windows 11 26H2 (in the program / not in the program / placebo) and why. For an item that is in the program, start with a sentence such as "In the program as a setting, risk: safe." (kind: setting, action or system panel; risk: safe, caution or experimental).
 
 ## What it changes
 List exactly what is touched: registry keys (path, name, type, value), services, commands and scripts.

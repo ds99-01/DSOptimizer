@@ -139,7 +139,7 @@ public class PrivacyCatalogTests
         ["privacy.diagtrack"] = new[] { new ExpectedService("DiagTrack", ServiceStartType.Disabled, true, ServiceStartType.Automatic) },
     };
 
-    /// <summary>Kandydaci, którzy wypadli: id dokumentu z werdyktem „nie wchodzi” i fraza, która ma w nim być.</summary>
+    /// <summary>Kandydaci, którzy wypadli: id dokumentu z werdyktem „Nie ma w programie” i fraza, która ma w nim być.</summary>
     public static readonly (string DocId, string Phrase)[] Dropped =
     {
         ("privacy.copilot-policy", "kategoria Aplikacje"),
@@ -365,7 +365,7 @@ public class PrivacyCatalogTests
         {
             Assert.DoesNotContain(docId, ids);
             var doc = Doc(docId);
-            Assert.Contains("nie wchodzi:", doc, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("Nie ma w programie:", doc, StringComparison.OrdinalIgnoreCase);
             Assert.Contains(phrase, doc, StringComparison.Ordinal);
             Assert.Contains("## Obserwacja skutku", doc, StringComparison.Ordinal);
         }
@@ -479,7 +479,7 @@ public class PrivacyCatalogTests
         Assert.Contains("nie przywraca zdjęć dnia", warnings, StringComparison.Ordinal);
         Assert.Contains("Personalizacja > Tło", warnings, StringComparison.Ordinal);
         var doc = Doc(def.Id);
-        Assert.Contains("niesugerowan", doc, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Nie należy do sugerowanych", doc, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("po cofnięciu tło zostaje „Obraz”", doc, StringComparison.Ordinal);
     }
 

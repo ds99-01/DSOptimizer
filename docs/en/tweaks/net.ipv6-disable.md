@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/net.ipv6-disable.md sha256: 620b75ec82f4eb033de47e0e0b9804933bf4dc88906d02378b8799a893fe4193 -->
+<!-- source: docs/tweaks/net.ipv6-disable.md sha256: 925f2bc0c0a4079c0798ef6da542d77dbf6fbe3d5a101afd75f0f7fb471b003a -->
 
 # net.ipv6-disable – Turn off IPv6
 
 ## Verdict for 26H2
-Port as `experimental`, with warnings based on the MS documentation: the value 0xFF is documented ("IPv6 disabled"), but MS explicitly doesn't recommend disabling IPv6 and recommends Prefer IPv4 (`net.ipv6-prefer-ipv4`) instead. The description from the previous version ("relieves DNS", "speeds up name resolution") and the warnings about Intune/DirectAccess have no MS source, so they don't go into the catalog.
+In the program as a setting, risk: experimental, with warnings based on the MS documentation. The value 0xFF is documented ("IPv6 disabled"), but MS explicitly doesn't recommend disabling IPv6 and recommends Prefer IPv4 (`net.ipv6-prefer-ipv4`) instead. The description from the previous version ("relieves DNS", "speeds up name resolution") and the warnings about Intune/DirectAccess have no MS source, so they don't go into the catalog.
 
 ## What it changes
 - `HKLM\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters`, value `DisabledComponents`, **DWord**: none -> `0xFF` (255). `scope=machine`, written through the registry API in C#, no script.

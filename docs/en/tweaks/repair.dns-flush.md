@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/repair.dns-flush.md sha256: c867bfb1df656ccb1781a4d6e2cdf7d92b9b565057fb19261b3e9fe37fdde9bc -->
+<!-- source: docs/tweaks/repair.dns-flush.md sha256: ac6bb1fe2e3b455c82b472e381538c595ff4bec49e651ffea4683c7b8a2bf782 -->
 
 # repair.dns-flush – Clear the DNS cache
 
 ## Verdict for 26H2
-Port as `kind=action`, `risk=safe` ("Repairs" category): clearing the name resolution cache (`Clear-DnsClientCache`) works on 26H2 Home and Pro, and the effect can be confirmed by verification (`Get-DnsClientCache`). No undo: the cache rebuilds itself.
+In the program as an action, risk: safe ("Repairs" category). Clearing the name resolution cache (`Clear-DnsClientCache`) works on 26H2 Home and Pro, and the effect can be confirmed by verification (`Get-DnsClientCache`). No undo: the cache rebuilds itself.
 
 ## What it changes
 Clears the DNS client cache (the `Dnscache` service). Doesn't change DNS settings, the `hosts` file, the registry or the adapter configuration. Script:

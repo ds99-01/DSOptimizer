@@ -1440,7 +1440,7 @@ public class RepairStoreCatalogTests
     public void Docs_ExistWithMeasuredFindingsAndSources()
     {
         var text = File.ReadAllText(RepoRoot.Combine("docs", "tweaks", Id + ".md"), Encoding.UTF8).Replace("\r\n", "\n");
-        Assert.Contains("## Werdykt 26H2\nPortować jako `kind=action`, `risk=caution`", text, StringComparison.Ordinal);
+        Assert.Contains("## Werdykt 26H2\nJest w programie jako akcja, ryzyko: ostrożnie (kategoria „Naprawy”).", text, StringComparison.Ordinal);
         Assert.Contains("22506.1400.2.0", text, StringComparison.Ordinal);
         Assert.Contains("0x80070520", text, StringComparison.Ordinal);
         Assert.Contains("0x80072ee7", text, StringComparison.Ordinal);

@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.spotlight.md sha256: 6ae85c9186af4fe6ca5f484e38ce0eb96577f3efe631a7017ad6c044eb6a527f -->
+<!-- source: docs/tweaks/privacy.spotlight.md sha256: a666edddc39050d233fe23722b4dd1bd3de1804f85766fe50286fe9dc5dc79e4 -->
 
 # privacy.spotlight – Turn off Windows spotlight (pictures of the day)
 
 ## Verdict for 26H2
-Port as a **non-suggested** item with a warning. There is an effect: the desktop background stops being a picture of the day. Undo removes the policy, but doesn't bring back the "Windows spotlight" background. The warning in the catalog says that the pictures of the day have to be chosen again in Settings > Personalization > Background.
+In the program as a setting, risk: caution, with a warning. It is not one of the suggested items. There is an effect: the desktop background stops being a picture of the day. Undo removes the policy, but doesn't bring back the "Windows spotlight" background. The warning in the catalog says that the pictures of the day have to be chosen again in Settings > Personalization > Background.
 
 ## What it changes
 - `HKCU\Software\Policies\Microsoft\Windows\CloudContent` (in the engine `HKU\<SID of the signed-in user>`), value `DisableWindowsSpotlightFeatures`, **DWord**, set to `1`; `scope=user`.

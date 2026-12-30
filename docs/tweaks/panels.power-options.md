@@ -1,7 +1,7 @@
 # panels.power-options – Opcje zasilania
 
 ## Werdykt 26H2
-Portować jako `kind=panel`, `risk=safe`: w VM 26H2 Home i Pro polecenie otwiera klasyczne okno „Opcje zasilania”, a nie Ustawienia. Pozycja tylko uruchamia program i niczego nie zmienia.
+Jest w programie jako panel systemowy, ryzyko: bezpieczne. W VM 26H2 Home i Pro polecenie otwiera klasyczne okno „Opcje zasilania”, a nie Ustawienia. Pozycja tylko uruchamia program i niczego nie zmienia.
 
 ## Co zmienia
 Nic: `kind=panel` otwiera okno i nie zapisuje ani rejestru, ani usług, ani plików. Pole `launch`: `file` = `control.exe`, `arguments` = `/name Microsoft.PowerOptions`.

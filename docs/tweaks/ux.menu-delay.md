@@ -1,7 +1,7 @@
 # ux.menu-delay – Szybsze otwieranie podmenu
 
 ## Werdykt 26H2
-Portować: wartość `MenuShowDelay` istnieje na świeżym 26H2 jako `REG_SZ "400"` (VM), więc tweak ma realny, odczytywalny stan. Skutek zmierzony 2026-12-28 na Pro i Home: po ponownym zalogowaniu podmenu otwiera się po ok. 0,03 s zamiast ok. 0,4 s (sekcja „Obserwacja skutku”).
+Jest w programie jako ustawienie, ryzyko: bezpieczne. Wartość `MenuShowDelay` istnieje na świeżym 26H2 jako `REG_SZ "400"` (VM), więc tweak ma realny, odczytywalny stan. Skutek zmierzony 2026-12-28 na Pro i Home: po ponownym zalogowaniu podmenu otwiera się po ok. 0,03 s zamiast ok. 0,4 s (sekcja „Obserwacja skutku”).
 
 ## Co zmienia
 - `HKCU\Control Panel\Desktop`, wartość `MenuShowDelay`, typ **String** (REG_SZ, tekst z liczbą milisekund), `400` -> `10`.

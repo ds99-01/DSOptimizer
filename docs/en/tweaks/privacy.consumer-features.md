@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.consumer-features.md sha256: 53912971fa4c0c1a83d6de338263c81c88bd381b8b2d024f39728505fec2132e -->
+<!-- source: docs/tweaks/privacy.consumer-features.md sha256: 19b1ff3a86c6199bb953d25688970da6b5569f572bf0edd5c4dbf818f7d2712a -->
 
 # privacy.consumer-features – Consumer experiences (DisableWindowsConsumerFeatures)
 
 ## Verdict for 26H2
-Not ported: no effect for the signed-in account. The `DisableWindowsConsumerFeatures` policy at most affects new profiles, which is out of scope.
+Not in the program: no effect for the signed-in account. The `DisableWindowsConsumerFeatures` policy at most affects new profiles, which is out of scope.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered: `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent`, `DisableWindowsConsumerFeatures`, DWord, `1`.
@@ -22,7 +22,7 @@ Not applicable (the item isn't in the catalog).
 Not applicable. The item didn't make it into the catalog.
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no VM case.
 
 ## Observed effect
 - **Home** (Polish Windows), 2026-10-21. Method: writing the policy, checking Start and Settings, restarting the VM. Result: **no effect** for the signed-in account (pinned WhatsApp, LinkedIn, Solitaire stay, Settings unchanged), also after restarting the VM.

@@ -1,7 +1,7 @@
 # privacy.activity-history – Historia aktywności (EnableActivityFeed, PublishUserActivities, UploadUserActivities)
 
 ## Werdykt 26H2
-nie wchodzi: nieobserwowalne na VM (brak strony Historii aktywności). W Ustawieniach 26H2 nie ma strony, na której polityki mogłyby coś zmienić, więc nie dowiedziono ani działania, ani braku działania trzech wartości.
+Nie ma w programie: nieobserwowalne na VM (brak strony Historii aktywności). W Ustawieniach 26H2 nie ma strony, na której polityki mogłyby coś zmienić, więc nie dowiedziono ani działania, ani braku działania trzech wartości.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważane wpisy:
@@ -25,7 +25,7 @@ Nie dotyczy (pozycja nie jest w katalogu).
 Nie dotyczy. Pozycja nie weszła do katalogu.
 
 ## Test VM
-Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
+Nie dotyczy: pozycji nie ma w katalogu, więc nie ma przypadku VM.
 
 ## Obserwacja skutku
 - **Home** (angielski Windows), 2026-11-07. Metoda: zapis trzech polityk przez API rejestru, strona `ms-settings:privacy-activityhistory` i lista „Privacy & security” w świeżym oknie Ustawień przed zapisem, po zapisie i po cofnięciu, potem powtórka z restartem VM po zapisie i po cofnięciu. Wynik: **nieobserwowalne**. `ms-settings:privacy-activityhistory` otwiera stronę główną Ustawień, a na liście „Privacy & security” nie ma pozycji „Activity history”; tak samo we wszystkich fazach, także po restarcie VM.

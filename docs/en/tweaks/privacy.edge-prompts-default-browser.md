@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.edge-prompts-default-browser.md sha256: 29f5b29e02dfe002080659e37964187dc8e4ace4ec31d75e32c49a42ef825f25 -->
+<!-- source: docs/tweaks/privacy.edge-prompts-default-browser.md sha256: 5875dd1ee7e0b325f318d9c1b9022a78a0cea7972b933c1bdf6f2e592146a01d -->
 
 # privacy.edge-prompts-default-browser – Edge default browser prompts (DefaultBrowserSettingEnabled)
 
 ## Verdict for 26H2
-Not ported: not observable on the VM (no default browser prompt). There was no prompt in any phase, including without the policies, so neither an effect nor the lack of one was proven for either policy. Edge was the default browser on the VM and was started with the `--no-first-run` flag, which may suppress prompts by itself.
+Not in the program: not observable on the VM (no default browser prompt). There was no prompt in any phase, including without the policies, so neither an effect nor the lack of one was proven for either policy. Edge was the default browser on the VM and was started with the `--no-first-run` flag, which may suppress prompts by itself.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entries considered:
@@ -27,7 +27,7 @@ Not applicable (the item isn't in the catalog).
 Not applicable. The item didn't make it into the catalog.
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no VM case.
 
 ## Observed effect
 - **Home** (English Windows), 2026-11-07. Method: writing both policies through the registry API; Edge 157.0.4341.42 started again in every phase with the `--no-first-run` flag (without it the welcome screen covered the page); the `edge://settings/defaultBrowser` and `edge://policy` pages before the write, after the write and after undo. Result: **not observable**. There was no default browser prompt in any phase; Edge was the default browser on the VM, and the test doesn't settle whether the policies work. Both policies had status OK in `edge://policy`.

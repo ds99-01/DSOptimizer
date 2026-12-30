@@ -1,7 +1,7 @@
 # privacy.notepad-ai – Wyłącz funkcje AI w Notatniku
 
 ## Werdykt 26H2
-Portować jako pozycję **niesugerowaną**: jedna wartość opisana przez Microsoft; test na VM 26H2 (Home i Pro) pokazał, że z Notatnika znika przycisk „Writing tools” / „Narzędzia do pisania” (funkcje AI), a po zmianie Notatnik się uruchamia i działa. `risk=caution`, bo znika funkcja Notatnika.
+Jest w programie jako ustawienie, ryzyko: ostrożnie. Nie należy do sugerowanych. Jedna wartość opisana przez Microsoft; test na VM 26H2 (Home i Pro) pokazał, że z Notatnika znika przycisk „Writing tools” / „Narzędzia do pisania” (funkcje AI), a po zmianie Notatnik się uruchamia i działa. `risk=caution`, bo znika funkcja Notatnika.
 
 ## Co zmienia
 - `HKLM\SOFTWARE\Policies\WindowsNotepad`, wartość **DWord** `DisableAIFeatures` ustawiana na `1`; `scope=machine`.

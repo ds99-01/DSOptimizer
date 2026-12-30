@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/ux.taskbar-task-view.md sha256: f306ff8391a2900297e5e9e40ad0549afbcffc75695db89e67c916a85531de29 -->
+<!-- source: docs/tweaks/ux.taskbar-task-view.md sha256: 1705ebc4a248a96eebed047a8e16fc30b5e8c1ea25faf0bbc776d8f49dc93797 -->
 
 # ux.taskbar-task-view – Hide the "Task view" button on the taskbar
 
 ## Verdict for 26H2
-Port: on Windows 11 26H2 (Home and Pro) one registry value gives a visible effect (section "Observed effect"). The item is manual: `suggested=false`. Microsoft gives the registry value name (section "Sources"); the test confirms the effect.
+In the program as a setting, risk: safe. On Windows 11 26H2 (Home and Pro) one registry value gives a visible effect (section "Observed effect"). The item is manual: `suggested=false`. Microsoft gives the registry value name (section "Sources"); the test confirms the effect.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`, value `ShowTaskViewButton`, **DWord**, set to `0` (`0` hides the button, `1` shows it); `scope=user`, which means the signed-in user's setting.

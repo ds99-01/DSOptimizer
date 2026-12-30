@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/panels.sound.md sha256: 3292c091e7dd069c4669f651da15e691d74b6c80de6fba8ec84b830f197341e5 -->
+<!-- source: docs/tweaks/panels.sound.md sha256: f2f2eb90ca9622523b66bcd6a2c695e190f9d3183b5b2c3a2bc34b6a660dd305 -->
 
 # panels.sound – Sound
 
 ## Verdict for 26H2
-Port as `kind=panel`, `risk=safe`: on the 26H2 Home and Pro VMs the command opens the classic Sound window, not Settings. The window is confirmed by a VM measurement and by a click in the program (Pro, English Windows); the result of an earlier manual attempt with Win+R wasn't established.
+In the program as a system panel, risk: safe. On the 26H2 Home and Pro VMs the command opens the classic Sound window, not Settings. The window is confirmed by a VM measurement and by a click in the program (Pro, English Windows); the result of an earlier manual attempt with Win+R wasn't established.
 
 ## What it changes
 Nothing: `kind=panel` opens a window and doesn't write to the registry, services or files. `launch` field: `file` = `control.exe`, `arguments` = `/name Microsoft.Sound`.

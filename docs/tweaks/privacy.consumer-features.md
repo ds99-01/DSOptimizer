@@ -1,7 +1,7 @@
 # privacy.consumer-features – Consumer experiences (DisableWindowsConsumerFeatures)
 
 ## Werdykt 26H2
-nie wchodzi: brak skutku dla zalogowanego konta. Polityka `DisableWindowsConsumerFeatures` najwyżej wpływa na nowe profile, co jest poza zakresem.
+Nie ma w programie: brak skutku dla zalogowanego konta. Polityka `DisableWindowsConsumerFeatures` najwyżej wpływa na nowe profile, co jest poza zakresem.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis: `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent`, `DisableWindowsConsumerFeatures`, DWord, `1`.
@@ -20,7 +20,7 @@ Nie dotyczy (pozycja nie jest w katalogu).
 Nie dotyczy. Pozycja nie weszła do katalogu.
 
 ## Test VM
-Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
+Nie dotyczy: pozycji nie ma w katalogu, więc nie ma przypadku VM.
 
 ## Obserwacja skutku
 - **Home** (polski Windows), 2026-10-21. Metoda: zapis polityki, przegląd Start i Ustawień, restart VM. Wynik: **brak skutku** dla zalogowanego konta (przypięte WhatsApp, LinkedIn, Solitaire zostają, Ustawienia bez zmian), także po restarcie VM.

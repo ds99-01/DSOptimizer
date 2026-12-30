@@ -1,7 +1,7 @@
 # net.ipv6-disable – Wyłącz IPv6
 
 ## Werdykt 26H2
-Portować jako `experimental`, z ostrzeżeniami opartymi na dokumentacji MS: wartość 0xFF jest udokumentowana („IPv6 disabled”), ale MS wprost nie zaleca wyłączania IPv6 i poleca Prefer IPv4 (`net.ipv6-prefer-ipv4`). Opis z poprzedniej wersji („odciąża DNS”, „przyspiesza rozwiązywanie nazw”) i ostrzeżenia o Intune/DirectAccess nie mają źródła MS, więc nie wchodzą do katalogu.
+Jest w programie jako ustawienie, ryzyko: eksperymentalne, z ostrzeżeniami opartymi na dokumentacji MS. Wartość 0xFF jest udokumentowana („IPv6 disabled”), ale MS wprost nie zaleca wyłączania IPv6 i poleca Prefer IPv4 (`net.ipv6-prefer-ipv4`). Opis z poprzedniej wersji („odciąża DNS”, „przyspiesza rozwiązywanie nazw”) i ostrzeżenia o Intune/DirectAccess nie mają źródła MS, więc nie wchodzą do katalogu.
 
 ## Co zmienia
 - `HKLM\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters`, wartość `DisabledComponents`, **DWord**: brak -> `0xFF` (255). `scope=machine`, zapis przez API rejestru w C#, bez skryptu.

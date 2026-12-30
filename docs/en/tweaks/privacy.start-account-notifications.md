@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.start-account-notifications.md sha256: b72f8e875c298747d1f9d6556888c5f4e68e6ae99d329992fac565d3d0ccdb8e -->
+<!-- source: docs/tweaks/privacy.start-account-notifications.md sha256: 31763bc04beb21047efcb5344f8e85c7b928647e7baa3c93cad0ea9110efcd7a -->
 
 # privacy.start-account-notifications – Turn off account notifications in the Start menu
 
 ## Verdict for 26H2
-Port: the "Show account-related notifications" toggle (Personalization > Start) is changed by writing one value; a test on a 26H2 VM (Home and Pro) confirmed the toggle state. Evidence: toggle state in Settings; the content itself wasn't observed.
+In the program as a setting, risk: safe. The "Show account-related notifications" toggle (Personalization > Start) is changed by writing one value; a test on a 26H2 VM (Home and Pro) confirmed the toggle state. Evidence: toggle state in Settings; the content itself wasn't observed.
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced` (in the engine `HKU\<SID of the signed-in user>`), value `Start_AccountNotifications`, **DWord**, set to `0`; `scope=user`.

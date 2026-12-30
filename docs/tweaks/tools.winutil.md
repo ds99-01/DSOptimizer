@@ -1,7 +1,7 @@
 # tools.winutil – Otwórz WinUtil (Chris Titus)
 
 ## Werdykt 26H2
-Portować jako `kind=action`, `risk=caution`: pozycja pobiera oficjalny `winutil.ps1` z najnowszego stabilnego wydania na GitHubie, sprawdza SHA256 i otwiera go w osobnym oknie PowerShell. Niczego więcej nie robi. To cudzy kod z internetu uruchamiany jako admin, którego treści DSOptimizer nie ocenia.
+Jest w programie jako akcja, ryzyko: ostrożnie. Pozycja pobiera oficjalny `winutil.ps1` z najnowszego stabilnego wydania na GitHubie, sprawdza SHA256 i otwiera go w osobnym oknie PowerShell. Niczego więcej nie robi. To cudzy kod z internetu uruchamiany jako admin, którego treści DSOptimizer nie ocenia.
 
 To **drugi wyjątek** od zasady „program sam niczego nie pobiera” (pierwszy: RustDesk z GitHuba). Zakres: jeden plik (`winutil.ps1`), jedno repo (`ChrisTitusTech/winutil`), jedno źródło (`releases/latest`).
 

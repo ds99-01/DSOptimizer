@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/perf.paging-executive.md sha256: 8d2523016847ddf47b92a7389fe992e4a5171635031aabe67fb59cf1c44657ce -->
+<!-- source: docs/tweaks/perf.paging-executive.md sha256: 5465cd782768d25ea88fa3afd0d3e3aa9ab883c1264187b12c45ad530b0522ff -->
 
 # perf.paging-executive – Keep kernel and driver code in memory
 
 ## Verdict for 26H2
-Port as experimental: the value is documented by MS, but only in archived sources (Windows Server 2003, a blog post from 2007). No evidence of a benefit on 26H2: MS says nothing about Windows 10/11, and on the VM there is no indicator that would show the effect.
+In the program as a setting, risk: experimental. The value is documented by MS, but only in archived sources (Windows Server 2003, a blog post from 2007). No evidence of a benefit on 26H2: MS says nothing about Windows 10/11, and on the VM there is no indicator that would show the effect.
 
 ## What it changes
 - `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management`, value `DisablePagingExecutive`, **DWord**: `0` -> `1`. `scope=machine`, written through the registry API in C#, without a script.
