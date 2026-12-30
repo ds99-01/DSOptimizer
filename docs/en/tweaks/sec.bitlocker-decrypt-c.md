@@ -1,15 +1,15 @@
-<!-- source: docs/tweaks/sec.bitlocker-decrypt-c.md sha256: f7d88d51cb09664ca3d1a9bbd8e44a4f961cde467604d57047a02dfa7d5f98e7 -->
+<!-- source: docs/tweaks/sec.bitlocker-decrypt-c.md sha256: 4ae43d33460deb7ea796efbd930d5d8b1ac7024157bece0b0e971d0372577436 -->
 
 # sec.bitlocker-decrypt-c – Turn off BitLocker encryption on the C: drive
 
 ## Verdict for 26H2
-Port as `kind=action`, `risk=caution` (new item; the previous version had no decryption, `sec_bitlocker_kill` is the block on automatic encryption, a separate item `sec.bitlocker-prevent-auto`). Decisions:
+Port as `kind=action`, `risk=caution`. The block on automatic encryption is a separate item, `sec.bitlocker-prevent-auto`. How it works:
 - The action has no detection, journal or undo. The only evidence of the effect is the **verification** of `ConversionStatus` after `Decrypt`; a mismatched reading gives an exit code ≠ 0 (`Failed`), not a green `Executed`.
 - `Decrypt` returns right away, and Windows decrypts in the background (even after a restart), so the action **doesn't wait** for the end. Success means "decryption started or in progress", not "drive decrypted".
 - Auto-unlock keys of other drives (`FVE_E_AUTOUNLOCK_ENABLED`) are `Failed`; the action doesn't remove them itself (that would change other drives, a user decision).
 
 ## What it changes
-- The script (`script.apply`, `-File`, PowerShell 5.1) calls WMI only through two helper functions: `Get-DsoVolumeConversionStatus` (returns an object with `ReturnValue`, `ConversionStatus`, `EncryptionPercentage`, and `$null` when there's no volume) and `Invoke-DsoVolumeDecrypt` (returns `ReturnValue` as `uint32`). The real bodies: `Get-CimInstance -Namespace root\CIMV2\Security\MicrosoftVolumeEncryption -ClassName Win32_EncryptableVolume -Filter "DriveLetter='C:'"` and `Invoke-CimMethod -MethodName 'GetConversionStatus'` / `'Decrypt'`. Unit tests replace both helpers; the harness has safeguards on them and on `Invoke-CimMethod`.
+- The script (PowerShell 5.1) calls WMI only through two helper functions: `Get-DsoVolumeConversionStatus` (reading the state) and `Invoke-DsoVolumeDecrypt` (decryption). They use `Get-CimInstance -Namespace root\CIMV2\Security\MicrosoftVolumeEncryption -ClassName Win32_EncryptableVolume -Filter "DriveLetter='C:'"` and `Invoke-CimMethod` with the method `GetConversionStatus` or `Decrypt`. Unit tests replace both functions, so they don't run the real command.
 - Decisions only by WMI numeric codes and the `ConversionStatus` enum (0 FullyDecrypted, 1 FullyEncrypted, 2 EncryptionInProgress, 3 DecryptionInProgress, 4 EncryptionPaused, 5 DecryptionPaused), without language-dependent text. The percentage (`EncryptionPercentage`) goes only into the message: MS "Always use ConversionStatus".
 - Result paths:
   - `ConversionStatus` = 0 before: `Executed`, message "C: isn't encrypted – nothing was changed", `Decrypt` **isn't called**.
@@ -31,10 +31,10 @@ Port as `kind=action`, `risk=caution` (new item; the previous version had no dec
 - MS Learn, `Disable-BitLocker` (BitLocker module, a hint, we don't use it): "removes all key protectors and begins decrypting": https://learn.microsoft.com/en-us/powershell/module/bitlocker/disable-bitlocker
 
 ## Defaults on a fresh 26H2
-Read from the VMs DSO-26H2-Home and DSO-26H2-Pro (build 26300.9457, 2026-10-18):
+Read from the Home and Pro VMs (build 26300.9457, 2026-10-18):
 - The `Win32_EncryptableVolume` class (`root\CIMV2\Security\MicrosoftVolumeEncryption`, filter `DriveLetter='C:'`) **exists and returns 1 volume on Home and Pro**. `GetConversionStatus` returns the fields `ReturnValue`, `ConversionStatus`, `EncryptionPercentage`, `EncryptionFlags`, `WipingPercentage`, `WipingStatus` (type `UInt32`; same shape on both editions).
-- **VM test 2026-10-18 (22:45 Home, 22:51 Pro):** Home `ConversionStatus` = 2 (EncryptionInProgress), `EncryptionPercentage` = 78, `ProtectionStatus` = 0 (Off), 0 protectors; Pro `ConversionStatus` = 0 (FullyDecrypted), `EncryptionPercentage` = 0, `ProtectionStatus` = 0.
-- **Full VM run `vm-run-20261019-002807` (2026-10-19):** the action found automatic device encryption in progress on both editions: Home 6% encrypted, Pro 78% encrypted (local account). Observation: after the `czysta-26H2` checkpoint starts, automatic device encryption runs on Home and Pro, and the progress at the moment of the action varies between runs. MS: encryption starts in OOBE, and protection is armed only after signing in with a Microsoft/Entra account.
+- **Reading of 2026-10-18:** Home `ConversionStatus` = 2 (EncryptionInProgress), `EncryptionPercentage` = 78, `ProtectionStatus` = 0 (Off), 0 protectors; Pro `ConversionStatus` = 0 (FullyDecrypted), `EncryptionPercentage` = 0, `ProtectionStatus` = 0.
+- **Test of 2026-10-19:** the action found automatic device encryption in progress on both editions: Home 6% encrypted, Pro 78% encrypted (local account). Observation: in this test automatic device encryption was running on the Home and Pro VMs, and the progress at the moment of the action varies between runs. MS: encryption starts in OOBE, and protection is armed only after signing in with a Microsoft/Entra account.
 
 ## Detection and undo
 No detection (`kind=action`). **No undo** (no journal): decryption has no reverse in the tool; encrypting again is a separate user decision in Windows Settings (including new key protectors). The only evidence of the effect is the verification: exit code 0 only when `ConversionStatus` after `Decrypt` is 3 or 0.
@@ -47,12 +47,11 @@ No detection (`kind=action`). **No undo** (no journal): decryption has no revers
 - Confirmation in the UI before running; the CLI doesn't ask.
 
 ## VM test
-VM run of 2026-11-05 (build 26300.9457) on Windows 11 26H2 in English and Polish: `DSO-EN-Home` and `DSO-PL-Home` (Core), `DSO-EN-Pro` and `DSO-PL-Pro` (Professional), **Passed** on each: case `sec-bitlocker-decrypt-c`. Full run on each VM: 861 passed, 0 failed, 25 skipped. Earlier runs on Polish Windows below.
+Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-19 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version, on Pro on 2026-10-19 only after a fix to the test (below).
+- 2026-10-19, first run (`vm-run-20261019-002807`): the action started decryption on both editions (`Executed`; Home 6% encrypted, Pro 78%). **Passed** on Home, **Failed** on Pro: the test required status 0 on Pro, and the verification gave 3. This was a bug in the test (it assumed a stable BitLocker state on the VM), not in the action.
+- 2026-10-19, rerun after the test was fixed (`vm-run-decrypt-20261019-005135`): **Passed** on Home (78% encrypted) and Pro (76%).
+- **Passed** here means that `GetConversionStatus` returned `ReturnValue` 0 and `ConversionStatus` was 3 or 0, so decryption is in progress or has finished.
 
-Encrypted drive path: a real `Decrypt` exercised on the VM on BOTH editions (Home and Pro), because automatic device encryption runs there after the checkpoint starts; we don't do our own encryption in the VM (a settled decision). So we don't check on the VM: `Decrypt` on a fully encrypted drive (`ConversionStatus` = 1), the code `0x80310029`, or resuming (3, 5); these paths are covered only by unit tests, without the real command.
+Encrypted drive path: a real `Decrypt` exercised on the VM on BOTH editions (Home and Pro), because automatic device encryption runs there after the checkpoint starts; we don't do our own encryption in the VM (a settled decision).
 
-VM run results (build 26300.9457, 2026-10-19):
-- Full run `vm-run-20261019-002807`: **Home Passed** (`Executed`, "Odszyfrowywanie C: rozpoczęte: 6% zaszyfrowane…" (Decryption of C: started: 6% encrypted…), `Check` Passed). **Pro: action `Executed`** ("Odszyfrowywanie C: rozpoczęte: 78% zaszyfrowane…" (Decryption of C: started: 78% encrypted…)), but `Check` **Failed**: the old `Check` required status 0 on Pro, and the verification gave 3. This was a bug in the case (it assumed a stable BitLocker state at the checkpoint), not in the action; fixed in the test case.
-- Rerun of this case alone after the fix, `vm-run-decrypt-20261019-005135`: **Home 4 passed / 0 failed** ("…78% zaszyfrowane…" (…78% encrypted…)), **Pro 4 / 0** ("…76% zaszyfrowane…" (…76% encrypted…)), `Check` (`ReturnValue` 0, `ConversionStatus` ∈ {3, 0}) Passed. After the runs, both VMs are `Off` at the `czysta-26H2` checkpoint.
-- So the real `Decrypt` path + verification was checked on BOTH editions, thanks to automatic device encryption running after the checkpoint starts. The "already decrypted" path (status 0) wasn't measured on the VM; it's covered only by unit tests, without the real command (likewise 1, 4, 3/5 and `0x80310029`).
-- The `sec-bitlocker-decrypt-c` case (`Flow=Execute`, `Catalog=BuiltIn`) is in `tests/vm/cases.psd1`; it has one `Check` for both editions: `GetConversionStatus` returns `ReturnValue` 0, and `ConversionStatus` is 3 or 0 (the progress of automatic encryption at the moment of the action isn't deterministic).
+**Not checked on the VM:** a fully encrypted drive (`ConversionStatus` = 1), one that's already decrypted (0), one with paused encryption (4), resuming decryption (3, 5), or the code `0x80310029`. These paths are covered only by unit tests, without the real command.

@@ -13,7 +13,7 @@ Portować jako `risk=caution`, `suggested=true`: test na VM 26H2 (Home i Pro) po
 - Test na VM 26H2 Home i Pro, 2026-10-21 (build 26300.9457, nieaktywowany Windows, konto lokalne): zmiana przez API usług, restart VM, wyszukiwanie przez Windows Update Agent.
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM DSO-26H2-Home i DSO-26H2-Pro, 2026-10-21: `DiagTrack` typ startu **Automatic**, stan **Running**; `original` w katalogu = Automatic.
+Odczyt z VM Home i Pro (polski Windows), 2026-10-21: `DiagTrack` typ startu **Automatic**, stan **Running**; `original` w katalogu = Automatic.
 
 ## Detekcja i undo
 - Detekcja: typ startu `Disabled` -> `Applied`; inny typ startu -> `NotApplied`.
@@ -22,16 +22,15 @@ Odczyt z VM DSO-26H2-Home i DSO-26H2-Pro, 2026-10-21: `DiagTrack` typ startu **A
 ## Ryzyka i ostrzeżenia
 - `risk=caution`, `suggested=true`.
 - Ostrzeżenia w katalogu: „Microsoft nie opisuje wyłączania tej usługi, a dane o błędach Windows Update mogą przestać być wysyłane. Przy kłopotach cofnij zmianę.” oraz „Nie gwarantuje, że Windows przestanie wysyłać dane diagnostyczne.”
-- Poza uwagami w programie (w szczegółach technicznych albo tylko tutaj): na VM (Home i Pro) wyszukiwanie Windows Update po restarcie z wyłączoną usługą działało (WUA `Search`: ResultCode=2, 4 aktualizacje, bez błędu). To jedna obserwacja, nie gwarancja.
-- Znane ograniczenie silnika (odroczone): usługę zatrzymuje tylko wtedy, gdy jest `Running`; usługa jeszcze startująca w chwili apply może działać do restartu. Typ startu to `Disabled` w obu przypadkach.
+- Na VM (Home i Pro) wyszukiwanie Windows Update po restarcie z wyłączoną usługą działało (szczegóły w „Obserwacja skutku”). To jedna obserwacja, nie gwarancja.
+- Znane ograniczenie programu: usługę zatrzymuje tylko wtedy, gdy jest `Running`; usługa jeszcze startująca w chwili apply może działać do restartu. Typ startu to `Disabled` w obu przypadkach.
 - Restart komputera nie jest wymagany (skutek od razu, trwały po restarcie).
-- Zysku wydajności nie mierzono (wcześniej w programie: „Zysku wydajności nie zmierzono”; od 2026-10-26 opis mówi tylko, co się zmienia).
+- Zysku wydajności nie mierzono.
 
 ## Test VM
-Przebieg VM z 2026-11-05 (build 26300.9457) na Windows 11 26H2 po angielsku i po polsku: `DSO-EN-Home` i `DSO-PL-Home` (Core), `DSO-EN-Pro` i `DSO-PL-Pro` (Professional), na każdej **Passed**: przypadek `privacy-diagtrack`. Na każdej VM pełny przebieg: 861 zaliczonych, 0 błędów, 25 pominiętych. Niżej wcześniejsze przebiegi na polskim Windows.
-
-Przypadek `privacy-diagtrack` (`Flow=Full`) w `tests/vm/cases.psd1`: niepusty `Snapshot` usługi `DiagTrack` (stan przed = stan po undo), po apply `Disabled` + `Stopped`, po undo `Automatic` + `Running`. Przebieg na VM 2026-10-21 (`Invoke-VmTests.ps1`): **DSO-26H2-Home i DSO-26H2-Pro – zaliczony**, kroki detect `NotApplied` → apply `Applied` → detect `Applied` → undo `Undone` → detect `NotApplied`, stan po apply potwierdzony niezależnym odczytem, stan końcowy = stan przed (`SnapshotDiff` pusty). Po apply usługa `Disabled` + `Stopped` (`Start`=4), po undo typ startu ze snapshotu: `Auto` + `Running` (`Start`=2), jak przed apply. Osobny pomiar na VM z 2026-10-21 przeszedł na Home i Pro.
+Windows 11 26H2 (build 26300.9457), Home i Pro: 2026-10-21 (polski Windows) i 2026-11-05 (polski i angielski Windows): **Passed** na każdej wersji.
+- Szczegóły z 2026-10-21, Home i Pro: przed zmianą `NotApplied`, po zastosowaniu `Applied` (usługa `Disabled` i `Stopped`), po cofnięciu `NotApplied` (typ startu automatyczny, usługa `Running`, jak przed zmianą). Stan po zastosowaniu potwierdził niezależny odczyt.
 
 ## Obserwacja skutku
-- **Home** (`DSO-26H2-Home`, EditionID `Core`), 2026-10-21. Metoda: stan usługi (typ startu, uruchomienie) po zmianie i po restarcie VM; Windows Update Agent `Search("IsInstalled=0 and Type='Software'")` po restarcie. Wynik: usługa zatrzymana i nie startuje po restarcie; wyszukiwanie: ResultCode=2 (powodzenie), 4 aktualizacje, bez błędu. Po cofnięciu: Automatic i Running.
-- **Pro** (`DSO-26H2-Pro`, EditionID `Professional`), 2026-10-21. Ta sama metoda i ten sam wynik.
+- **Home** (polski Windows), 2026-10-21. Metoda: stan usługi (typ startu, uruchomienie) po zmianie i po restarcie VM; Windows Update Agent `Search("IsInstalled=0 and Type='Software'")` po restarcie. Wynik: usługa zatrzymana i nie startuje po restarcie; wyszukiwanie: ResultCode=2 (powodzenie), 4 aktualizacje, bez błędu. Po cofnięciu: Automatic i Running.
+- **Pro** (polski Windows), 2026-10-21. Ta sama metoda i ten sam wynik.

@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.recall.md sha256: e701eda0e90b47ef22b3cc9a8e5d29e9df70ce1bc4c301fe62df0d5d54586a38 -->
+<!-- source: docs/tweaks/privacy.recall.md sha256: e8954fa42e09ef49373847bc983238586b7cb78eb40c349bb2e67f6f24f72324 -->
 
 # privacy.recall – Recall: AllowRecallEnablement and DisableAIDataAnalysis (snapshots)
 
@@ -22,11 +22,10 @@ Reading from the VMs, 2026-10-21: Windows feature `Recall` = `DisabledWithPayloa
 Not applicable (the item isn't in the catalog).
 
 ## Risks and warnings
-Not applicable. The item didn't make it into the catalog.
+Not applicable (the item isn't in the catalog).
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no automated test for it. The result of the VM trials is below.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: reading the state of the `Recall` feature, the Settings pages, writing the policies through the registry API and restarting the VM. Result: **no effect to show**, the `Recall` feature = `DisabledWithPayloadRemoved` before the change and after restarting the VM, and Settings has no Recall page (VM without an NPU).
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result. Snapshots (`DisableAIDataAnalysis`): also no effect to show, because the feature is unavailable.
+- **Home** and **Pro** (same result), 2026-10-21. Method: reading the state of the `Recall` feature and the Settings pages, writing both policies, restarting the VM. Result: **no effect to show**. The `Recall` feature = `DisabledWithPayloadRemoved` before the change and after the restart, and Settings has no Recall page (VM without an NPU). The same applies to snapshots (`DisableAIDataAnalysis`), because the feature is unavailable.

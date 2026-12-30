@@ -1,13 +1,13 @@
 # sec.bitlocker-decrypt-c – Wyłącz szyfrowanie BitLocker na dysku C:
 
 ## Werdykt 26H2
-Portować jako `kind=action`, `risk=caution` (pozycja nowa; poprzednia wersja nie miała odszyfrowania, `sec_bitlocker_kill` to blokada automatycznego szyfrowania, czyli osobna pozycja `sec.bitlocker-prevent-auto`). Decyzje:
+Portować jako `kind=action`, `risk=caution`. Blokada automatycznego szyfrowania to osobna pozycja `sec.bitlocker-prevent-auto`. Zasady działania:
 - Akcja nie ma detekcji, journala ani undo. Jedyny dowód skutku to **odczyt zwrotny** `ConversionStatus` po `Decrypt`; rozjazd odczytu daje kod wyjścia ≠ 0 (`Failed`), a nie zielone `Executed`.
 - `Decrypt` wraca od razu, a Windows odszyfrowuje w tle (także po restarcie), więc akcja **nie czeka** na koniec. Sukces to „odszyfrowywanie rozpoczęte lub w toku”, a nie „dysk odszyfrowany”.
 - Klucze automatycznego odblokowania innych dysków (`FVE_E_AUTOUNLOCK_ENABLED`) to `Failed`; akcja ich sama nie usuwa (zmieniłoby to inne dyski, decyzja użytkownika).
 
 ## Co zmienia
-- Skrypt (`script.apply`, `-File`, PowerShell 5.1) woła WMI wyłącznie przez dwie funkcje pomocnicze: `Get-DsoVolumeConversionStatus` (zwraca obiekt z `ReturnValue`, `ConversionStatus`, `EncryptionPercentage`, a przy braku woluminu `$null`) i `Invoke-DsoVolumeDecrypt` (zwraca `ReturnValue` jako `uint32`). Prawdziwe ciała: `Get-CimInstance -Namespace root\CIMV2\Security\MicrosoftVolumeEncryption -ClassName Win32_EncryptableVolume -Filter "DriveLetter='C:'"` oraz `Invoke-CimMethod -MethodName 'GetConversionStatus'` / `'Decrypt'`. Testy jednostkowe zastępują oba helpery, bez prawdziwego polecenia; harness ma na nie i na `Invoke-CimMethod` bezpieczniki.
+- Skrypt (PowerShell 5.1) woła WMI wyłącznie przez dwie funkcje pomocnicze: `Get-DsoVolumeConversionStatus` (odczyt stanu) i `Invoke-DsoVolumeDecrypt` (odszyfrowanie). Używają one `Get-CimInstance -Namespace root\CIMV2\Security\MicrosoftVolumeEncryption -ClassName Win32_EncryptableVolume -Filter "DriveLetter='C:'"` oraz `Invoke-CimMethod` z metodą `GetConversionStatus` albo `Decrypt`. Testy jednostkowe zastępują obie funkcje, więc nie wykonują prawdziwego polecenia.
 - Decyzje tylko po kodach liczbowych WMI i enumie `ConversionStatus` (0 FullyDecrypted, 1 FullyEncrypted, 2 EncryptionInProgress, 3 DecryptionInProgress, 4 EncryptionPaused, 5 DecryptionPaused), bez tekstu zależnego od języka. Procent (`EncryptionPercentage`) trafia tylko do komunikatu: MS „Always use ConversionStatus”.
 - Ścieżki wyniku:
   - `ConversionStatus` = 0 przed: `Executed`, komunikat „C: nie jest zaszyfrowany – nic nie zmieniono”, `Decrypt` **nie jest wołany**.
@@ -29,10 +29,10 @@ Portować jako `kind=action`, `risk=caution` (pozycja nowa; poprzednia wersja ni
 - MS Learn, `Disable-BitLocker` (moduł BitLocker, wskazówka, nie używamy): „removes all key protectors and begins decrypting”: https://learn.microsoft.com/en-us/powershell/module/bitlocker/disable-bitlocker
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM DSO-26H2-Home i DSO-26H2-Pro (build 26300.9457, 2026-10-18):
+Odczyt z VM Home i Pro (build 26300.9457, 2026-10-18):
 - Klasa `Win32_EncryptableVolume` (`root\CIMV2\Security\MicrosoftVolumeEncryption`, filtr `DriveLetter='C:'`) **istnieje i zwraca 1 wolumin na Home i Pro**. `GetConversionStatus` zwraca pola `ReturnValue`, `ConversionStatus`, `EncryptionPercentage`, `EncryptionFlags`, `WipingPercentage`, `WipingStatus` (typ `UInt32`; kształt taki sam na obu edycjach).
-- **Test na VM 2026-10-18 (22:45 Home, 22:51 Pro):** Home `ConversionStatus` = 2 (EncryptionInProgress), `EncryptionPercentage` = 78, `ProtectionStatus` = 0 (Off), 0 protektorów; Pro `ConversionStatus` = 0 (FullyDecrypted), `EncryptionPercentage` = 0, `ProtectionStatus` = 0.
-- **Pełny przebieg VM `vm-run-20261019-002807` (2026-10-19):** akcja zastała automatyczne szyfrowanie urządzenia w toku na obu edycjach: Home 6% zaszyfrowane, Pro 78% zaszyfrowane (konto lokalne). Obserwacja: po starcie checkpointu `czysta-26H2` na Home i Pro działa automatyczne szyfrowanie urządzenia, a postęp w chwili akcji zmienia się między uruchomieniami. MS: szyfrowanie startuje w OOBE, a ochrona jest uzbrajana dopiero po zalogowaniu kontem Microsoft/Entra.
+- **Odczyt z 2026-10-18:** Home `ConversionStatus` = 2 (EncryptionInProgress), `EncryptionPercentage` = 78, `ProtectionStatus` = 0 (Off), 0 protektorów; Pro `ConversionStatus` = 0 (FullyDecrypted), `EncryptionPercentage` = 0, `ProtectionStatus` = 0.
+- **Test z 2026-10-19:** akcja zastała automatyczne szyfrowanie urządzenia w toku na obu edycjach: Home 6% zaszyfrowane, Pro 78% zaszyfrowane (konto lokalne). Obserwacja: w tym teście automatyczne szyfrowanie urządzenia działało na VM Home i Pro, a postęp w chwili akcji zmienia się między uruchomieniami. MS: szyfrowanie startuje w OOBE, a ochrona jest uzbrajana dopiero po zalogowaniu kontem Microsoft/Entra.
 
 ## Detekcja i undo
 Brak detekcji (`kind=action`). **Brak cofnięcia** (brak journala): odszyfrowanie nie ma odwrotności w narzędziu; ponowne szyfrowanie to osobna decyzja użytkownika w Ustawieniach Windows (w tym nowe protektory klucza). Jedyny dowód skutku to odczyt zwrotny: kod wyjścia 0 tylko wtedy, gdy `ConversionStatus` po `Decrypt` to 3 albo 0.
@@ -45,12 +45,11 @@ Brak detekcji (`kind=action`). **Brak cofnięcia** (brak journala): odszyfrowani
 - Potwierdzenie w UI przed uruchomieniem; CLI nie pyta.
 
 ## Test VM
-Przebieg VM z 2026-11-05 (build 26300.9457) na Windows 11 26H2 po angielsku i po polsku: `DSO-EN-Home` i `DSO-PL-Home` (Core), `DSO-EN-Pro` i `DSO-PL-Pro` (Professional), na każdej **Passed**: przypadek `sec-bitlocker-decrypt-c`. Na każdej VM pełny przebieg: 861 zaliczonych, 0 błędów, 25 pominiętych. Niżej wcześniejsze przebiegi na polskim Windows.
+Windows 11 26H2 (build 26300.9457), Home i Pro: 2026-10-19 (polski Windows) i 2026-11-05 (polski i angielski Windows): **Passed** na każdej wersji, na Pro 2026-10-19 dopiero po poprawce testu (niżej).
+- 2026-10-19, pierwszy przebieg (`vm-run-20261019-002807`): akcja rozpoczęła odszyfrowywanie na obu edycjach (`Executed`; Home 6% zaszyfrowane, Pro 78%). Na Home **Passed**, na Pro **Failed**: test wymagał na Pro statusu 0, a odczyt zwrotny dał 3. Był to błąd testu (założenie stabilnego stanu BitLockera na VM), nie akcji.
+- 2026-10-19, powtórka po poprawce testu (`vm-run-decrypt-20261019-005135`): **Passed** na Home (78% zaszyfrowane) i Pro (76%).
+- **Passed** oznacza tu, że `GetConversionStatus` zwrócił `ReturnValue` 0, a `ConversionStatus` był 3 albo 0, czyli odszyfrowywanie trwa albo się skończyło.
 
-Ścieżka zaszyfrowanego dysku: prawdziwy `Decrypt` przećwiczony na VM na OBU edycjach (Home i Pro), bo po starcie checkpointu działa tam automatyczne szyfrowanie urządzenia; własnego szyfrowania w VM nie robimy (przyjęta decyzja). Nie sprawdzamy więc na VM: `Decrypt` na w pełni zaszyfrowanym dysku (`ConversionStatus` = 1), kodu `0x80310029` ani wznowienia (3, 5); te ścieżki są pokryte tylko testami jednostkowymi, bez prawdziwego polecenia.
+Ścieżka zaszyfrowanego dysku: prawdziwy `Decrypt` przećwiczony na VM na OBU edycjach (Home i Pro), bo po starcie checkpointu działa tam automatyczne szyfrowanie urządzenia; własnego szyfrowania w VM nie robimy (przyjęta decyzja).
 
-Wyniki przebiegów VM (build 26300.9457, 2026-10-19):
-- Pełny przebieg `vm-run-20261019-002807`: **Home Passed** (`Executed`, „Odszyfrowywanie C: rozpoczęte: 6% zaszyfrowane…”, `Check` Passed). **Pro: akcja `Executed`** („Odszyfrowywanie C: rozpoczęte: 78% zaszyfrowane…”), ale `Check` **Failed**: stary `Check` wymagał na Pro statusu 0, a odczyt zwrotny dał 3. To był błąd przypadku (założenie stabilnego stanu BitLockera na checkpoincie), nie akcji; poprawiony w przypadku testowym.
-- Powtórka samego przypadku po poprawce, `vm-run-decrypt-20261019-005135`: **Home 4 zaliczone / 0 błędów** („…78% zaszyfrowane…”), **Pro 4 / 0** („…76% zaszyfrowane…”), `Check` (`ReturnValue` 0, `ConversionStatus` ∈ {3, 0}) Passed. Obie VM po przebiegach `Off` na checkpoincie `czysta-26H2`.
-- Sprawdzono więc prawdziwą ścieżkę `Decrypt` + odczyt zwrotny na OBU edycjach, dzięki automatycznemu szyfrowaniu urządzenia działającemu po starcie checkpointu. Ścieżka „już odszyfrowany” (status 0) nie została zmierzona na VM; jest pokryta tylko testami jednostkowymi, bez prawdziwego polecenia (podobnie 1, 4, 3/5 i `0x80310029`).
-- Przypadek `sec-bitlocker-decrypt-c` (`Flow=Execute`, `Catalog=BuiltIn`) jest w `tests/vm/cases.psd1`; ma jeden `Check` dla obu edycji: `GetConversionStatus` zwraca `ReturnValue` 0, a `ConversionStatus` jest 3 lub 0 (postęp auto-szyfrowania w momencie akcji jest niedeterministyczny).
+**Nie sprawdzono na VM:** dysku w pełni zaszyfrowanego (`ConversionStatus` = 1), już odszyfrowanego (0), z wstrzymanym szyfrowaniem (4) ani wznowienia odszyfrowywania (3, 5), a także kodu `0x80310029`. Te ścieżki są pokryte tylko testami jednostkowymi, bez prawdziwego polecenia.

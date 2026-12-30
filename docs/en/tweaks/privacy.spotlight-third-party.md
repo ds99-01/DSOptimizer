@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.spotlight-third-party.md sha256: be3242107e3ae5ace311d38691c4b2595c0ee71b2bc12ab1626f2579dc65545f -->
+<!-- source: docs/tweaks/privacy.spotlight-third-party.md sha256: 4ad632bd6060e7055136386e6d889e064f4b50a457d444224d504210363fb0d0 -->
 
 # privacy.spotlight-third-party – Third-party Spotlight suggestions (DisableThirdPartySuggestions)
 
@@ -19,11 +19,10 @@ Reading from the VMs, 2026-10-21: value `DisableThirdPartySuggestions`: none (Ho
 Not applicable (the item isn't in the catalog).
 
 ## Risks and warnings
-Not applicable. The item didn't make it into the catalog.
+Not applicable (the item isn't in the catalog).
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no automated test for it. The result of the VM trials is below.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: writing the policy, checking Start and Settings. Result: **no effect**.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result.
+- **Home** and **Pro** (same result), 2026-10-21. Method: writing the policy, checking Start and Settings. Result: **no effect**.

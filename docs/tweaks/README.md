@@ -1,7 +1,7 @@
 # Dokumentacja pozycji katalogu
 
 Każda pozycja katalogu ma plik `docs/tweaks/<id>.md`, gdzie `<id>` to dokładnie `id` z JSON-a w `src/DSOptimizer.Catalog/catalog/`
-(test `Definitions_HaveDocsFile` pilnuje, żeby żadna pozycja nie została bez dokumentu). Układ pliku jest stały: dziewięć sekcji
+(test `Definitions_HaveDocsFile` pilnuje, żeby żadna pozycja nie została bez dokumentu). Układ pliku jest stały: osiem sekcji
 poniżej, w tej kolejności. Ten plik jest szablonem: skopiuj nagłówki do nowego `<id>.md` i zastąp jednolinijkowe instrukcje treścią.
 
 ## Werdykt 26H2
@@ -24,7 +24,8 @@ Jak katalog wykrywa stan (`Applied` / `NotApplied`) i jak działa cofnięcie; co
 Poziom ryzyka, skutki uboczne i ostrzeżenia pokazywane użytkownikowi (zgodne z polami `risk` i `warnings` w katalogu).
 
 ## Test VM
-Wynik przebiegu na VM: data, wersja (Home/Pro), `Passed` albo `Skipped` z powodem.
+Wynik testu na VM: data, build, edycja (Home/Pro) i język Windows, `Passed` albo `Skipped` z powodem, bez nazw maszyn i numerów
+przebiegów. Każdy brak zapisz raz, zdaniem „Nie sprawdzono: …”. Pełne zapisy testów trzymaj poza opisem pozycji.
 
 ## Obserwacja skutku
 Dowód realnego skutku: Home i Pro osobno, każda z metodą obserwacji (zrzut, UIA, proces, Ustawienia),

@@ -1,14 +1,14 @@
 # net.smb-harden – Wyłącz logowanie gościa i wymagaj podpisywania SMB
 
 ## Werdykt 26H2
-Portować z ograniczeniem, jako `kind=action`, `risk=caution` (decyzja z 2026-10-18: tylko klient SMB, `caution`, nie `safe`). Akcja ustawia dwa ustawienia klienta SMB na wartości, które Microsoft podaje jako bezpieczne: niezabezpieczone logowanie gościa wyłączone, podpisywanie wymagane. Stara pozycja `lan_panic` z poprzedniej wersji robiła więcej (wszystkie profile sieci na Public, zatrzymanie usług odnajdywania, NetBIOS), czego Microsoft nie opisuje jako utwardzania, więc tego nie przenosimy; opis „zabetonowanie usług sieciowych” był nieprawdziwy względem tego, co robi ta wersja.
+Portować z ograniczeniem, jako `kind=action`, `risk=caution`. Dotyczy tylko klienta SMB. Akcja ustawia dwa ustawienia klienta SMB na wartości, które Microsoft podaje jako bezpieczne: niezabezpieczone logowanie gościa wyłączone, podpisywanie wymagane. Pozycja `lan_panic` z poprzedniej wersji robiła więcej (wszystkie profile sieci na Public, zatrzymanie usług odnajdywania, NetBIOS), czego Microsoft nie opisuje jako utwardzania, więc tego nie przenosimy.
 
-Akcja nie ma detekcji, journala ani undo (`TweakEngine.Execute` uruchamia tylko `script.apply`). Jedynym dowodem skutku jest **odczyt zwrotny** w samym skrypcie: gdy nie zgadza się z oczekiwanym, skrypt kończy się kodem ≠ 0 i silnik zwraca `Failed` z komunikatem, a nie zielone `Executed`.
+Akcja nie ma detekcji, journala ani undo. Jedynym dowodem skutku jest **odczyt zwrotny** w samym skrypcie: gdy nie zgadza się z oczekiwanym, skrypt kończy się kodem ≠ 0 i silnik zwraca `Failed` z komunikatem, a nie zielone `Executed`.
 
 ## Co zmienia
-- Skrypt (`script.apply`, `-File`, PowerShell 5.1): przez funkcję pomocniczą `Set-DsoSmbClientSetting` wywołuje `Set-SmbClientConfiguration -EnableInsecureGuestLogons $false -RequireSecuritySignature $true -Force`, a potem przez `Get-DsoSmbClientSetting` czyta z `Get-SmbClientConfiguration` wartości logiczne `EnableInsecureGuestLogons` i `RequireSecuritySignature`.
+- Skrypt (PowerShell 5.1) wywołuje `Set-SmbClientConfiguration -EnableInsecureGuestLogons $false -RequireSecuritySignature $true -Force`, a potem czyta z `Get-SmbClientConfiguration` wartości logiczne `EnableInsecureGuestLogons` i `RequireSecuritySignature`.
 - Skutek w rejestrze (zmierzony na VM po tym samym cmdlecie): DWORD `AllowInsecureGuestAuth` = 0 i `RequireSecuritySignature` = 1 w `HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters`. Zapisuje je cmdlet; skrypt nie dotyka rejestru bezpośrednio.
-- Odczyt zwrotny: obie wartości muszą być typu bool i równe oczekiwanym (gość `False`, podpisywanie `True`). Brak wartości logicznej (błąd cmdletu, `$null`, tekst) albo rozjazd = wyjątek, kod wyjścia 1, komunikat na stderr („Odczyt zwrotny nie zgadza się z oczekiwanym: …”).
+- Odczyt zwrotny: obie wartości muszą być typu bool i równe oczekiwanym (gość `False`, podpisywanie `True`). Brak wartości logicznej (błąd cmdletu, `$null`, tekst) albo rozjazd = wyjątek, kod wyjścia 1 i komunikat („Odczyt zwrotny nie zgadza się z oczekiwanym: …”).
 - Nie dotyka: serwera SMB (`Set-SmbServerConfiguration`), usług odnajdywania (`fdPHost`, `FDResPub`, `SSDPSRV`), NetBIOS, profilu sieci, polityk.
 
 ## Źródła
@@ -20,7 +20,7 @@ Akcja nie ma detekcji, journala ani undo (`TweakEngine.Execute` uruchamia tylko 
 - Odczyt VM 26H2 Home i Pro, 2026-10-18.
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM DSO-26H2-Home (Core) i DSO-26H2-Pro (Professional), build 26300.9457, 2026-10-18:
+Odczyt z VM Home i Pro, build 26300.9457, 2026-10-18:
 
 | Odczyt | Home | Pro |
 |---|---|---|
@@ -32,7 +32,7 @@ Odczyt z VM DSO-26H2-Home (Core) i DSO-26H2-Pro (Professional), build 26300.9457
 Wniosek dla tej akcji: na **Pro** stan docelowy (gość False, podpisywanie True) jest już stanem domyślnym, więc akcja tylko zapisuje jawne wartości w rejestrze. Na **Home** podpisywanie też jest już True, więc jedyną realną zmianą jest wyłączenie gościa (z True na False): to zaostrzenie względem domyślnego stanu Home, nie jego przywrócenie. Zdanie z MS Learn, że Home nie wymaga podpisywania, **nie potwierdziło się** na VM (jest też sprzeczne z „SMB security hardening”).
 
 ## Detekcja i undo
-Brak detekcji (`kind=action`): w UI nie ma wiersza stanu, a ponowne uruchomienie zawsze wykonuje zapis i odczyt zwrotny. Jedyny dowód skutku to kod wyjścia i komunikat. Stdout akcji trafia do pola `message` raportu CLI (`Executed`), np. „Klient SMB: EnableInsecureGuestLogons = False, RequireSecuritySignature = True (odczyt zwrotny zgodny).”.
+Brak detekcji (`kind=action`): w UI nie ma wiersza stanu, a ponowne uruchomienie zawsze wykonuje zapis i odczyt zwrotny. Jedyny dowód skutku to kod wyjścia i komunikat, np. „Klient SMB: EnableInsecureGuestLogons = False, RequireSecuritySignature = True (odczyt zwrotny zgodny).”.
 
 **Brak cofnięcia** (z założenia, brak journala). Ręcznie, oficjalnym cmdletem Microsoftu, np. `Set-SmbClientConfiguration -EnableInsecureGuestLogons $true -RequireSecuritySignature $false -Force` (tylko dla wartości, które chcesz przywrócić; domyślne wartości edycji są w tabeli wyżej). Cmdlet zostawia jawne DWORD-y w rejestrze (zmierzone na VM: po `Set-SmbClientConfiguration` wartość nie wraca do „brak wartości”).
 
@@ -40,16 +40,15 @@ Brak detekcji (`kind=action`): w UI nie ma wiersza stanu, a ponowne uruchomienie
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`. Ostrzeżenia (zgodne z polem `warnings` w katalogu): „Stare NAS-y i dyski sieciowe bez podpisywania albo wpuszczające tylko gościa mogą przestać się łączyć.” oraz „Późniejsze cofnięcie pozycji logowania gościa albo podpisywania SMB zdejmie to zabezpieczenie.”
-- Poza uwagami w programie (w szczegółach technicznych albo tylko tutaj): brak cofnięcia z poleceniem ręcznego cofnięcia; Microsoft „Windows disables insecure guest logons by default” + „We recommend that you don't enable insecure guest logons.” i zmiana względem stanu domyślnego Home; podpisywanie (już True na obu edycjach, ale wymuszenie może zablokować połączenia z urządzeniami bez podpisywania: `STATUS_INVALID_SIGNATURE`, „security policies block unauthenticated guest access”); nadpisanie stanu tweaków SMB z journala; zakres tylko klient; zachowanie pod polityką (GPO) niesprawdzone: zamierzenie to `Failed`, gdy odczyt zwrotny się nie zgadza, ale nie sprawdzono, czy `Get-SmbClientConfiguration` uwzględnia politykę; jeśli nie, akcja może zgłosić `Executed` (odczyt zwrotny zgodny) mimo polityki, która nadal przesłania ustawienie. Ograniczenie; nie sprawdzono tego na VM z polityką ustawioną oficjalnym narzędziem.
+- Brak cofnięcia; polecenie do ręcznego cofnięcia jest w „Detekcja i undo”. Akcja nadpisuje też stan pozycji SMB zastosowanych wcześniej.
+- Microsoft: „Windows disables insecure guest logons by default” oraz „We recommend that you don't enable insecure guest logons.” Na Home wyłączenie gościa jest zmianą względem stanu domyślnego.
+- Podpisywanie jest już True na obu edycjach, ale jego wymuszenie może zablokować połączenia z urządzeniami bez podpisywania (`STATUS_INVALID_SIGNATURE`, „security policies block unauthenticated guest access”).
+- Zakres to tylko klient SMB.
+- Zachowanie pod polityką (GPO) niesprawdzone, także na VM. Akcja ma kończyć się `Failed`, gdy odczyt zwrotny się nie zgadza, ale nie sprawdzono, czy `Get-SmbClientConfiguration` uwzględnia politykę; jeśli nie, akcja może zgłosić `Executed` mimo polityki, która nadal przesłania ustawienie.
 - Skutek w sieci lokalnej nie jest zmierzony.
 
 ## Test VM
-Przebieg VM z 2026-11-05 (build 26300.9457) na Windows 11 26H2 po angielsku i po polsku: `DSO-EN-Home` i `DSO-PL-Home` (Core), `DSO-EN-Pro` i `DSO-PL-Pro` (Professional), na każdej **Passed**: przypadek `net-smb-harden`. Na każdej VM pełny przebieg: 861 zaliczonych, 0 błędów, 25 pominiętych. Niżej wcześniejsze przebiegi na polskim Windows.
-
-Przebieg VM z 2026-10-18 (Home 19:58, Pro 20:10; build 26300.9457), DSO-26H2-Home (Core) i DSO-26H2-Pro (Professional), oba bez błędów (278 zaliczonych / 0 błędów / 17 pominiętych na każdej VM). Raporty lokalne, poza repozytorium: `tests/vm/out/<data>/<VM>/<RunLabel>/`.
-
-Przypadek `net-smb-harden` (`Flow=Execute`, `Catalog=BuiltIn`), **Passed** na Home i Pro (Pester main 191/0/17):
-- Sprawdzono: `execute` kod 0, wynik `Executed`; pole `message` raportu CLI zawiera stdout akcji: „Klient SMB: EnableInsecureGuestLogons = False, RequireSecuritySignature = True (odczyt zwrotny zgodny).” `Check` (niezależny od skryptu akcji): **Passed**: cmdlet daje gość `False` i podpisywanie `True`, a DWORD-y w rejestrze to 0 i 1.
-- `Cleanup` bez błędu (`CleanupError` brak): skrypt sprzątania ustawia wartości edycji cmdletem, usuwa jawne DWORD-y i sam rzuca wyjątek, gdy odczyt nie zgadza się z domyślną edycji, więc brak błędu oznacza, że **po usunięciu DWORD-ów odczyt cmdletu zgadza się z domyślną edycji** (Home: gość True, Pro: False; podpisywanie True). Ograniczenie: `Cleanup` ustawia przed usunięciem wartości już równe domyślnym, więc sam ten odczyt nie odróżnia „wróciło do domyślnej po usunięciu” od „odczyt się nie zmienił”. Mocniejszy dowód (zmiana odczytu po usunięciu wartości) dają `net.smb-guest-access` (Pro) i `net.smb-signing-client-off` (Home i Pro).
-- `Snapshot` (`AllowInsecureGuestAuth`, `RequireSecuritySignature`): brak wartości przed i po `Cleanup`, `SnapshotDiff` pusty, czyli po przypadku nie zostały ślady w rejestrze.
-- **Nietestowane na VM: brak sieci i serwera SMB.** Nie sprawdzono: połączeń z serwerem wymagającym lub niewspierającym podpisywania, połączeń z gościem, zachowania pod polityką (brak sieci i serwera SMB na VM).
+Windows 11 26H2 (build 26300.9457), Home i Pro: 2026-10-18 (polski Windows) i 2026-11-05 (polski i angielski Windows): **Passed** na każdej wersji.
+- Szczegóły z 2026-10-18, Home i Pro: akcja zakończyła się `Executed` ze zgodnym odczytem zwrotnym. Osobny odczyt, niezależny od skryptu akcji, pokazał gościa `False` i podpisywanie `True`, a w rejestrze DWORD-y 0 i 1.
+- Po teście wartości przywrócono i odczyt cmdletu zgadzał się z domyślną edycji (Home: gość True, Pro: False; podpisywanie True). Ten odczyt nie dowodzi jednak, że do wartości domyślnych wraca się przez samo usunięcie DWORD-ów, bo wcześniej ustawiono je cmdletem. Mocniejszy dowód dają `net.smb-guest-access` (Pro) i `net.smb-signing-client-off` (Home i Pro).
+- **Nietestowane na VM: brak sieci i serwera SMB.** Nie sprawdzono: połączeń z serwerem wymagającym lub niewspierającym podpisywania, połączeń z gościem, zachowania pod polityką.

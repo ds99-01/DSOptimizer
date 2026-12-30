@@ -1,7 +1,7 @@
 # privacy.recommended-personalized-sites – Personalizowane witryny w Polecanych (HideRecommendedPersonalizedSites)
 
 ## Werdykt 26H2
-nie wchodzi: nie do zaobserwowania (konto lokalne, brak witryn w sekcji), a skutek zawiera się w pozycji `privacy.start-recommended-section`, która chowa całą sekcję „Proponowane”.
+Nie wchodzi: nie do zaobserwowania (konto lokalne, brak witryn w sekcji), a skutek zawiera się w pozycji `privacy.start-recommended-section`, która chowa całą sekcję „Proponowane”.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis: `HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer`, `HideRecommendedPersonalizedSites`, DWord, `1`.
@@ -17,11 +17,10 @@ Odczyt z VM, 2026-10-21: wartość `HideRecommendedPersonalizedSites` brak (Home
 Nie dotyczy (pozycja nie jest w katalogu).
 
 ## Ryzyka i ostrzeżenia
-Nie dotyczy. Pozycja nie weszła do katalogu.
+Nie dotyczy (pozycja nie jest w katalogu).
 
 ## Test VM
-Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
+Nie dotyczy: pozycji nie ma w katalogu, więc nie ma dla niej automatycznego testu. Wynik prób na VM jest niżej.
 
 ## Obserwacja skutku
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Metoda: zapis polityki, przegląd sekcji Polecane po restarcie Eksploratora. Wynik: **nie do zaobserwowania**, bo konto lokalne nie ma witryn w sekcji.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Ta sama metoda i ten sam wynik.
+- **Home** i **Pro** (ten sam wynik), 2026-10-21. Metoda: zapis polityki i przegląd sekcji Polecane po restarcie Eksploratora. Wynik: **nie do zaobserwowania**, bo konto lokalne nie ma witryn w sekcji.

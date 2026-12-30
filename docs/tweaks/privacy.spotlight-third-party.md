@@ -1,7 +1,7 @@
 # privacy.spotlight-third-party – Sugestie zewnętrzne Spotlight (DisableThirdPartySuggestions)
 
 ## Werdykt 26H2
-nie wchodzi: brak skutku do pokazania.
+Nie wchodzi: brak skutku do pokazania.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis: `HKCU\Software\Policies\Microsoft\Windows\CloudContent`, `DisableThirdPartySuggestions`, DWord, `1`.
@@ -17,11 +17,10 @@ Odczyt z VM, 2026-10-21: wartość `DisableThirdPartySuggestions` brak (Home i P
 Nie dotyczy (pozycja nie jest w katalogu).
 
 ## Ryzyka i ostrzeżenia
-Nie dotyczy. Pozycja nie weszła do katalogu.
+Nie dotyczy (pozycja nie jest w katalogu).
 
 ## Test VM
-Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
+Nie dotyczy: pozycji nie ma w katalogu, więc nie ma dla niej automatycznego testu. Wynik prób na VM jest niżej.
 
 ## Obserwacja skutku
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Metoda: zapis polityki, przegląd Start i Ustawień. Wynik: **brak skutku**.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Ta sama metoda i ten sam wynik.
+- **Home** i **Pro** (ten sam wynik), 2026-10-21. Metoda: zapis polityki, przegląd Start i Ustawień. Wynik: **brak skutku**.

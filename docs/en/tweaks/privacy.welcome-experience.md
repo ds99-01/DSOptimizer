@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.welcome-experience.md sha256: 221fa752891a64736f9792785ba181be47a358a199a86ae61d6cdef757708f8b -->
+<!-- source: docs/tweaks/privacy.welcome-experience.md sha256: 68921fe66901307aaed8eaa0b3d00af8da42cf0dca9e639b4cb8fc0a270b022d -->
 
 # privacy.welcome-experience – "Show the Windows welcome experience" and "Suggest ways…" (removed settings)
 
 ## Verdict for 26H2
-Not ported: these settings don't exist in 26H2: "Additional settings" (System > Notifications) has only the tips checkbox (`privacy.windows-tips`). So there is nothing to switch and nothing to observe.
+Not ported: these settings don't exist in 26H2. "Additional settings" (System > Notifications) has only the tips checkbox (`privacy.windows-tips`). So there is nothing to switch and nothing to observe.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered: the "Show the Windows welcome experience" and "Suggest ways…" settings (they don't exist in 26H2, so there is no value to write).
@@ -19,11 +19,10 @@ Reading from the VMs, 2026-10-21: neither checkbox is in Settings (Home and Pro)
 Not applicable (the item isn't in the catalog).
 
 ## Risks and warnings
-Not applicable. The item didn't make it into the catalog.
+Not applicable (the item isn't in the catalog).
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no automated test for it. The result of the VM trials is below.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: checking System > Notifications > Additional settings (UI Automation). Result: there is only the tips and suggestions checkbox; these two settings are missing.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result.
+- **Home** and **Pro** (same result), 2026-10-21. Method: checking System > Notifications > Additional settings (UI Automation). Result: there is only the tips and suggestions checkbox; these two settings are missing.

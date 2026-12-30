@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/disk.ntfs-8dot3.md sha256: d90d2d74eb51acfd98bd287a5addc05ec43fd1d05ba39eae710fb951cf57b4b7 -->
+<!-- source: docs/tweaks/disk.ntfs-8dot3.md sha256: da267f5545a11ed2758000817533093ea6ab68eeecff6376d34c5e634ddce59c -->
 
 # disk.ntfs-8dot3 – Turn off creating 8.3 short file names
 
@@ -8,7 +8,7 @@ Port with a warning: the policy value is documented by MS and is 2 (per volume) 
 ## What it changes
 - `HKLM\SYSTEM\CurrentControlSet\Control\FileSystem`, value `NtfsDisable8dot3NameCreation`, **DWord**: `2` -> `1` (off for all volumes). `scope=machine`, written through the registry API in C#, without a script.
 - Values according to MS (`fsutil 8dot3name`): 0 = on for all, 1 = off for all, 2 = per-volume setting, 3 = off except on the system volume.
-- Why `registry[]` instead of `fsutil 8dot3name set 1`: according to its own output, the tool only changes the registry state ("The registry state is now: 1 (Disable 8dot3 name creation on all volumes)"), and the MS documentation describes this value as what the parameter sets. The VM didn't check whether `fsutil` does anything else (for example on the running system's side).
+- Why `registry[]` instead of `fsutil 8dot3name set 1`: according to its own output, the tool only changes the registry state ("The registry state is now: 1 (Disable 8dot3 name creation on all volumes)"), and the MS documentation describes this value as what the parameter sets. It wasn't checked on a VM whether `fsutil` does anything else (for example on the running system's side).
 - **Only affects new names**: existing 8.3 names stay (removing them is a separate `fsutil 8dot3name strip`, outside this tweak). The per-volume flag is stored on the disk, not in the registry (MS), and the tweak doesn't change it.
 
 ## Sources
@@ -17,7 +17,7 @@ Port with a warning: the policy value is documented by MS and is 2 (per volume) 
 - Reading from 26H2 Home and Pro VMs, 2026-10-18.
 
 ## Defaults on a fresh 26H2
-Reading from the DSO-26H2-Home and DSO-26H2-Pro VMs (build 26300.9457), 2026-10-18 (Home = Pro):
+Reading from Home and Pro VMs (build 26300.9457), 2026-10-18 (Home = Pro):
 - `NtfsDisable8dot3NameCreation` = **DWORD 2**; `fsutil behavior query disable8dot3`: "The registry state is: 2 (Per volume setting - the default)".
 - `fsutil 8dot3name query C:`: "The volume state is: 1 (8dot3 name creation is DISABLED)", "Based on the above settings, 8dot3 name creation is DISABLED on "C:"". **Registry = 2 doesn't describe C:**; C: has 8.3 names turned off already on a fresh image.
 - `fsutil 8dot3name set 1` -> registry 1, `set 2` -> registry 2 (starting state). The volume state wasn't read again after the restore.
@@ -30,17 +30,12 @@ Reading from the DSO-26H2-Home and DSO-26H2-Pro VMs (build 26300.9457), 2026-10-
 ## Risks and warnings
 - `risk=caution`.
 - Warning in the catalog: "Older programs and installers that rely on short names may stop working."
-- Beyond the notes in the program (in the technical details or only here): backups that refer to 8.3 names may stop working too; the change only affects new names, and on a fresh 26H2 it changes nothing for C:.
+- Backups that refer to 8.3 names may stop working too; the change only affects new names, and on a fresh 26H2 it changes nothing for C:.
 - Value 1 also applies to external volumes connected later.
-- `requiresReboot` = false: MS doesn't state a restart requirement for `disable8dot3` (a conclusion from the missing sentence in the documentation, unconfirmed on a VM). It wasn't tested on a VM whether the registry write takes effect on new files without a restart (no files were created, no `dir /x`).
-- The performance gain wasn't measured (previously in the program: "the performance gain wasn't measured"; since 2026-10-26 the description only says what changes).
+- `requiresReboot` = false: MS doesn't state a restart requirement for `disable8dot3` (a conclusion from the missing sentence in the documentation, unconfirmed on a VM).
+- The performance gain wasn't measured.
 
 ## VM test
-VM run of 2026-11-05 (build 26300.9457) on Windows 11 26H2 in English and Polish: `DSO-EN-Home` and `DSO-PL-Home` (Core), `DSO-EN-Pro` and `DSO-PL-Pro` (Professional), **Passed** on each: case `disk-ntfs-8dot3`. Full run on each VM: 861 passed, 0 failed, 25 skipped. Earlier runs on Polish Windows below.
-
-VM run of 2026-10-18 (build 26300.9457), DSO-26H2-Home (Core) and DSO-26H2-Pro (Professional), both **Passed**. Local reports, kept outside the repository; in the `main` run VM tests passed 140, 0 failed, 10 skipped (Home and Pro identical).
-
-Case `disk-ntfs-8dot3` (`Flow=Full`, `main` run), Home and Pro:
-- Checked: `detect-before` = `NotApplied` (Setup set 0, unlike the `original` 2), `apply` code 0, `detect-after-apply` = `Applied` (registry = 1), `undo` code 0, `detect-after-undo` = `NotApplied`. `SnapshotBefore` `NtfsDisable8dot3NameCreation` DWORD 0, `SnapshotDiff` empty, so undo restored the value from the snapshot, not the fallback 2.
-- Check: none. There was no restart (`requiresReboot` = false).
-- **Not checked:** the effect on files (`dir /x`, new 8.3 names), the state of the C: volume (`fsutil 8dot3name query`), whether the write takes effect on new files without a restart; only the global registry value is checked.
+Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-18 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version.
+- Details from 2026-10-18, Home and Pro: before the change `NotApplied` (the test set the value 0, unlike the default 2), after apply `Applied` (registry = 1), after undo `NotApplied` and back to 0. So undo restored the value from before the change, not the fallback 2. There was no restart.
+- **Not checked:** the effect on files (no files were created and no new 8.3 names were read with `dir /x`), the state of the C: volume (`fsutil 8dot3name query`), or whether the write takes effect on new files without a restart. The test reads only the global registry value.

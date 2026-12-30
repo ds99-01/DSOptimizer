@@ -14,7 +14,7 @@ Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis:
 - RemoveWindowsAI: https://github.com/zoicware/RemoveWindowsAI (gałąź main), plik `RemoveWindowsAi.ps1`, linia 945; dostęp 2026-11-06.
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM `DSO-EN-Home` i `DSO-EN-Pro`, 2026-11-07: klucz `Explorer\Advanced` konta istnieje, wartości `ShowCopilotButton` **brak**. Na Home jest przypięta aplikacja „Copilot” (`Microsoft.Copilot`), na Pro tej aplikacji nie ma, jest przypięta „Microsoft 365 Copilot”.
+Odczyt z VM Home i Pro (angielski Windows), 2026-11-07: klucz `Explorer\Advanced` konta istnieje, wartości `ShowCopilotButton` **brak**. Na Home jest przypięta aplikacja „Copilot” (`Microsoft.Copilot`), na Pro tej aplikacji nie ma, jest przypięta „Microsoft 365 Copilot”.
 
 ## Detekcja i undo
 Nie dotyczy (pozycja nie jest w katalogu).
@@ -26,5 +26,5 @@ Nie dotyczy. Pozycja nie weszła do katalogu.
 Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
 
 ## Obserwacja skutku
-- **Home** (`DSO-EN-Home`), 2026-11-07. Metoda: zapis wartości przez API rejestru, pasek zadań przed zapisem, po zapisie, po restarcie Eksploratora i po cofnięciu (20:52–20:53). Wynik: **brak skutku**. Osobnego przycisku Copilot na pasku nie ma w żadnej fazie; przypięta aplikacja „Copilot” (po polsku „Copilot — przypięto”) zostaje po zapisie i po restarcie Eksploratora.
-- **Pro** (`DSO-EN-Pro`), 2026-11-07. Ta sama metoda. Wynik: **brak skutku**. Osobnego przycisku Copilot nie ma w żadnej fazie; aplikacji Copilot nie ma, przypięta „Microsoft 365 Copilot” bez zmian.
+- **Home** (angielski Windows), 2026-11-07. Metoda: zapis wartości przez API rejestru, pasek zadań przed zapisem, po zapisie, po restarcie Eksploratora i po cofnięciu. Wynik: **brak skutku**. Osobnego przycisku Copilot na pasku nie ma w żadnej fazie; przypięta aplikacja „Copilot” (po polsku „Copilot — przypięto”) zostaje po zapisie i po restarcie Eksploratora.
+- **Pro** (angielski Windows), 2026-11-07. Ta sama metoda. Wynik: **brak skutku**. Osobnego przycisku Copilot nie ma w żadnej fazie; aplikacji Copilot nie ma, przypięta „Microsoft 365 Copilot” bez zmian.

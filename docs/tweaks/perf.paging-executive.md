@@ -15,9 +15,9 @@ Portować jako eksperymentalne: wartość jest udokumentowana przez MS, ale tylk
 - Odczyt VM 26H2 Home i Pro, 2026-10-18.
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM DSO-26H2-Home i DSO-26H2-Pro (build 26300.9457), 2026-10-18 (Home = Pro):
+Odczyt z VM Home i Pro (build 26300.9457), 2026-10-18 (Home = Pro):
 - `DisablePagingExecutive` **istnieje i wynosi DWORD 0**. Zatem `original` = 0, a snapshot na takim obrazie zapisze 0, nie brak wartości.
-- Nie rozstrzygnięto: jaki jest mierzalny skutek i zachowanie przy VBS/HVCI (na VM VBS nie jest włączone). To, że wartość zostaje po zapisie 1 i prawdziwym restarcie, potwierdził przebieg VM (sekcja „Test VM”).
+- Nie rozstrzygnięto: jaki jest mierzalny skutek i zachowanie przy VBS/HVCI (na VM VBS nie jest włączone). To, że wartość 1 zostaje po prawdziwym restarcie, potwierdził test na VM.
 
 ## Detekcja i undo
 - Detekcja: tylko rejestr; wartość DWORD 1 -> `Applied`, każda inna lub brak -> `NotApplied`. Realny stan jądra nie jest dostępny przez żadne udokumentowane API, więc `Applied` oznacza „wartość ustawiona wg MS”, a nie „zmierzony efekt”. Apply zwraca `Applied` z flagą wymaganego restartu (`requiresReboot`); `PendingReboot` tylko wtedy, gdy detekcja po zapisie nie potwierdzi wartości.
@@ -26,15 +26,11 @@ Odczyt z VM DSO-26H2-Home i DSO-26H2-Pro (build 26300.9457), 2026-10-18 (Home = 
 ## Ryzyka i ostrzeżenia
 - `risk=experimental`.
 - Ostrzeżenia w katalogu: „Wymaga restartu komputera.” oraz „Część pamięci RAM zostaje zajęta na stałe.”
-- Poza uwagami w programie (w szczegółach technicznych albo tylko tutaj): kod jądra i sterowników zostaje w pamięci fizycznej; źródła MS są tylko archiwalne (2003/2007) i mówią o zysku jedynie na maszynach z dużą ilością pamięci i zależnie od aplikacji; brak dowodu korzyści na 26H2.
+- Źródła MS są tylko archiwalne (2003/2007) i mówią o zysku jedynie na maszynach z dużą ilością pamięci i zależnie od aplikacji. Brak dowodu korzyści na 26H2.
 - Opis z poprzedniej wersji („drastycznie przyspiesza syscalle”) i próg „32 GB RAM” nie mają źródła MS, więc nie wchodzą do katalogu.
 
 ## Test VM
-Przebieg VM z 2026-11-05 (build 26300.9457) na Windows 11 26H2 po angielsku i po polsku: `DSO-EN-Home` i `DSO-PL-Home` (Core), `DSO-EN-Pro` i `DSO-PL-Pro` (Professional), na każdej **Passed**: przypadek `perf-paging-executive`. Na każdej VM pełny przebieg: 861 zaliczonych, 0 błędów, 25 pominiętych. Niżej wcześniejsze przebiegi na polskim Windows.
-
-Przebieg VM z 2026-10-18 (13:51, build 26300.9457), DSO-26H2-Home (Core) i DSO-26H2-Pro (Professional), oba bez błędów (212 zaliczonych / 0 błędów / 10 pominiętych na każdej VM; pominięte to wyłącznie `disk-hibernation`). Raporty lokalne, poza repozytorium.
-
-Przypadek `perf-paging-executive` (`Flow=Reboot`, przebieg `reboot-perf-paging-executive`, osobny przebieg od czystego checkpointu; testy na VM 14/14 na Home i Pro), Home i Pro identycznie:
-- Sprawdzono: `detect-before` = `NotApplied`, `apply` = `Applied` (`requiresReboot` = true), `detect-after-apply` = `Applied`, **prawdziwy restart** (potwierdzony późniejszym `LastBootUpTime` i zniknięciem ulotnego znacznika), `detect-after-reboot` = `Applied`, `undo` = `Undone` (`requiresReboot` = true, `finalState` = `NotApplied`), `detect-after-undo` = `NotApplied`. Stan końcowy = stan przed (DWORD 0).
-- Przypadku „wartości brak na starcie” nie ma, bo na Home i Pro wartość istnieje; ścieżkę `<RemoveEntry>` pokrywa test jednostkowy, bez prawdziwego polecenia.
-- **Nie sprawdzono:** skutku `DisablePagingExecutive` (system nie daje wskaźnika, a pozycja nie ma dowodu korzyści na 26H2), zachowania pod obciążeniem pamięci ani na sprzęcie. Sprawdzana jest tylko wartość rejestru i jej trwałość po restarcie.
+Windows 11 26H2 (build 26300.9457), Home i Pro: 2026-10-18 (polski Windows) i 2026-11-05 (polski i angielski Windows): **Passed** na każdej wersji.
+- Szczegóły z 2026-10-18, tak samo na Home i Pro: przed zmianą `NotApplied`, po zastosowaniu `Applied`, po prawdziwym restarcie nadal `Applied`, po cofnięciu `NotApplied`. Stan końcowy był taki jak przed zmianą (DWORD 0).
+- Przypadku „wartości brak na starcie” nie było, bo na Home i Pro wartość istnieje; ścieżkę `<RemoveEntry>` pokrywa test jednostkowy, bez prawdziwego polecenia.
+- **Nie sprawdzono:** skutku `DisablePagingExecutive` (system nie daje wskaźnika, a pozycja nie ma dowodu korzyści na 26H2), zachowania pod obciążeniem pamięci ani na sprzęcie. Test sprawdza tylko wartość rejestru i jej trwałość po restarcie.

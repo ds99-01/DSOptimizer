@@ -16,7 +16,7 @@ Portować: polityka `HideRecommendedSection` chowa sekcję „Proponowane” w S
 - Opisane przez Microsoft w Policy CSP (Pro i wyższe, bez Home); dla Home dowodem jest test na VM.
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM DSO-26H2-Home i DSO-26H2-Pro, 2026-10-21: wartość `HideRecommendedSection` **brak** i **brak klucza** `...\Policies\Microsoft\Windows\Explorer` (klucz nadrzędny `...\Policies\Microsoft\Windows` istnieje).
+Odczyt z VM Home i Pro, 2026-10-21: wartość `HideRecommendedSection` **brak** i **brak klucza** `...\Policies\Microsoft\Windows\Explorer` (klucz nadrzędny `...\Policies\Microsoft\Windows` istnieje).
 
 ## Detekcja i undo
 - Detekcja: `HideRecommendedSection` = DWORD 1 -> `Applied`; brak wartości lub inna wartość -> `NotApplied`.
@@ -25,19 +25,14 @@ Odczyt z VM DSO-26H2-Home i DSO-26H2-Pro, 2026-10-21: wartość `HideRecommended
 ## Ryzyka i ostrzeżenia
 - `risk=safe`, `suggested=false`.
 - Ostrzeżenia w katalogu: „Razem z sekcją znikają z menu Start ostatnio otwierane pliki.” oraz „Zmiana zadziała po ponownym uruchomieniu Eksploratora albo po ponownym zalogowaniu. W niektórych wersjach Windows 11 sekcja może zostać.”
-- Poza uwagami w programie (w szczegółach technicznych albo tylko tutaj): Ustawienia po zmianie dalej pokazują włączony i aktywny przełącznik „Ostatnie”, bez informacji o zasadach (build 26300.10251). Nie sprawdzono na 25H2 ani z kontem Microsoft.
+- Ustawienia po zmianie dalej pokazują włączony i aktywny przełącznik „Ostatnie”, bez informacji o zasadach (build 26300.10251). Nie sprawdzono na 25H2 ani z kontem Microsoft.
 
 ## Test VM
-Przebieg VM z 2026-11-05 (build 26300.9457) na Windows 11 26H2 po angielsku i po polsku: `DSO-EN-Home` i `DSO-PL-Home` (Core), `DSO-EN-Pro` i `DSO-PL-Pro` (Professional), na każdej **Passed**: przypadek `privacy-start-recommended-section`. Na każdej VM pełny przebieg: 861 zaliczonych, 0 błędów, 25 pominiętych. Niżej wcześniejsze przebiegi na polskim Windows.
-
-Przypadek `privacy-start-recommended-section` (`Flow=Full`) w `tests/vm/cases.psd1` (`KeyAbsentAfterUndo` dla klucza `Policies\...\Explorer` użytkownika, `NotWrittenTo` dla `HKCU` procesu Administratora). Przebieg na VM 2026-10-21 (`Invoke-VmTests.ps1`): **DSO-26H2-Home i DSO-26H2-Pro – zaliczony**, kroki detect `NotApplied` → apply `Applied` → detect `Applied` → undo `Undone` → detect `NotApplied`, stan po apply potwierdzony niezależnym odczytem, stan końcowy = stan przed (`SnapshotDiff` pusty). Klucz `Policies\Microsoft\Windows\Explorer` użytkownika utworzony przez apply po undo nie istnieje (`KeyAbsentAfterUndo`), HKCU Administratora bez zmian. Osobny pomiar na VM z 2026-10-21 przeszedł na Home i Pro.
+Windows 11 26H2 (build 26300.9457), Home i Pro: 2026-10-21 (polski Windows) i 2026-11-05 (polski i angielski Windows): **Passed** na każdej wersji.
+- Szczegóły z 2026-10-21, Home i Pro: przed zmianą `NotApplied`, po zastosowaniu `Applied`, po cofnięciu `NotApplied`. Stan po zastosowaniu potwierdził niezależny odczyt, a po cofnięciu stan był taki jak przed zmianą. Klucz `Policies\Microsoft\Windows\Explorer` użytkownika utworzony przy zastosowaniu po cofnięciu nie istnieje, HKCU Administratora bez zmian.
 
 ## Obserwacja skutku
-- **Pro** (`DSO-EN-Pro`), 2026-12-27/28, build 26300.10251, nowsze menu Start (sekcja „Recent”). Metoda: sekcja wypełniona nowymi skrótami i otwartymi plikami, zrzut menu Start przy każdym stanie. Wynik: zaraz po zapisie sekcja jeszcze jest, po restarcie Eksploratora znika, po ponownym zalogowaniu dalej jej nie ma.
-- **Home** (`DSO-PL-Home`), 2026-12-27/28, build 26300.10251, nowsze menu Start (sekcja „Ostatnie”). Ta sama metoda. Wynik: zaraz po zapisie sekcja jeszcze jest, po restarcie Eksploratora znika, a po samym ponownym zalogowaniu też znika.
-- **Home** (`DSO-PL-Home`), 2026-12-27/28, build 26300.9457 (sekcja „Proponowane”): znika po restarcie Eksploratora.
-- **Pro** (`DSO-EN-Pro`) i **Home** (`DSO-PL-Home`), 2026-12-28, build 26300.10251, zmiana i cofnięcie programem 4.0.9: sekcja znika po restarcie Eksploratora, a po cofnięciu i kolejnym restarcie wraca.
-
-Wcześniejsze obserwacje:
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Metoda: zrzut menu Start przed i po zapisie polityki oraz restarcie Eksploratora, a także po restarcie VM. Wynik: sekcja „Proponowane” znika z Start (po restarcie Eksploratora i po restarcie VM); po cofnięciu wraca.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Ta sama metoda i ten sam wynik.
+- **Pro** (angielski Windows, sekcja „Recent”) i **Home** (polski Windows, sekcja „Ostatnie”), 2026-12-27/28, build 26300.10251, nowsze menu Start. Metoda: sekcja wypełniona nowymi skrótami i otwartymi plikami, zrzut menu Start przy każdym stanie. Wynik: zaraz po zapisie sekcja jeszcze jest, po restarcie Eksploratora znika. Na Pro po ponownym zalogowaniu dalej jej nie ma, a na Home znika też po samym ponownym zalogowaniu.
+- **Pro** (angielski Windows) i **Home** (polski Windows), 2026-12-28, build 26300.10251, zmiana i cofnięcie programem 4.0.9: sekcja znika po restarcie Eksploratora, a po cofnięciu i kolejnym restarcie wraca.
+- **Home** (polski Windows), 2026-12-27/28, build 26300.9457 (sekcja „Proponowane”): znika po restarcie Eksploratora.
+- **Home** i **Pro** (ten sam wynik), polski Windows, 2026-10-21. Metoda: zrzut menu Start przed zapisem polityki, po zapisie i restarcie Eksploratora oraz po restarcie VM. Wynik: sekcja „Proponowane” znika ze Start po restarcie Eksploratora i po restarcie VM; po cofnięciu wraca.

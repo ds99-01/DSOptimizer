@@ -22,23 +22,23 @@ Portować: przełącznik „Niestandardowe pisanie odręczne i słownik pisania�
 - Brak dokumentacji MS dla tych wartości, dowód: test na VM (obserwacja niżej).
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM `DSO-EN-Home` i `DSO-EN-Pro`, 2026-11-07 (przed jakimkolwiek kliknięciem), Home i Pro tak samo: klucze `InputPersonalization`, `InputPersonalization\TrainedDataStore` i `Personalization\Settings` istnieją; `RestrictImplicitInkCollection` = 0, `RestrictImplicitTextCollection` = 0, `HarvestContacts` = 1, `AcceptedPrivacyPolicy` = 1 (przełącznik włączony).
+Odczyt z VM Home i Pro (angielski Windows), 2026-11-07 (przed jakimkolwiek kliknięciem), Home i Pro tak samo: klucze `InputPersonalization`, `InputPersonalization\TrainedDataStore` i `Personalization\Settings` istnieją; `RestrictImplicitInkCollection` = 0, `RestrictImplicitTextCollection` = 0, `HarvestContacts` = 1, `AcceptedPrivacyPolicy` = 1 (przełącznik włączony).
 
 ## Detekcja i undo
 - Detekcja: wszystkie cztery wartości równe zapisanym -> `Applied`; żadna -> `NotApplied`; część -> `Partial`.
 - Undo przywraca snapshot sprzed zmiany z journala (na czystym Windows `0`, `0`, `1`, `1`, czyli przełącznik włączony); `original` z katalogu (te same wartości z czystej VM) to tylko fallback.
-- Wszystkie trzy klucze istniały przed apply i zostają (`KeyPresentAfterUndo`).
+- Wszystkie trzy klucze istniały przed apply i zostają.
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`, `suggested=false`: pozycja nie jest sugerowana, bo wyłączenie może wyczyścić słownik niestandardowy (a jego powrotu po cofnięciu nie sprawdzono). Według opisu Windows pod przełącznikiem wyłączenie czyści słownik niestandardowy, a sugestie przestają być spersonalizowane. Opis po angielsku: „Get better suggestions by creating a custom dictionary using your typing and handwriting info. If you turn off this setting, your dictionary will be cleared and your suggestions won’t be personalized.”; po polsku: „Uzyskaj lepsze sugestie, tworząc słownik niestandardowy przy użyciu informacji o pisaniu i piśmie ręcznym. Jeśli wyłączysz to ustawienie, słownik zostanie wyczyszczony, a Twoje sugestie nie będą spersonalizowane.”.
 - Ostrzeżenie w katalogu: „Według opisu Windows wyłączenie czyści słownik niestandardowy pisania i pisma odręcznego; cofnięcie może go nie przywrócić.”
-- Czy słownik faktycznie znika i czy cofnięcie go przywraca: nie sprawdzono (na VM słownik był pusty).
-- Pozycja nie zapisuje `UserDictKey` ani `UserDictName` (`HKCU\Software\Microsoft\Input\Personalization`), które przełącznik Windows zmienia przy wyłączaniu, więc czy sam zapis czterech wartości pozycji czyści słownik: nie sprawdzono.
+- Nie sprawdzono, czy słownik faktycznie znika i czy cofnięcie go przywraca (na VM słownik był pusty). Pozycja nie zapisuje `UserDictKey` ani `UserDictName`, które przełącznik Windows zmienia przy wyłączaniu, więc nie sprawdzono też, czy sam zapis czterech wartości pozycji czyści słownik.
 
 ## Test VM
-Przypadki `privacy-inking-typing-improve` i `privacy-inking-typing-improve-prev-value` (`Flow=Full`) w `tests/vm/cases.psd1`; przebieg VM z 2026-11-08 (build 26300.9457, `Invoke-VmTests.ps1`): oba przypadki **Passed** na `DSO-EN-Home` (Core), `DSO-EN-Pro` i `DSO-PL-Pro` (Professional). Pełne przebiegi: 915 zaliczonych, 2 błędy, 25 pominiętych na obu VM angielskich oraz 917 zaliczonych, 0 błędów, 25 pominiętych na polskiej. Oba błędy dotyczyły przypadków dwóch pozycji powiadomień (`privacy.toast-suggested`, `privacy.toast-backup-reminder`; opis w ich dokumentacji), nie tej pozycji.
+Windows 11 26H2 (build 26300.9457), 2026-11-08: **Passed** na Home (angielski Windows) i Pro (angielski i polski Windows). Test wykrył stan przed zmianą (`NotApplied`), zastosował pozycję (`Applied`), cofnął ją i znowu wykrył `NotApplied`. To test zapisu i cofnięcia; skutek opisuje „Obserwacja skutku”.
+- Przeszły oba warianty testu, z różnym stanem początkowym czterech wartości.
 
 ## Obserwacja skutku
-- **Home** (`DSO-EN-Home`), 2026-11-07, 20:29–20:30. Metoda: strony `ms-settings:privacy-speechtyping` i `ms-settings:privacy-feedback` w świeżym oknie Ustawień (UI Automation, zrzuty), przełącznik „Custom inking and typing dictionary” („Niestandardowe pisanie odręczne i słownik pisania” w polskim Windows) przed zapisem, po zapisie i po cofnięciu. Wynik: przed zapisem włączony; po zapisie wyłączony; po cofnięciu włączony. dowód: stan przełącznika w Ustawieniach, treści nie obserwowano.
-- **Pro** (`DSO-EN-Pro`), 2026-11-07, 20:29–20:31. Ta sama metoda i ten sam wynik.
-- Nie sprawdzono: czy słownik użytkownika faktycznie znika i czy cofnięcie go przywraca (na VM słownik był pusty), ani samych sugestii przy pisaniu.
+- **Home** (angielski Windows), 2026-11-07. Metoda: strony `ms-settings:privacy-speechtyping` i `ms-settings:privacy-feedback` w świeżym oknie Ustawień (UI Automation, zrzuty), przełącznik „Custom inking and typing dictionary” („Niestandardowe pisanie odręczne i słownik pisania” w polskim Windows) przed zapisem, po zapisie i po cofnięciu. Wynik: przed zapisem włączony; po zapisie wyłączony; po cofnięciu włączony. dowód: stan przełącznika w Ustawieniach, treści nie obserwowano.
+- **Pro** (angielski Windows), 2026-11-07. Ta sama metoda i ten sam wynik.
+- Nie sprawdzono: co dzieje się ze słownikiem użytkownika (zob. „Ryzyka i ostrzeżenia”) ani samych sugestii przy pisaniu.

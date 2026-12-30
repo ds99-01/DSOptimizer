@@ -1,19 +1,19 @@
 # privacy.settings-suggestions – Wyłącz rekomendacje i oferty w Ustawieniach
 
 ## Werdykt 26H2
-Portować: przełącznik „Rekomendacje i oferty w ustawieniach” (Prywatność) przełącza się trzema wartościami; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika. dowód: stan przełącznika w Ustawieniach, treści nie obserwowano.
+Portować: przełącznik „Rekomendacje i oferty w ustawieniach” (Prywatność) przełącza się trzema wartościami; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano).
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager` (w silniku `HKU\<SID zalogowanego>`), trzy wartości **DWord** ustawiane na `0`: `SubscribedContent-338393Enabled`, `SubscribedContent-353694Enabled`, `SubscribedContent-353696Enabled`; `scope=user`.
 - Po zapisie trzech wartości przełącznik pokazuje „wyłączone”; zapis `1` = „włączone”.
-- Apply nie restartuje niczego i niczego nie wymaga restartować.
+- Apply niczego nie restartuje i restart nie jest potrzebny.
 
 ## Źródła
 - Test na VM 26H2 Home i Pro, 2026-10-21 (build 26300.9457, nieaktywowany Windows, konto lokalne): zapis przez API rejestru (.NET `RegistryKey`) i obserwacja w Ustawieniach (UI Automation, zrzuty).
 - Brak dokumentacji MS dla tej wartości, dowód: test na VM (obserwacja niżej).
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM DSO-26H2-Home i DSO-26H2-Pro, 2026-10-21: klucz `ContentDeliveryManager` istnieje, wszystkie trzy wartości **brak** (przełącznik włączony).
+Odczyt z VM Home i Pro, 2026-10-21: klucz `ContentDeliveryManager` istnieje, wszystkie trzy wartości **brak** (przełącznik włączony).
 
 ## Detekcja i undo
 - Detekcja: wszystkie wartości z sekcji „Co zmienia” równe zapisanym -> `Applied`; brak wartości lub inna wartość -> `NotApplied`.
@@ -25,10 +25,8 @@ Odczyt z VM DSO-26H2-Home i DSO-26H2-Pro, 2026-10-21: klucz `ContentDeliveryMana
 - Bez ostrzeżeń w katalogu. Pozycja nie blokuje przełącznika (zapisuje jego wartości, nie politykę).
 
 ## Test VM
-Przebieg VM z 2026-11-05 (build 26300.9457) na Windows 11 26H2 po angielsku i po polsku: `DSO-EN-Home` i `DSO-PL-Home` (Core), `DSO-EN-Pro` i `DSO-PL-Pro` (Professional), na każdej **Passed**: przypadek `privacy-settings-suggestions`. Na każdej VM pełny przebieg: 861 zaliczonych, 0 błędów, 25 pominiętych. Niżej wcześniejsze przebiegi na polskim Windows.
-
-Przypadek `privacy-settings-suggestions` (`Flow=Full`) w `tests/vm/cases.psd1` (`NotWrittenTo` dla `HKCU` procesu Administratora, bo pozycja jest per użytkownik; `KeyPresentAfterUndo`, bo klucz istnieje na świeżej instalacji). Przebieg na VM 2026-10-21 (`Invoke-VmTests.ps1`): **DSO-26H2-Home i DSO-26H2-Pro – zaliczony**, kroki detect `NotApplied` → apply `Applied` → detect `Applied` → undo `Undone` → detect `NotApplied`, stan po apply potwierdzony niezależnym odczytem, stan końcowy = stan przed (`SnapshotDiff` pusty). HKCU Administratora bez zmian, klucz `ContentDeliveryManager` został (`KeyPresentAfterUndo`). Osobny pomiar na VM z 2026-10-21 przeszedł na Home i Pro.
+Windows 11 26H2 (build 26300.9457), Home i Pro: 2026-10-21 (polski Windows) i 2026-11-05 (polski i angielski Windows): **Passed** na każdej wersji.
+- Szczegóły z 2026-10-21, Home i Pro: przed zmianą `NotApplied`, po zastosowaniu `Applied`, po cofnięciu `NotApplied`. Stan po zastosowaniu potwierdził niezależny odczyt, a po cofnięciu stan był taki jak przed zmianą. Klucz `ContentDeliveryManager` został, HKCU Administratora bez zmian.
 
 ## Obserwacja skutku
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Metoda: przełącznik „Rekomendacje i oferty w ustawieniach” w Ustawieniach (UI Automation) po zapisie trzech wartości przez API. Wynik: przełącznik „wyłączone”; zapis `1` = „włączone”. dowód: stan przełącznika w Ustawieniach, treści nie obserwowano.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Ta sama metoda i ten sam wynik.
+- **Home** i **Pro** (ten sam wynik), 2026-10-21. Metoda: przełącznik „Rekomendacje i oferty w ustawieniach” w Ustawieniach (UI Automation) po zapisie trzech wartości. Wynik: przełącznik „wyłączone”; po zapisie `1` „włączone” (dowód: stan przełącznika w Ustawieniach, treści nie obserwowano).

@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.settings-account-notifications.md sha256: 10bfc67046245331886e28c6705db4fd07176f789a020685ab5c801ae2091348 -->
+<!-- source: docs/tweaks/privacy.settings-account-notifications.md sha256: 9ff0a13aa8bd7a9b386a184e4a82a5da4fe236dd1e585bcb34d04cb95e134834 -->
 
 # privacy.settings-account-notifications – Turn off account notifications in Settings
 
@@ -13,7 +13,7 @@ Port: the "Show notifications in Settings" toggle is changed by writing one valu
 - No Microsoft documentation for this value; evidence: VM test (observation below).
 
 ## Defaults on a fresh 26H2
-Reading from the DSO-26H2-Home and DSO-26H2-Pro VMs, 2026-10-21: the `AccountNotifications` key exists, `EnableAccountNotifications` **none** (toggle on).
+Reading from Home and Pro VMs, 2026-10-21: the `AccountNotifications` key exists, `EnableAccountNotifications` **none** (toggle on).
 
 ## Detection and undo
 - Detection: all values from "What it changes" equal to the written ones -> `Applied`; missing value or a different value -> `NotApplied`.
@@ -25,10 +25,8 @@ Reading from the DSO-26H2-Home and DSO-26H2-Pro VMs, 2026-10-21: the `AccountNot
 - No warnings in the catalog.
 
 ## VM test
-VM run of 2026-11-05 (build 26300.9457) on Windows 11 26H2 in English and Polish: `DSO-EN-Home` and `DSO-PL-Home` (Core), `DSO-EN-Pro` and `DSO-PL-Pro` (Professional), **Passed** on each: case `privacy-settings-account-notifications`. Full run on each VM: 861 passed, 0 failed, 25 skipped. Earlier runs on Polish Windows below.
-
-Case `privacy-settings-account-notifications` (`Flow=Full`) in `tests/vm/cases.psd1` (`NotWrittenTo` for the `HKCU` of the Administrator process, because the item is per user; `KeyPresentAfterUndo`, because the key exists on a fresh installation). VM run on 2026-10-21 (`Invoke-VmTests.ps1`): **DSO-26H2-Home and DSO-26H2-Pro – passed**, steps detect `NotApplied` → apply `Applied` → detect `Applied` → undo `Undone` → detect `NotApplied`, state after apply confirmed by an independent reading, final state = state before (`SnapshotDiff` empty). The Administrator's HKCU unchanged, the `AccountNotifications` key stayed (`KeyPresentAfterUndo`). A separate VM measurement of 2026-10-21 passed on Home and Pro.
+Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-21 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version.
+- Details from 2026-10-21, Home and Pro: before the change `NotApplied`, after apply `Applied`, after undo `NotApplied`. An independent reading confirmed the state after apply, and after undo the state was the same as before the change. The `AccountNotifications` key stayed, the Administrator's HKCU unchanged.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: the "Pokaż powiadomienia w ustawieniach" (Show notifications in Settings) toggle in Settings (UI Automation) after a write through the API. Result: toggle "wyłączone" (Off); after undo "włączone" (On). Evidence: toggle state in Settings; the content itself wasn't observed.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result.
+- **Home** and **Pro** (same result), 2026-10-21. Method: the "Pokaż powiadomienia w ustawieniach" (Show notifications in Settings) toggle in Settings (UI Automation) after a registry write. Result: toggle "wyłączone" (Off); after undo "włączone" (On). Evidence: toggle state in Settings; the content itself wasn't observed.

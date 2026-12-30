@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.limit-diagnostic-log-collection.md sha256: b654814bf1f4f11088dfff2c35052e5253d6cf28604a7e0fc1e984cb7b38bf54 -->
+<!-- source: docs/tweaks/privacy.limit-diagnostic-log-collection.md sha256: 70111e1b3a5ca36a2ee463e75c910e57999e4c76ca904828ee166dc39734a1a7 -->
 
 # privacy.limit-diagnostic-log-collection – LimitDiagnosticLogCollection
 
@@ -25,5 +25,5 @@ Not applicable. The item didn't make it into the catalog.
 Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: writing the policy and checking the Diagnostics & feedback page in Settings. Result: **no repeatable effect** (nothing in the "after" reading; one ambiguous reading after undo: a grayed-out toggle).
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method. Result: **no effect**.
+- **Home** (Polish Windows), 2026-10-21. Method: writing the policy and checking the Diagnostics & feedback page in Settings. Result: **no repeatable effect** (nothing in the "after" reading; one ambiguous reading after undo: a grayed-out toggle).
+- **Pro** (Polish Windows), 2026-10-21. Same method. Result: **no effect**.

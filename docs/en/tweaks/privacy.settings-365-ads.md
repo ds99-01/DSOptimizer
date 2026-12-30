@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.settings-365-ads.md sha256: 6bbdf140fd29100537f437652384d0318a7c8e73dd08325ff06f47acb06b8bb9 -->
+<!-- source: docs/tweaks/privacy.settings-365-ads.md sha256: 5d4e07f75d1a13a9e5c6e1eb6c3e85b08aa1eb7112d40b958202f44b38b148bf -->
 
 # privacy.settings-365-ads – Microsoft account cards on the Settings home page (DisableConsumerAccountStateContent)
 
 ## Verdict for 26H2
-Not ported: no observed effect on Home and Pro. The Microsoft account cards on the Settings home page stayed after the policy was written and after a VM restart; the Enterprise and Education editions, for which Microsoft lists this policy, weren't checked, and neither was the "Back up your PC to Microsoft account" card after a VM restart (in that run the card didn't appear in any phase).
+Not ported: no observed effect on Home and Pro. The Microsoft account cards on the Settings home page stayed after the policy was written and after a VM restart. The Enterprise and Education editions, for which Microsoft lists this policy, weren't checked. The "Back up your PC to Microsoft account" card after a VM restart wasn't checked either, because in the trial with a restart it didn't appear in any phase.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered:
@@ -16,17 +16,18 @@ The item isn't in the catalog and changes nothing. Entry considered:
 - RemoveWindowsAI: https://github.com/zoicware/RemoveWindowsAI (branch main), file `RemoveWindowsAi.ps1`, line 1125; accessed 2026-11-06.
 
 ## Defaults on a fresh 26H2
-Reading from the `DSO-EN-Home` and `DSO-EN-Pro` VMs, 2026-11-07: the `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent` key and the `DisableConsumerAccountStateContent` value: **none**.
+Reading from Home and Pro VMs (English Windows), 2026-11-07: the `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent` key and the `DisableConsumerAccountStateContent` value: **none**.
 
 ## Detection and undo
 Not applicable (the item isn't in the catalog).
 
 ## Risks and warnings
-Not applicable. The item didn't make it into the catalog.
+Not applicable (the item isn't in the catalog).
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no automated test for it. The result of the VM trials is below.
 
 ## Observed effect
-- **Home** (`DSO-EN-Home`), 2026-11-07. Method: writing the policy through the registry API, the Settings home page (`ms-settings:` in a new window) before the write, after the write and after undo (20:21–20:22, with network), then a repeat with a VM restart after the write and after undo (21:32–21:35, no network). Result: **no effect**. The "Back up your PC to Microsoft account" and "It’s all here with Microsoft account" cards are there before the write, after the write and after undo. In the repeat with a restart the "It’s all here with Microsoft account" card is there in all phases, and the "Back up your PC to Microsoft account" card wasn't there in any phase, so for that card the result after a restart is unread.
-- **Pro** (`DSO-EN-Pro`), 2026-11-07. Same method and same result.
+**Home** and **Pro** (same result), English Windows, 2026-11-07. Result: **no effect**.
+- Without a restart, with network: the Settings home page (`ms-settings:` in a new window) before writing the policy, after writing it and after undo. The "Back up your PC to Microsoft account" and "It’s all here with Microsoft account" cards are there every time.
+- With a VM restart after the write and after undo, no network: the "It’s all here with Microsoft account" card is there in all phases. The "Back up your PC to Microsoft account" card wasn't there in any, so there is no result for it after a restart.

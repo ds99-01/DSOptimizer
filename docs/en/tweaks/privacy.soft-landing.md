@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.soft-landing.md sha256: 45969e2edfcb1f9cbfdc8a4b0c373683c46e920f43c633939b595568781d648c -->
+<!-- source: docs/tweaks/privacy.soft-landing.md sha256: 12f902cf4a8cbad3c49a5aa877a2710ab6240416ce02094585347dad6debe8ce -->
 
 # privacy.soft-landing – Windows tips, policy (DisableSoftLanding)
 
 ## Verdict for 26H2
-Not ported: no effect: the tips checkbox is still active and selected. Tips are turned off by the `privacy.windows-tips` item (the checkbox in the notification settings).
+Not ported: no effect, the tips checkbox is still active and selected. Tips are turned off by the `privacy.windows-tips` item (the checkbox in the notification settings).
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered: `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent`, `DisableSoftLanding`, DWord, `1`.
@@ -19,11 +19,10 @@ Reading from the VMs, 2026-10-21: value `DisableSoftLanding`: none (Home and Pro
 Not applicable (the item isn't in the catalog).
 
 ## Risks and warnings
-Not applicable. The item didn't make it into the catalog.
+Not applicable (the item isn't in the catalog).
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no automated test for it. The result of the VM trials is below.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: writing the policy, checking the tips checkbox in Settings. Result: **no effect**, the "Uzyskaj porady i sugestie…" (Get tips and suggestions…) checkbox is still active and selected.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result.
+- **Home** and **Pro** (same result), 2026-10-21. Method: writing the policy, checking the tips checkbox in Settings. Result: **no effect**, the "Uzyskaj porady i sugestie…" (Get tips and suggestions…) checkbox is still active and selected.

@@ -1,7 +1,7 @@
 # privacy.welcome-experience – „Pokaż środowisko powitalne” i „Zaproponuj sposoby…” (usunięte ustawienia)
 
 ## Werdykt 26H2
-nie wchodzi: brak tych ustawień w 26H2: w „Ustawieniach dodatkowych” (System > Powiadomienia) jest tylko pole porad (`privacy.windows-tips`). Nie ma więc czego przełączać ani czego obserwować.
+Nie wchodzi: brak tych ustawień w 26H2. W „Ustawieniach dodatkowych” (System > Powiadomienia) jest tylko pole porad (`privacy.windows-tips`). Nie ma więc czego przełączać ani czego obserwować.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis: ustawienia „Pokaż środowisko powitalne” i „Zaproponuj sposoby…” (w 26H2 ich nie ma, więc nie ma wartości do zapisu).
@@ -17,11 +17,10 @@ Odczyt z VM, 2026-10-21: w Ustawieniach brak obu pól (Home i Pro).
 Nie dotyczy (pozycja nie jest w katalogu).
 
 ## Ryzyka i ostrzeżenia
-Nie dotyczy. Pozycja nie weszła do katalogu.
+Nie dotyczy (pozycja nie jest w katalogu).
 
 ## Test VM
-Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
+Nie dotyczy: pozycji nie ma w katalogu, więc nie ma dla niej automatycznego testu. Wynik prób na VM jest niżej.
 
 ## Obserwacja skutku
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Metoda: przegląd System > Powiadomienia > Ustawienia dodatkowe (UI Automation). Wynik: jest tylko pole porad i sugestii; brak tych dwóch ustawień.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Ta sama metoda i ten sam wynik.
+- **Home** i **Pro** (ten sam wynik), 2026-10-21. Metoda: przegląd System > Powiadomienia > Ustawienia dodatkowe (UI Automation). Wynik: jest tylko pole porad i sugestii, a tych dwóch ustawień brak.

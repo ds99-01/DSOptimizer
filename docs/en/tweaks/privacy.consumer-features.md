@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.consumer-features.md sha256: aab00c665a2bf021d0cceb3424d4ee3b5427fb07384a2584873f11e7e46969d5 -->
+<!-- source: docs/tweaks/privacy.consumer-features.md sha256: 53912971fa4c0c1a83d6de338263c81c88bd381b8b2d024f39728505fec2132e -->
 
 # privacy.consumer-features – Consumer experiences (DisableWindowsConsumerFeatures)
 
@@ -25,5 +25,5 @@ Not applicable. The item didn't make it into the catalog.
 Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: writing the policy, checking Start and Settings, restarting the VM. Result: **no effect** for the signed-in account (pinned WhatsApp, LinkedIn, Solitaire stay, Settings unchanged), also after restarting the VM.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result.
+- **Home** (Polish Windows), 2026-10-21. Method: writing the policy, checking Start and Settings, restarting the VM. Result: **no effect** for the signed-in account (pinned WhatsApp, LinkedIn, Solitaire stay, Settings unchanged), also after restarting the VM.
+- **Pro** (Polish Windows), 2026-10-21. Same method and same result.

@@ -16,7 +16,7 @@ Pozycji nie ma w katalogu, nic nie zmienia. Rozważane wpisy:
 - RemoveWindowsAI: https://github.com/zoicware/RemoveWindowsAI (gałąź main), plik `RemoveWindowsAi.ps1`, linie 1134–1138; dostęp 2026-11-06.
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM `DSO-EN-Home` i `DSO-EN-Pro`, 2026-11-07: klucza `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint` i wszystkich trzech wartości **brak**. Paint 11.2601.440.0.
+Odczyt z VM Home i Pro (angielski Windows), 2026-11-07: klucza `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint` i wszystkich trzech wartości **brak**. Paint 11.2601.440.0.
 
 ## Detekcja i undo
 Nie dotyczy (pozycja nie jest w katalogu).
@@ -28,5 +28,5 @@ Nie dotyczy. Pozycja nie weszła do katalogu.
 Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
 
 ## Obserwacja skutku
-- **Home** (`DSO-EN-Home`), 2026-11-07. Metoda: zapis trzech wartości przez API rejestru; Paint 11.2601.440.0 uruchamiany od nowa przed zapisem, po zapisie i po cofnięciu (20:49–20:50) i zamykany po odczycie. Wynik: **nieobserwowalne**. W każdej fazie Paint pokazuje „Download updates to use AI features – You need the latest updates to use new AI features.”, a przycisk „Copilot” jest przed zapisem, po zapisie i po cofnięciu. Jedyna różnica: przycisk „Sign in” znika po zapisie i wraca po cofnięciu, co nie dowodzi wyłączenia funkcji AI. Paint uruchomił się i działał po 10 s w każdej fazie.
-- **Pro** (`DSO-EN-Pro`), 2026-11-07. Ta sama metoda i ten sam wynik.
+- **Home** (angielski Windows), 2026-11-07. Metoda: zapis trzech wartości przez API rejestru; Paint 11.2601.440.0 uruchamiany od nowa przed zapisem, po zapisie i po cofnięciu i zamykany po odczycie. Wynik: **nieobserwowalne**. W każdej fazie Paint pokazuje „Download updates to use AI features – You need the latest updates to use new AI features.”, a przycisk „Copilot” jest przed zapisem, po zapisie i po cofnięciu. Jedyna różnica: przycisk „Sign in” znika po zapisie i wraca po cofnięciu, co nie dowodzi wyłączenia funkcji AI. Paint uruchomił się i działał po 10 s w każdej fazie.
+- **Pro** (angielski Windows), 2026-11-07. Ta sama metoda i ten sam wynik.

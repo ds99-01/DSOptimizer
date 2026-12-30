@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.widgets-taskbar-da.md sha256: 31a913bdd343573406623005012cc9363182be22213a9b892eb97e5105ff4027 -->
+<!-- source: docs/tweaks/privacy.widgets-taskbar-da.md sha256: f0578ffef76345d11ec78387a2b93d1c55cbb61e29a128077058076e7f87c629 -->
 
 # privacy.widgets-taskbar-da – Widgets button through TaskbarDa (user)
 
@@ -18,11 +18,10 @@ Reading from the VMs, 2026-10-21: `Explorer\Advanced\TaskbarDa` no value (button
 Not applicable (the item isn't in the catalog).
 
 ## Risks and warnings
-Not applicable. The item didn't make it into the catalog.
+Not applicable (the item isn't in the catalog).
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no automated test for it. The result of the VM trials is below.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: write through .NET `RegistryKey` (like the app's API) and from a separate exe. Result: `UnauthorizedAccessException`, the UCPD driver is active; the toggle in Settings hides the button, but that is a system write that we can't repeat.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result.
+- **Home** and **Pro** (same result), 2026-10-21. Method: write through .NET `RegistryKey` (like the app's API) and from a separate exe. Result: `UnauthorizedAccessException`, the UCPD driver is active. The toggle in Settings hides the button, but that is a system write that we can't repeat.

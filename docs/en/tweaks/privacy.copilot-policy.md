@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.copilot-policy.md sha256: ec6b5fbc51aebee83fd4034100f27da97a77766427395c07b974cccddbb093ab -->
+<!-- source: docs/tweaks/privacy.copilot-policy.md sha256: d35016bdfde7ebf54c244029744bbfa08cdcbf6528745d8d5b396644c196e60b -->
 
 # privacy.copilot-policy – TurnOffWindowsCopilot policy
 
@@ -24,5 +24,5 @@ Not applicable. The item didn't make it into the catalog. It can come back if a 
 Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: writing the policy through the registry API, restarting File Explorer, the Win+C key and the taskbar button in the `dso` session. Result: **no effect**, the Copilot app (preinstalled and pinned) still opens with Win+C, and the button stays.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Result: **no effect to show**, because a fresh Pro has no Copilot app (there is nothing to turn off).
+- **Home** (Polish Windows), 2026-10-21. Method: writing the policy through the registry API, restarting File Explorer, the Win+C key and the taskbar button. Result: **no effect**, the Copilot app (preinstalled and pinned) still opens with Win+C, and the button stays.
+- **Pro** (Polish Windows), 2026-10-21. Result: **no effect to show**, because a fresh Pro has no Copilot app (there is nothing to turn off).

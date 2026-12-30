@@ -13,7 +13,7 @@ Portować: test na VM 26H2 (Home i Pro) pokazał realny skutek. Opisane przez Mi
 - Test na VM 26H2 Home i Pro, 2026-10-21 (build 26300.9457): mechanizm odczytany z przełącznika w Ustawieniach i zmiany polityki przez API rejestru (.NET `RegistryKey`).
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM DSO-26H2-Home i DSO-26H2-Pro, 2026-10-21: `HKLM\SOFTWARE\Policies\Microsoft\Dsh` **brak klucza**, `AllowNewsAndInterests` **brak wartości** (Home i Pro identycznie).
+Odczyt z VM Home i Pro, 2026-10-21: `HKLM\SOFTWARE\Policies\Microsoft\Dsh` **brak klucza**, `AllowNewsAndInterests` **brak wartości** (Home i Pro identycznie).
 
 ## Detekcja i undo
 - Detekcja: `AllowNewsAndInterests` = DWORD 0 -> `Applied`; brak wartości lub inna wartość -> `NotApplied`.
@@ -22,14 +22,12 @@ Odczyt z VM DSO-26H2-Home i DSO-26H2-Pro, 2026-10-21: `HKLM\SOFTWARE\Policies\Mi
 ## Ryzyka i ostrzeżenia
 - `risk=safe`, `suggested=true`.
 - Ostrzeżenie w katalogu: „Przycisk zniknie po ponownym zalogowaniu (albo po restarcie Eksploratora w „Naprawach i narzędziach”).”
-- Poza uwagami w programie (w szczegółach technicznych albo tylko tutaj): restart Eksploratora to pozycja `tools.restart-explorer`; przełącznik „Widżety” w Ustawieniach jest po zmianie wyszarzony (polityka go blokuje i nie da się tego uniknąć).
+- Restart Eksploratora to pozycja `tools.restart-explorer`. Przełącznik „Widżety” w Ustawieniach jest po zmianie wyszarzony (polityka go blokuje i nie da się tego uniknąć).
 
 ## Test VM
-Przebieg VM z 2026-11-05 (build 26300.9457) na Windows 11 26H2 po angielsku i po polsku: `DSO-EN-Home` i `DSO-PL-Home` (Core), `DSO-EN-Pro` i `DSO-PL-Pro` (Professional), na każdej **Passed**: przypadek `privacy-widgets`. Na każdej VM pełny przebieg: 861 zaliczonych, 0 błędów, 25 pominiętych. Niżej wcześniejsze przebiegi na polskim Windows.
-
-Przypadek `privacy-widgets` (`Flow=Full`) w `tests/vm/cases.psd1`: `KeyAbsentAfterUndo` dla `HKLM\SOFTWARE\Policies\Microsoft\Dsh`. Przebieg na VM 2026-10-21 (`Invoke-VmTests.ps1`): **DSO-26H2-Home i DSO-26H2-Pro – zaliczony**, kroki detect `NotApplied` → apply `Applied` → detect `Applied` → undo `Undone` → detect `NotApplied`, stan po apply potwierdzony niezależnym odczytem, stan końcowy = stan przed (`SnapshotDiff` pusty). Klucz `Dsh` utworzony przez apply po undo nie istnieje (`KeyAbsentAfterUndo`). Osobny pomiar na VM z 2026-10-21 (zapis przez API i cofnięcie) przeszedł na Home i Pro.
+Windows 11 26H2 (build 26300.9457), Home i Pro: 2026-10-21 (polski Windows) i 2026-11-05 (polski i angielski Windows): **Passed** na każdej wersji.
+- Szczegóły z 2026-10-21, Home i Pro: przed zmianą `NotApplied`, po zastosowaniu `Applied`, po cofnięciu `NotApplied`. Stan po zastosowaniu potwierdził niezależny odczyt, a po cofnięciu stan był taki jak przed zmianą. Klucz `Dsh` utworzony przy zastosowaniu po cofnięciu nie istnieje.
 
 ## Obserwacja skutku
-- **Pro** (`DSO-EN-Pro`) i **Home** (`DSO-PL-Home`), 2026-12-28, build 26300.10251, zmiana i cofnięcie programem 4.0.9: przycisk znika z paska zadań po restarcie Eksploratora, po cofnięciu i kolejnym restarcie wraca.
-- **Home** (`DSO-26H2-Home`, EditionID `Core`), 2026-10-21. Metoda: UI Automation Ustawień po `AutomationId`, zrzuty, klawisze Win+W w sesji `dso`. Wynik: po zapisie `AllowNewsAndInterests`=0 skrót Win+W nie otwiera tablicy; przełącznik „Widżety” w Ustawieniach jest wyszarzony i wyłączony; przycisk na pasku znika po restarcie Eksploratora (bez restartu tablica jest zablokowana, przycisk jeszcze widać). Po cofnięciu (wartość i klucz usunięte) Win+W znowu otwiera tablicę, przełącznik aktywny, przycisk wraca po restarcie Eksploratora.
-- **Pro** (`DSO-26H2-Pro`, EditionID `Professional`), 2026-10-21. Ta sama metoda i ten sam wynik.
+- **Pro** (angielski Windows) i **Home** (polski Windows), 2026-12-28, build 26300.10251, zmiana i cofnięcie programem 4.0.9: przycisk znika z paska zadań po restarcie Eksploratora, a po cofnięciu i kolejnym restarcie wraca.
+- **Home** i **Pro** (ten sam wynik), polski Windows, 2026-10-21. Metoda: odczyt Ustawień (UI Automation), zrzuty, klawisze Win+W. Wynik po zapisie `AllowNewsAndInterests` = 0: Win+W nie otwiera tablicy, a przełącznik „Widżety” w Ustawieniach jest wyszarzony i wyłączony. Przycisk na pasku znika po restarcie Eksploratora (bez restartu jeszcze go widać, choć tablica jest zablokowana). Po cofnięciu Win+W znowu otwiera tablicę, przełącznik jest aktywny, a przycisk wraca po restarcie Eksploratora.

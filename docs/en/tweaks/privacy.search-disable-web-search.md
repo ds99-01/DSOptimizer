@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.search-disable-web-search.md sha256: 6353c08990277ad1a039c1d0f0f8607a6bb2fbbd83ffaaa0a68f17adfe1b5000 -->
+<!-- source: docs/tweaks/privacy.search-disable-web-search.md sha256: bddea8f565717f3f394c0b32da729897e05fc32adb8de35eb14413c436cd6ae9 -->
 
 # privacy.search-disable-web-search – DisableWebSearch policy
 
@@ -18,11 +18,10 @@ Reading from the VMs, 2026-10-21: value `DisableWebSearch`: none (Home and Pro).
 Not applicable (the item isn't in the catalog).
 
 ## Risks and warnings
-Not applicable. The item didn't make it into the catalog.
+Not applicable (the item isn't in the catalog).
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no automated test for it. The result of the VM trials is below.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: writing the policy through the registry API, restarting File Explorer and SearchHost, search results for the phrase "pogoda" (weather). Result: **no effect**, Bing still in the results.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result.
+- **Home** and **Pro** (same result), 2026-10-21. Method: writing the policy, restarting File Explorer and SearchHost, search results for the phrase "pogoda" (weather). Result: **no effect**, Bing still in the results.

@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.search-highlights.md sha256: 7838e41f3354081a1f7f9ee50478336114036cef976e19aacc4cab5b76c37b0a -->
+<!-- source: docs/tweaks/privacy.search-highlights.md sha256: ad35d9ed69c828ebcfa5366cca40dfece1c40b45bfc38293664556731b020409 -->
 
 # privacy.search-highlights – search highlights (EnableDynamicContentInWSB)
 
@@ -18,11 +18,10 @@ Reading from the VMs, 2026-10-21: value `EnableDynamicContentInWSB`: none (Home 
 Not applicable (the item isn't in the catalog).
 
 ## Risks and warnings
-Not applicable. The item didn't make it into the catalog.
+Not applicable (the item isn't in the catalog).
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no automated test for it. The result of the VM trials is below.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: screenshot of the search home page (Win+S) and a check of Settings before and after writing the policy and restarting File Explorer. Result: **no effect to show**, there are no highlights either before or after; Settings has no toggle.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result.
+- **Home** and **Pro** (same result), 2026-10-21. Method: a screenshot of the search home page (Win+S) and a check of Settings before writing the policy, and after writing it and restarting File Explorer. Result: **no effect to show**. There are no highlights either before or after, and Settings has no toggle.

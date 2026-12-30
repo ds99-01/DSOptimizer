@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.edge-shopping-recommendations.md sha256: c046d8fb27e0532ac42d5a3cefff7d34437c68b6e1d4cf1da637d29015af23ba -->
+<!-- source: docs/tweaks/privacy.edge-shopping-recommendations.md sha256: f6d51c57c4bff425ce051934cc1caa0178692a9bc16efb0c3618afc3ea57d86f -->
 
 # privacy.edge-shopping-recommendations – Turn off shopping and recommendations in Edge
 
@@ -7,7 +7,7 @@ Port as a **non-suggested** item: three Edge policies written together; a test o
 
 ## What it changes
 - `HKLM\SOFTWARE\Policies\Microsoft\Edge`, three **DWord** values set to `0`: `EdgeShoppingAssistantEnabled`, `ShowRecommendationsEnabled`, `SpotlightExperiencesAndRecommendationsEnabled`; `scope=machine`.
-- On a fresh 26H2 there's no `Edge` key (the `HKLM\SOFTWARE\Policies\Microsoft` key exists). Apply creates the key, undo deletes the values. The `Edge` key disappears on undo only when the change created it and it's empty; when it holds values of another Edge item, it stays (the program reports this with a warning).
+- On a fresh 26H2 there's no `Edge` key (the `HKLM\SOFTWARE\Policies\Microsoft` key exists). Apply creates the key; "Detection and undo" describes what happens to it on undo.
 - No Windows restart. In the test Edge was started again in every phase; Microsoft's page for the `SpotlightExperiencesAndRecommendationsEnabled` policy says "Requires browser restart", so an open Edge window may not show the change until the browser restarts.
 
 ## Sources
@@ -21,26 +21,26 @@ Port as a **non-suggested** item: three Edge policies written together; a test o
 - privacy.sexy: https://github.com/undergroundwires/privacy.sexy (branch master), file `src/application/collections/windows.yaml`, lines 10145–10277; accessed 2026-11-06.
 
 ## Defaults on a fresh 26H2
-Reading from the `DSO-EN-Home` and `DSO-EN-Pro` VMs, 2026-11-07: the `HKLM\SOFTWARE\Policies\Microsoft` key exists, the `HKLM\SOFTWARE\Policies\Microsoft\Edge` key and all three values: **none** (the Edge shopping setting on and active).
+Reading from Home and Pro VMs (English Windows), 2026-11-07: the `HKLM\SOFTWARE\Policies\Microsoft` key exists, the `HKLM\SOFTWARE\Policies\Microsoft\Edge` key and all three values: **none** (the Edge shopping setting on and active).
 
 ## Detection and undo
 - Detection: all values from "What it changes" equal to the written ones -> `Applied`; missing value or a different value -> `NotApplied`.
-- Undo restores the snapshot from before the change from the journal (a missing value = deleting it) and deletes the `Edge` key if apply created it and it's empty (`KeyAbsentAfterUndo`); when it holds values of another Edge item, the key stays and the program reports this with a warning. `original` from the catalog (`<RemoveEntry>`) is only a fallback.
-- The `HKLM\SOFTWARE\Policies\Microsoft` key existed before apply and stays (`KeyPresentAfterUndo`).
+- Undo restores the snapshot from before the change from the journal (a missing value = deleting it) and deletes the `Edge` key if apply created it and it's empty; when it holds values of another Edge item, the key stays and the program reports this with a warning. `original` from the catalog (`<RemoveEntry>`) is only a fallback.
+- The `HKLM\SOFTWARE\Policies\Microsoft` key existed before apply and stays.
 - The `Edge` key is shared with other Edge items; when it existed before apply with other values, undo keeps the key and those values.
 
 ## Risks and warnings
 - `risk=safe`, `suggested=false`: turns off Edge shopping features; no loss of another function was observed.
 - Warning in the catalog: "Edge will show the shopping setting as managed by your organization and won't let you change it until you undo this."
-- The policies show in `edge://policy` as set for the device. The Polish wording of this notice and of the shopping setting wasn't read (the value wasn't written on the Polish VM), so the program's Polish texts describe them without a quote; in English: "This setting is managed by your organization." next to "Save time and money with Shopping in Microsoft Edge".
+- The policies show in `edge://policy` as set for the device. The Polish wording of this notice and of the shopping setting wasn't read, so the program's Polish texts describe them without a quote; in English: "This setting is managed by your organization." next to "Save time and money with Shopping in Microsoft Edge".
 - According to Microsoft's page, `ShowRecommendationsEnabled` turns off all Edge recommendations and notifications; on the VM there were no prompts, banners or a separate setting, so this effect wasn't observed.
 
 ## VM test
-Case `privacy-edge-shopping-recommendations` (`Flow=Full`) in `tests/vm/cases.psd1`; VM run of 2026-11-08 (build 26300.9457, `Invoke-VmTests.ps1`): **Passed** on `DSO-EN-Home` (Core), `DSO-EN-Pro` and `DSO-PL-Pro` (Professional). Full runs: 915 passed, 2 failed, 25 skipped on both English VMs and 917 passed, 0 failed, 25 skipped on the Polish one. Both failures were in the cases of the two notification items (`privacy.toast-suggested`, `privacy.toast-backup-reminder`; described in their documentation), not this item.
+Windows 11 26H2 (build 26300.9457), 2026-11-08: **Passed** on Home (English Windows) and Pro (English and Polish Windows). The test detected the state before the change (`NotApplied`), applied the item (`Applied`), undid it and detected `NotApplied` again. This tests the write and undo; the effect is described in "Observed effect".
 
 ## Observed effect
-- **Home** (`DSO-EN-Home`), 2026-11-07, 20:56–20:59. Method: Edge started again in every phase with the `--no-first-run` flag (a Chromium switch, not a policy; without it the welcome screen covered the page), the `edge://settings/?search=shopping` page (UI Automation, screenshots) and the `edge://policy` table, before the write, after the write and after undo. Edge 152.0.4191.66 before the write, 157.0.4341.42 after the write and after undo (updated during the test, with network). Result: before the write "Save time and money with Shopping in Microsoft Edge" was on and active; after the write it was off, inactive, with "This setting is managed by your organization." next to it; after undo it was on and active again. In `edge://policy` each of the three policies: `false`, Platform, Device, Mandatory, status OK.
-- **Pro** (`DSO-EN-Pro`), 2026-11-07, 20:56–20:59. Same method and same result; Edge 152.0.4191.66 in all phases.
+- **Home** (English Windows), 2026-11-07. Method: Edge started again in every phase with the `--no-first-run` flag (without it the welcome screen covered the page), the `edge://settings/?search=shopping` page (UI Automation, screenshots) and the `edge://policy` table, before the write, after the write and after undo. Edge 152.0.4191.66 before the write, 157.0.4341.42 after the write and after undo (Edge updated during the test). Result: before the write "Save time and money with Shopping in Microsoft Edge" was on and active; after the write it was off, inactive, with "This setting is managed by your organization." next to it; after undo it was on and active again. In `edge://policy` each of the three policies: `false`, Platform, Device, Mandatory, status OK.
+- **Pro** (English Windows), 2026-11-07. Same method and same result; Edge 152.0.4191.66 in all phases.
 - Only the shopping setting showed an effect, that is `EdgeShoppingAssistantEnabled`. For `ShowRecommendationsEnabled` and `SpotlightExperiencesAndRecommendationsEnabled` there were no prompts, banners or a separate setting, so their effect wasn't observed (status OK in `edge://policy`, behavior according to Microsoft's pages).
-- The first attempt (20:32–20:35, the `edge://settings` and `edge://newtab` pages) showed no differences, because the main settings page in this Edge version doesn't have the shopping setting; the policies already had status OK then.
+- The `edge://settings` and `edge://newtab` pages showed no differences, even though the policies had status OK. The main settings page in this Edge version doesn't have the shopping setting.
 - Not checked: the shopping suggestions themselves on a store page (price comparisons, coupons).

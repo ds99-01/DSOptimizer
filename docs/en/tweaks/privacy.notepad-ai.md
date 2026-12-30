@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.notepad-ai.md sha256: dcede79cb740121c8f36b555db98818cc61b3b5477c22c165292020436deea51 -->
+<!-- source: docs/tweaks/privacy.notepad-ai.md sha256: a1c3306a0e76078017cd17d63585d6ff3f868a0e58d77556fdabeeb9b42443ce -->
 
 # privacy.notepad-ai – Turn off AI features in Notepad
 
@@ -17,12 +17,12 @@ Port as a **non-suggested** item: one value described by Microsoft; a test on a 
 - WinUtil: https://github.com/ChrisTitusTech/winutil (branch main), file `config/tweaks.json`, lines 953–975; accessed 2026-11-06.
 
 ## Defaults on a fresh 26H2
-Reading from the `DSO-EN-Home` and `DSO-EN-Pro` VMs, 2026-11-07: the `HKLM\SOFTWARE\Policies` key exists, the `HKLM\SOFTWARE\Policies\WindowsNotepad` key and the `DisableAIFeatures` value: **none** (the "Writing tools" button in Notepad).
+Reading from Home and Pro VMs (English Windows), 2026-11-07: the `HKLM\SOFTWARE\Policies` key exists, the `HKLM\SOFTWARE\Policies\WindowsNotepad` key and the `DisableAIFeatures` value: **none** (the "Writing tools" button in Notepad).
 
 ## Detection and undo
 - Detection: `DisableAIFeatures` = `1` -> `Applied`; missing value or a different value -> `NotApplied`.
-- Undo restores the snapshot from before the change from the journal (a missing value = deleting it; a value that was already there comes back) and deletes the `WindowsNotepad` key if apply created it and it's empty (`KeyAbsentAfterUndo`). `original` from the catalog (`<RemoveEntry>`) is only a fallback.
-- The `HKLM\SOFTWARE\Policies` key existed before apply and stays (`KeyPresentAfterUndo`).
+- Undo restores the snapshot from before the change from the journal (a missing value = deleting it; a value that was already there comes back) and deletes the `WindowsNotepad` key if apply created it and it's empty. `original` from the catalog (`<RemoveEntry>`) is only a fallback.
+- The `HKLM\SOFTWARE\Policies` key existed before apply and stays.
 
 ## Risks and warnings
 - `risk=caution`, `suggested=false`: the "Writing tools" / "Narzędzia do pisania" button (AI tools) disappears from Notepad.
@@ -30,11 +30,11 @@ Reading from the `DSO-EN-Home` and `DSO-EN-Pro` VMs, 2026-11-07: the `HKLM\SOFTW
 - According to Microsoft the value works in Notepad from version 11.2503.16.0; the test used Notepad 11.2605.34.0.
 
 ## VM test
-Case `privacy-notepad-ai` (`Flow=Full`) in `tests/vm/cases.psd1`; VM run of 2026-11-08 (build 26300.9457, `Invoke-VmTests.ps1`): **Passed** on `DSO-EN-Home` (Core), `DSO-EN-Pro` and `DSO-PL-Pro` (Professional). Full runs: 915 passed, 2 failed, 25 skipped on both English VMs and 917 passed, 0 failed, 25 skipped on the Polish one. Both failures were in the cases of the two notification items (`privacy.toast-suggested`, `privacy.toast-backup-reminder`; described in their documentation), not this item.
+Windows 11 26H2 (build 26300.9457), 2026-11-08: **Passed** on Home (English Windows) and Pro (English and Polish Windows). The test detected the state before the change (`NotApplied`), applied the item (`Applied`), undid it and detected `NotApplied` again. This tests the write and undo; the effect is described in "Observed effect".
 
 ## Observed effect
 Notepad (11.2605.34.0) started again in every phase and closed after reading (UI Automation, screenshots), before the write, after the write and after undo.
-- **Home** (`DSO-EN-Home`), 2026-11-07, 20:50–20:51. Result: before the write the "Writing tools" button is there; after the write it isn't; after undo it is. Notepad started and was running after 10 s in every phase, so after the change Notepad starts.
-- **Pro** (`DSO-EN-Pro`), 2026-11-07, 20:50–20:51. Same result as on Home; after the change Notepad starts and is running after 10 s.
+- **Home** (English Windows), 2026-11-07. Result: before the write the "Writing tools" button is there; after the write it isn't; after undo it is. Notepad started and was running after 10 s in every phase.
+- **Pro** (English Windows), 2026-11-07. Same result as on Home; after the change Notepad starts and is running after 10 s.
 - Wording: the "Writing tools" / "Narzędzia do pisania" button (read in English and in Polish).
 - Not checked: the Notepad AI features themselves beyond the presence of the button, Notepad versions other than 11.2605.34.0.

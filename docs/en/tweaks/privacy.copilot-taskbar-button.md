@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.copilot-taskbar-button.md sha256: ede6232ae5e96fb5f0093e2f8eb3a72ab2824e28e145b796fa7356ff197519e4 -->
+<!-- source: docs/tweaks/privacy.copilot-taskbar-button.md sha256: 11caaa2a9ebbb040cffe828d95899853fdd06e3a6f65db30e1fcbb8668c8a752 -->
 
 # privacy.copilot-taskbar-button – Copilot button on the taskbar (ShowCopilotButton)
 
@@ -16,7 +16,7 @@ The item isn't in the catalog and changes nothing. Entry considered:
 - RemoveWindowsAI: https://github.com/zoicware/RemoveWindowsAI (branch main), file `RemoveWindowsAi.ps1`, line 945; accessed 2026-11-06.
 
 ## Defaults on a fresh 26H2
-Reading from the `DSO-EN-Home` and `DSO-EN-Pro` VMs, 2026-11-07: the account's `Explorer\Advanced` key exists, the `ShowCopilotButton` value: **none**. On Home the "Copilot" app (`Microsoft.Copilot`) is pinned; on Pro this app isn't there, "Microsoft 365 Copilot" is pinned.
+Reading from Home and Pro VMs (English Windows), 2026-11-07: the account's `Explorer\Advanced` key exists, the `ShowCopilotButton` value: **none**. On Home the "Copilot" app (`Microsoft.Copilot`) is pinned; on Pro this app isn't there, "Microsoft 365 Copilot" is pinned.
 
 ## Detection and undo
 Not applicable (the item isn't in the catalog).
@@ -28,5 +28,5 @@ Not applicable. The item didn't make it into the catalog.
 Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
 
 ## Observed effect
-- **Home** (`DSO-EN-Home`), 2026-11-07. Method: writing the value through the registry API, the taskbar before the write, after the write, after restarting Explorer and after undo (20:52–20:53). Result: **no effect**. There is no separate Copilot button on the taskbar in any phase; the pinned "Copilot" app (in Polish "Copilot — przypięto") stays after the write and after restarting Explorer.
-- **Pro** (`DSO-EN-Pro`), 2026-11-07. Same method. Result: **no effect**. There is no separate Copilot button in any phase; the Copilot app isn't there, and the pinned "Microsoft 365 Copilot" is unchanged.
+- **Home** (English Windows), 2026-11-07. Method: writing the value through the registry API, the taskbar before the write, after the write, after restarting Explorer and after undo. Result: **no effect**. There is no separate Copilot button on the taskbar in any phase; the pinned "Copilot" app (in Polish "Copilot — przypięto") stays after the write and after restarting Explorer.
+- **Pro** (English Windows), 2026-11-07. Same method. Result: **no effect**. There is no separate Copilot button in any phase; the Copilot app isn't there, and the pinned "Microsoft 365 Copilot" is unchanged.

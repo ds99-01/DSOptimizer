@@ -1,9 +1,9 @@
 # sec.bitlocker-prevent-auto – Zablokuj automatyczne szyfrowanie dysku (BitLocker)
 
 ## Werdykt 26H2
-Portować jako `caution`: mechanizm i typ wartości są wprost udokumentowane przez MS (dokument dla OEM), ale **skutek na działającym systemie nie jest opisany**. Auto-szyfrowanie startuje w OOBE, więc pozycja nie odszyfrowuje dysku i nie wiadomo z dokumentacji, czy zatrzyma szyfrowanie już rozpoczęte. Opis pozycji obiecuje tylko zapis wartości, którą MS podaje jako blokadę. Alias z poprzedniej wersji: `sec_bitlocker_kill`. Odszyfrowanie dysku to osobna akcja `sec.bitlocker-decrypt-c`.
+Portować jako `caution`: mechanizm i typ wartości są wprost udokumentowane przez MS (dokument dla OEM), ale **skutek na działającym systemie nie jest opisany**. Auto-szyfrowanie startuje w OOBE, więc pozycja nie odszyfrowuje dysku i nie wiadomo z dokumentacji, czy zatrzyma szyfrowanie już rozpoczęte. Opis pozycji obiecuje tylko zapis wartości, którą MS podaje jako blokadę. Odszyfrowanie dysku to osobna akcja `sec.bitlocker-decrypt-c`.
 
-**RED FLAG – licencja:** MS pisze, że wyłączanie szyfrowania urządzenia poza scenariuszem OEM „is prohibited as it violates the Windows 11 licensing requirements” (pełny cytat niżej). Zdanie występuje w dokumencie „for OEMs”, więc dotyczy producentów; dla użytkownika końcowego Windows ma w Ustawieniach przełącznik „Szyfrowanie urządzenia”. To interpretacja, nie porada prawna.
+**Ostrzeżenie – licencja:** MS pisze, że wyłączanie szyfrowania urządzenia poza scenariuszem OEM „is prohibited as it violates the Windows 11 licensing requirements” (pełny cytat niżej). Zdanie występuje w dokumencie „for OEMs”, więc dotyczy producentów; dla użytkownika końcowego Windows ma w Ustawieniach przełącznik „Szyfrowanie urządzenia”. To interpretacja, nie porada prawna.
 
 ## Co zmienia
 - `HKLM\SYSTEM\CurrentControlSet\Control\BitLocker`, wartość `PreventDeviceEncryption`, **DWord**: brak -> `1`. `scope=machine`, zapis przez API rejestru w C#, bez skryptu. Bez `requiresReboot` (MS nic nie mówi o restarcie; skutek dotyczy przyszłego OOBE/inicjalizacji szyfrowania urządzenia).
@@ -18,12 +18,12 @@ Portować jako `caution`: mechanizm i typ wartości są wprost udokumentowane pr
 - Wątek ElevenForum (ta sama wartość) to wskazówka, nie dowód.
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM DSO-26H2-Home i DSO-26H2-Pro (build 26300.9457, 2026-10-18; obie tak samo):
+Odczyt z VM Home i Pro (build 26300.9457, 2026-10-18; obie tak samo):
 - Klucz `HKLM\SYSTEM\CurrentControlSet\Control\BitLocker` **istnieje** na Home i Pro (podklucze m.in. `AutoDE`, `PcrMon`, `RecoveryPasswordRotation`, `Telemetry`; Home ma dodatkowo `KeyBackupMonitor`), bez wartości wprost w kluczu.
-- `PreventDeviceEncryption`: **`Exists=false`** na Home i Pro (wartość nie istnieje; to co innego niż wartość `0`). Stąd `original` = `<RemoveEntry>` jest potwierdzone odczytem, a systemowy klucz `Control\BitLocker` przetrwa cofnięcie (undo usuwa tylko naszą wartość), więc `Expect.KeyPresentAfterUndo` w przypadku VM jest poprawne.
+- `PreventDeviceEncryption`: **`Exists=false`** na Home i Pro (wartość nie istnieje; to co innego niż wartość `0`). Stąd `original` = `<RemoveEntry>` jest potwierdzone odczytem, a systemowy klucz `Control\BitLocker` przetrwa cofnięcie (undo usuwa tylko naszą wartość).
 - Typ **DWord** wynika z tekstu MS („PreventDeviceEncryption equal to True (1)”, sekcja Źródła). Odczyt VM po zapisie przez API rejestru pokazuje tylko typ naszego własnego zapisu, więc nie jest niezależnym dowodem typu.
 - **Rozbieżność MS i obserwacji:** MS pisze, że auto-szyfrowanie „is not enabled with local accounts”, a na VM z kontem lokalnym było w toku na Home i Pro. Nie wolno stąd wnioskować, że pozycja jest zbędna przy koncie lokalnym.
-- Stan zaobserwowany po starcie checkpointu (konto lokalne): automatyczne szyfrowanie urządzenia było **w toku** na Home i Pro, a postęp zmienia się między uruchomieniami. Test na VM 2026-10-18: Home `ConversionStatus` = 2 (EncryptionInProgress), 78%, `ProtectionStatus` = 0 (Off), 0 protektorów (22:45); Pro `ConversionStatus` = 0, 0% (22:51). Pełny przebieg VM `vm-run-20261019-002807` (2026-10-19): Home 6% zaszyfrowane, Pro 78% zaszyfrowane. Podajemy to jako obserwację; zgodnie z MS szyfrowanie startuje w OOBE, a ochrona jest uzbrajana dopiero po zalogowaniu kontem Microsoft/Entra. Nie wyciągamy stąd wniosków o działaniu tej wartości.
+- Stan zaobserwowany na świeżej VM (konto lokalne): automatyczne szyfrowanie urządzenia było **w toku** na Home i Pro, a postęp zmieniał się między uruchomieniami. 2026-10-18: Home `ConversionStatus` = 2 (EncryptionInProgress), 78%, `ProtectionStatus` = 0 (Off), 0 protektorów; Pro `ConversionStatus` = 0, 0%. 2026-10-19: Home 6% zaszyfrowane, Pro 78% zaszyfrowane. Wg MS szyfrowanie startuje w OOBE, a ochrona jest uzbrajana dopiero po zalogowaniu kontem Microsoft/Entra. To tylko obserwacja: nie wyciągamy z niej wniosków o działaniu tej wartości.
 
 ## Detekcja i undo
 - Detekcja: tylko rejestr, przez równość: dokładnie DWORD `1` -> `Applied`, inna wartość lub brak -> `NotApplied`. To uczciwe, bo pozycja obiecuje tylko zapis wartości; realny skutek (czy szyfrowanie się włączy) nie jest wykrywany.
@@ -33,15 +33,12 @@ Odczyt z VM DSO-26H2-Home i DSO-26H2-Pro (build 26300.9457, 2026-10-18; obie tak
 ## Ryzyka i ostrzeżenia
 - `risk=caution`.
 - Ostrzeżenia w katalogu: „Dysk bez szyfrowania nie chroni danych po kradzieży lub zgubieniu komputera; polityka firmy lub szkoły może wymagać szyfrowania.” oraz „Poradnik Microsoftu dla producentów sprzętu nazywa wyłączanie szyfrowania poza ich scenariuszem naruszeniem licencji; odradza przy Recall.”
-- Poza uwagami w programie (w szczegółach technicznych albo tylko tutaj): pełne cytaty MS w sekcji „Źródła” (licencja poza scenariuszem OEM; brak zalecenia przy funkcji Recall); pozycja nie odszyfrowuje dysku (do tego `sec.bitlocker-decrypt-c`); MS opisuje wartość jako blokadę auto-szyfrowania przy pierwszym uruchomieniu (OOBE), a skutek na działającym systemie nie jest opisany.
+- Pełne cytaty MS są w sekcji „Źródła”: licencja poza scenariuszem OEM i brak zalecenia przy funkcji Recall.
+- Pozycja nie odszyfrowuje dysku (do tego `sec.bitlocker-decrypt-c`). MS opisuje wartość jako blokadę auto-szyfrowania przy pierwszym uruchomieniu (OOBE), a skutek na działającym systemie nie jest opisany.
 - Bez obietnic ochrony ani wydajności.
 
 ## Test VM
-Przebieg VM z 2026-11-05 (build 26300.9457) na Windows 11 26H2 po angielsku i po polsku: `DSO-EN-Home` i `DSO-PL-Home` (Core), `DSO-EN-Pro` i `DSO-PL-Pro` (Professional), na każdej **Passed**: przypadek `sec-bitlocker-prevent-auto`; przypadek `sec-bitlocker-prevent-auto-effect` pominięty (wymaga nowego OOBE, bo skutek dotyczy startu szyfrowania w OOBE; punkt kontrolny VM jest po OOBE). Na każdej VM pełny przebieg: 861 zaliczonych, 0 błędów, 25 pominiętych. Niżej wcześniejsze przebiegi na polskim Windows.
-
-Pełny przebieg VM `vm-run-20261019-002807` (2026-10-19, ok. 00:28–00:46, build 26300.9457), Home i Pro, kod 0 dla przypadków tej pozycji. Raporty lokalne poza gitem (`tests/vm/out/<data>/<VM>/<RunLabel>/`).
-
-- `sec-bitlocker-prevent-auto` (`Flow=Full`, `Catalog=BuiltIn`, snapshot wartości, `KeyPresentAfterUndo` dla klucza `Control\BitLocker`): **Passed** na Home i Pro. Sprawdzono: detekcja przed `NotApplied`, apply `Applied` (DWORD `PreventDeviceEncryption` = 1 w snapshocie po apply), detekcja po apply `Applied`, undo `Undone`, detekcja po undo `NotApplied`; stan końcowy = stan przed (wartość usunięta, `SnapshotDiff` pusty), klucz `Control\BitLocker` zostaje.
-- `sec-bitlocker-prevent-auto-effect` (`Flow=DetectOnly`): **Skipped** na Home i Pro. Powód: skutek „szyfrowanie nie startuje” wymaga nowego OOBE z kontem Microsoft, a VM ma konto lokalne i checkpoint po OOBE. Raportowane jako pominięte, nie zaliczone.
-- Podsumowanie przebiegu (wszystkie przypadki): Home 309 zaliczonych / 0 błędów / 21 pominiętych (`main` 221/0/21 + 6 przebiegów Reboot zielonych), Pro 308 / 1 / 21 (jedyny błąd to stary `Check` przypadku `sec-bitlocker-decrypt-c`, poprawiony później; zob. `sec.bitlocker-decrypt-c`).
+Windows 11 26H2 (build 26300.9457), Home i Pro: 2026-10-19 (polski Windows) i 2026-11-05 (polski i angielski Windows): zapis i cofnięcie wartości **Passed** na każdej wersji.
+- Szczegóły z 2026-10-19 (przebieg `vm-run-20261019-002807`), Home i Pro: przed zmianą `NotApplied`, po zastosowaniu `Applied` (DWORD `PreventDeviceEncryption` = 1), po cofnięciu `NotApplied`. Stan końcowy był taki jak przed zmianą: wartość usunięta, klucz `Control\BitLocker` został.
+- Skutek „szyfrowanie nie startuje”: **Skipped** na każdej wersji. Wymaga nowego OOBE z kontem Microsoft, a VM ma konto lokalne i punkt kontrolny po OOBE.
 - **Nietestowane na VM:** skutek wartości (czy auto-szyfrowanie nie startuje w OOBE).

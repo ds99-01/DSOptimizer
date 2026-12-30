@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.spotlight-settings.md sha256: 8eda18ca38692836bdc9a81c0030f8cbe8a73abacc7d1a84e68f17ae987e7bd6 -->
+<!-- source: docs/tweaks/privacy.spotlight-settings.md sha256: ac2abb3751e14c66b23e8a033cbd20f539652e5bc7e5b397ff5b88bf222e5212 -->
 
 # privacy.spotlight-settings – Spotlight in Settings (DisableWindowsSpotlightOnSettings)
 
@@ -19,11 +19,10 @@ Reading from the VMs, 2026-10-21: value `DisableWindowsSpotlightOnSettings`: non
 Not applicable (the item isn't in the catalog).
 
 ## Risks and warnings
-Not applicable. The item didn't make it into the catalog.
+Not applicable (the item isn't in the catalog).
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no automated test for it. The result of the VM trials is below.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: writing the policy, checking Settings, restarting the VM. Result: **no effect**, also after restarting the VM.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result.
+- **Home** and **Pro** (same result), 2026-10-21. Method: writing the policy, checking Settings, restarting the VM. Result: **no effect**, also after restarting the VM.

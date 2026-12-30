@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.tailored-experiences.md sha256: b1536e2c2d2ede316b3f095ece451322c48c5b7d43b5a06f0059742396f4f956 -->
+<!-- source: docs/tweaks/privacy.tailored-experiences.md sha256: 353e0b5bfa6525e798cd93e205c6b2527a5109b9d36aa11f0e2a05829f19a900 -->
 
 # privacy.tailored-experiences – Turn off personalized offers
 
@@ -17,7 +17,7 @@ Port: the "Personalized offers" toggle is changed by writing one value; a test o
 - No Microsoft documentation for this value; evidence: VM test (observation below).
 
 ## Defaults on a fresh 26H2
-Reading from the DSO-26H2-Home and DSO-26H2-Pro VMs, 2026-10-21: the `Privacy` key exists, `PersonalizedOffersEnabled` **none** (toggle off). Detection (value = DWORD 0) will therefore show `NotApplied`, even though the toggle is already off; apply writes an explicit `0`.
+Reading from Home and Pro VMs, 2026-10-21: the `Privacy` key exists, `PersonalizedOffersEnabled` **none** (toggle off). Detection (value = DWORD 0) will therefore show `NotApplied`, even though the toggle is already off; apply writes an explicit `0`.
 
 ## Detection and undo
 - Detection: all values from "What it changes" equal to the written ones -> `Applied`; missing value or a different value -> `NotApplied`.
@@ -29,10 +29,8 @@ Reading from the DSO-26H2-Home and DSO-26H2-Pro VMs, 2026-10-21: the `Privacy` k
 - No warnings in the catalog.
 
 ## VM test
-VM run of 2026-11-05 (build 26300.9457) on Windows 11 26H2 in English and Polish: `DSO-EN-Home` and `DSO-PL-Home` (Core), `DSO-EN-Pro` and `DSO-PL-Pro` (Professional), **Passed** on each: case `privacy-tailored-experiences`. Full run on each VM: 861 passed, 0 failed, 25 skipped. Earlier runs on Polish Windows below.
-
-Case `privacy-tailored-experiences` (`Flow=Full`) in `tests/vm/cases.psd1` (`NotWrittenTo` for the `HKCU` of the Administrator process, because the item is per user; `KeyPresentAfterUndo`, because the key exists on a fresh installation). VM run on 2026-10-21 (`Invoke-VmTests.ps1`): **DSO-26H2-Home and DSO-26H2-Pro – passed**, steps detect `NotApplied` → apply `Applied` → detect `Applied` → undo `Undone` → detect `NotApplied`, state after apply confirmed by an independent reading, final state = state before (`SnapshotDiff` empty). After undo the `PersonalizedOffersEnabled` value again doesn't exist, the `Privacy` key stayed. A separate VM measurement of 2026-10-21 passed on Home and Pro.
+Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-21 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version.
+- Details from 2026-10-21, Home and Pro: before the change `NotApplied`, after apply `Applied`, after undo `NotApplied`. An independent reading confirmed the state after apply, and after undo the state was the same as before the change. After undo the `PersonalizedOffersEnabled` value again doesn't exist, the `Privacy` key stayed.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: the "Spersonalizowane oferty" (Personalized offers) toggle in Settings (UI Automation) after a write through the API. Result: the toggle matches the written value (no value = off, `1` = on). Evidence: toggle state in Settings; the content itself wasn't observed.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result.
+- **Home** and **Pro** (same result), 2026-10-21. Method: the "Spersonalizowane oferty" (Personalized offers) toggle in Settings (UI Automation) after a registry write. Result: the toggle matches the written value (no value = off, `1` = on). Evidence: toggle state in Settings; the content itself wasn't observed.

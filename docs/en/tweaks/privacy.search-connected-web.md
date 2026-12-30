@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.search-connected-web.md sha256: 622bc0797f8bdfec2767340d4f95f0feed9ca6a2934bd5a236d1c6c293d7bc58 -->
+<!-- source: docs/tweaks/privacy.search-connected-web.md sha256: 7cbb9c6bdd01a1a8b86b1ef041f9def57ae63496ff08baebabb9300d8136cfca -->
 
 # privacy.search-connected-web – ConnectedSearchUseWeb policy
 
@@ -18,11 +18,10 @@ Reading from the VMs, 2026-10-21: value `ConnectedSearchUseWeb`: none (Home and 
 Not applicable (the item isn't in the catalog).
 
 ## Risks and warnings
-Not applicable. The item didn't make it into the catalog.
+Not applicable (the item isn't in the catalog).
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no automated test for it. The result of the VM trials is below.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: writing the policy through the registry API, restarting File Explorer and SearchHost, search results for the phrase "pogoda" (weather). Result: **no effect**, Bing still in the results.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result.
+- **Home** and **Pro** (same result), 2026-10-21. Method: writing the policy, restarting File Explorer and SearchHost, search results for the phrase "pogoda" (weather). Result: **no effect**, Bing still in the results.

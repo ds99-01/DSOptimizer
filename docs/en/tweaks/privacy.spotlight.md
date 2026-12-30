@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/privacy.spotlight.md sha256: f2ff47db2708eca1ebf4377e60a86f817626e4c6523eec85472d417fa4cc0914 -->
+<!-- source: docs/tweaks/privacy.spotlight.md sha256: 6ae85c9186af4fe6ca5f484e38ce0eb96577f3efe631a7017ad6c044eb6a527f -->
 
 # privacy.spotlight – Turn off Windows spotlight (pictures of the day)
 
 ## Verdict for 26H2
-Port as a **non-suggested** item with a warning (decision of 2026-10-21). There is an effect: the desktop background stops being a picture of the day. Undo removes the policy, but doesn't bring back the "Windows spotlight" background (which is why the item was dropped earlier). The warning in the catalog says that the pictures of the day have to be chosen again in Settings > Personalization > Background.
+Port as a **non-suggested** item with a warning. There is an effect: the desktop background stops being a picture of the day. Undo removes the policy, but doesn't bring back the "Windows spotlight" background. The warning in the catalog says that the pictures of the day have to be chosen again in Settings > Personalization > Background.
 
 ## What it changes
 - `HKCU\Software\Policies\Microsoft\Windows\CloudContent` (in the engine `HKU\<SID of the signed-in user>`), value `DisableWindowsSpotlightFeatures`, **DWord**, set to `1`; `scope=user`.
@@ -11,7 +11,7 @@ Port as a **non-suggested** item with a warning (decision of 2026-10-21). There 
 
 ## Sources
 - Test on 26H2 Home and Pro VMs, 2026-10-21 (build 26300.9457, Windows not activated, local account): write through the registry API (.NET `RegistryKey`) and observation in Settings (UI Automation, screenshots).
-- Microsoft (ADMX/CSP `Experience/AllowWindowsSpotlight`) lists this policy as ❌ Pro, ✅ Enterprise/Education; on the 26H2 VM, however, the effect on the desktop was the same on Home and Pro, so the observation counts (evidence rule).
+- Microsoft (ADMX/CSP `Experience/AllowWindowsSpotlight`) lists this policy for Enterprise and Education, not for Pro. On the 26H2 VM, however, the effect on the desktop was the same on Home and Pro, so the observation counts.
 
 ## Defaults on a fresh 26H2
 Reading from the VMs, 2026-10-21: neither the user's `...\Policies\Microsoft\Windows\CloudContent` key nor the value exists (Home and Pro); desktop background = "W centrum uwagi Windows" (Windows spotlight).
@@ -24,14 +24,13 @@ Reading from the VMs, 2026-10-21: neither the user's `...\Policies\Microsoft\Win
 ## Risks and warnings
 - `risk=caution` (undo doesn't restore the whole effect), `suggested=false`.
 - Warning in the catalog: "Undo doesn't bring back the pictures of the day: choose them again in Settings > Personalization > Background."
-- Beyond the notes in the program (in the technical details or only here): the effect on the lock screen on Home and Pro wasn't checked; Microsoft's description also covers the lock screen but lists only Enterprise and Education.
+- The effect on the lock screen on Home and Pro wasn't checked; Microsoft's description also covers the lock screen but lists only Enterprise and Education.
 - Choosing "Windows spotlight" again after undo wasn't checked: Windows on the VM isn't activated, and that blocks personalization.
 
 ## VM test
-VM run of 2026-11-05 (build 26300.9457) on Windows 11 26H2 in English and Polish: `DSO-EN-Home` and `DSO-PL-Home` (Core), `DSO-EN-Pro` and `DSO-PL-Pro` (Professional), **Passed** on each: case `privacy-spotlight`. Full run on each VM: 861 passed, 0 failed, 25 skipped. Earlier runs on Polish Windows below.
-
-Case `privacy-spotlight` (`Flow=Full`) in `tests/vm/cases.psd1` (`NotWrittenTo` for the `HKCU` of the Administrator process, because the item is per user; `KeyAbsentAfterUndo`, because the user's `CloudContent` key doesn't exist on a fresh installation). VM run on 2026-10-21 (`Invoke-VmTests.ps1` with only this case): **DSO-26H2-Home and DSO-26H2-Pro – passed (12/0)**, steps detect `NotApplied` → apply `Applied` → detect `Applied` → undo `Undone` → detect `NotApplied`, state after apply confirmed by an independent reading, the write went to the signed-in user's HKU, not to the process's HKCU, the `CloudContent` key doesn't exist after undo, final state = state before. The case checks the registry, not the background (background: observation below).
+Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-21 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version.
+- Details from 2026-10-21, Home and Pro: before the change `NotApplied`, after apply `Applied`, after undo `NotApplied`. An independent reading confirmed the state after apply, and after undo the state was the same as before the change. The write went to the signed-in user's registry, not to the process's HKCU, and the `CloudContent` key doesn't exist after undo.
+- The test checks the registry, not the background (background: observation below).
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: screenshots of the desktop background and Settings before writing the policy, after writing it and after undo. Result: the background switches from "W centrum uwagi Windows" (Windows spotlight) to "Obraz" (Picture) (the "Dowiedz się więcej o tym zdjęciu" (Learn about this picture) icon disappears); **after undo the background stays "Obraz" (Picture)**. The lock screen couldn't be checked (Windows isn't activated, which blocks personalization).
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result.
+- **Home** and **Pro** (same result), 2026-10-21. Method: screenshots of the desktop background and Settings before writing the policy, after writing it and after undo. Result: the background switches from "W centrum uwagi Windows" (Windows spotlight) to "Obraz" (Picture) (the "Dowiedz się więcej o tym zdjęciu" (Learn about this picture) icon disappears); **after undo the background stays "Obraz" (Picture)**. The lock screen couldn't be checked (Windows isn't activated, which blocks personalization).

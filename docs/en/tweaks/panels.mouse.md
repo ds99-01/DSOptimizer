@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/panels.mouse.md sha256: a50fa47d609e44773b997a089dd74626f507d98948a43942fcdec73dd3750ab7 -->
+<!-- source: docs/tweaks/panels.mouse.md sha256: ba303897e74d8f3e2b6bc49475eb26fb31414fe07346451e48980a3a24436ff9 -->
 
 # panels.mouse – Mouse Properties
 
@@ -9,33 +9,30 @@ Port as `kind=panel`, `risk=safe`: on the 26H2 Home and Pro VMs the command open
 Nothing: `kind=panel` opens a window and doesn't write to the registry, services or files. `launch` field: `file` = `control.exe`, `arguments` = `/name Microsoft.Mouse`.
 The launcher starts `C:\Windows\System32\control.exe /name Microsoft.Mouse` through CreateProcess (the file only from System32, never from the current directory or `PATH`), outside the scripts' Job Object and without waiting for the window.
 
-Rejected variants (not separate items; VM data in the "Sources" section):
-- `main.cpl` (WinUtil): the same window in the VM; the tie was resolved in favor of the MS canonical name.
+Rejected variants:
+- `main.cpl` (WinUtil): the same window in the VM; the MS canonical name was chosen.
 
 ## Sources
 - WinUtil `config/feature.json` @ `144d516` (MIT, 2026-07-31): WPFPanelMouse = "Mouse Properties", `InvokeScript`: `main.cpl`. A hint for the list and the command, not evidence of the effect – https://raw.githubusercontent.com/ChrisTitusTech/winutil/144d51675190ffcb2553b7ba5313f8d602c8ecf9/config/feature.json
 - https://learn.microsoft.com/en-us/windows/win32/shell/controlpanel-canonical-names – MS "Canonical Names of Control Panel Items": `Microsoft.Mouse` (`main.cpl,-100`).
-- Reading from 26H2 VMs (build 26300.9457), Home (`DSO-26H2-Home`) and Pro (`DSO-26H2-Pro`), 2026-10-19: the Mouse Properties window (`#32770`) in `rundll32.exe` (elevated); `control.exe` exits with code 1 even though the window is open.
-  - The Administrator account over PowerShell Direct (session 0): after 10 s, `rundll32.exe` (`Shell32.dll,Control_RunDLL …\main.cpl`) is running (this session doesn't show the user's window, only that the process started).
-  - The `dso` user session (elevated task): the Mouse Properties window (`#32770`). Home = Pro in all fields except the PIDs.
+- Reading from 26H2 VMs (build 26300.9457), Home and Pro, 2026-10-19: the Mouse Properties window (`#32770`) in `rundll32.exe` (elevated); `control.exe` exits with code 1 even though the window is open.
 
 ## Defaults on a fresh 26H2
 Not applicable: the item doesn't read or write any settings. The only system state after running it is the window's process (VM reading, 2026-10-19, above).
 
 ## Detection and undo
-Not applicable: `kind=panel` has no detection and no undo. `Executed` only means that the process started; whether the window appeared is judged by the VM measurement in the `dso` user session (elevated task; smoke test with the real DSOptimizer.exe in the dso session – not checked manually in the app).
+Not applicable: `kind=panel` has no detection and no undo. `Executed` only means that the process started; the program doesn't check whether the window appeared.
 
 ## Risks and warnings
 - `risk=safe`: the item changes nothing in the system; you close the window yourself (DSOptimizer doesn't wait for it and doesn't close it).
-- Measured on a VM with Polish regional settings; the window title may differ in another culture.
-- The scenario "DSOptimizer elevated with a different administrator account than the signed-in user" wasn't measured on a VM for this panel (the `control.exe`/`explorer.exe` host itself uses associations and COM in the elevated process; DSOptimizer controls only the path of the file it starts).
+- The window was checked on Polish and English Windows; with other regional settings the title may differ.
+- It wasn't checked on a VM how this panel works when DSOptimizer runs from a different administrator account than the signed-in user's (`control.exe` and `explorer.exe` themselves use associations and COM in the elevated process; DSOptimizer controls only the path of the file it starts).
 
 ## VM test
-VM run of 2026-11-05 (build 26300.9457) on Windows 11 26H2 in English and Polish: `DSO-EN-Home` and `DSO-PL-Home` (Core), `DSO-EN-Pro` and `DSO-PL-Pro` (Professional), **Passed** on each: case `panels-mouse`. Full run on each VM: 861 passed, 0 failed, 25 skipped. Earlier runs on Polish Windows below.
+Windows 11 26H2 (build 26300.9457), Home and Pro:
+- Automated test, 2026-10-19 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version. After the item was run, `rundll32.exe` with `main.cpl` in the command line was running. This proves that the process started, not that the window appeared.
+- Separate measurement in the signed-in user's session, 2026-10-19 (Polish Windows): the command opened the "Właściwości: Mysz" (Mouse Properties) window, the same on Home and Pro.
+- Manual attempt with Win+R, 2026-10-19 (Pro): `main.cpl` opens the classic window. The program uses a different command (`control.exe /name Microsoft.Mouse`), so this attempt confirms the panel, not the program's command.
+- Click in the program, 2026-12-30 (Pro, English Windows, build 26300.10251; mouse driven by a script, signed-in user's session): the "Mouse Properties" window opened (`rundll32.exe`).
 
-VM run `20261019-110405` (2026-10-19, build 26300.9457): Home (`DSO-26H2-Home`) and Pro (`DSO-26H2-Pro`), `tests/vm/Invoke-VmTests.ps1`. Reports are local, outside git. Whole run: Home 401 passed / 0 failed / 29 skipped, Pro 401 / 0 / 29 (`main` 313/0/29 + Reboot runs); `CleanupError` empty in each of the panel cases.
-- `panels-mouse` (`Flow=Execute`, `Catalog=BuiltIn`, `RestorePoint=skip`): **Passed** on Home and Pro (`ExecuteExit=0`, `Executed`). `Check` polls in a loop: `rundll32.exe` with a command line containing `main.cpl` is running; `Cleanup` closes only processes that match `Check`. **Check proves that the process from the command is running (the Administrator account over PowerShell Direct, session 0), not that the window appeared for the user.**
-- VM measurement in the `dso` user session (elevated task, `Limited` token): the "Właściwości: Mysz" (Mouse Properties) window. Home = Pro.
-- The manual click (Pro VM, `dso` session, Win+R, 2026-10-19): `main.cpl` opens the classic window.
-- The clicked command (`main.cpl`) isn't the same as the item's `launch` (`control.exe /name Microsoft.Mouse`): the click confirms the panel, while the item's `launch` is confirmed only by the VM measurement in the `dso` user session (elevated task).
-- **Smoke test with the real `DSOptimizer.exe` in the `dso` session: not checked manually in the app**. Not done; the item goes into `main` with this caveat. A mismatch between "the process is running" (Check) and a window visible to the user will show up only on first use from the app.
+The automated test confirmed that the program starts the right command, while the separate measurement and the click in the program confirmed that the window opens. Clicking this item in the program was not checked on Home or on Polish Windows.

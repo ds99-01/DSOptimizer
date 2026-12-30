@@ -4,13 +4,12 @@
 Portować jako `kind=action`, `risk=safe` (kategoria „Narzędzia”, długa akcja z oknem postępu). Na świeżym 26H2 składnik `NetFx3` jest wyłączony, a jego plików nie ma na dysku. Po włączeniu przez DISM program dla .NET 3.5 kompiluje się i działa (zmierzone na Home).
 
 ## Co zmienia
-Handler C# `netfx35` (`NetFx35Handler`), bez skryptu:
-1. Strażnik `ServicingGuard`: działający proces `dism`, `sfc` albo `cleanmgr` = `Refused` „Poprzednia operacja serwisowania jeszcze trwa – spróbuj za chwilę.”, nic nie startuje.
+1. Gdy działa już proces `dism`, `sfc` albo `cleanmgr`, program odmawia (`Refused`): „Poprzednia operacja serwisowania jeszcze trwa – spróbuj za chwilę.” Nic nie startuje.
 2. Krok 1 z 2 „Sprawdzanie składnika”: `%SystemRoot%\System32\dism.exe /Online /English /Get-FeatureInfo /FeatureName:NetFx3`, limit 5 min. Stan pochodzi z linii `State : …`, a `/English` ustala jej treść niezależnie od języka Windows.
-3. Krok 2 z 2 „Pobieranie i włączanie”: `%SystemRoot%\System32\dism.exe /Online /English /Enable-Feature /FeatureName:NetFx3 /All /NoRestart`, limit = `timeoutSeconds` = 2700 s. Pliki pobiera Windows z Windows Update. Procent z paska DISM idzie do okna postępu.
+3. Krok 2 z 2 „Pobieranie i włączanie”: `%SystemRoot%\System32\dism.exe /Online /English /Enable-Feature /FeatureName:NetFx3 /All /NoRestart`, limit 45 min. Pliki pobiera Windows z Windows Update. Procent z paska DISM idzie do okna postępu.
 4. Po kodzie 0 albo 3010 ponowny odczyt stanu tym samym poleceniem co w kroku 1, a przy stanie `Enabled` bez restartu także odczyt `HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v3.5`, `Install` (DWord 1).
 
-DISM działa przez `IServicingToolRunner`: poza Job Objectem, bez zabijania, bez „Zatrzymaj”.
+Program nigdy nie przerywa DISM, a okno nie oferuje „Zatrzymaj”.
 
 Wynik po odczycie stanu przed włączeniem:
 
@@ -43,7 +42,7 @@ Wynik włączania:
 Zasad Windows Update program tu nie zmienia, także gdy pobieranie blokuje serwer firmy.
 
 ## Źródła
-- Test na VM 26H2 Home (build 26300.9457, en-US), 2026-12-27/28: stan, kody wyjścia, czas, rejestr i program testowy; próbki wyjścia DISM w `tests/DSOptimizer.Tests.Unit/Repair/Samples/netfx35-*.txt`.
+- Test na VM 26H2 Home (build 26300.9457, en-US), 2026-12-27/28: stan, kody wyjścia, czas, rejestr i program testowy.
 - .NET Framework 3.5 w Windows 11: https://learn.microsoft.com/en-us/dotnet/framework/install/dotnet-35-windows-11 i https://learn.microsoft.com/en-us/dotnet/framework/install/dotnet-35-windows-11-faq (dostęp 2026-12-27, MS Learn). Windows 11 26H2 (kompilacja 26300) ma ten składnik; zmierzone na Home. Nie ma go dopiero Windows od kompilacji 28000 (26H1), tam jest tylko osobny instalator.
 - Okno „Funkcje systemu Windows” i nazwa składnika: https://learn.microsoft.com/en-us/dotnet/framework/install/dotnet-35-windows (dostęp 2026-12-28, MS Learn).
 - Kody `0x800F0906`, `0x800F081F`, `0x800F0907`: https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/dotnet-framework-35-installation-error (KB 2734782, dostęp 2026-12-28, MS Learn). `0x800F0907` oznacza tam zasadę, która zabrania pobierania z Windows Update.
@@ -64,12 +63,13 @@ Nie dotyczy: `kind=action` bez detekcji i cofnięcia. Skutek potwierdza ponowny 
 - Niezmierzone: kod 3010 i stany `Enable Pending` / `Disable Pending`, `0x800F0954` na komputerze z WSUS, `0x800F080C` na Windows bez tego składnika oraz `0x800F081F`, `0x800F0906` i `0x800F0907`.
 
 ## Test VM
-Przypadek `tools-netfx35-offline` w `tests/vm/cases.psd1`: `Flow='Execute'`, VM bez sieci, oczekiwane `Failed`, kod 1 i komunikat o internecie; `Check`: składnik dalej wyłączony, bez klucza `NDP\v3.5`, `dism.exe` nie działa. Cała akcja z siecią przez program (wersja próbna 4.0.9, 2026-12-28, build 26300.10251) przeszła na Pro (en-US) i Home (pl-PL).
+- Cała akcja z siecią przez program (wersja próbna 4.0.9, 2026-12-28, build 26300.10251) przeszła na Pro (angielski Windows) i Home (polski Windows).
+- Przypadek bez sieci (`tools-netfx35-offline`), 2026-12-28, build 26300.10251, Pro (angielski Windows) i Home (polski Windows): **Passed**. Wynik `Failed`, kod 1 i komunikat o internecie; składnik dalej wyłączony, bez klucza `NDP\v3.5`, `dism.exe` nie działał.
 
 ## Obserwacja skutku
 Metoda: te same polecenia DISM uruchomione z konta administratora na czystej VM, potem kompilacja i uruchomienie małego programu dla .NET 3.5.
-- **Home** (`DSO-EN-Home`, 26300.9457), 2026-12-27/28: włączanie kod 0 po 517 s i 372 s (dwa przebiegi od czystej VM), stan `Enabled`, `Install` = 1, `Version` = `3.5.30729.4926`, bez wymaganego restartu. Przed włączeniem nie było kompilatora `%SystemRoot%\Microsoft.NET\Framework64\v3.5\csc.exe` ani `v2.0.50727\mscorwks.dll`. Po włączeniu kompilator zbudował program testowy (kod 0), a program wypisał `CLR=2.0.50727.9179` (kod 0).
+- **Home** (build 26300.9457, angielski Windows), 2026-12-27/28: włączanie kod 0 po 517 s i 372 s (dwa przebiegi od czystej VM), stan `Enabled`, `Install` = 1, `Version` = `3.5.30729.4926`, bez wymaganego restartu. Przed włączeniem nie było kompilatora `%SystemRoot%\Microsoft.NET\Framework64\v3.5\csc.exe` ani `v2.0.50727\mscorwks.dll`. Po włączeniu kompilator zbudował program testowy (kod 0), a program wypisał `CLR=2.0.50727.9179` (kod 0).
 - Home bez sieci: `0x80240438` po 11 s, stan bez zmian.
 - Bez sieci 2026-12-30, angielski Windows, Home i Pro (build 26300.9457) oraz Pro (build 26300.10251): `0x8024402C`. Od czego zależy, który z dwóch kodów zwróci DISM, nie ustalono.
-- **Home** (`DSO-PL-Home`, 26300.10251), 2026-12-28, przez program: pierwsze uruchomienie włączyło składnik, drugie zwróciło „.NET Framework 3.5 jest już włączony – nic nie zmieniono.”
-- **Pro** (`DSO-EN-Pro`, 26300.10251), 2026-12-28, przez program: to samo sprawdzenie przeszło. DISM uruchamianego wprost ani programu testowego na Pro nie mierzono.
+- **Home** (build 26300.10251, polski Windows), 2026-12-28, przez program: pierwsze uruchomienie włączyło składnik, drugie zwróciło „.NET Framework 3.5 jest już włączony – nic nie zmieniono.”
+- **Pro** (build 26300.10251, angielski Windows), 2026-12-28, przez program: to samo sprawdzenie przeszło. DISM uruchamianego wprost ani programu testowego na Pro nie mierzono.

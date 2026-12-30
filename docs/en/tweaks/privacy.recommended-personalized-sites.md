@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.recommended-personalized-sites.md sha256: 4b0383a3032bb9045aa907ebb552639f2415166bfc6f8610fea2afe4a7c0b27a -->
+<!-- source: docs/tweaks/privacy.recommended-personalized-sites.md sha256: 5903bd6fd1a62a2f2d8a171a6de1fa1efdb18fe1560634656c043fd39ca35207 -->
 
 # privacy.recommended-personalized-sites – Personalized websites in Recommended (HideRecommendedPersonalizedSites)
 
@@ -19,11 +19,10 @@ Reading from the VMs, 2026-10-21: value `HideRecommendedPersonalizedSites`: none
 Not applicable (the item isn't in the catalog).
 
 ## Risks and warnings
-Not applicable. The item didn't make it into the catalog.
+Not applicable (the item isn't in the catalog).
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
+Not applicable: the item isn't in the catalog, so there is no automated test for it. The result of the VM trials is below.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: writing the policy, checking the Recommended section after restarting File Explorer. Result: **can't be observed**, because the local account has no websites in the section.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result.
+- **Home** and **Pro** (same result), 2026-10-21. Method: writing the policy and checking the Recommended section after restarting File Explorer. Result: **can't be observed**, because the local account has no websites in the section.

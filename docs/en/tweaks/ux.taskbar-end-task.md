@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/ux.taskbar-end-task.md sha256: 2f68ddd520d5ec220aaf29411d45ff0ba669defa1496f5b58670916507772730 -->
+<!-- source: docs/tweaks/ux.taskbar-end-task.md sha256: 895b92812c73ff5a9bb8abfaa275c7a9fab2c8eb0a86bb6a2158049b8299a62d -->
 
 # ux.taskbar-end-task – Add "End task" to the taskbar menu
 
@@ -15,24 +15,21 @@ Port: a test on a 26H2 VM (Home and Pro) showed a real effect. MS source for the
 - Test on 26H2 Home and Pro VMs, 2026-10-21 (build 26300.9457): mechanism read from the toggle in Settings and the change made through the registry API.
 
 ## Defaults on a fresh 26H2
-Reading from the DSO-26H2-Home and DSO-26H2-Pro VMs, 2026-10-21: `TaskbarEndTask` **value missing** (off), the `TaskbarDeveloperSettings` key **missing** (Home and Pro identical). The toggle in Settings, switched on and back off, leaves an explicit value `0` instead of no value.
+Reading from the Home and Pro VMs, 2026-10-21: `TaskbarEndTask` **value missing** (off), the `TaskbarDeveloperSettings` key **missing** (Home and Pro identical). The toggle in Settings, switched on and back off, leaves an explicit value `0` instead of no value.
 
 ## Detection and undo
 - Detection: `TaskbarEndTask` = DWORD 1 -> `Applied`; missing value or another value -> `NotApplied`.
 - Undo restores the snapshot from before the change from the journal (missing value = deleting the value and the `TaskbarDeveloperSettings` key, if it was created at apply); `original` = `<RemoveEntry>` is only the fallback.
-- Observation from a scripted VM measurement: after undo and a File Explorer restart, the entry disappears from the button's menu. In the test the key had been created earlier by the Settings toggle, so the deletion of the key itself by undo wasn't observed; the VM case of 2026-10-21 on Home and Pro proved it (section "VM test").
 
 ## Risks and warnings
 - `risk=safe`, `suggested=false`.
 - Warnings in the catalog: "The "End task" entry appears after you sign in again (or after you restart File Explorer in "Repairs and tools")." and ""End task" ends the program's process; unsaved data in that program may be lost."
-- Beyond the notes in the program (in the technical details or only here): DSOptimizer doesn't restart File Explorer by itself (restarting is the `tools.restart-explorer` item); the note about data loss describes ending a process, not a measurement.
+- DSOptimizer doesn't restart File Explorer by itself (the `tools.restart-explorer` item does that). The note about data loss describes ending a process, not a measurement.
 
 ## VM test
-VM run of 2026-11-05 (build 26300.9457) on Windows 11 26H2 in English and Polish: `DSO-EN-Home` and `DSO-PL-Home` (Core), `DSO-EN-Pro` and `DSO-PL-Pro` (Professional), **Passed** on each: case `ux-taskbar-end-task`. Full run on each VM: 861 passed, 0 failed, 25 skipped. Earlier runs on Polish Windows below.
-
-Case `ux-taskbar-end-task` (`Flow=Full`) in `tests/vm/cases.psd1`: `KeyAbsentAfterUndo` for `TaskbarDeveloperSettings` (in `HKU\{UserSid}\…`), `NotWrittenTo` for the Administrator's HKCU. VM run on 2026-10-21 (`Invoke-VmTests.ps1`): **DSO-26H2-Home and DSO-26H2-Pro – passed**, steps detect `NotApplied` → apply `Applied` → detect `Applied` → undo `Undone` → detect `NotApplied`, the state after apply confirmed by an independent reading, final state = state before (`SnapshotDiff` empty). The `TaskbarDeveloperSettings` key created by apply doesn't exist after undo (`KeyAbsentAfterUndo`), the Administrator's HKCU unchanged.
+Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-21 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version.
+- Details from 2026-10-21, Home and Pro: before the change `NotApplied`, after apply `Applied` (confirmed by an independent reading), after undo `NotApplied`. Undo also deleted the `TaskbarDeveloperSettings` key created by apply. The Administrator account's HKCU didn't change.
 
 ## Observed effect
-- **Pro** (`DSO-EN-Pro`) and **Home** (`DSO-PL-Home`), 2026-12-28, build 26300.10251, change and undo made with version 4.0.9: after restarting File Explorer the entry is in the menu of the program's button, after undo and another restart it disappears.
-- **Home** (`DSO-26H2-Home`, EditionID `Core`), 2026-10-21. Method: the menu of a program's button on the taskbar in the `dso` session after File Explorer restarted, reading the menu items. Result: with `TaskbarEndTask`=1 the button's menu has the entry "Zakończ zadanie" (End task); after undo and a File Explorer restart the entry isn't there.
-- **Pro** (`DSO-26H2-Pro`, EditionID `Professional`), 2026-10-21. Same method and same result.
+- **Pro** (English Windows) and **Home** (Polish Windows), 2026-12-28, build 26300.10251, change and undo made with version 4.0.9: after restarting File Explorer the entry is in the menu of the program's button, after undo and another restart it disappears.
+- **Home** and **Pro**, 2026-10-21. Method: reading the menu items of a program's button on the taskbar after File Explorer restarted. Result, the same on both: with `TaskbarEndTask`=1 the menu has the "End task" entry; after undo and a File Explorer restart the entry isn't there.

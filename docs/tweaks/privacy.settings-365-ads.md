@@ -1,7 +1,7 @@
 # privacy.settings-365-ads – Karty konta Microsoft na stronie głównej Ustawień (DisableConsumerAccountStateContent)
 
 ## Werdykt 26H2
-nie wchodzi: brak obserwowanego skutku na Home i Pro. Karty konta Microsoft na stronie głównej Ustawień zostały po zapisie polityki i po restarcie VM; nie sprawdzono edycji Enterprise i Education, dla których Microsoft podaje tę politykę, ani karty „Back up your PC to Microsoft account” po restarcie VM (w tym przebiegu karty nie było w żadnej fazie).
+Nie wchodzi: brak obserwowanego skutku na Home i Pro. Karty konta Microsoft na stronie głównej Ustawień zostały po zapisie polityki i po restarcie VM. Nie sprawdzono edycji Enterprise i Education, dla których Microsoft podaje tę politykę. Nie sprawdzono też karty „Back up your PC to Microsoft account” po restarcie VM, bo w próbie z restartem nie było jej w żadnej fazie.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis:
@@ -14,17 +14,18 @@ Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis:
 - RemoveWindowsAI: https://github.com/zoicware/RemoveWindowsAI (gałąź main), plik `RemoveWindowsAi.ps1`, linia 1125; dostęp 2026-11-06.
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM `DSO-EN-Home` i `DSO-EN-Pro`, 2026-11-07: klucza `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent` i wartości `DisableConsumerAccountStateContent` **brak**.
+Odczyt z VM Home i Pro (angielski Windows), 2026-11-07: klucza `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent` i wartości `DisableConsumerAccountStateContent` **brak**.
 
 ## Detekcja i undo
 Nie dotyczy (pozycja nie jest w katalogu).
 
 ## Ryzyka i ostrzeżenia
-Nie dotyczy. Pozycja nie weszła do katalogu.
+Nie dotyczy (pozycja nie jest w katalogu).
 
 ## Test VM
-Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
+Nie dotyczy: pozycji nie ma w katalogu, więc nie ma dla niej automatycznego testu. Wynik prób na VM jest niżej.
 
 ## Obserwacja skutku
-- **Home** (`DSO-EN-Home`), 2026-11-07. Metoda: zapis polityki przez API rejestru, strona główna Ustawień (`ms-settings:` w świeżym oknie) przed zapisem, po zapisie i po cofnięciu (20:21–20:22, z siecią), potem powtórka z restartem VM po zapisie i po cofnięciu (21:32–21:35, bez sieci). Wynik: **brak skutku**. Karty „Back up your PC to Microsoft account” i „It’s all here with Microsoft account” są przed zapisem, po zapisie i po cofnięciu. W powtórce z restartem karta „It’s all here with Microsoft account” jest we wszystkich fazach, a karty „Back up your PC to Microsoft account” nie było w żadnej fazie, więc dla niej wynik po restarcie jest nieodczytany.
-- **Pro** (`DSO-EN-Pro`), 2026-11-07. Ta sama metoda i ten sam wynik.
+**Home** i **Pro** (ten sam wynik), angielski Windows, 2026-11-07. Wynik: **brak skutku**.
+- Bez restartu, z siecią: strona główna Ustawień (`ms-settings:` w świeżym oknie) przed zapisem polityki, po zapisie i po cofnięciu. Karty „Back up your PC to Microsoft account” i „It’s all here with Microsoft account” są za każdym razem.
+- Z restartem VM po zapisie i po cofnięciu, bez sieci: karta „It’s all here with Microsoft account” jest we wszystkich fazach. Karty „Back up your PC to Microsoft account” nie było w żadnej, więc wyniku dla niej po restarcie nie ma.

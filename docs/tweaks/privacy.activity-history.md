@@ -16,7 +16,7 @@ Pozycji nie ma w katalogu, nic nie zmienia. Rozważane wpisy:
 - WinUtil: https://github.com/ChrisTitusTech/winutil (gałąź main), plik `config/tweaks.json`, linie 1–28; dostęp 2026-11-06.
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM `DSO-EN-Home` i `DSO-EN-Pro`, 2026-11-07: klucz `HKLM\SOFTWARE\Policies\Microsoft\Windows\System` istnieje, wszystkich trzech wartości **brak**.
+Odczyt z VM Home i Pro (angielski Windows), 2026-11-07: klucz `HKLM\SOFTWARE\Policies\Microsoft\Windows\System` istnieje, wszystkich trzech wartości **brak**.
 
 ## Detekcja i undo
 Nie dotyczy (pozycja nie jest w katalogu).
@@ -28,5 +28,5 @@ Nie dotyczy. Pozycja nie weszła do katalogu.
 Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
 
 ## Obserwacja skutku
-- **Home** (`DSO-EN-Home`), 2026-11-07. Metoda: zapis trzech polityk przez API rejestru, strona `ms-settings:privacy-activityhistory` i lista „Privacy & security” w świeżym oknie Ustawień przed zapisem, po zapisie i po cofnięciu (20:28–20:29), potem powtórka z restartem VM po zapisie i po cofnięciu (21:04–21:10). Wynik: **nieobserwowalne**. `ms-settings:privacy-activityhistory` otwiera stronę główną Ustawień, a na liście „Privacy & security” nie ma pozycji „Activity history”; tak samo we wszystkich fazach, także po restarcie VM.
-- **Pro** (`DSO-EN-Pro`), 2026-11-07. Ta sama metoda i ten sam wynik.
+- **Home** (angielski Windows), 2026-11-07. Metoda: zapis trzech polityk przez API rejestru, strona `ms-settings:privacy-activityhistory` i lista „Privacy & security” w świeżym oknie Ustawień przed zapisem, po zapisie i po cofnięciu, potem powtórka z restartem VM po zapisie i po cofnięciu. Wynik: **nieobserwowalne**. `ms-settings:privacy-activityhistory` otwiera stronę główną Ustawień, a na liście „Privacy & security” nie ma pozycji „Activity history”; tak samo we wszystkich fazach, także po restarcie VM.
+- **Pro** (angielski Windows), 2026-11-07. Ta sama metoda i ten sam wynik.

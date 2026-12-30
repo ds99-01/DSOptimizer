@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/perf.paging-executive.md sha256: 1139b9def7ea419cc1561c1492877063cdcdd876d799e3409fd440a824cb71ae -->
+<!-- source: docs/tweaks/perf.paging-executive.md sha256: 8d2523016847ddf47b92a7389fe992e4a5171635031aabe67fb59cf1c44657ce -->
 
 # perf.paging-executive – Keep kernel and driver code in memory
 
@@ -17,9 +17,9 @@ Port as experimental: the value is documented by MS, but only in archived source
 - Reading from 26H2 Home and Pro VMs, 2026-10-18.
 
 ## Defaults on a fresh 26H2
-Reading from the DSO-26H2-Home and DSO-26H2-Pro VMs (build 26300.9457), 2026-10-18 (Home = Pro):
+Reading from the Home and Pro VMs (build 26300.9457), 2026-10-18 (Home = Pro):
 - `DisablePagingExecutive` **exists and is DWORD 0**. So `original` = 0, and a snapshot on such an image will save 0, not a missing value.
-- Not settled: what the measurable effect is, and the behavior with VBS/HVCI (VBS isn't turned on on the VM). That the value stays after writing 1 and a real restart was confirmed by the VM run (section "VM test").
+- Not settled: what the measurable effect is, and the behavior with VBS/HVCI (VBS isn't turned on on the VM). The VM test confirmed that the value 1 stays after a real restart.
 
 ## Detection and undo
 - Detection: registry only; value DWORD 1 -> `Applied`, any other or missing -> `NotApplied`. The real kernel state isn't available through any documented API, so `Applied` means "value set according to MS", not "measured effect". Apply returns `Applied` with the required restart flag (`requiresReboot`); `PendingReboot` only when detection after the write doesn't confirm the value.
@@ -28,15 +28,11 @@ Reading from the DSO-26H2-Home and DSO-26H2-Pro VMs (build 26300.9457), 2026-10-
 ## Risks and warnings
 - `risk=experimental`.
 - Warnings in the catalog: "Requires a computer restart." and "Part of the RAM stays permanently in use."
-- Beyond the notes in the program (in the technical details or only here): kernel and driver code stays in physical memory; the MS sources are only archived (2003/2007) and mention a gain only on machines with a lot of memory and depending on the application; no evidence of a benefit on 26H2.
+- The MS sources are only archived (2003/2007) and mention a gain only on machines with a lot of memory and depending on the application. No evidence of a benefit on 26H2.
 - The previous version's description ("drastically speeds up syscalls") and the "32 GB RAM" threshold have no MS source, so they don't go into the catalog.
 
 ## VM test
-VM run of 2026-11-05 (build 26300.9457) on Windows 11 26H2 in English and Polish: `DSO-EN-Home` and `DSO-PL-Home` (Core), `DSO-EN-Pro` and `DSO-PL-Pro` (Professional), **Passed** on each: case `perf-paging-executive`. Full run on each VM: 861 passed, 0 failed, 25 skipped. Earlier runs on Polish Windows below.
-
-VM run of 2026-10-18 (13:51, build 26300.9457), DSO-26H2-Home (Core) and DSO-26H2-Pro (Professional), both without errors (212 passed / 0 failed / 10 skipped on each VM; the skipped ones are only `disk-hibernation`). Local reports, kept outside the repository.
-
-Case `perf-paging-executive` (`Flow=Reboot`, run `reboot-perf-paging-executive`, a separate run from a clean checkpoint; VM tests 14/14 on Home and Pro), Home and Pro identical:
-- Checked: `detect-before` = `NotApplied`, `apply` = `Applied` (`requiresReboot` = true), `detect-after-apply` = `Applied`, **real restart** (confirmed by a later `LastBootUpTime` and the disappearance of a volatile marker), `detect-after-reboot` = `Applied`, `undo` = `Undone` (`requiresReboot` = true, `finalState` = `NotApplied`), `detect-after-undo` = `NotApplied`. Final state = state before (DWORD 0).
-- There is no "value missing at the start" case, because the value exists on Home and Pro; the `<RemoveEntry>` path is covered by a unit test, without the real command.
-- **Not checked:** the effect of `DisablePagingExecutive` (the system gives no indicator, and the item has no evidence of a benefit on 26H2), the behavior under memory load or on real hardware. Only the registry value and its persistence after a restart are checked.
+Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-18 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version.
+- Details from 2026-10-18, the same on Home and Pro: before the change `NotApplied`, after apply `Applied`, after a real restart still `Applied`, after undo `NotApplied`. The final state was the same as before the change (DWORD 0).
+- There was no "value missing at the start" case, because the value exists on Home and Pro; the `<RemoveEntry>` path is covered by a unit test, without the real command.
+- **Not checked:** the effect of `DisablePagingExecutive` (the system gives no indicator, and the item has no evidence of a benefit on 26H2), the behavior under memory load or on real hardware. The test checks only the registry value and its persistence after a restart.

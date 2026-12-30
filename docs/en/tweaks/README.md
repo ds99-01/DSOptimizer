@@ -1,10 +1,10 @@
-<!-- source: docs/tweaks/README.md sha256: e7984d8b492a95277e79db5865c26001baf6e3aad1b4a5388445d83f12dd26da -->
+<!-- source: docs/tweaks/README.md sha256: d51dd1a0a2fe88636ce4bab050a1ac4e1031eb09822af4837b76b97e7de15097 -->
 
 # Catalog item documentation
 
 Each catalog item has a file `docs/en/tweaks/<id>.md`, where `<id>` is exactly the `id` from the JSON in `src/DSOptimizer.Catalog/catalog/`
 (the `Definitions_HaveDocsFile` test makes sure no item is left without a Polish document; a missing or outdated English one
-shows up in `tools/i18n/Get-MissingTranslations.ps1`). The file layout is fixed: the nine sections
+shows up in `tools/i18n/Get-MissingTranslations.ps1`). The file layout is fixed: the eight sections
 below, in this order. This file is the template: copy the headings into a new `<id>.md` and replace the one-line instructions with content.
 
 ## Verdict for 26H2
@@ -27,7 +27,8 @@ How the catalog detects the state (`Applied` / `NotApplied`) and how undo works;
 Risk level, side effects and warnings shown to the user (consistent with the `risk` and `warnings` fields in the catalog).
 
 ## VM test
-Result of the VM run: date, version (Home/Pro), `Passed` or `Skipped` with the reason.
+Result of the VM test: date, build, edition (Home/Pro) and Windows language, `Passed` or `Skipped` with the reason, without machine
+names and run numbers. Write each gap once, as "Not checked: …". Keep full test records outside the item's document.
 
 ## Observed effect
 Evidence of a real effect: Home and Pro separately, each with the observation method (screenshot, UIA, process, Settings),

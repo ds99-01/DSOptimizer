@@ -15,12 +15,12 @@ Portować jako pozycję **niesugerowaną**: jedna wartość opisana przez Micros
 - WinUtil: https://github.com/ChrisTitusTech/winutil (gałąź main), plik `config/tweaks.json`, linie 953–975; dostęp 2026-11-06.
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM `DSO-EN-Home` i `DSO-EN-Pro`, 2026-11-07: klucz `HKLM\SOFTWARE\Policies` istnieje, klucza `HKLM\SOFTWARE\Policies\WindowsNotepad` i wartości `DisableAIFeatures` **brak** (w Notatniku przycisk „Writing tools”).
+Odczyt z VM Home i Pro (angielski Windows), 2026-11-07: klucz `HKLM\SOFTWARE\Policies` istnieje, klucza `HKLM\SOFTWARE\Policies\WindowsNotepad` i wartości `DisableAIFeatures` **brak** (w Notatniku przycisk „Writing tools”).
 
 ## Detekcja i undo
 - Detekcja: `DisableAIFeatures` = `1` -> `Applied`; brak wartości lub inna wartość -> `NotApplied`.
-- Undo przywraca snapshot sprzed zmiany z journala (brak wartości = jej usunięcie; wartość, która już była, wraca) i usuwa klucz `WindowsNotepad`, jeśli utworzyło go apply i jest pusty (`KeyAbsentAfterUndo`). `original` z katalogu (`<RemoveEntry>`) to tylko fallback.
-- Klucz `HKLM\SOFTWARE\Policies` istniał przed apply i zostaje (`KeyPresentAfterUndo`).
+- Undo przywraca snapshot sprzed zmiany z journala (brak wartości = jej usunięcie; wartość, która już była, wraca) i usuwa klucz `WindowsNotepad`, jeśli utworzyło go apply i jest pusty. `original` z katalogu (`<RemoveEntry>`) to tylko fallback.
+- Klucz `HKLM\SOFTWARE\Policies` istniał przed apply i zostaje.
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`, `suggested=false`: z Notatnika znika przycisk „Writing tools” / „Narzędzia do pisania” (narzędzia AI).
@@ -28,11 +28,11 @@ Odczyt z VM `DSO-EN-Home` i `DSO-EN-Pro`, 2026-11-07: klucz `HKLM\SOFTWARE\Polic
 - Według Microsoftu wartość działa w Notatniku od wersji 11.2503.16.0; w teście był Notatnik 11.2605.34.0.
 
 ## Test VM
-Przypadek `privacy-notepad-ai` (`Flow=Full`) w `tests/vm/cases.psd1`; przebieg VM z 2026-11-08 (build 26300.9457, `Invoke-VmTests.ps1`): **Passed** na `DSO-EN-Home` (Core), `DSO-EN-Pro` i `DSO-PL-Pro` (Professional). Pełne przebiegi: 915 zaliczonych, 2 błędy, 25 pominiętych na obu VM angielskich oraz 917 zaliczonych, 0 błędów, 25 pominiętych na polskiej. Oba błędy dotyczyły przypadków dwóch pozycji powiadomień (`privacy.toast-suggested`, `privacy.toast-backup-reminder`; opis w ich dokumentacji), nie tej pozycji.
+Windows 11 26H2 (build 26300.9457), 2026-11-08: **Passed** na Home (angielski Windows) i Pro (angielski i polski Windows). Test wykrył stan przed zmianą (`NotApplied`), zastosował pozycję (`Applied`), cofnął ją i znowu wykrył `NotApplied`. To test zapisu i cofnięcia; skutek opisuje „Obserwacja skutku”.
 
 ## Obserwacja skutku
 Notatnik (11.2605.34.0) uruchamiany od nowa w każdej fazie i zamykany po odczycie (UI Automation, zrzuty), przed zapisem, po zapisie i po cofnięciu.
-- **Home** (`DSO-EN-Home`), 2026-11-07, 20:50–20:51. Wynik: przed zapisem przycisk „Writing tools” jest; po zapisie go nie ma; po cofnięciu jest. Notatnik uruchomił się i działał po 10 s w każdej fazie, czyli po zmianie Notatnik się uruchamia.
-- **Pro** (`DSO-EN-Pro`), 2026-11-07, 20:50–20:51. Ten sam wynik co na Home; po zmianie Notatnik się uruchamia i działa po 10 s.
+- **Home** (angielski Windows), 2026-11-07. Wynik: przed zapisem przycisk „Writing tools” jest; po zapisie go nie ma; po cofnięciu jest. Notatnik uruchomił się i działał po 10 s w każdej fazie.
+- **Pro** (angielski Windows), 2026-11-07. Ten sam wynik co na Home; po zmianie Notatnik się uruchamia i działa po 10 s.
 - Brzmienia: przycisk „Writing tools” / „Narzędzia do pisania” (odczyt po angielsku i po polsku).
 - Nie sprawdzono: samych funkcji AI Notatnika poza obecnością przycisku, innych wersji Notatnika niż 11.2605.34.0.

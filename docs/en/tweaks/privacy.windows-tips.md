@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.windows-tips.md sha256: 516829e410c68b7d4fe63076430735f31526a0d0b28fb99bc1468fa206460067 -->
+<!-- source: docs/tweaks/privacy.windows-tips.md sha256: dd34eed649bfba9cc74e1e72d88315e8f58f361e1f8311262eb2669073fb9e3f -->
 
 # privacy.windows-tips – Turn off Windows tips and suggestions
 
@@ -15,7 +15,7 @@ Port: the "Get tips and suggestions when using Windows" checkbox is changed by w
 - No Microsoft documentation for this value; evidence: VM test (observation below).
 
 ## Defaults on a fresh 26H2
-Reading from the DSO-26H2-Home and DSO-26H2-Pro VMs, 2026-10-21: `SubscribedContent-338389Enabled` = **1** (checkbox selected); `original` in the catalog = 1.
+Reading from Home and Pro VMs, 2026-10-21: `SubscribedContent-338389Enabled` = **1** (checkbox selected); `original` in the catalog = 1.
 
 ## Detection and undo
 - Detection: all values from "What it changes" equal to the written ones -> `Applied`; missing value or a different value -> `NotApplied`.
@@ -27,10 +27,8 @@ Reading from the DSO-26H2-Home and DSO-26H2-Pro VMs, 2026-10-21: `SubscribedCont
 - No warnings in the catalog.
 
 ## VM test
-VM run of 2026-11-05 (build 26300.9457) on Windows 11 26H2 in English and Polish: `DSO-EN-Home` and `DSO-PL-Home` (Core), `DSO-EN-Pro` and `DSO-PL-Pro` (Professional), **Passed** on each: case `privacy-windows-tips`. Full run on each VM: 861 passed, 0 failed, 25 skipped. Earlier runs on Polish Windows below.
-
-Case `privacy-windows-tips` (`Flow=Full`) in `tests/vm/cases.psd1` (`NotWrittenTo` for the `HKCU` of the Administrator process, because the item is per user; `KeyPresentAfterUndo`, because the key exists on a fresh installation). VM run on 2026-10-21 (`Invoke-VmTests.ps1`): **DSO-26H2-Home and DSO-26H2-Pro – passed**, steps detect `NotApplied` → apply `Applied` → detect `Applied` → undo `Undone` → detect `NotApplied`, state after apply confirmed by an independent reading, final state = state before (`SnapshotDiff` empty). The value 1 from before apply came back from the snapshot, the Administrator's HKCU unchanged. A separate VM measurement of 2026-10-21 passed on Home and Pro.
+Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-21 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version.
+- Details from 2026-10-21, Home and Pro: before the change `NotApplied`, after apply `Applied`, after undo `NotApplied`. An independent reading confirmed the state after apply, and after undo the state was the same as before the change. The value 1 from before the change came back, the Administrator's HKCU unchanged.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: the "Uzyskaj porady i sugestie podczas korzystania z systemu Windows" (Get tips and suggestions when using Windows) checkbox in Settings (UI Automation) after a write through the API. Result: checkbox cleared; after undo selected. Evidence: toggle state in Settings; the content itself wasn't observed.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result.
+- **Home** and **Pro** (same result), 2026-10-21. Method: the "Uzyskaj porady i sugestie podczas korzystania z systemu Windows" (Get tips and suggestions when using Windows) checkbox in Settings (UI Automation) after a registry write. Result: checkbox cleared; after undo selected. Evidence: toggle state in Settings; the content itself wasn't observed.

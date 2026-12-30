@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.widgets.md sha256: 04c944f798f7bbd46873dea6b774c92527a2a0221131b6593ef86067b3f86c16 -->
+<!-- source: docs/tweaks/privacy.widgets.md sha256: f839082e0b4edc9cb66c9ecb8d2c74d47cf632f472fe8bff13bc6717451c899e -->
 
 # privacy.widgets – Turn off Widgets
 
@@ -15,7 +15,7 @@ Port: a test on a 26H2 VM (Home and Pro) showed a real effect. Documented by Mic
 - Test on 26H2 Home and Pro VMs, 2026-10-21 (build 26300.9457): mechanism read from the toggle in Settings and from changing the policy through the registry API (.NET `RegistryKey`).
 
 ## Defaults on a fresh 26H2
-Reading from the DSO-26H2-Home and DSO-26H2-Pro VMs, 2026-10-21: `HKLM\SOFTWARE\Policies\Microsoft\Dsh` **key missing**, `AllowNewsAndInterests` **no value** (Home and Pro identical).
+Reading from Home and Pro VMs, 2026-10-21: `HKLM\SOFTWARE\Policies\Microsoft\Dsh` **key missing**, `AllowNewsAndInterests` **no value** (Home and Pro identical).
 
 ## Detection and undo
 - Detection: `AllowNewsAndInterests` = DWORD 0 -> `Applied`; missing value or a different value -> `NotApplied`.
@@ -24,14 +24,12 @@ Reading from the DSO-26H2-Home and DSO-26H2-Pro VMs, 2026-10-21: `HKLM\SOFTWARE\
 ## Risks and warnings
 - `risk=safe`, `suggested=true`.
 - Warning in the catalog: "The button disappears after you sign in again (or after you restart File Explorer in "Repairs and tools")."
-- Beyond the notes in the program (in the technical details or only here): restarting File Explorer is the `tools.restart-explorer` item; after the change the "Widgets" toggle in Settings is grayed out (the policy locks it and this can't be avoided).
+- Restarting File Explorer is the `tools.restart-explorer` item. After the change the "Widgets" toggle in Settings is grayed out (the policy locks it and this can't be avoided).
 
 ## VM test
-VM run of 2026-11-05 (build 26300.9457) on Windows 11 26H2 in English and Polish: `DSO-EN-Home` and `DSO-PL-Home` (Core), `DSO-EN-Pro` and `DSO-PL-Pro` (Professional), **Passed** on each: case `privacy-widgets`. Full run on each VM: 861 passed, 0 failed, 25 skipped. Earlier runs on Polish Windows below.
-
-Case `privacy-widgets` (`Flow=Full`) in `tests/vm/cases.psd1`: `KeyAbsentAfterUndo` for `HKLM\SOFTWARE\Policies\Microsoft\Dsh`. VM run on 2026-10-21 (`Invoke-VmTests.ps1`): **DSO-26H2-Home and DSO-26H2-Pro – passed**, steps detect `NotApplied` → apply `Applied` → detect `Applied` → undo `Undone` → detect `NotApplied`, state after apply confirmed by an independent reading, final state = state before (`SnapshotDiff` empty). The `Dsh` key created by apply doesn't exist after undo (`KeyAbsentAfterUndo`). A separate VM measurement of 2026-10-21 (write through the API and undo) passed on Home and Pro.
+Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-21 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version.
+- Details from 2026-10-21, Home and Pro: before the change `NotApplied`, after apply `Applied`, after undo `NotApplied`. An independent reading confirmed the state after apply, and after undo the state was the same as before the change. The `Dsh` key created by apply doesn't exist after undo.
 
 ## Observed effect
-- **Pro** (`DSO-EN-Pro`) and **Home** (`DSO-PL-Home`), 2026-12-28, build 26300.10251, change and undo made with version 4.0.9: the button disappears from the taskbar after restarting File Explorer, and after undo and another restart it comes back.
-- **Home** (`DSO-26H2-Home`, EditionID `Core`), 2026-10-21. Method: UI Automation of Settings by `AutomationId`, screenshots, the Win+W keys in the `dso` session. Result: after writing `AllowNewsAndInterests`=0 the Win+W shortcut doesn't open the board; the "Widżety" (Widgets) toggle in Settings is grayed out and off; the taskbar button disappears after File Explorer restarts (without a restart the board is blocked, the button is still visible). After undo (value and key deleted) Win+W opens the board again, the toggle is active, the button comes back after File Explorer restarts.
-- **Pro** (`DSO-26H2-Pro`, EditionID `Professional`), 2026-10-21. Same method and same result.
+- **Pro** (English Windows) and **Home** (Polish Windows), 2026-12-28, build 26300.10251, change and undo made with version 4.0.9: the button disappears from the taskbar after restarting File Explorer, and after undo and another restart it comes back.
+- **Home** and **Pro** (same result), Polish Windows, 2026-10-21. Method: reading Settings (UI Automation), screenshots, the Win+W keys. Result after writing `AllowNewsAndInterests` = 0: Win+W doesn't open the board, and the "Widżety" (Widgets) toggle in Settings is grayed out and off. The taskbar button disappears after File Explorer restarts (without a restart it's still visible, although the board is blocked). After undo Win+W opens the board again, the toggle is active, and the button comes back after File Explorer restarts.

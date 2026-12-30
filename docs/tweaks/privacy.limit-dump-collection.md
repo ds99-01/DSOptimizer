@@ -23,5 +23,5 @@ Nie dotyczy. Pozycja nie weszła do katalogu.
 Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
 
 ## Obserwacja skutku
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Metoda: zapis polityki i przegląd strony Diagnostyka i opinie w Ustawieniach. Wynik: **brak skutku**.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Ta sama metoda i ten sam wynik.
+- **Home** (polski Windows), 2026-10-21. Metoda: zapis polityki i przegląd strony Diagnostyka i opinie w Ustawieniach. Wynik: **brak skutku**.
+- **Pro** (polski Windows), 2026-10-21. Ta sama metoda i ten sam wynik.

@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.limit-dump-collection.md sha256: a294081f5e5180caf870abe8f23e0faeecc1ceed2ad4b42ff787f591c0800cb0 -->
+<!-- source: docs/tweaks/privacy.limit-dump-collection.md sha256: 204e2dedb61ce8f4df673daa7c678e3e89a16127544bb5a99cf574a0071ffd23 -->
 
 # privacy.limit-dump-collection – LimitDumpCollection
 
@@ -25,5 +25,5 @@ Not applicable. The item didn't make it into the catalog.
 Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: writing the policy and checking the Diagnostics & feedback page in Settings. Result: **no effect**.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result.
+- **Home** (Polish Windows), 2026-10-21. Method: writing the policy and checking the Diagnostics & feedback page in Settings. Result: **no effect**.
+- **Pro** (Polish Windows), 2026-10-21. Same method and same result.

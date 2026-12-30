@@ -14,12 +14,12 @@ Portować jako pozycję **niesugerowaną** (`risk=caution`): zapis jednej warto�
 - Brak dokumentacji MS dla tej wartości, dowód: test na VM (obserwacja niżej).
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM `DSO-EN-Home` i `DSO-EN-Pro`, 2026-11-07: klucz `ContentDeliveryManager` istnieje, `SubscribedContent-338387Enabled` **brak** (lista = Windows spotlight); `RotatingLockScreenOverlayEnabled` = 1 (tej wartości pozycja nie zmienia).
+Odczyt z VM Home i Pro (angielski Windows), 2026-11-07: klucz `ContentDeliveryManager` istnieje, `SubscribedContent-338387Enabled` **brak** (lista = Windows spotlight); `RotatingLockScreenOverlayEnabled` = 1 (tej wartości pozycja nie zmienia).
 
 ## Detekcja i undo
 - Detekcja: `SubscribedContent-338387Enabled` = DWORD 0 -> `Applied`; brak wartości lub inna wartość -> `NotApplied`.
 - Undo przywraca snapshot sprzed zmiany z journala (brak wartości = jej usunięcie); `original` z katalogu (`<RemoveEntry>`) to tylko fallback. Po cofnięciu lista wróciła do „W centrum uwagi Windows” (Windows spotlight).
-- Klucz `ContentDeliveryManager` istniał przed apply i zostaje (`KeyPresentAfterUndo`).
+- Klucz `ContentDeliveryManager` istniał przed apply i zostaje.
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`, `suggested=false`: ekran blokady traci Windows Spotlight (lista przechodzi na zwykły obraz).
@@ -28,10 +28,10 @@ Odczyt z VM `DSO-EN-Home` i `DSO-EN-Pro`, 2026-11-07: klucz `ContentDeliveryMana
 - Pole „Get fun facts, tips, tricks, and more on your lock screen” pojawia się po zapisie jako wyłączone; jego brzmienia po polsku nie odczytano.
 
 ## Test VM
-Przypadek `privacy-lockscreen-spotlight` (`Flow=Full`) w `tests/vm/cases.psd1`; przebieg VM z 2026-11-08 (build 26300.9457, `Invoke-VmTests.ps1`): **Passed** na `DSO-EN-Home` (Core), `DSO-EN-Pro` i `DSO-PL-Pro` (Professional). Pełne przebiegi: 915 zaliczonych, 2 błędy, 25 pominiętych na obu VM angielskich oraz 917 zaliczonych, 0 błędów, 25 pominiętych na polskiej. Oba błędy dotyczyły przypadków dwóch pozycji powiadomień (`privacy.toast-suggested`, `privacy.toast-backup-reminder`; opis w ich dokumentacji), nie tej pozycji.
+Windows 11 26H2 (build 26300.9457), 2026-11-08: **Passed** na Home (angielski Windows) i Pro (angielski i polski Windows). Test wykrył stan przed zmianą (`NotApplied`), zastosował pozycję (`Applied`), cofnął ją i znowu wykrył `NotApplied`. To test zapisu i cofnięcia; skutek opisuje „Obserwacja skutku”.
 
 ## Obserwacja skutku
-- **Home** (`DSO-EN-Home`), 2026-11-07. Metoda: strona `ms-settings:lockscreen` w świeżym oknie Ustawień (UI Automation, zrzuty) przed zapisem samej wartości `SubscribedContent-338387Enabled`, po zapisie i po cofnięciu. Wynik: przed zapisem lista „Personalize your lock screen” („Personalizuj ekran blokady” w polskim Windows) = „Windows spotlight” („W centrum uwagi Windows”), pola „fun facts” brak; po zapisie lista = „Picture”, pojawiają się „Choose a photo”, „Browse photos” i pole „Get fun facts…” wyłączone; po cofnięciu znowu „Windows spotlight”, pola „fun facts” brak. Wcześniejszy przebieg z obiema wartościami naraz dał ten sam wynik.
-- **Pro** (`DSO-EN-Pro`), 2026-11-07. Ta sama metoda i ten sam wynik.
+- **Home** (angielski Windows), 2026-11-07. Metoda: strona `ms-settings:lockscreen` w świeżym oknie Ustawień (UI Automation, zrzuty) przed zapisem samej wartości `SubscribedContent-338387Enabled`, po zapisie i po cofnięciu. Wynik: przed zapisem lista „Personalize your lock screen” („Personalizuj ekran blokady” w polskim Windows) = „Windows spotlight” („W centrum uwagi Windows”), pola „fun facts” brak; po zapisie lista = „Picture”, pojawiają się „Choose a photo”, „Browse photos” i pole „Get fun facts…” wyłączone; po cofnięciu znowu „Windows spotlight”, pola „fun facts” brak. Zapis obu wartości naraz dał ten sam wynik.
+- **Pro** (angielski Windows), 2026-11-07. Ta sama metoda i ten sam wynik.
 - Windows na VM jest nieaktywowany, więc wszystkie pola strony były wyszarzone: to odczyt stanu listy, nie kliknięcie.
-- Nie sprawdzono: zmiany samego obrazu ekranu blokady. Podgląd na stronie był taki sam przed zapisem i po zapisie (domyślny obraz Windows), a ekranu blokady nie wywołano, bo zablokowałby sesję obserwacji. Na aktywowanym Windows strona może wyglądać inaczej. Polskiego brzmienia pozycji „Picture” nie odczytano.
+- Nie sprawdzono: zmiany samego obrazu ekranu blokady. Podgląd na stronie był taki sam przed zapisem i po zapisie (domyślny obraz Windows), a ekranu blokady nie wywołano. Na aktywowanym Windows strona może wyglądać inaczej. Polskiego brzmienia pozycji „Picture” nie odczytano.

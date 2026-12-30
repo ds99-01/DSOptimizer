@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.click-to-do.md sha256: 80671cd9aec518848f5b14d2a9a3fbe09b3d31c4370f314d70e79d18672b3541 -->
+<!-- source: docs/tweaks/privacy.click-to-do.md sha256: 1ce9079d9f03d832f77394e5201282b114d4e522f3c84a3f63aa3923e5e38444 -->
 
 # privacy.click-to-do – DisableClickToDo policy
 
@@ -24,5 +24,5 @@ Not applicable. The item didn't make it into the catalog.
 Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: looking for an entry point, a process and a page in Settings before and after writing the policy and restarting File Explorer. Result: **no effect to show**, the feature is unavailable even before the change (VM without an NPU).
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result.
+- **Home** (Polish Windows), 2026-10-21. Method: looking for an entry point, a process and a page in Settings before and after writing the policy and restarting File Explorer. Result: **no effect to show**, the feature is unavailable even before the change (VM without an NPU).
+- **Pro** (Polish Windows), 2026-10-21. Same method and same result.

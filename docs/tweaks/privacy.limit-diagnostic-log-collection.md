@@ -23,5 +23,5 @@ Nie dotyczy. Pozycja nie weszła do katalogu.
 Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
 
 ## Obserwacja skutku
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Metoda: zapis polityki i przegląd strony Diagnostyka i opinie w Ustawieniach. Wynik: **brak powtarzalnego skutku** (w odczycie „po” nic; jeden niejednoznaczny odczyt po cofnięciu: wyszarzony przełącznik).
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Ta sama metoda. Wynik: **brak skutku**.
+- **Home** (polski Windows), 2026-10-21. Metoda: zapis polityki i przegląd strony Diagnostyka i opinie w Ustawieniach. Wynik: **brak powtarzalnego skutku** (w odczycie „po” nic; jeden niejednoznaczny odczyt po cofnięciu: wyszarzony przełącznik).
+- **Pro** (polski Windows), 2026-10-21. Ta sama metoda. Wynik: **brak skutku**.

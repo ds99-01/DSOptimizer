@@ -14,7 +14,7 @@ Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis:
 - WinUtil: https://github.com/ChrisTitusTech/winutil (gałąź main), plik `config/tweaks.json`, linie 953–1008; dostęp 2026-11-06.
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM `DSO-EN-Home` i `DSO-EN-Pro`, 2026-11-07: usługa `WSAIFabricSvc` („Windows AI Components Host”) ma typ uruchomienia automatyczny (Auto) i działa (Running) we własnym procesie `svchost.exe -k WSAIFabricSvcGroup -p`.
+Odczyt z VM Home i Pro (angielski Windows), 2026-11-07: usługa `WSAIFabricSvc` („Windows AI Components Host”) ma typ uruchomienia automatyczny (Auto) i działa (Running) we własnym procesie `svchost.exe -k WSAIFabricSvcGroup -p`.
 
 ## Detekcja i undo
 Nie dotyczy (pozycja nie jest w katalogu).
@@ -26,5 +26,5 @@ Nie dotyczy. Pozycja nie weszła do katalogu.
 Nie dotyczy (nie wchodzi): pozycji nie ma w katalogu, więc nie ma przypadku VM.
 
 ## Obserwacja skutku
-- **Home** (`DSO-EN-Home`), 2026-11-07. Metoda: tylko odczyt stanu usługi oraz pamięci i czasu CPU jej procesu po 4 min bezczynności, bez zapisu; potem powrót VM do punktu kontrolnego. Wynik: usługa Auto, Running; **1,8 MB** pamięci prywatnej (zestaw roboczy 9,4 MB), **0,0 s** czasu CPU (liczby pamięci i CPU zapisane raz dla obu VM, bez rozbicia na Home i Pro).
-- **Pro** (`DSO-EN-Pro`), 2026-11-07. Ta sama metoda i ten sam wynik.
+- **Home** (angielski Windows), 2026-11-07. Metoda: tylko odczyt stanu usługi oraz pamięci i czasu CPU jej procesu po 4 min bezczynności, bez zapisu. Wynik: usługa Auto, Running; **1,8 MB** pamięci prywatnej (zestaw roboczy 9,4 MB), **0,0 s** czasu CPU (liczby pamięci i CPU zapisane raz dla obu VM, bez rozbicia na Home i Pro).
+- **Pro** (angielski Windows), 2026-11-07. Ta sama metoda i ten sam wynik.

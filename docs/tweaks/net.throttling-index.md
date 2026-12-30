@@ -1,7 +1,7 @@
 # net.throttling-index – NetworkThrottlingIndex / SystemResponsiveness (nieportowane)
 
 ## Werdykt 26H2
-Nieportowane (decyzja z 2026-10-18): `NetworkThrottlingIndex` nie ma dokumentacji MS, a `SystemResponsiveness` = 0 z poprzedniej wersji według MS jest traktowane jak 20, więc nic nie zmienia. Alias `net_throttle` z poprzedniej wersji nie ma pozycji w katalogu.
+Nieportowane (decyzja z 2026-10-18): `NetworkThrottlingIndex` nie ma dokumentacji MS, a `SystemResponsiveness` = 0 z poprzedniej wersji według MS jest traktowane jak 20, więc nic nie zmienia.
 
 ## Co zmienia
 Pozycji nie ma w katalogu, nic nie zmienia. Rozważany wpis (poprzednia wersja): `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile`, `NetworkThrottlingIndex` = 0xFFFFFFFF i `SystemResponsiveness` = 0 (oba DWord).
@@ -13,11 +13,11 @@ Powody odrzucenia:
 - Skutek sieciowy nie jest mierzalny na VM bez sieci; zapis wartości, której MS nie honoruje albo nie dokumentuje, byłby fałszywym tweakiem.
 
 ## Źródła
-- https://learn.microsoft.com/en-us/windows/win32/procthread/multimedia-class-scheduler-service – MS, dostęp 2026-10-18 (pobrana dwukrotnie): `SystemResponsiveness` (REG_DWORD, zaokrąglanie do wielokrotności 10, wartości poniżej 10 i powyżej 100 traktowane jak 20, 100 wyłącza MMCSS); `NetworkThrottlingIndex` nie jest wymieniony.
+- https://learn.microsoft.com/en-us/windows/win32/procthread/multimedia-class-scheduler-service – MS, dostęp 2026-10-18: `SystemResponsiveness` (REG_DWORD, zaokrąglanie do wielokrotności 10, wartości poniżej 10 i powyżej 100 traktowane jak 20, 100 wyłącza MMCSS); `NetworkThrottlingIndex` nie jest wymieniony.
 - https://learn.microsoft.com/en-my/answers/questions/4324930/network-throttling-mechanism – odpowiedź społeczności (to NIE jest dokumentacja MS), dostęp 2026-10-18: domyślnie 10, `ffffffff` jako wyłączenie.
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM DSO-26H2-Home i DSO-26H2-Pro (build 26300.9457), 2026-10-18 (Home = Pro, tylko odczyt), klucz `SystemProfile`:
+Odczyt z VM Home i Pro (build 26300.9457), 2026-10-18 (Home = Pro, tylko odczyt), klucz `SystemProfile`:
 - `NetworkThrottlingIndex`: **DWORD 10** (0x0000000A).
 - `SystemResponsiveness`: **DWORD 20** (0x00000014).
 - Klucz zawiera tylko te dwie wartości i podklucz `Tasks`.
@@ -30,4 +30,4 @@ Nie dotyczy, pozycja nie jest portowana. Gdyby wróciła do rozważenia: tylko `
 Powody w sekcji „Co zmienia”. Gdyby pozycja kiedyś weszła, musiałaby mówić, że wartość pochodzi z nieoficjalnych poradników, MS jej nie dokumentuje, a skutek jest niezmierzony.
 
 ## Test VM
-Nie dotyczy (pozycja nie jest portowana, w katalogu nie ma przypadku VM). Wykonano tylko odczyt wartości domyślnych na VM Home i Pro 2026-10-18 (10 i 20, patrz „Wartości domyślne na świeżym 26H2”). Zapisu 0xFFFFFFFF, trwałości po restarcie ani skutku sieciowego nie sprawdzono.
+Nie dotyczy (pozycja nie jest portowana). Wykonano tylko odczyt wartości domyślnych na VM Home i Pro 2026-10-18 (10 i 20, patrz „Wartości domyślne na świeżym 26H2”). Zapisu 0xFFFFFFFF, trwałości po restarcie ani skutku sieciowego nie sprawdzono.

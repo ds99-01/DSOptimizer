@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/ux.game-dvr.md sha256: 4e0d2ae056e044df548b8cad00b5399ccba3d05c23731d1c6fa72c1a045bac85 -->
+<!-- source: docs/tweaks/ux.game-dvr.md sha256: 557750c85befc173d21f2ca13849171ded2886dabcde78c4a6461e32208692bb -->
 
 # ux.game-dvr – Game DVR background recording (per user)
 
@@ -21,7 +21,7 @@ The machine policy documented by MS is a separate item: `ux.game-dvr-policy`.
 - Reading from 26H2 Home and Pro VMs, 2026-10-18 (existence and type).
 
 ## Defaults on a fresh 26H2
-Reading from the DSO-26H2-Home and DSO-26H2-Pro VMs (build 26300.9457), 2026-10-18, account `dso`:
+Reading from the Home and Pro VMs (build 26300.9457), 2026-10-18:
 - `HKU\<SID>\System\GameConfigStore\GameDVR_Enabled` = **DWORD 1** (Home and Pro).
 - `HKU\<SID>\Software\Microsoft\Windows\CurrentVersion\GameDVR\AppCaptureEnabled`: the key exists, **value: none**.
 
@@ -32,4 +32,4 @@ Not applicable (the item isn't in the catalog).
 Not applicable. The item was rejected. It can come back when an MS source appears or the effect is measured on a VM with an official tool (for example the toggle in Settings -> reading `GameDVR_Enabled`).
 
 ## VM test
-Not applicable (not ported): the item isn't in the catalog, so there was no VM case.
+Not applicable (not ported): the item isn't in the catalog, so there was no VM test.

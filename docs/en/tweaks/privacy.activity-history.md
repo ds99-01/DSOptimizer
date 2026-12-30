@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.activity-history.md sha256: 58178abe752be4f2887e19e4069863e482a245e773019e96e3d9bd19efc8b374 -->
+<!-- source: docs/tweaks/privacy.activity-history.md sha256: 79dd5fe6c21a1e833462669b82c8ca6adf80fed00bd39443bb02d39990353b5b -->
 
 # privacy.activity-history – Activity history (EnableActivityFeed, PublishUserActivities, UploadUserActivities)
 
@@ -18,7 +18,7 @@ The item isn't in the catalog and changes nothing. Entries considered:
 - WinUtil: https://github.com/ChrisTitusTech/winutil (branch main), file `config/tweaks.json`, lines 1–28; accessed 2026-11-06.
 
 ## Defaults on a fresh 26H2
-Reading from the `DSO-EN-Home` and `DSO-EN-Pro` VMs, 2026-11-07: the `HKLM\SOFTWARE\Policies\Microsoft\Windows\System` key exists, all three values: **none**.
+Reading from Home and Pro VMs (English Windows), 2026-11-07: the `HKLM\SOFTWARE\Policies\Microsoft\Windows\System` key exists, all three values: **none**.
 
 ## Detection and undo
 Not applicable (the item isn't in the catalog).
@@ -30,5 +30,5 @@ Not applicable. The item didn't make it into the catalog.
 Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
 
 ## Observed effect
-- **Home** (`DSO-EN-Home`), 2026-11-07. Method: writing the three policies through the registry API, the `ms-settings:privacy-activityhistory` page and the "Privacy & security" list in a new Settings window before the write, after the write and after undo (20:28–20:29), then a repeat with a VM restart after the write and after undo (21:04–21:10). Result: **not observable**. `ms-settings:privacy-activityhistory` opens the Settings home page, and the "Privacy & security" list has no "Activity history" entry; the same in all phases, also after a VM restart.
-- **Pro** (`DSO-EN-Pro`), 2026-11-07. Same method and same result.
+- **Home** (English Windows), 2026-11-07. Method: writing the three policies through the registry API, the `ms-settings:privacy-activityhistory` page and the "Privacy & security" list in a new Settings window before the write, after the write and after undo, then a repeat with a VM restart after the write and after undo. Result: **not observable**. `ms-settings:privacy-activityhistory` opens the Settings home page, and the "Privacy & security" list has no "Activity history" entry; the same in all phases, also after a VM restart.
+- **Pro** (English Windows), 2026-11-07. Same method and same result.

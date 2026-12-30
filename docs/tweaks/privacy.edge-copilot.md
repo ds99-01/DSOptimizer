@@ -1,12 +1,12 @@
 # privacy.edge-copilot – Ukryj przycisk Copilota w Edge
 
 ## Werdykt 26H2
-Portować jako pozycję **niesugerowaną**: sześć polityk Edge zapisywanych razem; test na VM 26H2 (Home i Pro) pokazał, że z paska narzędzi Edge znika przycisk „Chat” / „Czat” (Copilot). Której z sześciu polityk to zasługa, nie rozdzielano; pozostałe nie miały osobnej obserwacji, ich działanie opisują strony Microsoftu. Wariant bez `HubsSidebarEnabled`: test z tymi sześcioma politykami dał ten sam skutek co test z siedmioma, więc pozycja nie chowa paska bocznego Edge. Niesugerowana, bo Edge traktuje te ustawienia jako polityki zarządzane przez organizację.
+Portować jako pozycję **niesugerowaną**: sześć polityk Edge zapisywanych razem; test na VM 26H2 (Home i Pro) pokazał, że z paska narzędzi Edge znika przycisk „Chat” / „Czat” (Copilot). Której z sześciu polityk to zasługa, nie rozdzielano; pozostałe nie miały osobnej obserwacji, ich działanie opisują strony Microsoftu. Niesugerowana, bo Edge traktuje te ustawienia jako polityki zarządzane przez organizację.
 
 ## Co zmienia
 - `HKLM\SOFTWARE\Policies\Microsoft\Edge`, sześć wartości **DWord** ustawianych na `0`: `CopilotPageContext`, `EdgeEntraCopilotPageContext`, `Microsoft365CopilotChatIconEnabled`, `NewTabPageBingChatEnabled`, `EdgeHistoryAISearchEnabled`, `ComposeInlineEnabled`; `scope=machine`.
-- `HubsSidebarEnabled` (w źródłach razem z tymi politykami) nie wchodzi: po jej wyłączeniu Edge w ogóle nie pokazuje paska bocznego („If you disable this policy, the Sidebar is never shown.”), a bez niej skutek był ten sam (przycisk „Chat” znika). Ta sama strona mówi: „As of Microsoft Edge version 141, the Microsoft365CopilotChatIconEnabled policy is the only means of controlling the display of Copilot in the toolbar.”.
-- Na świeżym 26H2 nie ma klucza `Edge` (klucz `HKLM\SOFTWARE\Policies\Microsoft` istnieje). Apply tworzy klucz, undo usuwa wartości. Klucz `Edge` znika przy cofnięciu tylko wtedy, gdy powstał przy zmianie i jest pusty; gdy są w nim wartości innej pozycji Edge, zostaje (program zgłasza to ostrzeżeniem).
+- `HubsSidebarEnabled` (w źródłach razem z tymi politykami) nie wchodzi: po jej wyłączeniu Edge w ogóle nie pokazuje paska bocznego („If you disable this policy, the Sidebar is never shown.”), a bez niej skutek był ten sam (przycisk „Chat” znika). Pozycja nie chowa więc paska bocznego Edge.
+- Na świeżym 26H2 nie ma klucza `Edge` (klucz `HKLM\SOFTWARE\Policies\Microsoft` istnieje). Apply tworzy klucz; co dzieje się z nim przy cofnięciu, opisuje „Detekcja i undo”.
 - Bez restartu Windows. Edge w teście był uruchamiany od nowa w każdej fazie; czy otwarte już okno Edge pokazuje zmianę od razu, nie sprawdzono.
 
 ## Źródła
@@ -25,13 +25,13 @@ Portować jako pozycję **niesugerowaną**: sześć polityk Edge zapisywanych ra
 - privacy.sexy: https://github.com/undergroundwires/privacy.sexy (gałąź master), plik `src/application/collections/windows.yaml`, linie 9945–10088; dostęp 2026-11-06.
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM `DSO-EN-Home` i `DSO-EN-Pro`, 2026-11-07: klucz `HKLM\SOFTWARE\Policies\Microsoft` istnieje, klucza `HKLM\SOFTWARE\Policies\Microsoft\Edge` i wszystkich sześciu wartości **brak** (na pasku narzędzi Edge przycisk „Chat”).
+Odczyt z VM Home i Pro (angielski Windows), 2026-11-07: klucz `HKLM\SOFTWARE\Policies\Microsoft` istnieje, klucza `HKLM\SOFTWARE\Policies\Microsoft\Edge` i wszystkich sześciu wartości **brak** (na pasku narzędzi Edge przycisk „Chat”).
 
 ## Detekcja i undo
 - Detekcja: wszystkie wartości z sekcji „Co zmienia” równe zapisanym -> `Applied`; brak wartości lub inna wartość -> `NotApplied`.
-- Undo przywraca snapshot sprzed zmiany z journala (brak wartości = jej usunięcie) i usuwa klucz `Edge`, jeśli utworzyło go apply i jest pusty (`KeyAbsentAfterUndo`); gdy są w nim wartości innej pozycji Edge, klucz zostaje, a program zgłasza to ostrzeżeniem. `original` z katalogu (`<RemoveEntry>`) to tylko fallback.
-- Klucz `HKLM\SOFTWARE\Policies\Microsoft` istniał przed apply i zostaje (`KeyPresentAfterUndo`).
-- Klucz `Edge` jest wspólny z innymi pozycjami Edge (np. `privacy.edge-shopping-recommendations`); gdy przed apply istniał z wartościami innej pozycji, undo zostawia klucz i te wartości. Ten sam mechanizm sprawdza przypadek VM `privacy-edge-shared-key` (dla `privacy.edge-newtab-content`).
+- Undo przywraca snapshot sprzed zmiany z journala (brak wartości = jej usunięcie) i usuwa klucz `Edge`, jeśli utworzyło go apply i jest pusty; gdy są w nim wartości innej pozycji Edge, klucz zostaje, a program zgłasza to ostrzeżeniem. `original` z katalogu (`<RemoveEntry>`) to tylko fallback.
+- Klucz `HKLM\SOFTWARE\Policies\Microsoft` istniał przed apply i zostaje.
+- Klucz `Edge` jest wspólny z innymi pozycjami Edge (np. `privacy.edge-shopping-recommendations`); gdy przed apply istniał z wartościami innej pozycji, undo zostawia klucz i te wartości. Ten sam mechanizm sprawdza test na VM pozycji `privacy.edge-newtab-content`.
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`, `suggested=false`: z paska narzędzi Edge znika przycisk „Chat” (Copilot).
@@ -41,16 +41,12 @@ Odczyt z VM `DSO-EN-Home` i `DSO-EN-Pro`, 2026-11-07: klucz `HKLM\SOFTWARE\Polic
 - Brzmienia: przycisk „Chat” / „Czat”, przycisk „Copilot menu” / „Menu Copilot” (odczyt po angielsku i po polsku).
 
 ## Test VM
-Przypadek `privacy-edge-copilot` (`Flow=Full`) w `tests/vm/cases.psd1`; przebieg VM z 2026-11-08 (build 26300.9457, `Invoke-VmTests.ps1`): **Passed** na `DSO-EN-Home` (Core), `DSO-EN-Pro` i `DSO-PL-Pro` (Professional). Pełne przebiegi: 915 zaliczonych, 2 błędy, 25 pominiętych na obu VM angielskich oraz 917 zaliczonych, 0 błędów, 25 pominiętych na polskiej. Oba błędy dotyczyły przypadków dwóch pozycji powiadomień (`privacy.toast-suggested`, `privacy.toast-backup-reminder`; opis w ich dokumentacji), nie tej pozycji.
+Windows 11 26H2 (build 26300.9457), 2026-11-08: **Passed** na Home (angielski Windows) i Pro (angielski i polski Windows). Test wykrył stan przed zmianą (`NotApplied`), zastosował pozycję (`Applied`), cofnął ją i znowu wykrył `NotApplied`. To test zapisu i cofnięcia; skutek opisuje „Obserwacja skutku”.
 
 ## Obserwacja skutku
-Edge uruchamiany od nowa w każdej fazie z flagą `--no-first-run` (przełącznik Chromium, nie polityka; bez niej ekran powitalny zasłaniał stronę), pasek narzędzi i strona `edge://newtab` (UI Automation, zrzuty) oraz tabela `edge://policy`, przed zapisem, po zapisie i po cofnięciu. Edge 157.0.4341.42 we wszystkich fazach.
-- **Home** (`DSO-EN-Home`), 2026-11-07, 20:44–20:48.
-  - Siedem polityk z `HubsSidebarEnabled`. Wynik: przed zapisem przyciski „Chat” i „Copilot menu”; po zapisie ani „Chat”, ani „Copilot menu”; po cofnięciu „Chat”.
-  - Sześć polityk bez `HubsSidebarEnabled` (wariant pozycji). Wynik: przed zapisem „Chat”; po zapisie brak; po cofnięciu „Chat”.
-  - W `edge://policy` każda z sześciu polityk: `false`, Platform, Device, Mandatory, status OK.
-- **Pro** (`DSO-EN-Pro`), 2026-11-07, 20:44–20:48.
-  - Siedem polityk z `HubsSidebarEnabled`. Wynik: przed zapisem „Chat”; po zapisie ani „Chat”, ani „Copilot menu”; po cofnięciu „Chat”.
-  - Sześć polityk bez `HubsSidebarEnabled`. Wynik: przed zapisem „Chat”; po zapisie brak; po cofnięciu „Chat” i „Copilot menu”. `edge://policy` jak na Home.
+Edge uruchamiany od nowa w każdej fazie z flagą `--no-first-run` (bez niej ekran powitalny zasłaniał stronę); Edge 157.0.4341.42 we wszystkich fazach. Odczyt paska narzędzi, strony `edge://newtab` i tabeli `edge://policy` (UI Automation, zrzuty) przed zapisem, po zapisie i po cofnięciu.
+- **Home** (angielski Windows), 2026-11-07. Sześć polityk, czyli wariant pozycji: przycisk „Chat” był przed zapisem, zniknął po zapisie i wrócił po cofnięciu. W `edge://policy` każda z sześciu polityk: `false`, Platform, Device, Mandatory, status OK.
+- **Pro** (angielski Windows), 2026-11-07. Ta sama metoda i ten sam wynik.
+- Wariant siedmiu polityk, z `HubsSidebarEnabled`, dał na Home i Pro ten sam skutek dla przycisku „Chat”.
 - Przycisk „Copilot menu” pojawiał się w Edge 157 także w fazach bez polityk, więc o skutku świadczy „Chat”. Polityki zapisano razem; której z nich to zasługa, nie rozdzielano. Według strony `HubsSidebarEnabled` wyświetlaniem Copilota na pasku steruje `Microsoft365CopilotChatIconEnabled`; pozostałe pięć polityk nie miało osobnej obserwacji; elementów Bing Chat na nowej karcie nie rozpoznano ani przed, ani po zapisie.
 - Nie sprawdzono: profilu Edge zalogowanego kontem Microsoft albo Microsoft Entra, informacji o zarządzaniu przez organizację przy ustawieniach Copilota, innych wersji Edge niż 157.0.4341.42.

@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.start-recommended-section.md sha256: cd14b007a287fd1a6941be2d8e9bc9f7e82e30ceaf37904a4341bafb0b3d23c5 -->
+<!-- source: docs/tweaks/privacy.start-recommended-section.md sha256: d74d04f5f01170a55b52b860b91345ff463925e749b500e9caabc5eb9d2d4eb4 -->
 
 # privacy.start-recommended-section – Hide the whole "Recommended" ("Recent") section in Start
 
@@ -18,7 +18,7 @@ Port: the `HideRecommendedSection` policy hides the "Recommended" section in Sta
 - Documented by Microsoft in Policy CSP (Pro and higher, Home isn't listed); on Home the evidence is the VM test.
 
 ## Defaults on a fresh 26H2
-Reading from the DSO-26H2-Home and DSO-26H2-Pro VMs, 2026-10-21: value `HideRecommendedSection` **none** and the `...\Policies\Microsoft\Windows\Explorer` **key missing** (the parent key `...\Policies\Microsoft\Windows` exists).
+Reading from Home and Pro VMs, 2026-10-21: value `HideRecommendedSection` **none** and the `...\Policies\Microsoft\Windows\Explorer` **key missing** (the parent key `...\Policies\Microsoft\Windows` exists).
 
 ## Detection and undo
 - Detection: `HideRecommendedSection` = DWORD 1 -> `Applied`; missing value or a different value -> `NotApplied`.
@@ -27,19 +27,14 @@ Reading from the DSO-26H2-Home and DSO-26H2-Pro VMs, 2026-10-21: value `HideReco
 ## Risks and warnings
 - `risk=safe`, `suggested=false`.
 - Warnings in the catalog: "Recently opened files disappear from the Start menu together with the section." and "The change works after File Explorer restarts or after you sign in again. In some Windows 11 versions the section may stay."
-- Beyond the notes in the program (in the technical details or only here): after the change Settings still shows the "Recent" toggle on and active, with no information about a policy (build 26300.10251). Not checked on 25H2 or with a Microsoft account.
+- After the change Settings still shows the "Recent" toggle on and active, with no information about a policy (build 26300.10251). Not checked on 25H2 or with a Microsoft account.
 
 ## VM test
-VM run of 2026-11-05 (build 26300.9457) on Windows 11 26H2 in English and Polish: `DSO-EN-Home` and `DSO-PL-Home` (Core), `DSO-EN-Pro` and `DSO-PL-Pro` (Professional), **Passed** on each: case `privacy-start-recommended-section`. Full run on each VM: 861 passed, 0 failed, 25 skipped. Earlier runs on Polish Windows below.
-
-Case `privacy-start-recommended-section` (`Flow=Full`) in `tests/vm/cases.psd1` (`KeyAbsentAfterUndo` for the user's `Policies\...\Explorer` key, `NotWrittenTo` for the `HKCU` of the Administrator process). VM run on 2026-10-21 (`Invoke-VmTests.ps1`): **DSO-26H2-Home and DSO-26H2-Pro – passed**, steps detect `NotApplied` → apply `Applied` → detect `Applied` → undo `Undone` → detect `NotApplied`, state after apply confirmed by an independent reading, final state = state before (`SnapshotDiff` empty). The user's `Policies\Microsoft\Windows\Explorer` key created by apply doesn't exist after undo (`KeyAbsentAfterUndo`), the Administrator's HKCU unchanged. A separate VM measurement of 2026-10-21 passed on Home and Pro.
+Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-21 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version.
+- Details from 2026-10-21, Home and Pro: before the change `NotApplied`, after apply `Applied`, after undo `NotApplied`. An independent reading confirmed the state after apply, and after undo the state was the same as before the change. The user's `Policies\Microsoft\Windows\Explorer` key created by apply doesn't exist after undo, the Administrator's HKCU unchanged.
 
 ## Observed effect
-- **Pro** (`DSO-EN-Pro`), 2026-12-27/28, build 26300.10251, newer Start menu (section "Recent"). Method: the section filled with new shortcuts and opened files, a screenshot of the Start menu in each state. Result: right after the write the section is still there, after restarting File Explorer it disappears, after signing in again it's still gone.
-- **Home** (`DSO-PL-Home`), 2026-12-27/28, build 26300.10251, newer Start menu (section "Ostatnie", Recent). Same method. Result: right after the write the section is still there, after restarting File Explorer it disappears, and after only signing in again it disappears too.
-- **Home** (`DSO-PL-Home`), 2026-12-27/28, build 26300.9457 (section "Proponowane", Recommended): it disappears after restarting File Explorer.
-- **Pro** (`DSO-EN-Pro`) and **Home** (`DSO-PL-Home`), 2026-12-28, build 26300.10251, change and undo made with version 4.0.9: the section disappears after restarting File Explorer, and after undo and another restart it comes back.
-
-Earlier observations:
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: screenshot of the Start menu before and after writing the policy and restarting File Explorer, and also after restarting the VM. Result: the "Proponowane" (Recommended) section disappears from Start (after restarting File Explorer and after restarting the VM); after undo it comes back.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result.
+- **Pro** (English Windows, section "Recent") and **Home** (Polish Windows, section "Ostatnie", Recent), 2026-12-27/28, build 26300.10251, newer Start menu. Method: the section filled with new shortcuts and opened files, a screenshot of the Start menu in each state. Result: right after the write the section is still there, after restarting File Explorer it disappears. On Pro it's still gone after signing in again, and on Home it also disappears after only signing in again.
+- **Pro** (English Windows) and **Home** (Polish Windows), 2026-12-28, build 26300.10251, change and undo made with version 4.0.9: the section disappears after restarting File Explorer, and after undo and another restart it comes back.
+- **Home** (Polish Windows), 2026-12-27/28, build 26300.9457 (section "Proponowane", Recommended): it disappears after restarting File Explorer.
+- **Home** and **Pro** (same result), Polish Windows, 2026-10-21. Method: a screenshot of the Start menu before writing the policy, after writing it and restarting File Explorer, and after restarting the VM. Result: the "Proponowane" (Recommended) section disappears from Start after restarting File Explorer and after restarting the VM; after undo it comes back.

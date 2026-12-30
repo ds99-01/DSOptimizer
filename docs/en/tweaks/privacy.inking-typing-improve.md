@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.inking-typing-improve.md sha256: 9be54ef9cc13052fd0cd86b7dd57166bcf9ebe489ad93fddeba278de4a96117a -->
+<!-- source: docs/tweaks/privacy.inking-typing-improve.md sha256: e9045664db4c71dd6f8901287850609a465849f200c4a3d98cec9d3bac89882b -->
 
 # privacy.inking-typing-improve – Turn off the custom inking and typing dictionary
 
@@ -24,23 +24,23 @@ Port: the "Custom inking and typing dictionary" toggle (the `ms-settings:privacy
 - No Microsoft documentation for these values; evidence: VM test (observation below).
 
 ## Defaults on a fresh 26H2
-Reading from the `DSO-EN-Home` and `DSO-EN-Pro` VMs, 2026-11-07 (before any click), Home and Pro the same: the `InputPersonalization`, `InputPersonalization\TrainedDataStore` and `Personalization\Settings` keys exist; `RestrictImplicitInkCollection` = 0, `RestrictImplicitTextCollection` = 0, `HarvestContacts` = 1, `AcceptedPrivacyPolicy` = 1 (toggle on).
+Reading from Home and Pro VMs (English Windows), 2026-11-07 (before any click), Home and Pro the same: the `InputPersonalization`, `InputPersonalization\TrainedDataStore` and `Personalization\Settings` keys exist; `RestrictImplicitInkCollection` = 0, `RestrictImplicitTextCollection` = 0, `HarvestContacts` = 1, `AcceptedPrivacyPolicy` = 1 (toggle on).
 
 ## Detection and undo
 - Detection: all four values equal to the written ones -> `Applied`; none -> `NotApplied`; some -> `Partial`.
 - Undo restores the snapshot from before the change from the journal (on a clean Windows `0`, `0`, `1`, `1`, that is, toggle on); `original` from the catalog (the same values from the clean VM) is only a fallback.
-- All three keys existed before apply and stay (`KeyPresentAfterUndo`).
+- All three keys existed before apply and stay.
 
 ## Risks and warnings
 - `risk=caution`, `suggested=false`: the item isn't suggested, because turning it off may clear the custom dictionary (and whether undo brings it back wasn't checked). According to the Windows description under the toggle, turning it off clears the custom dictionary, and suggestions are no longer personalized. The description in English: "Get better suggestions by creating a custom dictionary using your typing and handwriting info. If you turn off this setting, your dictionary will be cleared and your suggestions won’t be personalized."; in Polish: "Uzyskaj lepsze sugestie, tworząc słownik niestandardowy przy użyciu informacji o pisaniu i piśmie ręcznym. Jeśli wyłączysz to ustawienie, słownik zostanie wyczyszczony, a Twoje sugestie nie będą spersonalizowane.".
 - Warning in the catalog: "According to Windows, turning this off clears the custom typing and handwriting dictionary; undo may not bring it back."
-- Whether the dictionary actually disappears and whether undo restores it: not checked (the dictionary on the VM was empty).
-- The item doesn't write `UserDictKey` or `UserDictName` (`HKCU\Software\Microsoft\Input\Personalization`), which the Windows toggle changes when turning off, so whether writing the item's four values alone clears the dictionary: not checked.
+- It was not checked whether the dictionary actually disappears and whether undo restores it (the dictionary on the VM was empty). The item doesn't write `UserDictKey` or `UserDictName`, which the Windows toggle changes when turning off, so it was also not checked whether writing the item's four values alone clears the dictionary.
 
 ## VM test
-Cases `privacy-inking-typing-improve` and `privacy-inking-typing-improve-prev-value` (`Flow=Full`) in `tests/vm/cases.psd1`; VM run of 2026-11-08 (build 26300.9457, `Invoke-VmTests.ps1`): both cases **Passed** on `DSO-EN-Home` (Core), `DSO-EN-Pro` and `DSO-PL-Pro` (Professional). Full runs: 915 passed, 2 failed, 25 skipped on both English VMs and 917 passed, 0 failed, 25 skipped on the Polish one. Both failures were in the cases of the two notification items (`privacy.toast-suggested`, `privacy.toast-backup-reminder`; described in their documentation), not this item.
+Windows 11 26H2 (build 26300.9457), 2026-11-08: **Passed** on Home (English Windows) and Pro (English and Polish Windows). The test detected the state before the change (`NotApplied`), applied the item (`Applied`), undid it and detected `NotApplied` again. This tests the write and undo; the effect is described in "Observed effect".
+- Both variants of the test passed, with a different initial state of the four values.
 
 ## Observed effect
-- **Home** (`DSO-EN-Home`), 2026-11-07, 20:29–20:30. Method: the `ms-settings:privacy-speechtyping` and `ms-settings:privacy-feedback` pages in a newly opened Settings window (UI Automation, screenshots), the "Custom inking and typing dictionary" toggle ("Niestandardowe pisanie odręczne i słownik pisania" in Polish Windows) before the write, after the write and after undo. Result: before the write on; after the write off; after undo on. Evidence: toggle state in Settings; the content itself wasn't observed.
-- **Pro** (`DSO-EN-Pro`), 2026-11-07, 20:29–20:31. Same method and same result.
-- Not checked: whether the user's dictionary actually disappears and whether undo restores it (the dictionary on the VM was empty), or the typing suggestions themselves.
+- **Home** (English Windows), 2026-11-07. Method: the `ms-settings:privacy-speechtyping` and `ms-settings:privacy-feedback` pages in a newly opened Settings window (UI Automation, screenshots), the "Custom inking and typing dictionary" toggle ("Niestandardowe pisanie odręczne i słownik pisania" in Polish Windows) before the write, after the write and after undo. Result: before the write on; after the write off; after undo on. Evidence: toggle state in Settings; the content itself wasn't observed.
+- **Pro** (English Windows), 2026-11-07. Same method and same result.
+- Not checked: what happens to the user's dictionary (see "Risks and warnings"), or the typing suggestions themselves.

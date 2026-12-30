@@ -5,7 +5,7 @@ Portować jako pozycję **niesugerowaną**: dwie polityki Edge, każda z osobno 
 
 ## Co zmienia
 - `HKLM\SOFTWARE\Policies\Microsoft\Edge`, dwie wartości **DWord**: `NewTabPageContentEnabled` ustawiana na `0` i `NewTabPageHideDefaultTopSites` ustawiana na `1`; `scope=machine`.
-- Na świeżym 26H2 nie ma klucza `Edge` (klucz `HKLM\SOFTWARE\Policies\Microsoft` istnieje). Apply tworzy klucz, undo usuwa wartości. Klucz `Edge` znika przy cofnięciu tylko wtedy, gdy powstał przy zmianie i jest pusty; gdy są w nim wartości innej pozycji Edge, zostaje (program zgłasza to ostrzeżeniem).
+- Na świeżym 26H2 nie ma klucza `Edge` (klucz `HKLM\SOFTWARE\Policies\Microsoft` istnieje). Apply tworzy klucz; co dzieje się z nim przy cofnięciu, opisuje „Detekcja i undo”.
 - Bez restartu Windows. Edge w teście był uruchamiany od nowa w każdej fazie; czy otwarte już okno Edge pokazuje zmianę od razu, nie sprawdzono.
 
 ## Źródła
@@ -17,13 +17,13 @@ Portować jako pozycję **niesugerowaną**: dwie polityki Edge, każda z osobno 
 - Win11Debloat: https://github.com/Raphire/Win11Debloat (gałąź master), pliki `Config/Features.json` linie 540–544 i `Regfiles/Disable_Edge_Ads_And_Suggestions.reg` linie 2–16; dostęp 2026-11-06.
 
 ## Wartości domyślne na świeżym 26H2
-Odczyt z VM `DSO-EN-Home` i `DSO-EN-Pro`, 2026-11-07: klucz `HKLM\SOFTWARE\Policies\Microsoft` istnieje, klucza `HKLM\SOFTWARE\Policies\Microsoft\Edge` i obu wartości **brak** (na nowej karcie kanał MSN i sześć domyślnych kafelków).
+Odczyt z VM Home i Pro (angielski Windows), 2026-11-07: klucz `HKLM\SOFTWARE\Policies\Microsoft` istnieje, klucza `HKLM\SOFTWARE\Policies\Microsoft\Edge` i obu wartości **brak** (na nowej karcie kanał MSN i sześć domyślnych kafelków).
 
 ## Detekcja i undo
 - Detekcja: wszystkie wartości z sekcji „Co zmienia” równe zapisanym -> `Applied`; brak wartości lub inna wartość -> `NotApplied`.
-- Undo przywraca snapshot sprzed zmiany z journala (brak wartości = jej usunięcie) i usuwa klucz `Edge`, jeśli utworzyło go apply i jest pusty (`KeyAbsentAfterUndo`); gdy są w nim wartości innej pozycji Edge, klucz zostaje, a program zgłasza to ostrzeżeniem. `original` z katalogu (`<RemoveEntry>`) to tylko fallback.
-- Klucz `HKLM\SOFTWARE\Policies\Microsoft` istniał przed apply i zostaje (`KeyPresentAfterUndo`).
-- Klucz `Edge` jest wspólny z innymi pozycjami Edge (np. `privacy.edge-shopping-recommendations`); gdy przed apply istniał z wartościami innej pozycji, undo zostawia klucz i te wartości. Pilnuje tego osobny przypadek VM `privacy-edge-shared-key`.
+- Undo przywraca snapshot sprzed zmiany z journala (brak wartości = jej usunięcie) i usuwa klucz `Edge`, jeśli utworzyło go apply i jest pusty; gdy są w nim wartości innej pozycji Edge, klucz zostaje, a program zgłasza to ostrzeżeniem. `original` z katalogu (`<RemoveEntry>`) to tylko fallback.
+- Klucz `HKLM\SOFTWARE\Policies\Microsoft` istniał przed apply i zostaje.
+- Klucz `Edge` jest wspólny z innymi pozycjami Edge (np. `privacy.edge-shopping-recommendations`); gdy przed apply istniał z wartościami innej pozycji, undo zostawia klucz i te wartości. Sprawdza to osobny test na VM.
 
 ## Ryzyka i ostrzeżenia
 - `risk=safe`, `suggested=false`: znika treść MSN i domyślne kafelki; utraty funkcji nie zaobserwowano.
@@ -32,14 +32,15 @@ Odczyt z VM `DSO-EN-Home` i `DSO-EN-Pro`, 2026-11-07: klucz `HKLM\SOFTWARE\Polic
 - Z kafelków zostaje Microsoft 365. Kafelków dodanych przez użytkownika nie sprawdzano.
 
 ## Test VM
-Przypadek `privacy-edge-newtab-content` (`Flow=Full`) w `tests/vm/cases.psd1`; przebieg VM z 2026-11-08 (build 26300.9457, `Invoke-VmTests.ps1`): oba przypadki **Passed** na `DSO-EN-Home` (Core), `DSO-EN-Pro` i `DSO-PL-Pro` (Professional). Pełne przebiegi: 915 zaliczonych, 2 błędy, 25 pominiętych na obu VM angielskich oraz 917 zaliczonych, 0 błędów, 25 pominiętych na polskiej. Oba błędy dotyczyły przypadków dwóch pozycji powiadomień (`privacy.toast-suggested`, `privacy.toast-backup-reminder`; opis w ich dokumentacji), nie tej pozycji. Przypadek `privacy-edge-shared-key` (`Flow=Full`) sprawdza, że cofnięcie tej pozycji zostawia klucz `Edge` i wartość `EdgeShoppingAssistantEnabled` zapisaną wcześniej (`KeyPresentAfterUndo`, `SnapshotDiff` pusty).
+Windows 11 26H2 (build 26300.9457), 2026-11-08: **Passed** na Home (angielski Windows) i Pro (angielski i polski Windows). Test wykrył stan przed zmianą (`NotApplied`), zastosował pozycję (`Applied`), cofnął ją i znowu wykrył `NotApplied`. To test zapisu i cofnięcia; skutek opisuje „Obserwacja skutku”.
+- Osobny test sprawdził, że cofnięcie tej pozycji zostawia klucz `Edge` i zapisaną wcześniej wartość `EdgeShoppingAssistantEnabled`: **Passed** na tych samych wersjach.
 
 ## Obserwacja skutku
-Edge uruchamiany od nowa w każdej fazie z flagą `--no-first-run` (przełącznik Chromium, nie polityka; bez niej ekran powitalny zasłaniał stronę), strona `edge://newtab` (UI Automation, zrzuty) i tabela `edge://policy`, przed zapisem, po zapisie i po cofnięciu. Treść MSN i nazwy kafelków były po polsku na obu VM (lokalizacja po adresie IP).
-- **Home** (`DSO-EN-Home`), 2026-11-07.
-  - `NewTabPageContentEnabled` (20:35–20:37; Edge 152.0.4191.66 przed i po zapisie, 157.0.4341.42 po cofnięciu). Wynik: przed zapisem kanał MSN (m.in. „Odkrywaj”, „Ustawienia kanału informacyjnego”, artykuły, reklamy produktów); po zapisie kanału nie ma (elementy UI Automation 219 → 72); po cofnięciu kanał wraca. W `edge://policy`: `false`, Platform, Device, Mandatory, status OK.
-  - `NewTabPageHideDefaultTopSites` (20:37–20:39; Edge 157.0.4341.42). Wynik: przed zapisem kafelki Microsoft 365, Booking.com, Allegro, Rtv Euro Agd, Mediamarkt, LinkedIn; po zapisie tylko Microsoft 365. W `edge://policy`: `true`, Platform, Device, Mandatory, status OK. Fazy po cofnięciu na Home nie odczytano: okno logowania OneDrive i powiadomienie zasłoniły Edge, a UI Automation nie zwróciło kafelków ani tabeli polityk.
-- **Pro** (`DSO-EN-Pro`), 2026-11-07.
-  - `NewTabPageContentEnabled` (20:35–20:37; Edge 152.0.4191.66 przed zapisem, 157.0.4341.42 po zapisie i po cofnięciu). Ten sam wynik co na Home (elementy UI Automation 218 → 71); w `edge://policy` jak na Home.
-  - `NewTabPageHideDefaultTopSites` (powtórka 21:12–21:14; Edge 152.0.4191.66). Wynik: po zapisie tylko Microsoft 365; po cofnięciu Microsoft 365, Booking.com, Allegro, Rtv Euro Agd, Mediamarkt, LinkedIn; w `edge://policy` jak na Home. Pierwsze podejście na Pro (20:37–20:39) pokazało przed zapisem sześć kafelków i po zapisie jeden, ale okno Ustawień zasłoniło wtedy `edge://policy`, dlatego powtórka.
+Edge uruchamiany od nowa w każdej fazie z flagą `--no-first-run` (bez niej ekran powitalny zasłaniał stronę). Odczyt strony `edge://newtab` i tabeli `edge://policy` (UI Automation, zrzuty) przed zapisem, po zapisie i po cofnięciu. Treść MSN i nazwy kafelków były po polsku na obu VM (lokalizacja po adresie IP).
+- **Home** (angielski Windows), 2026-11-07.
+  - `NewTabPageContentEnabled` (Edge 152.0.4191.66 przed i po zapisie, 157.0.4341.42 po cofnięciu). Przed zapisem kanał MSN (artykuły, reklamy produktów); po zapisie kanału nie ma (elementy UI Automation 219 → 72); po cofnięciu kanał wraca. W `edge://policy`: `false`, Platform, Device, Mandatory, status OK.
+  - `NewTabPageHideDefaultTopSites` (Edge 157.0.4341.42). Przed zapisem kafelki Microsoft 365, Booking.com, Allegro, Rtv Euro Agd, Mediamarkt, LinkedIn; po zapisie tylko Microsoft 365. W `edge://policy`: `true`, Platform, Device, Mandatory, status OK. Fazy po cofnięciu na Home nie odczytano, bo inne okna zasłoniły Edge.
+- **Pro** (angielski Windows), 2026-11-07.
+  - `NewTabPageContentEnabled` (Edge 152.0.4191.66 przed zapisem, 157.0.4341.42 po zapisie i po cofnięciu). Ten sam wynik co na Home (elementy UI Automation 218 → 71), także w `edge://policy`.
+  - `NewTabPageHideDefaultTopSites`, dwie próby. W pierwszej przed zapisem sześć kafelków, po zapisie jeden; `edge://policy` zasłoniło inne okno. W drugiej (Edge 152.0.4191.66) po zapisie tylko Microsoft 365, po cofnięciu te same sześć kafelków co na Home; w `edge://policy` jak na Home.
 - Nie sprawdzono: brzmienia ustawień nowej karty w Edge i tego, czy przy nich pojawia się informacja o zarządzaniu przez organizację.

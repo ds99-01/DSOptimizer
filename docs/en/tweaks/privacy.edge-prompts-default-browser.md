@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.edge-prompts-default-browser.md sha256: b826959b4008140b24d8d8b02655e2af3498b1b83a857f85821f6526e5bc7bbb -->
+<!-- source: docs/tweaks/privacy.edge-prompts-default-browser.md sha256: 29f5b29e02dfe002080659e37964187dc8e4ace4ec31d75e32c49a42ef825f25 -->
 
 # privacy.edge-prompts-default-browser – Edge default browser prompts (DefaultBrowserSettingEnabled)
 
@@ -18,7 +18,7 @@ The item isn't in the catalog and changes nothing. Entries considered:
 - Win11Debloat: https://github.com/Raphire/Win11Debloat (branch master), file `Regfiles/Disable_Edge_Ads_And_Suggestions.reg`, line 13 (UTF-16 file; line numbers after conversion to UTF-8, without blank lines); accessed 2026-11-06.
 
 ## Defaults on a fresh 26H2
-Reading from the `DSO-EN-Home` and `DSO-EN-Pro` VMs, 2026-11-07: the `HKLM\SOFTWARE\Policies\Microsoft\Edge` key and both values: **none**. Edge is the default browser ("Microsoft Edge is your default browser", the "Make default" button inactive).
+Reading from Home and Pro VMs (English Windows), 2026-11-07: the `HKLM\SOFTWARE\Policies\Microsoft\Edge` key and both values: **none**. Edge is the default browser ("Microsoft Edge is your default browser", the "Make default" button inactive).
 
 ## Detection and undo
 Not applicable (the item isn't in the catalog).
@@ -30,5 +30,5 @@ Not applicable. The item didn't make it into the catalog.
 Not applicable (not ported): the item isn't in the catalog, so there is no VM case.
 
 ## Observed effect
-- **Home** (`DSO-EN-Home`), 2026-11-07. Method: writing both policies through the registry API; Edge 157.0.4341.42 started again in every phase with the `--no-first-run` flag (a Chromium switch, not a policy; without it the welcome screen covered the page); the `edge://settings/defaultBrowser` and `edge://policy` pages before the write, after the write and after undo (20:39–20:41). Result: **not observable**. There was no default browser prompt in any phase; Edge was the default browser on the VM, and the script doesn't settle whether the policies work. Both policies had status OK in `edge://policy`.
-- **Pro** (`DSO-EN-Pro`), 2026-11-07. Same method (20:39–20:41, Edge 157.0.4341.42) and same result.
+- **Home** (English Windows), 2026-11-07. Method: writing both policies through the registry API; Edge 157.0.4341.42 started again in every phase with the `--no-first-run` flag (without it the welcome screen covered the page); the `edge://settings/defaultBrowser` and `edge://policy` pages before the write, after the write and after undo. Result: **not observable**. There was no default browser prompt in any phase; Edge was the default browser on the VM, and the test doesn't settle whether the policies work. Both policies had status OK in `edge://policy`.
+- **Pro** (English Windows), 2026-11-07. Same method (Edge 157.0.4341.42) and same result.

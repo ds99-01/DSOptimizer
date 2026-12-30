@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.advertising-id.md sha256: d1e46727ec0558c84a8c2ae8e23b30d5deca445a412b032391ca9071a7730c9e -->
+<!-- source: docs/tweaks/privacy.advertising-id.md sha256: 103b9d101fde678b1f38c1e2e3b5ab88e668c631965965004ff7897123b37c46 -->
 
 # privacy.advertising-id – Turn off the advertising ID
 
@@ -8,7 +8,7 @@ Port: the advertising ID toggle is changed with two values; a test on a 26H2 VM 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo` (in the engine `HKU\<SID of the signed-in user>`), value `Enabled`, **DWord**, `0`.
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\CPSS\Store\AdvertisingInfo`, value `Value`, **DWord**, `0`; `scope=user`.
-- The item writes only these two values and **doesn't delete** the `Id` value (REG_SZ) from `AdvertisingInfo\Id`. When turned off, the toggle in Settings additionally deletes `AdvertisingInfo\Id`. In a separate VM measurement the write included this deletion, so the 0/0 values alone, without deleting `Id`, weren't checked in it. The VM test (2026-10-21, Home and Pro) checked them: with an existing `Id`, the toggle is off after this item is applied (0/0 only) and on after undo (details in "VM test").
+- The item writes only these two values and **doesn't delete** the `Id` value (REG_SZ) from `AdvertisingInfo\Id`, which the toggle in Settings additionally deletes when turned off. In a separate VM measurement the write deleted it too, so the 0/0 values alone weren't checked in it; the test described in "VM test" checked them.
 
 ### Working alternative (described, without its own catalog item)
 `HKLM\SOFTWARE\Policies\Microsoft\Windows\AdvertisingInfo`, `DisabledByGroupPolicy` = DWORD 1: on Home and Pro it shows the banner "Some of these settings are managed by your organization" and grays out the toggle. It doesn't go into the catalog, because it takes away the user's ability to switch the toggle (we don't take the choice away).
@@ -18,7 +18,7 @@ Port: the advertising ID toggle is changed with two values; a test on a 26H2 VM 
 - No Microsoft documentation for this value; evidence: VM test (observation below).
 
 ## Defaults on a fresh 26H2
-Reading from the DSO-26H2-Home and DSO-26H2-Pro VMs, 2026-10-21: `Enabled` = 0, `Value` = 0, **no** `Id` value (turned off after setup from the answer file); both keys exist. On a fresh installation the item can therefore be detected as `Applied` right away. `original` in the catalog = 0 and 0 (fallback only).
+Reading from Home and Pro VMs (Polish Windows), 2026-10-21: `Enabled` = 0, `Value` = 0, **no** `Id` value (turned off after setup from the answer file); both keys exist. On a fresh installation the item can therefore be detected as `Applied` right away. `original` in the catalog = 0 and 0 (fallback only).
 
 ## Detection and undo
 - Detection: all values from "What it changes" equal to the written ones -> `Applied`; missing value or a different value -> `NotApplied`.
@@ -30,10 +30,10 @@ Reading from the DSO-26H2-Home and DSO-26H2-Pro VMs, 2026-10-21: `Enabled` = 0, 
 - No warnings in the catalog.
 
 ## VM test
-VM run of 2026-11-05 (build 26300.9457) on Windows 11 26H2 in English and Polish: `DSO-EN-Home` and `DSO-PL-Home` (Core), `DSO-EN-Pro` and `DSO-PL-Pro` (Professional), **Passed** on each: case `privacy-advertising-id`. Full run on each VM: 861 passed, 0 failed, 25 skipped. Earlier runs on Polish Windows below.
-
-Case `privacy-advertising-id` (`Flow=Full`) in `tests/vm/cases.psd1` (`NotWrittenTo` for the `HKCU` of the Administrator process, because the item is per user; `KeyPresentAfterUndo`, because the key exists on a fresh installation). VM run on 2026-10-21 (`Invoke-VmTests.ps1`): **DSO-26H2-Home and DSO-26H2-Pro – passed**, steps detect `NotApplied` → apply `Applied` → detect `Applied` → undo `Undone` → detect `NotApplied`, state after apply confirmed by an independent reading, final state = state before (`SnapshotDiff` empty). The test `Id` value (String `dso-test`) existed after apply and after undo unchanged (snapshot before = after), `Enabled` and `Value` returned to 1 from the snapshot, both keys stayed (`KeyPresentAfterUndo`). Separate check of the toggle state (2026-10-21, Home and Pro, CLI `--apply`/`--undo` + UI Automation of the `ms-settings:privacy-general` page, `AutomationId` `SystemSettings_Privacy_AdvertisingIdEnabled_ToggleSwitch`, Settings closed before each reading): before apply (1/1, `Id`=`dso-test`) the toggle `On`, after apply (0/0) `Off`, after undo (1/1) `On`; detection after apply `Applied`, `user.isCertain`=true. On Pro, Windows itself replaced the test `Id` with a new ID (32 hex characters) between the reading before apply (with Settings open) and the reading after apply; DSOptimizer doesn't write `Id`, and in the `Invoke-VmTests` run (without opening Settings) `Id` stayed unchanged on both VMs. Raw result: outside git. A separate VM measurement of 2026-10-21 passed on Home and Pro.
+Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-21 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version.
+- Details from 2026-10-21, Home and Pro: the test started from `Enabled` = 1 and `Value` = 1 with a test `Id` value. Before the change `NotApplied`, after apply `Applied`, after undo `NotApplied`, and both values returned to 1. `Id` and both keys stayed unchanged. An independent reading confirmed the state after apply.
+- Separate reading of the toggle on the `ms-settings:privacy-general` page (2026-10-21, Home and Pro, with an existing `Id`): before apply (1/1) on, after apply (0/0) off, after undo (1/1) on. On Pro, Windows itself replaced the test `Id` with a new ID at that time, between the reading before apply and the reading after it. DSOptimizer doesn't write `Id`.
 
 ## Observed effect
-- **Home** (`DSO-26H2-Home`), 2026-10-21. Method: the advertising ID toggle in Settings (UI Automation) after a write through the API. Result: already off by default (0/0, no `Id`); writing 1/1 turns the toggle on, writing 0/0 turns it off. Evidence: toggle state in Settings; the content itself wasn't observed.
-- **Pro** (`DSO-26H2-Pro`), 2026-10-21. Same method and same result.
+- **Home** (Polish Windows), 2026-10-21. Method: the advertising ID toggle in Settings (UI Automation) after a write through the API. Result: already off by default (0/0, no `Id`); writing 1/1 turns the toggle on, writing 0/0 turns it off. Evidence: toggle state in Settings; the content itself wasn't observed.
+- **Pro** (Polish Windows), 2026-10-21. Same method and same result.
