@@ -828,6 +828,7 @@ function Get-B5K2Settings {
         [switch]$ExpandAll,
         [Parameter(Mandatory)][string]$Label
     )
+    Assert-B5InsideVm
     $Out = [ordered]@{ Op = 'Settings'; Uri = $Uri; Found = $false; Items = @(); Shot = $null; Error = $null }
     try {
         # Otwarte okno Ustawień nie zmienia strony po samym 'ms-settings:' (strona główna): każde otwarcie od zamkniętego okna.
@@ -879,6 +880,7 @@ function Close-B5K2Settings {
     [CmdletBinding()]
     [OutputType([string])]
     param()
+    Assert-B5InsideVm
     $Window = Get-B5K2SettingsWindow
     if ($null -eq $Window) { return $null }
     $Problems = @()

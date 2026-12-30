@@ -282,12 +282,21 @@ Describe 'Bezpieczniki (VM-only, mock-only)' {
         $Definition | Should -Not -Match 'Not now|Got it|No, thanks|Nie teraz|Rozumiem'
         @([regex]::Matches($Definition, 'InvokePattern\]::Pattern\)\.Invoke\(\)')).Count | Should -Be 1
     }
-    It 'funkcje K2 klikające w UI zaczynają od Assert-B5InsideVm: <_>' -ForEach @('Open-B5K2Settings', 'Get-B5K2Start', 'Get-B5K2Taskbar', 'Set-B5K2Toggle') {
+    It 'funkcje K2 klikające w UI zaczynają od Assert-B5InsideVm: <_>' -ForEach @('Open-B5K2Settings', 'Get-B5K2Start', 'Get-B5K2Taskbar', 'Set-B5K2Toggle', 'Get-B5K2Settings', 'Close-B5K2Settings') {
         # Sprawdzenie drzewa składni, nie wywołanie: bez bezpiecznika funkcja otwierałaby okna na komputerze z testami.
         $Body = (Get-Command -Name $_ -CommandType Function).ScriptBlock.Ast.Body
         $Body.EndBlock.Statements[0].Extent.Text | Should -BeExactly 'Assert-B5InsideVm'
     }
+    It 'Get-B5K2Settings i Close-B5K2Settings poza maszyną testową odmawiają i nie dotykają okna Ustawień' {
+        Mock Get-B5K2SettingsWindow { $null }
+        Mock Open-B5K2Settings { $null }
+        { Get-B5K2Settings -Uri 'ms-settings:' -Label 'x' } | Should -Throw '*DSO_VM_TESTS_MOCK_ONLY*'
+        { Close-B5K2Settings } | Should -Throw '*DSO_VM_TESTS_MOCK_ONLY*'
+        Should -Invoke Get-B5K2SettingsWindow -Times 0 -Exactly
+        Should -Invoke Open-B5K2Settings -Times 0 -Exactly
+    }
     It 'Get-B5K2Settings: zamyka otwarte okno Ustawień przed adresem (samo ms-settings: nie zmienia otwartej strony)' {
+        Mock Assert-B5InsideVm { }
         $script:Calls = New-Object System.Collections.Generic.List[string]
         Mock Close-B5K2Settings { $script:Calls.Add('close') }
         Mock Open-B5K2Settings { $script:Calls.Add("open:$Uri"); $null }
@@ -296,6 +305,7 @@ Describe 'Bezpieczniki (VM-only, mock-only)' {
         $Result.Found | Should -BeFalse
     }
     It 'Close-B5K2Settings: czeka (Wait-B5Until), aż okno zniknie; okno, które zostaje, i błąd Close() wracają jako opis, nie są połykane' {
+        Mock Assert-B5InsideVm { }
         Add-Type -AssemblyName UIAutomationClient
         $script:Closed = $false; $script:Disappears = $true; $script:CloseThrows = $false
         $script:FakePattern = [pscustomobject]@{}
@@ -319,6 +329,7 @@ Describe 'Bezpieczniki (VM-only, mock-only)' {
         $Definition | Should -Not -Match '\$null = \$_'
     }
     It 'błąd zamknięcia Ustawień trafia do Error operacji (Settings, Start, Dictation) i do wyniku dyspozytora' {
+        Mock Assert-B5InsideVm { }
         Mock Close-B5K2Settings { 'zamykanie Ustawień: okno nie zamknęło się w 10 s' }
         Mock Open-B5K2Settings { $null }
         (Get-B5K2Settings -Uri 'ms-settings:' -ExpandAll -Label 'x').Error | Should -Be 'zamykanie Ustawień: okno nie zamknęło się w 10 s'
