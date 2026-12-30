@@ -12,6 +12,9 @@ public sealed class FakeJournalStore : IJournalStore
 
     public bool FailSave { get; set; }
 
+    /// <summary>Wołane na początku Load (np. przytrzymanie odczytu w teście blokady).</summary>
+    public Action? Loading { get; set; }
+
     /// <summary>Wyjątek (spoza kontraktu JournalStoreException) rzucany z Load.</summary>
     public Exception? LoadException { get; set; }
 
@@ -33,6 +36,7 @@ public sealed class FakeJournalStore : IJournalStore
 
     public JournalLoadResult Load()
     {
+        Loading?.Invoke();
         if (LoadException is not null)
         {
             throw LoadException;

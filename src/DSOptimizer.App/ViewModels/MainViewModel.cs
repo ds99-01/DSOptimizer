@@ -922,7 +922,7 @@ public sealed class MainViewModel : ObservableObject
             }
 
             // Detekcja mogła przenieść wpisy journala z PendingReboot do Active – baner dopiero po niej, ale jeszcze
-            // pod IsBusy: PendingReboot bierze blokadę sesji, a klik „Zastosuj” w tej chwili dostałby „Trwa inna operacja”.
+            // pod IsBusy: PendingReboot bierze blokadę sesji, a klik „Zastosuj” w tej chwili musiałby na nią czekać.
             // RefreshRebootAsync nigdy nie rzuca.
             await RefreshRebootAsync().ConfigureAwait(true);
             // Strażnik ustawień na stanach po detekcji, gdy ewentualny awans PendingReboot → Active jest już zapisany; też pod IsBusy
@@ -933,8 +933,8 @@ public sealed class MainViewModel : ObservableObject
         }
 
         // Licznik „Historia zmian” w menu po detekcji – inaczej niż baner już po zwolnieniu IsBusy (RefreshHistory): historia
-        // trzyma blokadę sesji tylko na Journal.Load (milisekundy), a kolizja z klikiem to nieszkodliwe „Trwa inna operacja –
-        // nic nie zmieniono”; tłumaczenie SID-ów poza blokadą może trwać sekundy i nie może wydłużać IsBusy.
+        // trzyma blokadę sesji tylko na Journal.Load (milisekundy), a klik z tej chwili czeka na koniec odczytu (GuiSession);
+        // tłumaczenie SID-ów poza blokadą może trwać sekundy i nie może wydłużać IsBusy.
         RefreshHistory();
     }
 

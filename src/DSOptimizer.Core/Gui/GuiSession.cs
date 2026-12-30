@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 using DSOptimizer.Core.Abstractions;
@@ -12,7 +13,7 @@ namespace DSOptimizer.Core.Gui;
 
 /// <summary>
 /// Cała logika okna bez WPF: kategorie, detekcja, bramka potwierdzenia i serializacja operacji na silniku.
-/// Jedna blokada: Run/RunBatch/RunAction biorą ją przez TryEnter (zajęta = odmowa lokalna), Detect/DetectAll czekają na nią.
+/// Jedna blokada: Run/RunBatch/RunAction przy trwającej pracy odmawiają od razu, a krótki odczyt journala przeczekują; Detect/DetectAll czekają na nią.
 /// Po operacji Run/RunBatch wykrywają ponownie wszystkie tweaki, nadal pod tą samą blokadą (bez ponownego <c>lock</c>).
 /// Wyjątek detekcji odświeżającej nie kasuje raportu: pozycja dostaje Unknown i linię Error.
 /// </summary>
@@ -21,12 +22,20 @@ public sealed class GuiSession
     private const string BatchTweakId = "seria";
     private const string Component = "Gui";
 
+    /// <summary>Najdłuższe czekanie operacji na koniec krótkiego odczytu journala (historia, banery w tle).</summary>
+    private static readonly TimeSpan JournalReadWait = TimeSpan.FromSeconds(5);
+
+    private static readonly TimeSpan JournalReadPoll = TimeSpan.FromMilliseconds(50);
+
     private readonly TweakEngine _engine;
     private readonly EngineServices _services;
     private readonly Dictionary<string, TweakDefinition> _byId = new(StringComparer.Ordinal);
     private readonly object _gate = new();
     private readonly List<TweakDefinition> _tweaks;
     private volatile bool _createRestorePoint = true;
+
+    // Zagnieżdżenie pracy pod blokadą (detekcja, operacje); zmieniane tylko pod _gate. 0 przy zajętej blokadzie = krótki odczyt journala.
+    private volatile int _workDepth;
 
     public GuiSession(LoadedCatalog catalog, EngineServices services)
     {
@@ -63,9 +72,15 @@ public sealed class GuiSession
             throw new ArgumentException("Detekcja dotyczy tylko pozycji kind=tweak.", nameof(id));
         }
 
-        lock (_gate)
+        Monitor.Enter(_gate);
+        _workDepth++;
+        try
         {
             return _engine.Detect(tweak, ct);
+        }
+        finally
+        {
+            ExitWork();
         }
     }
 
@@ -73,9 +88,15 @@ public sealed class GuiSession
         IProgress<KeyValuePair<string, DetectionState>>? progress = null,
         CancellationToken ct = default)
     {
-        lock (_gate)
+        Monitor.Enter(_gate);
+        _workDepth++;
+        try
         {
             return DetectAllCore(progress, ct);
+        }
+        finally
+        {
+            ExitWork();
         }
     }
 
@@ -181,7 +202,7 @@ public sealed class GuiSession
             return Refusal(tweak, operation, L.T("Operacja wymaga potwierdzenia – nic nie zmieniono."));
         }
 
-        if (!Monitor.TryEnter(_gate))
+        if (!TryEnterWork())
         {
             return Refusal(tweak, operation, L.T("Trwa inna operacja – nic nie zmieniono."));
         }
@@ -192,7 +213,7 @@ public sealed class GuiSession
         }
         finally
         {
-            Monitor.Exit(_gate);
+            ExitWork();
         }
     }
 
@@ -214,7 +235,7 @@ public sealed class GuiSession
             return Refusal(tweak, GuiOperation.Execute, L.T("Operacja wymaga potwierdzenia – nic nie zmieniono."));
         }
 
-        if (!Monitor.TryEnter(_gate))
+        if (!TryEnterWork())
         {
             return Refusal(tweak, GuiOperation.Execute, L.T("Trwa inna operacja – nic nie zmieniono."));
         }
@@ -225,7 +246,7 @@ public sealed class GuiSession
         }
         finally
         {
-            Monitor.Exit(_gate);
+            ExitWork();
         }
     }
 
@@ -271,7 +292,7 @@ public sealed class GuiSession
             return BatchRefusal(operation, L.T("Operacja wymaga potwierdzenia – nic nie zmieniono."));
         }
 
-        if (!Monitor.TryEnter(_gate))
+        if (!TryEnterWork())
         {
             return BatchRefusal(operation, L.T("Trwa inna operacja – nic nie zmieniono."));
         }
@@ -282,7 +303,7 @@ public sealed class GuiSession
         }
         finally
         {
-            Monitor.Exit(_gate);
+            ExitWork();
         }
     }
 
@@ -298,7 +319,7 @@ public sealed class GuiSession
             throw new ArgumentNullException(nameof(work));
         }
 
-        if (!Monitor.TryEnter(_gate))
+        if (!TryEnterWork())
         {
             result = default!;
             return false;
@@ -311,8 +332,41 @@ public sealed class GuiSession
         }
         finally
         {
-            Monitor.Exit(_gate);
+            ExitWork();
         }
+    }
+
+    /// <summary>
+    /// Blokada sesji dla operacji. Trwająca praca (detekcja, inna operacja) = false od razu. Krótki odczyt journala w tle nie jest
+    /// operacją, więc czeka się na jego koniec; bez tego klik z tej samej chwili przepadał z „Trwa inna operacja”. Ten sam wątek
+    /// wchodzi ponownie, jak przy zwykłej blokadzie. Udane wejście kończy <see cref="ExitWork"/>.
+    /// </summary>
+    private bool TryEnterWork()
+    {
+        // Krótkie próby zamiast jednej długiej: operacja, która weszła w tym czasie, daje odmowę od razu, a nie kolejkę.
+        var waited = Stopwatch.StartNew();
+        do
+        {
+            if (_workDepth > 0 && !Monitor.IsEntered(_gate))
+            {
+                return false;
+            }
+
+            if (Monitor.TryEnter(_gate, JournalReadPoll))
+            {
+                _workDepth++;
+                return true;
+            }
+        }
+        while (waited.Elapsed < JournalReadWait);
+
+        return false;
+    }
+
+    private void ExitWork()
+    {
+        _workDepth--;
+        Monitor.Exit(_gate);
     }
 
     private GuiOperationReport RunBatchLocked(

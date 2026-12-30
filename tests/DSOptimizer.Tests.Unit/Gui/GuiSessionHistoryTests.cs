@@ -173,6 +173,81 @@ public class GuiSessionHistoryTests
         Assert.NotEmpty(snapshot.Entries);
     }
 
+    /// <summary>Odczyt historii w tle trwa milisekundy: operacja z tej chwili czeka na jego koniec, zamiast przepaść z „Trwa inna operacja”.</summary>
+    [Fact]
+    public async Task Run_DuringHistoryRead_WaitsAndRuns()
+    {
+        var f = new EngineFixture();
+        var toggle = new ToggleScript();
+        toggle.Register(f.Scripts);
+        using var entered = new ManualResetEventSlim();
+        using var release = new ManualResetEventSlim();
+        var first = true;
+        f.Journal.Loading = () =>
+        {
+            if (!first)
+            {
+                return;
+            }
+
+            first = false;
+            entered.Set();
+            Assert.True(release.Wait(TimeSpan.FromSeconds(30)));
+        };
+        var session = new GuiSession(new LoadedCatalog(new[] { TestTweaks.Scripted() }, "sha256:test"), f.CreateServices());
+
+        var loading = Task.Run(() => session.LoadHistory(Boot, Boot, new Names(_ => null)));
+        Assert.True(entered.Wait(TimeSpan.FromSeconds(30)));
+        var running = Task.Run(() => session.Run("test.script", GuiOperation.Apply, confirmed: true));
+        var finishedEarly = await Task.WhenAny(running, Task.Delay(100)) == running;
+        release.Set();
+        await loading;
+        var report = await running;
+
+        Assert.False(finishedEarly);
+        Assert.NotNull(report.Result);
+        Assert.True(toggle.Applied);
+    }
+
+    /// <summary>Detekcja to praca, a nie krótki odczyt: operacja z tej chwili dostaje odmowę od razu.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Run_DuringDetection_RefusedAtOnce(bool all)
+    {
+        var f = new EngineFixture();
+        using var entered = new ManualResetEventSlim();
+        using var release = new ManualResetEventSlim();
+        f.Scripts.On("DETECT", _ =>
+        {
+            entered.Set();
+            Assert.True(release.Wait(TimeSpan.FromSeconds(30)));
+            return FakeScriptRunner.Result(0, "NotApplied");
+        });
+        var session = new GuiSession(new LoadedCatalog(new[] { TestTweaks.Scripted() }, "sha256:test"), f.CreateServices());
+
+        var detecting = Task.Run(() =>
+        {
+            if (all)
+            {
+                session.DetectAll();
+            }
+            else
+            {
+                session.Detect("test.script");
+            }
+        });
+        Assert.True(entered.Wait(TimeSpan.FromSeconds(30)));
+
+        // Detekcja stoi do release.Set() niżej, więc powrót z Run oznacza odmowę bez czekania na nią.
+        var report = session.Run("test.script", GuiOperation.Apply, confirmed: true);
+        release.Set();
+        await detecting;
+
+        Assert.Null(report.Result);
+        Assert.Equal("Trwa inna operacja – nic nie zmieniono.", Assert.Single(report.Lines).Text);
+    }
+
     [Fact]
     public void PendingReboot_IncludesAppRemovalTitles_WithoutIds()
     {
