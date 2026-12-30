@@ -154,9 +154,9 @@
     "category": "ux",
     "kind": "tweak",
     "title": "Zablokuj nagrywanie i transmisję gier na całym komputerze",
-    "summary": "Polityka blokuje nagrywanie i transmisję gier w Windows dla wszystkich kont na tym komputerze.",
-    "benefit": "Nagrywanie i transmisja gier wbudowane w Windows zostają zablokowane dla wszystkich kont.",
-    "description": "Polityka AllowGameDVR = 0 w HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR (Windows Game Recording and Broadcasting), dla wszystkich użytkowników. Nie usuwa paska gier (Game Bar). Cofnięcie usuwa wartość i klucz GameDVR utworzony przez zmianę, czyli wraca do „nie skonfigurowano”.",
+    "summary": "Ustawia politykę blokującą nagrywanie i transmisję gier w Windows dla wszystkich kont.",
+    "benefit": "Ma wyłączać wbudowane w Windows nagrywanie i transmisję gier dla wszystkich kont.",
+    "description": "Polityka AllowGameDVR = 0 w HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR (Windows Game Recording and Broadcasting), dla wszystkich użytkowników. Nie usuwa paska gier (Game Bar). Cofnięcie przywraca poprzednią wartość, a jeśli jej nie było – usuwa ją i utworzony klucz GameDVR.",
     "risk": "caution",
     "scope": "machine",
     "warnings": [

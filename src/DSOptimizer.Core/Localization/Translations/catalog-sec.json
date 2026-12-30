@@ -7,12 +7,12 @@
       "en": "Block automatic drive encryption (BitLocker)"
     },
     {
-      "pl": "Blokuje automatyczne szyfrowanie dysku przez Windows, ale nie odszyfrowuje dysku, który już jest zaszyfrowany.",
-      "en": "Blocks Windows from encrypting the drive automatically, but doesn't decrypt a drive that is already encrypted."
+      "pl": "Ustawia opisaną przez Microsoft blokadę automatycznego szyfrowania. Nie odszyfrowuje już zaszyfrowanego dysku.",
+      "en": "Sets Microsoft's documented block on automatic encryption. Doesn't decrypt an already encrypted drive."
     },
     {
-      "pl": "Microsoft opisuje tę blokadę dla pierwszego uruchomienia Windows – wtedy dysk nie zaszyfruje się sam. Dysk już zaszyfrowany zostaje bez zmian.",
-      "en": "Microsoft describes this block for the first start of Windows – then the drive doesn't encrypt itself. A drive that is already encrypted stays as it is."
+      "pl": "Microsoft opisuje tę blokadę dla pierwszego uruchomienia Windows. Dysk już zaszyfrowany zostaje bez zmian.",
+      "en": "Microsoft describes this block for the first start of Windows. A drive that is already encrypted stays as it is."
     },
     {
       "pl": "Ustawia PreventDeviceEncryption = 1 w HKLM\\SYSTEM\\CurrentControlSet\\Control\\BitLocker – wartość, którą Microsoft podaje jako blokadę automatycznego szyfrowania urządzenia (BitLocker automatic device encryption) przy pierwszym uruchomieniu Windows (OOBE); skutek na już działającym systemie nie jest opisany. Pozycja tylko zapisuje tę wartość i nie odszyfrowuje dysku – do tego służy „Wyłącz szyfrowanie BitLocker na dysku C:”. Zdanie o licencji pochodzi z dokumentu Microsoftu dla producentów urządzeń (OEM); decyzja o użyciu pozycji należy do użytkownika. Cofnięcie przywraca poprzednią wartość, a jeśli jej nie było – usuwa ją. Jeśli wartość 1 ustawił wcześniej np. producent, cofnięcie bez zapisu sprzed zmiany też ją usuwa (wraca domyślny stan Windows).",

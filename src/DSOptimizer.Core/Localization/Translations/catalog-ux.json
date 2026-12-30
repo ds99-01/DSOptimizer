@@ -135,16 +135,16 @@
       "en": "Block game recording and broadcasting on the whole computer"
     },
     {
-      "pl": "Polityka blokuje nagrywanie i transmisję gier w Windows dla wszystkich kont na tym komputerze.",
-      "en": "A policy blocks game recording and broadcasting in Windows for all accounts on this computer."
+      "pl": "Ustawia politykę blokującą nagrywanie i transmisję gier w Windows dla wszystkich kont.",
+      "en": "Sets a policy that blocks game recording and broadcasting in Windows for all accounts."
     },
     {
-      "pl": "Nagrywanie i transmisja gier wbudowane w Windows zostają zablokowane dla wszystkich kont.",
-      "en": "Game recording and broadcasting built into Windows are blocked for all accounts."
+      "pl": "Ma wyłączać wbudowane w Windows nagrywanie i transmisję gier dla wszystkich kont.",
+      "en": "Meant to turn off built-in game recording and broadcasting for all accounts."
     },
     {
-      "pl": "Polityka AllowGameDVR = 0 w HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR (Windows Game Recording and Broadcasting), dla wszystkich użytkowników. Nie usuwa paska gier (Game Bar). Cofnięcie usuwa wartość i klucz GameDVR utworzony przez zmianę, czyli wraca do „nie skonfigurowano”.",
-      "en": "Policy AllowGameDVR = 0 in HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR (Windows Game Recording and Broadcasting), for all users. It doesn't remove Game Bar. Undo removes the value and the GameDVR key created by the change, which means going back to \"Not Configured\"."
+      "pl": "Polityka AllowGameDVR = 0 w HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR (Windows Game Recording and Broadcasting), dla wszystkich użytkowników. Nie usuwa paska gier (Game Bar). Cofnięcie przywraca poprzednią wartość, a jeśli jej nie było – usuwa ją i utworzony klucz GameDVR.",
+      "en": "Policy AllowGameDVR = 0 in HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR (Windows Game Recording and Broadcasting), for all users. It doesn't remove Game Bar. Undo restores the previous value; if there was none, it removes the value and the created GameDVR key."
     },
     {
       "pl": "Microsoft opisuje tę politykę dla Windows 10 Pro i wyższych; na Windows 11 i edycji Home może nie działać.",

@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/sec.take-ownership-menu.md sha256: 4d558c1fd938d1539973e0f1bde5a936be4d6497ebee04e9fe3418bf3af0edd9 -->
+<!-- source: docs/tweaks/sec.take-ownership-menu.md sha256: f57c360c06c311bb830227bf61ec2345d816a80365b2e99449e5f63770260747 -->
 
 # sec.take-ownership-menu – Add "Take ownership" to the context menu
 
@@ -66,15 +66,15 @@ Read from the Home and Pro VMs (2026-10-18): none of the keys `...\shell\DSOptim
   - **ACL replacement:** on a folder that an administrator can't list, `takeown /r /d Y` **replaces the whole ACL** (VM: after the command, the SDDL of a subfolder without list permission is `O:BAG:S-1-5-21-…-513D:PAI(A;OI;FA;;;BA)(A;CI;FA;;;BA)`: Administrators only, inheritance off; SYSTEM and Users lost access). Taking over such folders, for example `C:\Program Files\WindowsApps`, can break apps.
   - Recursion on a large tree takes a long time.
   - The entry is visible only with Shift in the classic menu ("Show more options") and requires UAC approval.
-  - **The path `C:\Windows` is hard-coded** in the exclusion (`AppliesTo`): Windows on a different drive letter isn't excluded. The exclusion works only for folders; **files in `C:\Windows` aren't excluded** (not tested on the VM).
+  - **The path `C:\Windows` is hard-coded** in the exclusion (`AppliesTo`): Windows on a different drive letter isn't excluded. The exclusion works only for folders; **files in `C:\Windows` aren't excluded** (manual test on Pro, 2026-10-19: the entry is there on a file; not checked on Home).
   - **The `%` character:** names containing `%` end with an error (code 1) and change nothing, because `cmd.exe` expands `%...%`. Spaces, Polish letters and `& ^ !` work.
   - The drive root (`C:\`) doesn't get the entry, because the entries are under `*` and `Directory`, not under `Drive` (VM, (4a)).
 - No promises of security or performance.
 
 ## VM test
 Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-19 (Polish Windows) and 2026-11-05 (Polish and English Windows): the registry structure **Passed** on each version. Operation from the menu: manual test only.
-- Details from 2026-10-19 (run `vm-run-20261019-002807`), Home and Pro: the program wrote all the values (`Applied`), undo deleted both `DSOptimizer.TakeOwnership` keys, an existing `*\shell\runas` that isn't ours stayed untouched, and the final state was the same as before the change. The test reads only the registry.
+- Details from 2026-10-19 (build 26300.9457), Home and Pro: the program wrote all the values (`Applied`), undo deleted both `DSOptimizer.TakeOwnership` keys, an existing `*\shell\runas` that isn't ours stayed untouched, and the final state was the same as before the change. The test reads only the registry.
 - Program in English, 2026-10-29 (Polish Windows, Home and Pro) and 2026-11-05: **Passed**. The names written are `Take ownership` (`*` and `Directory`) and `Take ownership (administrator)`; undo deleted both keys.
 - Automatic test of operation from the menu: **Skipped** on each version, because it requires a Shift-click in the classic Explorer menu and UAC consent.
 - Manual test on the Pro VM after applying the item with the program, 2026-10-19: a file outside `C:\Windows` and a folder: the submenu and the UAC prompt appear. The folders `C:\Windows` and `C:\Windows\System32`: no entry, as the `AppliesTo` exclusion intends. A file in `C:\Windows`: the entry is there (known limitation: the exclusion applies only to folders).
-- **Not checked:** `takeown /d Y` on Windows in a language other than Polish, names with `%` in the menu, or recursion on large trees.
+- **Not checked:** `takeown /d Y` on Windows in a language other than Polish, names with `%` in the menu, or recursion on large trees; the finished item was clicked only on Pro and only up to the UAC prompt.

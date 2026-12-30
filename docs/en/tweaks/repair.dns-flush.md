@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/repair.dns-flush.md sha256: ac6bb1fe2e3b455c82b472e381538c595ff4bec49e651ffea4683c7b8a2bf782 -->
+<!-- source: docs/tweaks/repair.dns-flush.md sha256: 00e2f57ea2c6e95d9a63a05d459535804534b61a32abdc9ea369758826d6329f -->
 
 # repair.dns-flush – Clear the DNS cache
 
@@ -20,7 +20,7 @@ A drop in the number of entries isn't evidence: `Get-DnsClientCache` doesn't sho
 - The MS documentation (the cmdlet pages for `Clear-DnsClientCache` and `Get-DnsClientCache`) was not checked; the evidence is the VM test. The behavior "entries from `hosts` stay" comes only from the measurement.
 
 ## Defaults on a fresh 26H2
-DNS cache on a fresh VM after clearing: Home 2 entries (A for the name from `hosts` and PTR `67.45.123.10.in-addr.arpa`, TTL about 604,700 s), Pro the same (reading 2026-10-22). With a network (Pro): 3 entries, all from `hosts` (A, PTR and a negative AAAA with status 9501); `wpad` and the negative name disappear.
+DNS cache after clearing on a VM where the test had added an entry to `hosts` (this isn't the state of Windows itself): Home 2 entries (A for the name from `hosts` and PTR `67.45.123.10.in-addr.arpa`, TTL about 604,700 s), Pro the same (reading 2026-10-22). With a network (Pro): 3 entries, all from `hosts` (A, PTR and a negative AAAA with status 9501); `wpad` and the negative name disappear.
 
 ## Detection and undo
 Not applicable: `kind=action` has no detection or undo. The evidence of the effect is the verification in the script: code 0 without it isn't enough. The cache rebuilds itself with the next queries.

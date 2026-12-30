@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/panels.system-restore.md sha256: 163a89784beb9b8549a754e8a93d7e1033ea8aa9d54267d03a2d1f196a671383 -->
+<!-- source: docs/tweaks/panels.system-restore.md sha256: 44fae0313fcd3012b0bc352775474a8fc53789bfedb50c97653c5dec024d4389 -->
 
 # panels.system-restore – System Restore
 
@@ -16,7 +16,7 @@ Side effect (measured on the VM, Home and Pro): starting `rstrui.exe` is accompa
 - Reading from 26H2 VMs (build 26300.9457), Home and Pro, 2026-10-19: the System Restore window (`#32770`) in `rstrui.exe` (elevated). The wizard also opens when System Protection is off: on the VM `RestorePointCount` = 0, `SRInitDone` = 1, `RPSessionInterval` = 0 (Home and Pro); consistent with a visual check.
 
 ## Defaults on a fresh 26H2
-Not applicable: the item doesn't read or write any settings. The only system state after running it is the window's process (VM reading, 2026-10-19, above).
+Not applicable: the item doesn't read or write any settings. The system state after running it is the window's process and the `wbengine.exe` service (VM reading, 2026-10-19, above).
 
 ## Detection and undo
 Not applicable: `kind=panel` has no detection and no undo. `Executed` only means that the process started; the program doesn't check whether the window appeared.

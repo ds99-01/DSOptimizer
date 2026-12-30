@@ -18,7 +18,7 @@ Spadek liczby wpisów nie jest dowodem: `Get-DnsClientCache` nie pokazuje nazw p
 - Dokumentacji MS (strony cmdletów `Clear-DnsClientCache` i `Get-DnsClientCache`) nie sprawdzono; dowodem jest test na VM. Zachowanie „zostają wpisy z `hosts`” pochodzi wyłącznie z pomiaru.
 
 ## Wartości domyślne na świeżym 26H2
-Pamięć DNS na świeżej VM po czyszczeniu: Home 2 wpisy (A nazwy z `hosts` i PTR `67.45.123.10.in-addr.arpa`, TTL ok. 604 700 s), Pro tak samo (odczyt 2026-10-22). Z siecią (Pro): 3 wpisy, wszystkie z `hosts` (A, PTR i negatywny AAAA ze statusem 9501); `wpad` i nazwa negatywna znikają.
+Pamięć DNS po czyszczeniu na VM, na której test dopisał wpis do `hosts` (to nie jest stan samego Windows): Home 2 wpisy (A nazwy z `hosts` i PTR `67.45.123.10.in-addr.arpa`, TTL ok. 604 700 s), Pro tak samo (odczyt 2026-10-22). Z siecią (Pro): 3 wpisy, wszystkie z `hosts` (A, PTR i negatywny AAAA ze statusem 9501); `wpad` i nazwa negatywna znikają.
 
 ## Detekcja i undo
 Nie dotyczy: `kind=action` nie ma detekcji ani cofnięcia. Dowodem skutku jest odczyt zwrotny w skrypcie: kod 0 bez niego nie wystarcza. Pamięć odbuduje się sama przy kolejnych zapytaniach.

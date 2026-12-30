@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/net.network-private.md sha256: 6dddd1988e7b33720afb2e7da1a1a49b8288ed66f17bf86435c9b9b7ef23bc25 -->
+<!-- source: docs/tweaks/net.network-private.md sha256: 03edc9700025e0fb4b3fd4863bf8979d3238d84decd1edbc770714c6069632e2 -->
 
 # net.network-private – Change the active network from public to private
 
@@ -30,7 +30,7 @@ No detection (`kind=action`). **No undo** (no journal): the action prints the pr
 
 ## Risks and warnings
 - `risk=caution`. Word for word from MS: Private = "networks at home or work, where you know and trust the people and devices on the network"; in Private "Your PC is discoverable and can be used for printer and file sharing if you set it up". On someone else's network (café, hotel, someone else's office), this lowers protection. Windows Defender Firewall switches to the Private profile rules; MS doesn't list on the overview page which rules are then turned on, so the tool doesn't promise specific effects.
-- The "Network List Manager Policies" policy (hint from MS Q&A) can block the category change; the behavior of `Set-NetConnectionProfile` under it isn't checked. The verification won't confirm the change, and the action will end with `Failed`.
+- The "Network List Manager Policies" policy (hint from MS Q&A) can block the category change; the behavior of `Set-NetConnectionProfile` under it isn't checked.
 - Confirmation in the UI before running.
 
 ## VM test

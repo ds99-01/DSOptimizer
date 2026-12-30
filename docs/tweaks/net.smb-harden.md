@@ -44,7 +44,7 @@ Brak detekcji (`kind=action`): w UI nie ma wiersza stanu, a ponowne uruchomienie
 - Microsoft: „Windows disables insecure guest logons by default” oraz „We recommend that you don't enable insecure guest logons.” Na Home wyłączenie gościa jest zmianą względem stanu domyślnego.
 - Podpisywanie jest już True na obu edycjach, ale jego wymuszenie może zablokować połączenia z urządzeniami bez podpisywania (`STATUS_INVALID_SIGNATURE`, „security policies block unauthenticated guest access”).
 - Zakres to tylko klient SMB.
-- Zachowanie pod polityką (GPO) niesprawdzone, także na VM. Akcja ma kończyć się `Failed`, gdy odczyt zwrotny się nie zgadza, ale nie sprawdzono, czy `Get-SmbClientConfiguration` uwzględnia politykę; jeśli nie, akcja może zgłosić `Executed` mimo polityki, która nadal przesłania ustawienie.
+- Zachowanie pod polityką (GPO) niesprawdzone, także na VM. Akcja ma kończyć się `Failed`, gdy odczyt zwrotny się nie zgadza, ale nie sprawdzono, czy `Get-SmbClientConfiguration` uwzględnia politykę podpisywania; jeśli nie, akcja może zgłosić `Executed` mimo polityki, która nadal przesłania to ustawienie. Politykę logowania gościa cmdlet uwzględnia (odczyt na Pro w `net.smb-guest-access.md`).
 - Skutek w sieci lokalnej nie jest zmierzony.
 
 ## Test VM

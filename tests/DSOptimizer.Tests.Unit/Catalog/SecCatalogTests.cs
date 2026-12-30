@@ -96,7 +96,7 @@ public class SecCatalogTests
         Assert.Contains("bez wpisu w historii zmian", doc, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("usuwa wartość", doc, StringComparison.Ordinal);
         Assert.DoesNotContain("Task", doc, StringComparison.Ordinal);
-        Assert.Contains("vm-run-20261019-002807", doc, StringComparison.Ordinal);
+        Assert.Contains("Szczegóły z 2026-10-19 (build 26300.9457)", doc, StringComparison.Ordinal);
     }
 
     // ---- Silnik na fake'ach ----

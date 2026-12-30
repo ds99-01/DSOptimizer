@@ -46,10 +46,10 @@ Brak detekcji (`kind=action`). **Brak cofnięcia** (brak journala): odszyfrowani
 
 ## Test VM
 Windows 11 26H2 (build 26300.9457), Home i Pro: 2026-10-19 (polski Windows) i 2026-11-05 (polski i angielski Windows): **Passed** na każdej wersji, na Pro 2026-10-19 dopiero po poprawce testu (niżej).
-- 2026-10-19, pierwszy przebieg (`vm-run-20261019-002807`): akcja rozpoczęła odszyfrowywanie na obu edycjach (`Executed`; Home 6% zaszyfrowane, Pro 78%). Na Home **Passed**, na Pro **Failed**: test wymagał na Pro statusu 0, a odczyt zwrotny dał 3. Był to błąd testu (założenie stabilnego stanu BitLockera na VM), nie akcji.
-- 2026-10-19, powtórka po poprawce testu (`vm-run-decrypt-20261019-005135`): **Passed** na Home (78% zaszyfrowane) i Pro (76%).
+- 2026-10-19, pierwszy przebieg (build 26300.9457): akcja rozpoczęła odszyfrowywanie na obu edycjach (`Executed`; Home 6% zaszyfrowane, Pro 78%). Na Home **Passed**, na Pro **Failed**: test wymagał na Pro statusu 0, a odczyt zwrotny dał 3. Był to błąd testu (założenie stabilnego stanu BitLockera na VM), nie akcji.
+- 2026-10-19, powtórka po poprawce testu (build 26300.9457): **Passed** na Home (78% zaszyfrowane) i Pro (76%).
 - **Passed** oznacza tu, że `GetConversionStatus` zwrócił `ReturnValue` 0, a `ConversionStatus` był 3 albo 0, czyli odszyfrowywanie trwa albo się skończyło.
 
 Ścieżka zaszyfrowanego dysku: prawdziwy `Decrypt` przećwiczony na VM na OBU edycjach (Home i Pro), bo po starcie checkpointu działa tam automatyczne szyfrowanie urządzenia; własnego szyfrowania w VM nie robimy (przyjęta decyzja).
 
-**Nie sprawdzono na VM:** dysku w pełni zaszyfrowanego (`ConversionStatus` = 1), już odszyfrowanego (0), z wstrzymanym szyfrowaniem (4) ani wznowienia odszyfrowywania (3, 5), a także kodu `0x80310029`. Te ścieżki są pokryte tylko testami jednostkowymi, bez prawdziwego polecenia.
+**Nie sprawdzono na VM:** dysku w pełni zaszyfrowanego (`ConversionStatus` = 1), już odszyfrowanego (0), z wstrzymanym szyfrowaniem (4) ani wznowienia odszyfrowywania (3, 5), a także kodu `0x80310029`. Końca odszyfrowania nie obserwowano (test zalicza też stan „w toku”). Wymienione stany i kod są pokryte tylko testami jednostkowymi, bez prawdziwego polecenia.

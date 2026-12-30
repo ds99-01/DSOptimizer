@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/net.smb-harden.md sha256: cbd19e062bccba49573d456f3785ff8fcdff90fb6be0e87f52ed1212076bed5c -->
+<!-- source: docs/tweaks/net.smb-harden.md sha256: 10e1224309d5d08d867d7051f8efc1412a3af2eb61e4d0f0542a1dfb5c42af0a -->
 
 # net.smb-harden – Turn off guest logons and require SMB signing
 
@@ -46,7 +46,7 @@ No detection (`kind=action`): there's no status row in the UI, and running it ag
 - Microsoft: "Windows disables insecure guest logons by default" and "We recommend that you don't enable insecure guest logons." On Home, turning off guest access is a change from the default state.
 - Signing is already True on both editions, but enforcing it can block connections to devices without signing (`STATUS_INVALID_SIGNATURE`, "security policies block unauthenticated guest access").
 - The scope is the SMB client only.
-- The behavior under a policy (Group Policy) is not checked, on a VM either. The action is meant to end with `Failed` when the verification doesn't match, but it wasn't checked whether `Get-SmbClientConfiguration` takes the policy into account; if it doesn't, the action may report `Executed` despite a policy that still overrides the setting.
+- The behavior under a policy (Group Policy) is not checked, on a VM either. The action is meant to end with `Failed` when the verification doesn't match, but it wasn't checked whether `Get-SmbClientConfiguration` takes the signing policy into account; if it doesn't, the action may report `Executed` despite a policy that still overrides this setting. The cmdlet does take the guest logon policy into account (reading on Pro in `net.smb-guest-access.md`).
 - The effect on the local network isn't measured.
 
 ## VM test

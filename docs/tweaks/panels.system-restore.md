@@ -14,7 +14,7 @@ Skutek uboczny (zmierzony na VM, Home i Pro): start usługi `wbengine.exe` (Bloc
 - Odczyt na VM 26H2 (build 26300.9457), Home i Pro, 2026-10-19: Okno „Przywracanie systemu” (`#32770`) w `rstrui.exe` (podniesionym). Kreator otwiera się także przy wyłączonej ochronie systemu: na VM `RestorePointCount` = 0, `SRInitDone` = 1, `RPSessionInterval` = 0 (Home i Pro); zgodne z oględzinami.
 
 ## Wartości domyślne na świeżym 26H2
-Nie dotyczy: pozycja nie czyta ani nie zapisuje ustawień. Stan systemu po uruchomieniu to tylko proces okna (odczyt VM, 2026-10-19, wyżej).
+Nie dotyczy: pozycja nie czyta ani nie zapisuje ustawień. Stan systemu po uruchomieniu to proces okna i usługa `wbengine.exe` (odczyt VM, 2026-10-19, wyżej).
 
 ## Detekcja i undo
 Nie dotyczy: `kind=panel` nie ma detekcji ani cofnięcia. `Executed` oznacza tylko, że proces wystartował; program nie sprawdza, czy okno się pokazało.

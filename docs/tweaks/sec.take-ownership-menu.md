@@ -64,15 +64,15 @@ Odczyt z VM Home i Pro (2026-10-18): żaden z kluczy `...\shell\DSOptimizer.Take
   - **Podmiana ACL:** na folderze, którego administrator nie może wylistować, `takeown /r /d Y` **zastępuje całą listę ACL** (VM: po komendzie SDDL podfolderu bez prawa listowania to `O:BAG:S-1-5-21-…-513D:PAI(A;OI;FA;;;BA)(A;CI;FA;;;BA)`: tylko Administratorzy, dziedziczenie wyłączone; SYSTEM i Users utracili dostęp). Przejęcie takich folderów, np. `C:\Program Files\WindowsApps`, może zepsuć aplikacje.
   - Rekurencja na dużym drzewie trwa długo.
   - Pozycja widoczna tylko z Shift w klasycznym menu („Pokaż więcej opcji”) i wymaga zgody w UAC.
-  - **Ścieżka `C:\Windows` jest wpisana na stałe** w wykluczeniu (`AppliesTo`): Windows na innej literze dysku nie jest wykluczony. Wykluczenie działa tylko dla folderów; **pliki w `C:\Windows` nie są wykluczone** (nie testowano na VM).
+  - **Ścieżka `C:\Windows` jest wpisana na stałe** w wykluczeniu (`AppliesTo`): Windows na innej literze dysku nie jest wykluczony. Wykluczenie działa tylko dla folderów; **pliki w `C:\Windows` nie są wykluczone** (ręczny test 2026-10-19 na Pro: pozycja jest na pliku; na Home nie sprawdzono).
   - **Znak `%`:** nazwy zawierające `%` kończą się błędem (kod 1) i nic nie zmieniają, bo `cmd.exe` rozwija `%...%`. Spacje, polskie litery i `& ^ !` działają.
   - Korzeń dysku (`C:\`) nie dostaje pozycji, bo wpisy są pod `*` i `Directory`, a nie pod `Drive` (VM, (4a)).
 - Bez obietnic bezpieczeństwa ani wydajności.
 
 ## Test VM
 Windows 11 26H2 (build 26300.9457), Home i Pro: 2026-10-19 (polski Windows) i 2026-11-05 (polski i angielski Windows): struktura rejestru **Passed** na każdej wersji. Działanie z menu: tylko test ręczny.
-- Szczegóły z 2026-10-19 (przebieg `vm-run-20261019-002807`), Home i Pro: program zapisał wszystkie wartości (`Applied`), cofnięcie usunęło oba klucze `DSOptimizer.TakeOwnership`, obcy `*\shell\runas` pozostał nietknięty, a stan końcowy był taki jak przed zmianą. Test czyta tylko rejestr.
+- Szczegóły z 2026-10-19 (build 26300.9457), Home i Pro: program zapisał wszystkie wartości (`Applied`), cofnięcie usunęło oba klucze `DSOptimizer.TakeOwnership`, obcy `*\shell\runas` pozostał nietknięty, a stan końcowy był taki jak przed zmianą. Test czyta tylko rejestr.
 - Program po angielsku, 2026-10-29 (polski Windows, Home i Pro) i 2026-11-05: **Passed**. Zapisane nazwy to `Take ownership` (`*` i `Directory`) i `Take ownership (administrator)`; cofnięcie usunęło oba klucze.
 - Automatyczny test działania z menu: **Skipped** na każdej wersji, bo wymaga kliknięcia z klawiszem Shift w klasycznym menu Eksploratora i zgody w UAC.
 - Ręczny test na VM Pro po zastosowaniu pozycji programem, 2026-10-19: plik poza `C:\Windows` i folder: podmenu i monit UAC są. Foldery `C:\Windows` i `C:\Windows\System32`: pozycji nie ma, zgodnie z wykluczeniem `AppliesTo`. Plik w `C:\Windows`: pozycja jest (znane ograniczenie: wykluczenie dotyczy tylko folderów).
-- **Nie sprawdzono:** `takeown /d Y` na Windows w języku innym niż polski, nazw z `%` w menu ani rekurencji na dużych drzewach.
+- **Nie sprawdzono:** `takeown /d Y` na Windows w języku innym niż polski, nazw z `%` w menu ani rekurencji na dużych drzewach; gotową pozycję klikano tylko na Pro i tylko do okna UAC.

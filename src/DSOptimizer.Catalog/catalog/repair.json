@@ -6,7 +6,7 @@
     "kind": "action",
     "title": "Wyczyść pamięć DNS",
     "summary": "Czyści zapamiętane adresy stron; komputer zapyta o nie od nowa. Plik hosts zostaje.",
-    "benefit": "Pomaga, gdy strona po zmianie adresu wciąż otwiera się po staremu albo wcale.",
+    "benefit": "Może pomóc, gdy strona po zmianie adresu wciąż otwiera się po staremu albo wcale.",
     "description": "Wywołuje Clear-DnsClientCache (ten sam skutek co ipconfig /flushdns), a potem sprawdza pamięć przez Get-DnsClientCache. Sukces dopiero po tym odczycie: zostać mogą tylko wpisy z pliku %SystemRoot%\\System32\\drivers\\etc\\hosts i ich nazwy odwrotne (*.in-addr.arpa, *.ip6.arpa), bo Windows trzyma je zawsze. Nie zmienia ustawień DNS, pliku hosts ani karty sieciowej; pierwsze otwarcie stron może potrwać chwilę dłużej. Bez cofania – pamięć odbudowuje się sama.",
     "risk": "safe",
     "scope": "machine",
@@ -158,7 +158,7 @@
     "scope": "machine",
     "timeoutSeconds": 60,
     "warnings": [
-      "Historia aktualizacji w Ustawieniach zostanie wyczyszczona, a aktualizacje pobiorą się od nowa."
+      "Historia aktualizacji zniknie (mogą zostać definicje Defendera), a aktualizacje pobiorą się od nowa."
     ],
     "handler": "wu-reset"
   },
@@ -176,7 +176,7 @@
     "timeoutSeconds": 60,
     "warnings": [
       "Usuwa blokady aktualizacji, które mógł świadomie ustawić właściciel komputera; DSOptimizer zapisuje ich kopię.",
-      "Historia aktualizacji w Ustawieniach zostanie wyczyszczona, a aktualizacje pobiorą się od nowa."
+      "Historia aktualizacji zniknie (mogą zostać definicje Defendera), a aktualizacje pobiorą się od nowa."
     ],
     "handler": "wu-reset-full"
   },

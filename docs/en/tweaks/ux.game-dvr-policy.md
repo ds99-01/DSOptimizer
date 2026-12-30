@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/ux.game-dvr-policy.md sha256: 8ffe60788b1b280e4bd10b4c14c2084a547f3a0d53be69f9b751a5c6eee587af -->
+<!-- source: docs/tweaks/ux.game-dvr-policy.md sha256: 6c313420a40aaa1fee573b206ba33ba07eca1709ff4153054d03a8dfbaddbcdc -->
 
 # ux.game-dvr-policy – Block game recording and broadcasting on the whole computer
 
@@ -21,7 +21,7 @@ Reading from the Home and Pro VMs (build 26300.9457), 2026-10-18:
 
 ## Detection and undo
 - Detection: `AllowGameDVR` = 0 -> `Applied`; missing value or another value -> `NotApplied`. We don't infer "off" from a missing key.
-- Undo: deletes the value (`original` = `<RemoveEntry>`), doesn't set 1; it also deletes the empty `GameDVR` key created by apply.
+- Undo: restores the previous value; if there was none, it deletes the value (`original` = `<RemoveEntry>`) and the empty `GameDVR` key created by apply.
 
 ## Risks and warnings
 - `risk=caution`: a machine policy, applies to all users, requires administrator rights.

@@ -19,7 +19,7 @@ Odczyt z VM Home i Pro (build 26300.9457), 2026-10-18:
 
 ## Detekcja i undo
 - Detekcja: `AllowGameDVR` = 0 -> `Applied`; brak wartości lub inna wartość -> `NotApplied`. Z braku klucza nie wnioskujemy „wyłączone”.
-- Undo: usuwa wartość (`original` = `<RemoveEntry>`), nie ustawia 1; usuwa też pusty klucz `GameDVR` utworzony przez apply.
+- Undo: przywraca poprzednią wartość, a gdy jej nie było, usuwa ją (`original` = `<RemoveEntry>`) i pusty klucz `GameDVR` utworzony przez apply.
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`: polityka maszynowa, dotyczy wszystkich użytkowników, wymaga admina.

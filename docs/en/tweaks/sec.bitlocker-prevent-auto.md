@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/sec.bitlocker-prevent-auto.md sha256: c0036aba521e0823eda7676beaf5a4690aafb37897686ddd8ac2e88391ba5de7 -->
+<!-- source: docs/tweaks/sec.bitlocker-prevent-auto.md sha256: 3e4e19c935809d18896384b472b8744e444a4042e0fd9e562eb5394758ab8631 -->
 
 # sec.bitlocker-prevent-auto – Block automatic drive encryption (BitLocker)
 
@@ -41,6 +41,6 @@ Read from the Home and Pro VMs (build 26300.9457, 2026-10-18; both the same):
 
 ## VM test
 Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-19 (Polish Windows) and 2026-11-05 (Polish and English Windows): writing and undoing the value **Passed** on each version.
-- Details from 2026-10-19 (run `vm-run-20261019-002807`), Home and Pro: before the change `NotApplied`, after apply `Applied` (DWORD `PreventDeviceEncryption` = 1), after undo `NotApplied`. The final state was the same as before the change: the value was deleted, the `Control\BitLocker` key stayed.
+- Details from 2026-10-19 (build 26300.9457), Home and Pro: before the change `NotApplied`, after apply `Applied` (DWORD `PreventDeviceEncryption` = 1), after undo `NotApplied`. The final state was the same as before the change: the value was deleted, the `Control\BitLocker` key stayed.
 - The effect "encryption doesn't start": **Skipped** on each version. It requires a new OOBE with a Microsoft account, and the VM has a local account and a checkpoint after OOBE.
 - **Not tested on the VM:** the effect of the value (whether automatic encryption doesn't start in OOBE).

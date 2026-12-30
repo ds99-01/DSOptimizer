@@ -251,7 +251,7 @@ public class SecTakeOwnershipTests
         Assert.Contains("nie cofa", doc, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("Verbs()", doc, StringComparison.Ordinal); // dlaczego Focus 4 nie przez Verbs()
         Assert.DoesNotContain("Task 6", doc, StringComparison.Ordinal);
-        Assert.Contains("vm-run-20261019-002807", doc, StringComparison.Ordinal);
+        Assert.Contains("Szczegóły z 2026-10-19 (build 26300.9457)", doc, StringComparison.Ordinal);
         // zakres testu ręcznego: bez AppliesTo i z etykietami „DSO: …”; docelowa kombinacja czeka na klik
         Assert.Contains("bez `AppliesTo`", doc, StringComparison.Ordinal);
         Assert.Contains("PAI(A;OI;FA;;;BA)(A;CI;FA;;;BA)", doc, StringComparison.Ordinal);

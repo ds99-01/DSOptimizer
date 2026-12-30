@@ -152,9 +152,9 @@ public class RepairCatalogTests
     public void WuReset_Warnings_MatchMeasurement(string id)
     {
         // Spec opisów 2026-10-26: w uwagach tylko to, co zmienia decyzję; szczegóły techniczne w description,
-        // dopisek o wpisach definicji Defendera w docs/tweaks.
+        // pełne zdanie o wpisach definicji Defendera w docs/tweaks.
         var def = Get(id);
-        Assert.Contains("Historia aktualizacji w Ustawieniach zostanie wyczyszczona, a aktualizacje pobiorą się od nowa.", string.Join(" ", def.Warnings), StringComparison.Ordinal);
+        Assert.Contains("Historia aktualizacji zniknie (mogą zostać definicje Defendera), a aktualizacje pobiorą się od nowa.", string.Join(" ", def.Warnings), StringComparison.Ordinal);
         Assert.Contains("AppIDSvc", def.Description, StringComparison.Ordinal);
         Assert.Contains(".dso-", def.Description, StringComparison.Ordinal);
         Assert.Contains("zostać mogą tylko wpisy definicji Microsoft Defender", Doc(id), StringComparison.Ordinal);

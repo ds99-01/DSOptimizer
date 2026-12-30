@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/sec.bitlocker-decrypt-c.md sha256: 006b6f2891dcc2c723ed2abdaa8ebaa2d9cefc0d150f288dfddcd7882ac53d1f -->
+<!-- source: docs/tweaks/sec.bitlocker-decrypt-c.md sha256: b40f22cb0cb82a5a266994df66f99985bdfd8b2b89e399cfa16635bb69b157a6 -->
 
 # sec.bitlocker-decrypt-c – Turn off BitLocker encryption on the C: drive
 
@@ -48,10 +48,10 @@ No detection (`kind=action`). **No undo** (no journal): decryption has no revers
 
 ## VM test
 Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-19 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version, on Pro on 2026-10-19 only after a fix to the test (below).
-- 2026-10-19, first run (`vm-run-20261019-002807`): the action started decryption on both editions (`Executed`; Home 6% encrypted, Pro 78%). **Passed** on Home, **Failed** on Pro: the test required status 0 on Pro, and the verification gave 3. This was a bug in the test (it assumed a stable BitLocker state on the VM), not in the action.
-- 2026-10-19, rerun after the test was fixed (`vm-run-decrypt-20261019-005135`): **Passed** on Home (78% encrypted) and Pro (76%).
+- 2026-10-19, first run (build 26300.9457): the action started decryption on both editions (`Executed`; Home 6% encrypted, Pro 78%). **Passed** on Home, **Failed** on Pro: the test required status 0 on Pro, and the verification gave 3. This was a bug in the test (it assumed a stable BitLocker state on the VM), not in the action.
+- 2026-10-19, rerun after the test was fixed (build 26300.9457): **Passed** on Home (78% encrypted) and Pro (76%).
 - **Passed** here means that `GetConversionStatus` returned `ReturnValue` 0 and `ConversionStatus` was 3 or 0, so decryption is in progress or has finished.
 
 Encrypted drive path: a real `Decrypt` exercised on the VM on BOTH editions (Home and Pro), because automatic device encryption runs there after the checkpoint starts; we don't do our own encryption in the VM (a settled decision).
 
-**Not checked on the VM:** a fully encrypted drive (`ConversionStatus` = 1), one that's already decrypted (0), one with paused encryption (4), resuming decryption (3, 5), or the code `0x80310029`. These paths are covered only by unit tests, without the real command.
+**Not checked on the VM:** a fully encrypted drive (`ConversionStatus` = 1), one that's already decrypted (0), one with paused encryption (4), resuming decryption (3, 5), or the code `0x80310029`. The end of decryption wasn't observed (the test also passes while it's in progress). The states and the code listed here are covered only by unit tests, without the real command.

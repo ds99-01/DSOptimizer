@@ -39,6 +39,6 @@ Odczyt z VM Home i Pro (build 26300.9457, 2026-10-18; obie tak samo):
 
 ## Test VM
 Windows 11 26H2 (build 26300.9457), Home i Pro: 2026-10-19 (polski Windows) i 2026-11-05 (polski i angielski Windows): zapis i cofnięcie wartości **Passed** na każdej wersji.
-- Szczegóły z 2026-10-19 (przebieg `vm-run-20261019-002807`), Home i Pro: przed zmianą `NotApplied`, po zastosowaniu `Applied` (DWORD `PreventDeviceEncryption` = 1), po cofnięciu `NotApplied`. Stan końcowy był taki jak przed zmianą: wartość usunięta, klucz `Control\BitLocker` został.
+- Szczegóły z 2026-10-19 (build 26300.9457), Home i Pro: przed zmianą `NotApplied`, po zastosowaniu `Applied` (DWORD `PreventDeviceEncryption` = 1), po cofnięciu `NotApplied`. Stan końcowy był taki jak przed zmianą: wartość usunięta, klucz `Control\BitLocker` został.
 - Skutek „szyfrowanie nie startuje”: **Skipped** na każdej wersji. Wymaga nowego OOBE z kontem Microsoft, a VM ma konto lokalne i punkt kontrolny po OOBE.
 - **Nietestowane na VM:** skutek wartości (czy auto-szyfrowanie nie startuje w OOBE).

@@ -19,8 +19,8 @@
       "en": "Clears remembered website addresses; the computer will look them up again. The hosts file stays."
     },
     {
-      "pl": "Pomaga, gdy strona po zmianie adresu wciąż otwiera się po staremu albo wcale.",
-      "en": "Helps when a website that changed its address still opens the old way or doesn't open at all."
+      "pl": "Może pomóc, gdy strona po zmianie adresu wciąż otwiera się po staremu albo wcale.",
+      "en": "May help when a website that changed its address still opens the old way or doesn't open at all."
     },
     {
       "pl": "Wywołuje Clear-DnsClientCache (ten sam skutek co ipconfig /flushdns), a potem sprawdza pamięć przez Get-DnsClientCache. Sukces dopiero po tym odczycie: zostać mogą tylko wpisy z pliku %SystemRoot%\\System32\\drivers\\etc\\hosts i ich nazwy odwrotne (*.in-addr.arpa, *.ip6.arpa), bo Windows trzyma je zawsze. Nie zmienia ustawień DNS, pliku hosts ani karty sieciowej; pierwsze otwarcie stron może potrwać chwilę dłużej. Bez cofania – pamięć odbudowuje się sama.",
@@ -163,8 +163,8 @@
       "en": "Stops the running services wuauserv, bits and cryptsvc (30 s limit each) – cryptsvc together with the running dependent services read from the system (on Windows 11, AppIDSvc and the applockerfltr driver), because otherwise catroot2 is locked. Then moves %SystemRoot%\\SoftwareDistribution and %SystemRoot%\\System32\\catroot2 to <name>.dso-<yyyyMMdd-HHmmss> (missing folder = step skipped) and starts the stopped services in reverse order. All or nothing: a failure to stop a service ends the reset before the folders are touched, a failure of the second move undoes the first, and the services come back on every error path. UsoSvc and msiserver aren't stopped. It counts as success only after verification (the services that ran before the reset are running, the folder copies exist); then DSOptimizer deletes older .dso-* copies, keeps the newest one and gives its paths in the result. Doesn't change Windows Update policies (Group Policy) – it only lists them in the result as a possible cause (WUServer, WUStatusServer, DisableWindowsUpdateAccess, SetDisableUXWUAccess, AU\\NoAutoUpdate and AU\\UseWUServer from HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate); the \"Reset Windows Update and remove blocks\" item removes them. No undo in DSOptimizer – the old folders stay as copies next to the original."
     },
     {
-      "pl": "Historia aktualizacji w Ustawieniach zostanie wyczyszczona, a aktualizacje pobiorą się od nowa.",
-      "en": "Update history in Settings will be cleared, and updates will download again."
+      "pl": "Historia aktualizacji zniknie (mogą zostać definicje Defendera), a aktualizacje pobiorą się od nowa.",
+      "en": "Update history will be cleared (Defender definitions may stay), and updates will download again."
     },
     {
       "pl": "Zresetuj Windows Update i usuń blokady",
