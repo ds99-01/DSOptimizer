@@ -944,7 +944,8 @@ public sealed class MainViewModel : ObservableObject
 
     /// <summary>
     /// „Cofnij” w Historii zmian: wpis autostartu = <see cref="UndoAutostartAsync"/> (okno serii, cofanie po
-    /// <see cref="HistoryEntry.EntryId"/>); każdy inny wpis = <see cref="RunAsync(string, GuiOperation)"/> po id pozycji, jak dotąd.
+    /// <see cref="HistoryEntry.EntryId"/>); pozycja wycofana z programu = <see cref="ConfirmAndRunAsync"/>, bo nie ma wiersza na liście;
+    /// każdy inny wpis = <see cref="RunAsync(string, GuiOperation)"/> po id pozycji, jak dotąd.
     /// </summary>
     public Task UndoFromHistoryAsync(HistoryEntry entry)
     {
@@ -953,7 +954,14 @@ public sealed class MainViewModel : ObservableObject
             throw new ArgumentNullException(nameof(entry));
         }
 
-        return entry.Kind == HistoryKind.Autostart ? UndoAutostartAsync(entry) : RunAsync(entry.TweakId, GuiOperation.Undo);
+        if (entry.Kind == HistoryKind.Autostart)
+        {
+            return UndoAutostartAsync(entry);
+        }
+
+        return entry.RetiredNote is null
+            ? RunAsync(entry.TweakId, GuiOperation.Undo)
+            : ConfirmAndRunAsync(entry.TweakId, entry.Title, GuiOperation.Undo);
     }
 
     /// <summary>
@@ -994,27 +1002,41 @@ public sealed class MainViewModel : ObservableObject
             return;
         }
 
+        await ConfirmAndRunAsync(item.Id, item.Title, operation).ConfigureAwait(true);
+    }
+
+    /// <summary>
+    /// Potwierdzenie i operacja jednej pozycji po id i tytule, bez wiersza listy: wspólna droga <see cref="RunAsync(ItemViewModel, GuiOperation)"/>
+    /// i „Cofnij” pozycji wycofanej z programu.
+    /// </summary>
+    private async Task ConfirmAndRunAsync(string id, string title, GuiOperation operation)
+    {
+        if (IsBusy || _isConfirming)
+        {
+            return;
+        }
+
         var userName = _userName;
         var confirmed = await ConfirmAsync(
-            () => _session.ConfirmationForItem(item.Id, operation, userName),
+            () => _session.ConfirmationForItem(id, operation, userName),
             confirmation => _seriesDialogs.ConfirmAsync(confirmation),
-            _ => CanceledText(operation, item.Title)).ConfigureAwait(true);
+            _ => CanceledText(operation, title)).ConfigureAwait(true);
         if (confirmed is null)
         {
             return;
         }
 
-        await RunItemAsync(item, operation, confirmed.Value).ConfigureAwait(true);
+        await RunItemAsync(id, title, operation, confirmed.Value).ConfigureAwait(true);
     }
 
     /// <summary>Operacja jednej pozycji po rozstrzygniętej zgodzie: praca poza wątkiem UI, raport w dzienniku i stanach.</summary>
-    private Task RunItemAsync(ItemViewModel item, GuiOperation operation, bool confirmed)
-        => RunOperationAsync($"{GuiText.OperationName(operation)}: {item.Title}…", async () =>
+    private Task RunItemAsync(string id, string title, GuiOperation operation, bool confirmed)
+        => RunOperationAsync($"{GuiText.OperationName(operation)}: {title}…", async () =>
         {
             GuiOperationReport report;
-            using (_sink.BeginOperation(new[] { item.Id }))
+            using (_sink.BeginOperation(new[] { id }))
             {
-                report = await Task.Run(() => _session.Run(item.Id, operation, confirmed)).ConfigureAwait(true);
+                report = await Task.Run(() => _session.Run(id, operation, confirmed)).ConfigureAwait(true);
                 _sink.CompleteOperation(report);
             }
 
@@ -1039,7 +1061,7 @@ public sealed class MainViewModel : ObservableObject
             return;
         }
 
-        await RunItemAsync(item, GuiOperation.Execute, confirmed: true).ConfigureAwait(true);
+        await RunItemAsync(item.Id, item.Title, GuiOperation.Execute, confirmed: true).ConfigureAwait(true);
     }
 
     /// <summary>

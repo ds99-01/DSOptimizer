@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/ux.game-dvr.md sha256: 4b5e75137a095fadaa288439781ad3f01a58657d3ec9c5b9c82251f40f390c68 -->
+<!-- source: docs/tweaks/ux.game-dvr.md sha256: e767adf00c4dafa8c8ca01eb49821dca73b7cb2c25357246faacab1c1969c43d -->
 
 # ux.game-dvr – Game DVR background recording (per user)
 
 ## Verdict for 26H2
-Not in the program: there is no MS source for the effect of `GameDVR_Enabled = 0` (the VM confirmed only that the key exists, the DWORD type and the default value 1), and a mechanism documented by MS is required; instead, the `ux_gamedvr` alias from the previous version points to `ux.game-dvr-policy`.
+Not in the program: there is no MS source for the effect of `GameDVR_Enabled = 0` (the VM confirmed only that the key exists, the DWORD type and the default value 1), and a mechanism documented by MS is required; the `ux_gamedvr` alias from the previous version pointed to `ux.game-dvr-policy`, which is now also no longer in the program.
 
 ## What it changes
 The item isn't in the catalog and changes nothing. Entry considered: `HKCU\System\GameConfigStore`, value `GameDVR_Enabled`, DWord, `1` -> `0` (`scope=user`).
@@ -13,7 +13,7 @@ Reasons for rejection:
 - `AppCaptureEnabled` (`HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR`): the `GameDVR` key exists on a fresh 26H2, but the value **isn't there** (VM, Home and Pro), and there is no MS source. It doesn't go in either way.
 - `GameDVR_FSEBehaviorMode` (previous version): no MS source and no VM reading.
 
-The machine policy documented by MS is a separate item: `ux.game-dvr-policy`.
+The machine policy documented by MS was a separate item up to version 4.0.9: `ux.game-dvr-policy`.
 
 ## Sources
 - https://learn.microsoft.com/en-us/answers/questions/443550/my-xbox-game-bar-automatically-disabled-and-doesnt – hint (Microsoft Q&A), accessed 2026-10-17: `GameDVR_Enabled` 1 = on.

@@ -60,6 +60,7 @@ public sealed record HistoryEvent(DateTimeOffset At, string Text, bool IsFailure
 /// <c>CategoryName</c> = nazwa kategorii GUI, null dla pozycji spoza katalogu.
 /// <c>Kind</c> = rodzaj wpisu, <c>IconKind</c> = klucz ikony (<see cref="GuiIcons"/>), <c>Reason</c> = krótki powód porażki
 /// (tylko stany „nie wykonano”/„nie potwierdzono” instalacji i usunięcia oraz przerwana zmiana autostartu; null dla starych journali i sukcesów).
+/// <c>RetiredNote</c> = zdanie o pozycji wycofanej z programu (<see cref="Catalog.RetiredTweaks"/>); taki wpis ma <c>InCatalog</c> = true, bo da się go cofnąć. Null = każdy inny wpis.
 /// </summary>
 public sealed record HistoryEntry(
     Guid EntryId,
@@ -75,4 +76,5 @@ public sealed record HistoryEntry(
     string? UndoBlockedReason,
     HistoryKind Kind = HistoryKind.Change,
     string IconKind = "Tools",
-    string? Reason = null);
+    string? Reason = null,
+    string? RetiredNote = null);

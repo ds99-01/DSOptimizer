@@ -75,7 +75,7 @@ public class ShowFilterTests
             var ux = Cat(vm, "ux");
             vm.SelectedPage = ux;
             Item(vm, "ux.menu-delay").SetState(DetectionState.Applied);
-            Item(vm, "ux.game-dvr-policy").SetState(DetectionState.NotApplied);
+            Item(vm, "ux.taskbar-end-task").SetState(DetectionState.NotApplied);
             vm.ShowFilter = ShowFilter.NotApplied;
             var before = Rows(ux.ItemsView).Select(item => item.Id).ToList();
             var resets = 0;

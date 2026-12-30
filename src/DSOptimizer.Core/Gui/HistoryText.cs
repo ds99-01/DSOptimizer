@@ -33,6 +33,9 @@ public static class HistoryText
     public static string AutostartCategory => L.T("Autostart");
     public static string OutOfCatalog => L.T("pozycja spoza tego katalogu");
 
+    /// <summary>Druga linia wpisu pozycji, której program już nie ma, ale nadal umie ją cofnąć (<see cref="Catalog.RetiredTweaks"/>).</summary>
+    public static string Retired => L.T("Nie ma już w programie");
+
     public static string UndoOutOfCatalog => L.T("Tej pozycji nie ma w katalogu tej wersji programu, więc nie da się jej cofnąć.");
     public static string UndoNotNewest => L.T("Nowszy wpis tej pozycji jest aktywny – cofnięcie dotyczy tamtego wpisu.");
 

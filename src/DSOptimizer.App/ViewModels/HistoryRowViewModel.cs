@@ -18,7 +18,7 @@ public sealed class HistoryRowViewModel
         StateName = HistoryText.State(entry.State);
         StateText = HistoryText.StateWithReason(entry.State, entry.Reason);
         ReasonText = string.IsNullOrEmpty(entry.Reason) ? null : entry.Reason;
-        KindText = HistoryText.KindLine(entry.Kind, entry.CategoryName);
+        KindText = entry.RetiredNote is null ? HistoryText.KindLine(entry.Kind, entry.CategoryName) : HistoryText.Retired;
         AutomationName = HistoryText.RowName(entry.Title, KindText, StateText, entry.AppliedAt);
         Events = entry.Events.Select(item => new HistoryEventRow(HistoryText.Time(item.At), item.Text, item.IsFailure)).ToList();
     }
@@ -63,7 +63,7 @@ public sealed class HistoryRowViewModel
     /// <summary>Podpowiedź kolumny stanu: pełny tekst stanu z powodem (powód w wierszu bywa ucięty).</summary>
     public string StateToolTip => StateText;
 
-    /// <summary>Druga linia pod tytułem: „Instalacja aplikacji”, „Usunięcie aplikacji” albo nazwa kategorii.</summary>
+    /// <summary>Druga linia pod tytułem: „Instalacja aplikacji”, „Usunięcie aplikacji”, „Nie ma już w programie” albo nazwa kategorii.</summary>
     public string KindText { get; }
 
     /// <summary>Klucz ikony przed tytułem (<c>Themes/Icons.xaml</c>).</summary>
@@ -93,6 +93,12 @@ public sealed class HistoryRowViewModel
     /// stałą podpowiedź <see cref="HistoryText.InstallUndoBlocked"/> bez przycisku. Wpis tweaka ma powód tylko, gdy jest aktywny.
     /// </summary>
     public bool HasUndoBlockedReason => Entry.UndoBlockedReason is not null;
+
+    /// <summary>Zdanie o pozycji wycofanej z programu; null = wpis każdej innej pozycji.</summary>
+    public string? RetiredNote => Entry.RetiredNote;
+
+    /// <summary>Zdanie nad „Cofnij” tylko wtedy, gdy cofnąć naprawdę można: wpis aktywny i bez <see cref="UndoBlockedReason"/>.</summary>
+    public bool ShowRetiredNote => Entry.IsActive && Entry.RetiredNote is not null && Entry.UndoBlockedReason is null;
 
     /// <summary>Przycisk „Cofnij” w panelu szczegółów (tylko wpis aktywny).</summary>
     public bool ShowUndoButton => Entry.IsActive;

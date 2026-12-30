@@ -10,6 +10,7 @@ using DSOptimizer.Core.Localization;
 using DSOptimizer.Core.Model;
 using DSOptimizer.Tests.Unit.Catalog;
 using DSOptimizer.Tests.Unit.Engine;
+using DSOptimizer.Tests.Unit.Support;
 using Xunit;
 
 namespace DSOptimizer.Tests.Unit.Gui;
@@ -119,6 +120,64 @@ public class ChangeHistoryTests
         Assert.Equal("nieznane", entry.AccountText);
         Assert.Equal("foo: Bar", Assert.Single(entry.Events).Text);
         Assert.Equal(HistoryText.UndoOutOfCatalog, entry.UndoBlockedReason);
+    }
+
+    [Fact]
+    public void Build_RetiredTweak_ActiveIsUndoableWithNote()
+    {
+        var doc = Doc(Entry(GameDvrJournal.Id, "S-1-5-21-2", JournalEntryStatus.Active, Before, ("apply", "Applied", Before)));
+
+        var entry = Assert.Single(Build(doc, Cats(Plain("inny"))));
+
+        Assert.Equal("Zablokuj nagrywanie i transmisję gier na całym komputerze", entry.Title);
+        Assert.True(entry.InCatalog);
+        Assert.Equal("Eksplorator i wygoda", entry.CategoryName);
+        Assert.Equal(GuiIcons.ForCategory("ux"), entry.IconKind);
+        Assert.Equal("cały komputer", entry.AccountText);
+        Assert.Equal(HistoryState.Active, entry.State);
+        Assert.True(entry.IsActive);
+        Assert.Null(entry.UndoBlockedReason);
+        Assert.Equal("Tej pozycji nie ma już w programie, bo według Microsoftu działa tylko w Windows 10. Zastosowaną zmianę nadal możesz cofnąć.", entry.RetiredNote);
+        Assert.Equal(1, ChangeHistory.ActiveCount(new[] { entry }));
+    }
+
+    [Fact]
+    public void Build_RetiredTweak_UndoneHasNoButton()
+    {
+        var doc = Doc(Entry(GameDvrJournal.Id, Me, JournalEntryStatus.Undone, Before, ("apply", "Applied", Before), ("undo", "Undone", After)));
+
+        var entry = Assert.Single(Build(doc, Cats(Plain("inny"))));
+
+        Assert.Equal(HistoryState.Undone, entry.State);
+        Assert.False(entry.IsActive);
+        Assert.Null(entry.UndoBlockedReason);
+        Assert.NotNull(entry.RetiredNote);
+    }
+
+    [Fact]
+    public void Build_RetiredTweak_OlderActiveEntryStaysBlocked()
+    {
+        var older = Entry(GameDvrJournal.Id, Me, JournalEntryStatus.Active, Before);
+        var newer = Entry(GameDvrJournal.Id, Me, JournalEntryStatus.Active, After);
+
+        var result = Build(Doc(older, newer), Cats(Plain("inny"))).ToDictionary(e => e.EntryId, e => e.UndoBlockedReason);
+
+        Assert.Null(result[newer.EntryId]);
+        Assert.Equal(HistoryText.UndoNotNewest, result[older.EntryId]);
+    }
+
+    /// <summary>Katalog z tym id ma pierwszeństwo: wpis wygląda jak każdy inny, bez dopisku o wycofaniu.</summary>
+    [Fact]
+    public void Build_RetiredIdInCatalog_CatalogWins()
+    {
+        var doc = Doc(Entry(GameDvrJournal.Id, Me, JournalEntryStatus.Active, Before), Entry("a", Me, JournalEntryStatus.Active, Before));
+
+        var result = Build(doc, Cats(Plain(GameDvrJournal.Id), Plain("a")));
+
+        var entry = result.Single(e => e.TweakId == GameDvrJournal.Id);
+        Assert.Equal("Tytuł " + GameDvrJournal.Id, entry.Title);
+        Assert.Equal("Kategoria testowa", entry.CategoryName);
+        Assert.All(result, e => Assert.Null(e.RetiredNote));
     }
 
     [Fact]
@@ -369,6 +428,7 @@ public class ChangeHistoryTests
         Assert.Equal("Żaden wpis nie pasuje do filtra.", HistoryText.EmptyFiltered);
         Assert.Equal("Nie udało się odczytać historii zmian: brak dostępu", HistoryText.LoadFailed("brak dostępu"));
         Assert.Equal("pozycja spoza tego katalogu", HistoryText.OutOfCatalog);
+        Assert.Equal("Nie ma już w programie", HistoryText.Retired);
         Assert.Equal("Tej pozycji nie ma w katalogu tej wersji programu, więc nie da się jej cofnąć.", HistoryText.UndoOutOfCatalog);
         Assert.Equal("Nowszy wpis tej pozycji jest aktywny – cofnięcie dotyczy tamtego wpisu.", HistoryText.UndoNotNewest);
         Assert.Equal(

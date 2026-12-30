@@ -4,11 +4,13 @@ using System.Threading;
 using System.Threading.Tasks;
 using DSOptimizer.Core.Abstractions;
 using DSOptimizer.Core.Catalog;
+using DSOptimizer.Core.Engine;
 using DSOptimizer.Core.Gui;
 using DSOptimizer.Core.Journal;
 using DSOptimizer.Core.Model;
 using DSOptimizer.Tests.Unit.Engine;
 using DSOptimizer.Tests.Unit.Fakes;
+using DSOptimizer.Tests.Unit.Support;
 using Xunit;
 
 namespace DSOptimizer.Tests.Unit.Gui;
@@ -303,5 +305,88 @@ public class GuiSessionHistoryTests
         Assert.Empty(status.Ids);
         Assert.Equal(new[] { "7-Zip" }, status.Titles);
         Assert.Empty(session.PendingReboot(Boot + TimeSpan.FromMinutes(10), Boot).Titles);
+    }
+
+    // --- pozycja wycofana z katalogu (RetiredTweaks): w sesji tylko Historia zmian i „Cofnij” jednej pozycji ---
+
+    [Fact]
+    public void Retired_LoadHistory_ShowsUndoableEntry_ButListDoesNotHaveIt()
+    {
+        var f = GameDvrJournal.Applied();
+        var session = Session(f);
+
+        var entry = Assert.Single(session.LoadHistory(Boot, Boot, new Names(_ => "Ola")).Entries);
+
+        Assert.Equal("Zablokuj nagrywanie i transmisję gier na całym komputerze", entry.Title);
+        Assert.Equal("cały komputer", entry.AccountText);
+        Assert.NotNull(entry.RetiredNote);
+        Assert.True(entry.IsActive);
+        Assert.Null(entry.UndoBlockedReason);
+        Assert.DoesNotContain(session.Categories.SelectMany(category => category.Items), item => item.Id == GameDvrJournal.Id);
+        Assert.DoesNotContain(GameDvrJournal.Id, session.DetectAll().Keys);
+        Assert.Empty(session.PendingReboot(Boot.AddYears(-1), Boot).Ids);
+    }
+
+    [Fact]
+    public void Retired_Undo_AsksThenRestoresState()
+    {
+        var f = GameDvrJournal.Applied();
+        var session = Session(f);
+
+        var window = session.ConfirmationForItem(GameDvrJournal.Id, GuiOperation.Undo, "ola");
+        Assert.NotNull(window);
+        Assert.Equal("Zablokuj nagrywanie i transmisję gier na całym komputerze", Assert.Single(window!.Items).Title);
+
+        // Bez zgody nic się nie dzieje.
+        Assert.Null(session.Run(GameDvrJournal.Id, GuiOperation.Undo, confirmed: false).Result);
+        Assert.Empty(f.Registry.WriteLog);
+
+        var report = session.Run(GameDvrJournal.Id, GuiOperation.Undo, confirmed: true);
+
+        Assert.Equal(TweakOutcome.Undone, report.Result!.Outcome);
+        Assert.False(f.Registry.Get(GameDvrJournal.Path, GameDvrJournal.Name).Exists);
+        Assert.False(f.Registry.HasKey(GameDvrJournal.Path));
+        Assert.True(f.Registry.HasKey(GameDvrJournal.ParentPath));
+        Assert.DoesNotContain(GameDvrJournal.Id, report.Refreshed.Keys);
+        var entry = Assert.Single(session.LoadHistory(Boot, Boot, new Names(_ => "Ola")).Entries);
+        Assert.Equal(HistoryState.Undone, entry.State);
+        Assert.False(entry.IsActive);
+    }
+
+    /// <summary>Zastosowanie, serie, detekcja i naprawy nie widzą wycofanej pozycji: nieznane id, jak przed zmianą, i zero zapisów.</summary>
+    [Fact]
+    public void Retired_EverythingButSingleUndo_ThrowsAndWritesNothing()
+    {
+        var f = GameDvrJournal.Applied();
+        var session = Session(f);
+        var saves = f.Journal.SaveCount;
+        var ids = new[] { GameDvrJournal.Id };
+
+        Assert.Throws<ArgumentException>(() => session.Run(GameDvrJournal.Id, GuiOperation.Apply, confirmed: true));
+        Assert.Throws<ArgumentException>(() => session.Run(GameDvrJournal.Id, GuiOperation.Execute, confirmed: true));
+        Assert.Throws<ArgumentException>(() => session.ConfirmationForItem(GameDvrJournal.Id, GuiOperation.Apply, "ola"));
+        Assert.Throws<ArgumentException>(() => session.RunBatch(ids, GuiOperation.Undo, confirmed: true));
+        Assert.Throws<ArgumentException>(() => session.RunBatch(ids, GuiOperation.Apply, confirmed: true));
+        Assert.Throws<ArgumentException>(() => session.ConfirmationForSeries(ids, GuiOperation.Undo, "ola"));
+        Assert.Throws<ArgumentException>(() => session.RunAction(GameDvrJournal.Id, confirmed: true, null, CancellationToken.None));
+        Assert.Throws<ArgumentException>(() => session.Detect(GameDvrJournal.Id));
+
+        Assert.Empty(f.Registry.WriteLog);
+        Assert.Equal(saves, f.Journal.SaveCount);
+        Assert.Equal(RegValue.FromDWord(0), f.Registry.Get(GameDvrJournal.Path, GameDvrJournal.Name));
+    }
+
+    [Fact]
+    public void Retired_IdInCatalog_CatalogWins()
+    {
+        var f = new EngineFixture();
+        var own = TestTweaks.TwoValues(GameDvrJournal.Id) with { Title = "Z katalogu", Risk = RiskLevel.Caution };
+        var session = new GuiSession(new LoadedCatalog(new[] { own }, "sha256:test"), f.CreateServices());
+
+        Assert.Equal("Z katalogu", Assert.Single(session.ConfirmationForItem(GameDvrJournal.Id, GuiOperation.Undo, "ola")!.Items).Title);
+        session.Run(GameDvrJournal.Id, GuiOperation.Undo, confirmed: true);
+
+        Assert.NotEmpty(f.Registry.WriteLog);
+        Assert.All(f.Registry.WriteLog, line => Assert.StartsWith(TestTweaks.Path, line, StringComparison.Ordinal));
     }
 }

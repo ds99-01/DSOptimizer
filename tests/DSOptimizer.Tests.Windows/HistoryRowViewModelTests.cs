@@ -158,4 +158,51 @@ public class HistoryRowViewModelTests
 
         Assert.True(new HistoryRowViewModel(entry).ShowOutOfCatalogMarker);
     }
+
+    private const string RetiredNote = "Nie ma jej, bo tak.";
+
+    [Fact]
+    public void Retired_Active_KindNoteAndButton()
+    {
+        var entry = Entry(HistoryState.Active, true, null) with { Title = "Zablokuj nagrywanie", CategoryName = "Eksplorator i wygoda", RetiredNote = RetiredNote };
+
+        var row = new HistoryRowViewModel(entry);
+
+        Assert.Equal("Nie ma już w programie", row.KindText);
+        Assert.Equal($"Zablokuj nagrywanie, Nie ma już w programie, Zastosowana, {HistoryText.Date(entry.AppliedAt)}", row.AutomationName);
+        Assert.Equal("Eksplorator i wygoda", row.CategoryText);
+        Assert.Equal(RetiredNote, row.RetiredNote);
+        Assert.True(row.ShowRetiredNote);
+        Assert.True(row.ShowUndoButton);
+        Assert.False(row.ShowOutOfCatalogMarker);
+    }
+
+    [Fact]
+    public void Retired_Undone_NoNoteNoButton()
+    {
+        var row = new HistoryRowViewModel(Entry(HistoryState.Undone, false, null) with { RetiredNote = RetiredNote });
+
+        Assert.Equal("Nie ma już w programie", row.KindText);
+        Assert.False(row.ShowRetiredNote);
+        Assert.False(row.ShowUndoArea);
+    }
+
+    /// <summary>Zablokowany wpis nie może obiecywać cofnięcia: zostaje sam powód blokady.</summary>
+    [Fact]
+    public void Retired_Blocked_ShowsOnlyReason()
+    {
+        var row = new HistoryRowViewModel(Entry(HistoryState.Active, true, HistoryText.UndoNotNewest) with { RetiredNote = RetiredNote });
+
+        Assert.False(row.ShowRetiredNote);
+        Assert.True(row.HasUndoBlockedReason);
+    }
+
+    [Fact]
+    public void NotRetired_NoNote()
+    {
+        var row = new HistoryRowViewModel(Entry(HistoryState.Active, true, null));
+
+        Assert.Null(row.RetiredNote);
+        Assert.False(row.ShowRetiredNote);
+    }
 }

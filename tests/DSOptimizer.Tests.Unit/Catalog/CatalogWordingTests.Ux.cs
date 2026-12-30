@@ -36,17 +36,5 @@ public partial class CatalogWordingTests
             "Microsoft nie opisuje tego ustawienia; test potwierdził je na pulpicie i na plikach.",
             "Microsoft doesn't document this setting; a test confirmed it on the desktop and on files.",
         };
-        yield return new object[]
-        {
-            "ux.game-dvr-policy", "summary",
-            "Wbudowane w Windows nagrywanie i transmisja gier mają przestać działać na wszystkich kontach, ale skutku nie potwierdzono. Pasek gier zostaje.",
-            "This is meant to turn off Windows' built-in game recording and broadcasting for all accounts, but the effect isn't confirmed. Game Bar stays.",
-        };
-        yield return new object[]
-        {
-            "ux.game-dvr-policy", "note",
-            "W Windows 11 i w edycji Home blokada może nie działać.",
-            "The block may not work on Windows 11 or on the Home edition.",
-        };
     }
 }

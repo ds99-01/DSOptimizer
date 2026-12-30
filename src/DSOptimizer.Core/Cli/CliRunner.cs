@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using DSOptimizer.Core.Apps;
+using DSOptimizer.Core.Catalog;
 using DSOptimizer.Core.Engine;
 using DSOptimizer.Core.Localization;
 using DSOptimizer.Core.Model;
@@ -93,6 +94,18 @@ public static class CliRunner
         }
 
         var tweak = Find(loaded.Definitions, options.TweakId);
+        if (tweak is null && RetiredTweaks.Find(options.TweakId) is { } retired)
+        {
+            // Pozycja z wcześniejszego wydania: cofnięcie i odczyt stanu zostają, reszta mówi, dlaczego odmawia.
+            if (options.Command is not (CliCommand.Undo or CliCommand.Detect))
+            {
+                return Build(options, catalog, services, startedAt, CliExitCode.CatalogError, retired.Id, warnings,
+                    errors: new[] { L.F("Pozycji '{0}' nie ma już w programie. Działają dla niej tylko --undo i --detect.", retired.Id) });
+            }
+
+            tweak = retired;
+        }
+
         if (tweak is null)
         {
             return Build(options, catalog, services, startedAt, CliExitCode.CatalogError, options.TweakId, warnings,

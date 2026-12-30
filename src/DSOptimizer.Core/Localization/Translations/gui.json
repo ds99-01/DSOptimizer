@@ -874,6 +874,18 @@
       "en": "item not in this catalog"
     },
     {
+      "pl": "Nie ma już w programie",
+      "en": "No longer in the program"
+    },
+    {
+      "pl": "Zablokuj nagrywanie i transmisję gier na całym komputerze",
+      "en": "Block game recording and broadcasting on the whole computer"
+    },
+    {
+      "pl": "Tej pozycji nie ma już w programie, bo według Microsoftu działa tylko w Windows 10. Zastosowaną zmianę nadal możesz cofnąć.",
+      "en": "This item is no longer in the program because Microsoft says it only works on Windows 10. You can still undo the change."
+    },
+    {
       "pl": "Tej pozycji nie ma w katalogu tej wersji programu, więc nie da się jej cofnąć.",
       "en": "This item isn't in the catalog of this program version, so it can't be undone."
     },

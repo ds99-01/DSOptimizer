@@ -26,7 +26,7 @@ public class UxCatalogTests
             new[]
             {
                 "ux.file-extensions", "ux.hidden-files", "ux.explorer-this-pc", "ux.taskbar-left", "ux.taskbar-task-view", "ux.taskbar-search",
-                "ux.taskbar-end-task", "ux.classic-context-menu", "ux.menu-delay", "ux.game-dvr-policy",
+                "ux.taskbar-end-task", "ux.classic-context-menu", "ux.menu-delay",
             },
             ux.Select(d => d.Id));
         Assert.All(ux, d => Assert.Null(d.Group));
@@ -34,7 +34,6 @@ public class UxCatalogTests
 
     [Theory]
     [InlineData("ux_menu", "ux.menu-delay")]
-    [InlineData("ux_gamedvr", "ux.game-dvr-policy")]
     public void LegacyAlias_PointsToExactlyOneEntry(string alias, string id)
     {
         var owners = CatalogLoader.Load(BuiltInCatalog.Sources).Definitions.Where(d => d.Aliases.Contains(alias)).Select(d => d.Id).ToList();
@@ -74,39 +73,6 @@ public class UxCatalogTests
         Assert.DoesNotContain("ux.game-dvr", ids);
         var docs = File.ReadAllText(RepoRoot.Combine("docs", "tweaks", "ux.game-dvr.md"), Encoding.UTF8);
         Assert.Contains("Nie ma w programie", docs, StringComparison.OrdinalIgnoreCase);
-    }
-
-    [Fact]
-    public void GameDvrPolicy_IsMachinePolicyRemovedOnUndo()
-    {
-        var def = Get("ux.game-dvr-policy");
-        Assert.Equal(TweakScope.Machine, def.Scope);
-        Assert.Equal(RiskLevel.Caution, def.Risk);
-        var entry = Assert.Single(def.Registry);
-        Assert.Equal(@"HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR", entry.Path);
-        Assert.Equal("AllowGameDVR", entry.Name);
-        Assert.Equal(RegValue.FromDWord(0), entry.Value);
-        Assert.Equal(RegValue.Absent, entry.Original);
-    }
-
-    /// <summary>Egzekwowania polityki nie sprawdzono, a Microsoft opisuje ją tylko dla Windows 10 bez Home: pozycja mówi to wprost.</summary>
-    [Fact]
-    public void GameDvrPolicy_SaysEffectIsNotConfirmed()
-    {
-        var def = Get("ux.game-dvr-policy");
-        Assert.Contains("skutku nie potwierdzono", def.Summary, StringComparison.Ordinal);
-        Assert.Contains("Pasek gier zostaje", def.Summary, StringComparison.Ordinal);
-        Assert.Equal(
-            new[]
-            {
-                "W Windows 11 i w edycji Home blokada może nie działać.",
-                "W Ustawieniach może pojawić się komunikat, że niektórymi ustawieniami zarządza organizacja.",
-            },
-            def.Notes);
-        Assert.Null(def.OrganizationNotice);
-        Assert.Contains("działa tylko w Windows 10, w edycjach Pro i wyższych", def.Description, StringComparison.Ordinal);
-        Assert.Contains("„The policy is only enforced in Windows 10 for desktop”", Doc(def.Id), StringComparison.Ordinal);
-        Assert.Contains("**Nie testowano**, czy polityka jest egzekwowana na 26H2 Home/Pro", Doc(def.Id), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -199,7 +165,7 @@ public class UxCatalogTests
     public void UxEntries_HaveOneDescriptionAndAreValid()
     {
         var ux = CatalogLoader.Load(BuiltInCatalog.Sources).Definitions.Where(d => d.Category == "ux").ToList();
-        Assert.Equal(10, ux.Count);
+        Assert.Equal(9, ux.Count);
         Assert.All(ux, def => Assert.False(string.IsNullOrWhiteSpace(def.Summary)));
         Assert.Empty(CatalogValidator.Validate(ux));
     }

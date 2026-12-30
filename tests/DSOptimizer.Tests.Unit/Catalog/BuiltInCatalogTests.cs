@@ -19,7 +19,7 @@ public class BuiltInCatalogTests
     /// <summary>Dozwolone kategorie katalogu (Etap 2).</summary>
     public static readonly string[] Categories = { "perf", "disk", "net", "sec", "ux", "panels", "tools", "privacy", "repair" };
 
-    /// <summary>ID pozycji z poprzedniej, niepublicznej wersji 3.2; aliasy w katalogu mogą wskazywać tylko na nie.</summary>
+    /// <summary>ID pozycji z poprzedniej, niepublicznej wersji 3.2; aliasy w katalogu i w RetiredTweaks mogą wskazywać tylko na nie.</summary>
     public static readonly string[] LegacyAliases =
     {
         "tool_msstore", "tool_mas", "tool_winutil", "tool_vis", "tool_pow", "tool_network", "tool_sysinfo",
@@ -131,7 +131,7 @@ public class BuiltInCatalogTests
     [Fact]
     public void Aliases_AreLegacyIdsAndUnique()
     {
-        var aliases = Definitions().SelectMany(d => d.Aliases).ToList();
+        var aliases = Definitions().SelectMany(d => d.Aliases).Concat(RetiredTweaks.All.SelectMany(d => d.Aliases)).ToList();
         Assert.All(aliases, a =>
         {
             Assert.True(LegacyAliases.Contains(a) || RenamedIds.Contains(a), "Alias spoza v3.2 i spoza przeniesionych id: " + a);
@@ -148,10 +148,10 @@ public class BuiltInCatalogTests
     }
 
     [Fact]
-    public void EveryPortedLegacyAlias_AppearsInCatalogExactlyOnce()
+    public void EveryPortedLegacyAlias_AppearsInCatalogOrRetiredExactlyOnce()
     {
-        // A5 (spec, sekcja 4): po C5 każdy alias v3.2 spoza NotPorted jest w katalogu wbudowanym, i to dokładnie raz.
-        var aliases = Definitions().SelectMany(d => d.Aliases).ToList();
+        // A5 (spec, sekcja 4): po C5 każdy alias v3.2 spoza NotPorted jest w katalogu wbudowanym albo w RetiredTweaks (tylko cofanie), i to dokładnie raz.
+        var aliases = Definitions().SelectMany(d => d.Aliases).Concat(RetiredTweaks.All.SelectMany(d => d.Aliases)).ToList();
         var problems = LegacyAliases
             .Where(a => !NotPorted.Contains(a))
             .Select(a => (Alias: a, Count: aliases.Count(x => string.Equals(x, a, StringComparison.Ordinal))))

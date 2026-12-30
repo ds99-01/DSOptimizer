@@ -4,8 +4,10 @@ using DSOptimizer.Core.Abstractions;
 using DSOptimizer.Core.Catalog;
 using DSOptimizer.Core.Cli;
 using DSOptimizer.Core.Engine;
+using DSOptimizer.Core.Journal;
 using DSOptimizer.Core.Model;
 using DSOptimizer.Tests.Unit.Engine;
+using DSOptimizer.Tests.Unit.Support;
 using Xunit;
 
 namespace DSOptimizer.Tests.Unit.Cli;
@@ -304,5 +306,127 @@ public class CliRunnerTests
     {
         var report = Run(new EngineFixture(), Options(CliCommand.Apply, "test.two-values"));
         Assert.DoesNotContain("effectAfter", CliReportSerializer.Serialize(report), StringComparison.Ordinal);
+    }
+
+    // --- pozycja wycofana z katalogu (RetiredTweaks): zostaje tylko --undo i --detect ---
+
+    [Theory]
+    [InlineData(GameDvrJournal.Id)]
+    [InlineData(GameDvrJournal.Alias)]
+    [InlineData("UX_GameDVR")]
+    public void Run_UndoRetired_EntryFromOldRelease_RemovesValueAndCreatedKey(string id)
+    {
+        var f = GameDvrJournal.Applied();
+
+        var report = Run(f, Options(CliCommand.Undo, id));
+
+        Assert.Equal(TweakOutcome.Undone, report.Outcome);
+        Assert.Equal(0, report.ExitCode);
+        Assert.Equal(GameDvrJournal.Id, report.TweakId);
+        Assert.Empty(report.NotRestored);
+        Assert.Empty(report.Warnings);
+        Assert.False(f.Registry.Get(GameDvrJournal.Path, GameDvrJournal.Name).Exists);
+        Assert.False(f.Registry.HasKey(GameDvrJournal.Path));
+        Assert.True(f.Registry.HasKey(GameDvrJournal.ParentPath));
+        var entry = Assert.Single(f.Journal.Current.Entries);
+        Assert.Equal(JournalEntryStatus.Undone, entry.Status);
+        Assert.Equal("undo", entry.Events.Last().Action);
+    }
+
+    [Fact]
+    public void Run_UndoRetired_PreviousValueComesBackAndKeyStays()
+    {
+        var f = GameDvrJournal.Applied(GameDvrJournal.OneBefore);
+
+        var report = Run(f, Options(CliCommand.Undo, GameDvrJournal.Alias));
+
+        Assert.Equal(TweakOutcome.Undone, report.Outcome);
+        Assert.Equal(0, report.ExitCode);
+        Assert.Equal(RegValue.FromDWord(1), f.Registry.Get(GameDvrJournal.Path, GameDvrJournal.Name));
+        Assert.True(f.Registry.HasKey(GameDvrJournal.Path));
+        Assert.Equal(JournalEntryStatus.Undone, Assert.Single(f.Journal.Current.Entries).Status);
+    }
+
+    /// <summary>Droga po utracie historii: usuwa jedną wartość, klucza nie rusza (nie wiadomo, kto go utworzył), a raport mówi, że to nie jest zwykłe cofnięcie.</summary>
+    [Fact]
+    public void Run_UndoRetired_WithoutJournalEntry_RemovesValueKeepsKeyAndWarns()
+    {
+        var f = new EngineFixture();
+        f.Registry.Set(GameDvrJournal.Path, GameDvrJournal.Name, RegValue.FromDWord(0));
+
+        var report = Run(f, Options(CliCommand.Undo, GameDvrJournal.Id));
+
+        Assert.Equal(TweakOutcome.UndoneFromDefaults, report.Outcome);
+        Assert.Equal(0, report.ExitCode);
+        Assert.False(f.Registry.Get(GameDvrJournal.Path, GameDvrJournal.Name).Exists);
+        Assert.True(f.Registry.HasKey(GameDvrJournal.Path));
+        Assert.Empty(f.Registry.DeletedKeys);
+        Assert.StartsWith("Brak wpisu w journalu – przywrócono wartości domyślne", Assert.Single(report.Warnings), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Run_UndoRetired_WithoutJournalEntryAndValue_OnlyWritesAbsent()
+    {
+        var f = new EngineFixture();
+        f.Registry.CreateKey(GameDvrJournal.ParentPath);
+
+        var report = Run(f, Options(CliCommand.Undo, GameDvrJournal.Id));
+
+        Assert.Equal(TweakOutcome.UndoneFromDefaults, report.Outcome);
+        Assert.Equal($@"{GameDvrJournal.Path}\{GameDvrJournal.Name}={RegValue.Absent}", Assert.Single(f.Registry.WriteLog));
+        Assert.False(f.Registry.HasKey(GameDvrJournal.Path));
+        Assert.True(f.Registry.HasKey(GameDvrJournal.ParentPath));
+        Assert.Empty(f.Registry.DeletedKeys);
+    }
+
+    [Theory]
+    [InlineData(GameDvrJournal.Id)]
+    [InlineData(GameDvrJournal.Alias)]
+    public void Run_DetectRetired_ReportsState(string id)
+    {
+        var applied = Run(GameDvrJournal.Applied(), Options(CliCommand.Detect, id));
+        Assert.Equal(0, applied.ExitCode);
+        Assert.Equal(DetectionState.Applied, applied.State);
+        Assert.Equal(GameDvrJournal.Id, applied.TweakId);
+
+        Assert.Equal(DetectionState.NotApplied, Run(new EngineFixture(), Options(CliCommand.Detect, id)).State);
+    }
+
+    /// <summary>Skrypt pisany pod 4.0.x ma dostać przyczynę odmowy, a nie komunikat wyglądający na literówkę.</summary>
+    [Theory]
+    [InlineData(CliCommand.Apply, GameDvrJournal.Id)]
+    [InlineData(CliCommand.Apply, GameDvrJournal.Alias)]
+    [InlineData(CliCommand.Execute, GameDvrJournal.Id)]
+    [InlineData(CliCommand.Execute, GameDvrJournal.Alias)]
+    public void Run_ApplyOrExecuteRetired_RefusedWithReasonAndNothingWritten(CliCommand command, string id)
+    {
+        var f = GameDvrJournal.Applied(GameDvrJournal.OneBefore);
+        var saves = f.Journal.SaveCount;
+
+        var report = Run(f, Options(command, id, RestorePointPolicy.Required));
+
+        Assert.Equal(CliExitCode.CatalogError, report.Result);
+        Assert.Equal(3, report.ExitCode);
+        Assert.Equal(
+            "Pozycji 'ux.game-dvr-policy' nie ma już w programie. Działają dla niej tylko --undo i --detect.",
+            Assert.Single(report.Errors));
+        Assert.Null(report.Outcome);
+        Assert.Empty(f.Registry.WriteLog);
+        Assert.Equal(saves, f.Journal.SaveCount);
+        Assert.Empty(f.RestorePoints.Descriptions);
+    }
+
+    /// <summary>Katalog, który sam ma to id, ma pierwszeństwo: wycofanej definicji nikt wtedy nie pyta.</summary>
+    [Fact]
+    public void Run_IdInCatalog_BeatsRetired()
+    {
+        var f = new EngineFixture();
+        var own = TestTweaks.TwoValues(GameDvrJournal.Id);
+
+        var report = CliRunner.Run(Options(CliCommand.Undo, GameDvrJournal.Id), Catalog(CliCatalog.BuiltInSource, own), f.CreateServices(), Array.Empty<string>());
+
+        Assert.Equal(TweakOutcome.UndoneFromDefaults, report.Outcome);
+        Assert.NotEmpty(f.Registry.WriteLog);
+        Assert.All(f.Registry.WriteLog, line => Assert.StartsWith(TestTweaks.Path, line, StringComparison.Ordinal));
     }
 }

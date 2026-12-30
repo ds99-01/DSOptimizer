@@ -250,6 +250,10 @@
       "en": "Unknown tweak '{0}' in catalog {1}."
     },
     {
+      "pl": "Pozycji '{0}' nie ma już w programie. Działają dla niej tylko --undo i --detect.",
+      "en": "Item '{0}' is no longer in the program. Only --undo and --detect work for it."
+    },
+    {
       "pl": "Polecenie execute dotyczy tylko akcji i paneli ('{0}' ma kind={1}).",
       "en": "The execute command applies only to actions and panels ('{0}' has kind={1})."
     },

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using DSOptimizer.Core.Autostart;
+using DSOptimizer.Core.Catalog;
 using DSOptimizer.Core.Engine;
 using DSOptimizer.Core.Journal;
 using DSOptimizer.Core.Model;
@@ -51,6 +52,19 @@ public static class ChangeHistory
                     categoryOf[item.Id] = category.Name;
                     categoryIdOf[item.Id] = category.Id;
                 }
+            }
+        }
+
+        // Pozycje wycofane z programu: tytuł, konto i „Cofnij” jak dawniej, z dopiskiem. Katalog z tym samym id ma pierwszeństwo.
+        var retiredNoteOf = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var retired in RetiredTweaks.All)
+        {
+            if (!catalog.ContainsKey(retired.Id))
+            {
+                catalog[retired.Id] = retired;
+                categoryOf[retired.Id] = GuiText.CategoryName(retired.Category);
+                categoryIdOf[retired.Id] = retired.Category;
+                retiredNoteOf[retired.Id] = retired.Summary;
             }
         }
 
@@ -160,7 +174,8 @@ public static class ChangeHistory
                     blocked,
                     HistoryKind.Change,
                     inCatalog ? GuiIcons.ForCategory(categoryIdOf[entry.TweakId]) : "Tools",
-                    null),
+                    null,
+                    retiredNoteOf.TryGetValue(entry.TweakId, out var retiredNote) ? retiredNote : null),
                 index));
         }
 

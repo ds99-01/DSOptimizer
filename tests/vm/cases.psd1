@@ -109,38 +109,6 @@
             Hypothesis = 'Odczyt VM 26H2 (2026-10-18): domyślnie MenuShowDelay = REG_SZ "400" u użytkownika dso. Setup ustawia "250" (różne od original "400" z katalogu), więc stan końcowy = stan przed (SnapshotDiff) dowodzi undo ze snapshotu, a nie z fallbacku original. NotWrittenTo = HKCU Administratora bez zmian.'
         }
         @{
-            Name = 'ux-game-dvr-policy'; TweakId = 'ux.game-dvr-policy'; Flow = 'Full'; Catalog = 'BuiltIn'; RestorePoint = 'skip'
-            Setup = @(
-                "if (-not (Test-Path -LiteralPath 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows')) { New-Item -Path 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows' | Out-Null }"
-                "if (Test-Path -LiteralPath 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\GameDVR') { Remove-Item -LiteralPath 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\GameDVR' -Recurse }"
-            )
-            Snapshot = @{ Registry = @(@{ Path = 'HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR'; Name = 'AllowGameDVR' }); Services = @() }
-            Expect = @{
-                Before = 'NotApplied'; ApplyExit = 0; ApplyOutcome = 'Applied'; AfterApply = 'Applied'
-                UndoExit = 0; UndoOutcome = 'Undone'; AfterUndo = 'NotApplied'
-                AfterApplySnapshot = @{ Registry = @(@{ Path = 'HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR'; Name = 'AllowGameDVR'; Exists = $true; Kind = 'DWord'; Data = '0' }) }
-                KeyAbsentAfterUndo = @('HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR')
-                KeyPresentAfterUndo = @('HKLM\SOFTWARE\Policies\Microsoft\Windows')
-            }
-            Hypothesis = 'Odczyt VM 26H2 (2026-10-18): klucz GameDVR i AllowGameDVR nie istnieją. Setup tworzy tylko brakujący klucz Windows (bez -Force, żeby nie skasować istniejących polityk) i zapewnia brak GameDVR. Undo usuwa wartość i pusty klucz GameDVR utworzony przez apply (A1), klucz Windows zostaje. Egzekwowanie polityki nie jest sprawdzane.'
-        }
-        @{
-            Name = 'ux-game-dvr-policy-prev-value'; TweakId = 'ux.game-dvr-policy'; Flow = 'Full'; Catalog = 'BuiltIn'; RestorePoint = 'skip'
-            Setup = @(
-                "if (-not (Test-Path -LiteralPath 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows')) { New-Item -Path 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows' | Out-Null }"
-                "if (-not (Test-Path -LiteralPath 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\GameDVR')) { New-Item -Path 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\GameDVR' | Out-Null }"
-                "Set-ItemProperty -LiteralPath 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\GameDVR' -Name 'AllowGameDVR' -Value 1 -Type DWord"
-            )
-            Snapshot = @{ Registry = @(@{ Path = 'HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR'; Name = 'AllowGameDVR' }); Services = @() }
-            Expect = @{
-                Before = 'NotApplied'; ApplyExit = 0; ApplyOutcome = 'Applied'; AfterApply = 'Applied'
-                UndoExit = 0; UndoOutcome = 'Undone'; AfterUndo = 'NotApplied'
-                AfterApplySnapshot = @{ Registry = @(@{ Path = 'HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR'; Name = 'AllowGameDVR'; Exists = $true; Kind = 'DWord'; Data = '0' }) }
-                KeyPresentAfterUndo = @('HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR', 'HKLM\SOFTWARE\Policies\Microsoft\Windows')
-            }
-            Hypothesis = 'Wartość sprzed apply AllowGameDVR = 1 (różna od original <RemoveEntry>): undo ma przywrócić 1 ze snapshotu (SnapshotDiff pusty), a nie usunąć wartość, i zostawić klucz GameDVR, który istniał przed apply. Uruchamiany po przypadku bez wartości; stan GameDVR zostaje w VM do przywrócenia checkpointu (Cleanup działa tylko we Flow Execute).'
-        }
-        @{
             Name = 'privacy-widgets'; TweakId = 'privacy.widgets'; Flow = 'Full'; Catalog = 'BuiltIn'; RestorePoint = 'skip'
             Setup = @(
                 "if (Test-Path -LiteralPath 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Dsh') { Remove-Item -LiteralPath 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Dsh' -Recurse }"

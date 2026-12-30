@@ -129,26 +129,6 @@
     {
       "pl": "Część programów może to ustawienie ignorować.",
       "en": "Some programs may ignore this setting."
-    },
-    {
-      "pl": "Zablokuj nagrywanie i transmisję gier na całym komputerze",
-      "en": "Block game recording and broadcasting on the whole computer"
-    },
-    {
-      "pl": "Wbudowane w Windows nagrywanie i transmisja gier mają przestać działać na wszystkich kontach, ale skutku nie potwierdzono. Pasek gier zostaje.",
-      "en": "This is meant to turn off Windows' built-in game recording and broadcasting for all accounts, but the effect isn't confirmed. Game Bar stays."
-    },
-    {
-      "pl": "Według Microsoftu blokada działa tylko w Windows 10, w edycjach Pro i wyższych.",
-      "en": "Microsoft says this policy is only enforced on Windows 10, on Pro and higher editions."
-    },
-    {
-      "pl": "W Windows 11 i w edycji Home blokada może nie działać.",
-      "en": "The block may not work on Windows 11 or on the Home edition."
-    },
-    {
-      "pl": "W Ustawieniach może pojawić się komunikat, że niektórymi ustawieniami zarządza organizacja.",
-      "en": "Settings may show a message that some settings are managed by your organization."
     }
   ]
 }

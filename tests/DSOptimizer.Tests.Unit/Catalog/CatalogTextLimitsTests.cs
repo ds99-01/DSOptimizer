@@ -34,14 +34,13 @@ public class CatalogTextLimitsTests
         ["net.ipv6-prefer-ipv4"] = "Jedyne ostrzeżenie mówiło o restarcie, który niesie pole requiresReboot, a Microsoft zaleca to ustawienie zamiast wyłączania IPv6 i cofnięcie przywraca poprzednią wartość.",
         ["ux.classic-context-menu"] = "Jedyne ostrzeżenie mówiło, kiedy zmiana będzie widoczna, co niesie pole effectAfter, a zmiana dotyczy tylko wyglądu menu i cofnięcie przywraca stan sprzed zmiany.",
         ["privacy.diagnostic-data-required"] = "To informacja, a nie szkoda: Microsoft nadal otrzymuje dane wymagane, a napis o organizacji niesie organizationNotice.",
-        ["ux.game-dvr-policy"] = "Oba dotychczasowe zdania mówią tylko, że polityka może nie zadziałać i że może pojawić się napis o organizacji, więc zostają uwagami.",
     };
 
     /// <summary>Pozycje, które potrzebują więcej ostrzeżeń, niż pozwala limit: id i powód. Limit nigdy nie jest powodem usunięcia ostrzeżenia o szkodzie.</summary>
     private static readonly Dictionary<string, string> MoreWarningsReasons = new(StringComparer.Ordinal);
 
     /// <summary>
-    /// Jedyne pozycje, których opis potwierdza napis o organizacji. W <c>ux.game-dvr-policy</c> napis jest tylko możliwy, więc zostaje uwagą.
+    /// Jedyne pozycje, których opis potwierdza napis o organizacji.
     /// </summary>
     private static readonly Dictionary<string, OrganizationNotice> OrganizationNotices = new(StringComparer.Ordinal)
     {
@@ -217,7 +216,7 @@ public class CatalogTextLimitsTests
             catalog = CatalogTranslation.Translate(Polish);
         }
 
-        Assert.Equal(66, catalog.Definitions.Count(item => item.Kind != TweakKind.Panel));
+        Assert.Equal(65, catalog.Definitions.Count(item => item.Kind != TweakKind.Panel));
         var violations = catalog.Definitions.SelectMany(item => Violations(item, language)).Select(v => v.Detail).ToList();
         Assert.True(violations.Count == 0, string.Join(Environment.NewLine, violations));
     }
@@ -354,8 +353,8 @@ public class CatalogTextLimitsTests
     [InlineData("privacy.feedback-notifications", null, false)]
     [InlineData("privacy.feedback-notifications", OrganizationNotice.Edge, false)]
     [InlineData("privacy.feedback-notifications", OrganizationNotice.Settings, true)]
-    [InlineData("ux.game-dvr-policy", OrganizationNotice.Settings, false)]
-    [InlineData("ux.game-dvr-policy", null, true)]
+    [InlineData("ux.classic-context-menu", OrganizationNotice.Settings, false)]
+    [InlineData("ux.classic-context-menu", null, true)]
     public void OrganizationNotice_MatchesConfirmedList(string id, OrganizationNotice? notice, bool correct)
     {
         var item = Item() with { Id = id, OrganizationNotice = notice };

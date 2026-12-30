@@ -130,7 +130,8 @@
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
           <StackPanel Grid.Column="1">
             <TextBlock Style="{StaticResource ItemTitleText}" Text="{Binding Title}" />
-            <TextBlock Style="{StaticResource SubText}" Text="{Binding KindText}" />
+            <!-- Zawija się po słowach: ucięty rodzaj wpisu (np. że pozycji nie ma już w programie) byłby nie do odczytania w wąskim oknie -->
+            <TextBlock Style="{StaticResource SubText}" TextWrapping="WrapWithOverflow" Text="{Binding KindText}" />
             <TextBlock Style="{StaticResource SubText}" Text="{x:Static gui:HistoryText.OutOfCatalog}"
                        Visibility="{Binding ShowOutOfCatalogMarker, Converter={StaticResource BoolToVisibility}}" />
           </StackPanel>
@@ -287,12 +288,18 @@
             </Style>
           </TextBlock.Style>
         </TextBlock>
+        <!-- Pozycja wycofana z programu: dlaczego i że zmianę nadal można cofnąć (nigdy razem z powodem blokady) -->
+        <TextBlock Style="{StaticResource BodyText}" Margin="0,12,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                   Text="{Binding RetiredNote}" Visibility="{Binding ShowRetiredNote, Converter={StaticResource BoolToVisibility}}" />
         <StackPanel Orientation="Horizontal" Visibility="{Binding ShowUndoButton, Converter={StaticResource BoolToVisibility}}">
           <StackPanel.Style>
             <Style TargetType="StackPanel">
               <Setter Property="Margin" Value="0,12,0,14" />
               <Style.Triggers>
                 <DataTrigger Binding="{Binding HasUndoBlockedReason}" Value="True">
+                  <Setter Property="Margin" Value="0,10,0,14" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding ShowRetiredNote}" Value="True">
                   <Setter Property="Margin" Value="0,10,0,14" />
                 </DataTrigger>
               </Style.Triggers>

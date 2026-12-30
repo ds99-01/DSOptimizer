@@ -70,7 +70,7 @@ docs/tweaks/tools.winutil.md	4
 docs/tweaks/ux.classic-context-menu.md	3
 docs/tweaks/ux.explorer-this-pc.md	3
 docs/tweaks/ux.file-extensions.md	3
-docs/tweaks/ux.game-dvr-policy.md	5
+docs/tweaks/ux.game-dvr-policy.md	4
 docs/tweaks/ux.hidden-files.md	3
 docs/tweaks/ux.menu-delay.md	4
 docs/tweaks/ux.taskbar-left.md	3

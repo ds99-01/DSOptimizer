@@ -142,23 +142,5 @@
     "registry": [
       { "path": "HKCU\\Control Panel\\Desktop", "name": "MenuShowDelay", "type": "String", "value": "10", "original": "400" }
     ]
-  },
-  {
-    "id": "ux.game-dvr-policy",
-    "aliases": [ "ux_gamedvr" ],
-    "category": "ux",
-    "kind": "tweak",
-    "title": "Zablokuj nagrywanie i transmisję gier na całym komputerze",
-    "summary": "Wbudowane w Windows nagrywanie i transmisja gier mają przestać działać na wszystkich kontach, ale skutku nie potwierdzono. Pasek gier zostaje.",
-    "description": "Według Microsoftu blokada działa tylko w Windows 10, w edycjach Pro i wyższych.",
-    "risk": "caution",
-    "scope": "machine",
-    "notes": [
-      "W Windows 11 i w edycji Home blokada może nie działać.",
-      "W Ustawieniach może pojawić się komunikat, że niektórymi ustawieniami zarządza organizacja."
-    ],
-    "registry": [
-      { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR", "name": "AllowGameDVR", "type": "DWord", "value": 0, "original": "<RemoveEntry>" }
-    ]
   }
 ]

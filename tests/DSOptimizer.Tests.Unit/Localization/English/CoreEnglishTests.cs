@@ -260,6 +260,9 @@ public class CoreEnglishTests
 
             var apply = CliRunner.Run(Options(CliCommand.Apply, "test.action"), Catalog(CliCatalog.BuiltInSource, TestTweaks.Action()), new EngineFixture().CreateServices(), Array.Empty<string>());
             Assert.Equal("The apply command applies only to kind=tweak ('test.action' has kind=action) – use --execute.", Assert.Single(apply.Errors));
+
+            var retired = CliRunner.Run(Options(CliCommand.Apply, "ux_gamedvr"), Catalog(CliCatalog.BuiltInSource, TestTweaks.TwoValues()), new EngineFixture().CreateServices(), Array.Empty<string>());
+            Assert.Equal("Item 'ux.game-dvr-policy' is no longer in the program. Only --undo and --detect work for it.", Assert.Single(retired.Errors));
         }
     }
 

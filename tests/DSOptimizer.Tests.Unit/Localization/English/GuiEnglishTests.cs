@@ -11,6 +11,7 @@ using DSOptimizer.Core.Model;
 using DSOptimizer.Core.Operations;
 using DSOptimizer.Tests.Unit.Engine;
 using DSOptimizer.Tests.Unit.Fakes;
+using DSOptimizer.Tests.Unit.Support;
 using Xunit;
 
 #pragma warning disable CA2201 // COMException jest tu celowo: tak zgłasza błąd schowka WPF (CLIPBRD_E_CANT_OPEN)
@@ -118,6 +119,20 @@ public class GuiEnglishTests
             Assert.Equal("Not installed", HistoryText.StateWithReason(HistoryState.InstallNotDone, null));
             Assert.Equal("Not installed – no network", HistoryText.StateWithReason(HistoryState.InstallNotDone, "no network"));
             Assert.Equal("Undone, waiting for restart", HistoryText.StateWithReason(HistoryState.UndonePendingReboot, null));
+        }
+    }
+
+    [Fact]
+    public void History_RetiredItem_English()
+    {
+        using (L.Use(UiLanguage.English))
+        {
+            var snapshot = Session(GameDvrJournal.Applied(), TestTweaks.TwoValues()).LoadHistory(T0, T0, new FakeAccountNames());
+
+            var entry = Assert.Single(snapshot.Entries);
+            Assert.Equal("Block game recording and broadcasting on the whole computer", entry.Title);
+            Assert.Equal("This item is no longer in the program because Microsoft says it only works on Windows 10. You can still undo the change.", entry.RetiredNote);
+            Assert.Equal("No longer in the program", HistoryText.Retired);
         }
     }
 

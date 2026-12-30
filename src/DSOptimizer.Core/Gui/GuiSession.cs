@@ -203,7 +203,7 @@ public sealed class GuiSession
 
     public GuiOperationReport Run(string id, GuiOperation operation, bool confirmed, CancellationToken ct = default)
     {
-        var tweak = Find(id);
+        var tweak = Find(id, operation);
         EnsureOperationMatches(tweak, operation);
 
         if (GuiRules.RequiresConfirmation(tweak, operation) && !confirmed)
@@ -276,7 +276,7 @@ public sealed class GuiSession
     /// </summary>
     public SeriesConfirmation? ConfirmationForItem(string id, GuiOperation operation, string? userName)
     {
-        var tweak = Find(id);
+        var tweak = Find(id, operation);
         EnsureOperationMatches(tweak, operation);
         return GuiRules.RequiresConfirmation(tweak, operation)
             ? BuildConfirmation(operation, new[] { tweak }, false, userName)
@@ -730,6 +730,15 @@ public sealed class GuiSession
 
         return states;
     }
+
+    /// <summary>
+    /// Pozycja dla operacji na jednym id. Tylko przy cofaniu także pozycja wycofana (<see cref="RetiredTweaks"/>): nie ma jej na liście,
+    /// a „Cofnij” w Historii zmian ma dalej działać. Katalog ma pierwszeństwo.
+    /// </summary>
+    private TweakDefinition Find(string id, GuiOperation operation)
+        => operation == GuiOperation.Undo && id is not null && !_byId.ContainsKey(id) && RetiredTweaks.Find(id) is { } retired
+            ? retired
+            : Find(id!);
 
     private TweakDefinition Find(string id)
     {
