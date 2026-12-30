@@ -17,11 +17,19 @@ public class UxCatalogTests
     private static TweakDefinition Get(string id)
         => CatalogLoader.Load(BuiltInCatalog.Sources).Definitions.Single(d => d.Id == id);
 
+    /// <summary>Kolejność na liście = kolejność w pliku: najpierw to, czego ludzie szukają zaraz po instalacji Windows. Kategoria nie ma grup.</summary>
     [Fact]
-    public void UxEntries_ArePresentInUxCategory()
+    public void UxEntries_AreInListOrder()
     {
-        var ux = CatalogLoader.Load(BuiltInCatalog.Sources).Definitions.Where(d => d.Category == "ux").Select(d => d.Id).OrderBy(i => i, StringComparer.Ordinal);
-        Assert.Equal(new[] { "ux.classic-context-menu", "ux.game-dvr-policy", "ux.menu-delay", "ux.taskbar-end-task" }, ux);
+        var ux = CatalogLoader.Load(BuiltInCatalog.Sources).Definitions.Where(d => d.Category == "ux").ToList();
+        Assert.Equal(
+            new[]
+            {
+                "ux.file-extensions", "ux.hidden-files", "ux.explorer-this-pc", "ux.taskbar-left", "ux.taskbar-task-view", "ux.taskbar-search",
+                "ux.taskbar-end-task", "ux.classic-context-menu", "ux.menu-delay", "ux.game-dvr-policy",
+            },
+            ux.Select(d => d.Id));
+        Assert.All(ux, d => Assert.Null(d.Group));
     }
 
     [Theory]

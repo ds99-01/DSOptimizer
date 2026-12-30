@@ -456,6 +456,11 @@ separator of the Polish text (">"), and use the English page names exactly.
 | typ startu Wyłączony | startup type Disabled | Services; "startup type" already in Concepts |
 | System > Zaawansowane | System > Advanced | Settings page (formerly For developers); [Advanced Windows Settings](https://learn.microsoft.com/en-us/windows/advanced-settings/) |
 | Zakończ zadanie | End task / End Task | Taskbar menu entry "End task" ([KB5040527](https://support.microsoft.com/en-us/servicing/os/windows-11/2024/07/july-25-2024-kb5040527-os-builds-22621-3958-and-22631-3958-preview)); the toggle on Settings > System > Advanced is "End Task" ([Advanced Windows settings](https://learn.microsoft.com/en-us/windows/advanced-settings/)). |
+| rozszerzenia nazw plików | file name extensions | [Common file name extensions](https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/common-file-name-extensions-in-windows) |
+| ukryte pliki i foldery / chronione pliki systemowe | hidden files and folders / protected system files | [File Explorer in Windows](https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows) for hidden items. unverified – no Microsoft page with "protected system files" was checked. |
+| „Ten komputer” / „Widok główny” (Eksplorator) | "This PC" / "Home" | Start folders of File Explorer; labels read from Windows 11 26H2 in English and Polish (2026-12-30) |
+| „Widok zadań” (przycisk na pasku) | "Task view" | Toggle on Personalization > Taskbar; label read from Windows 11 26H2 in English and Polish (2026-12-30) |
+| pole / ikona wyszukiwania (pasek zadań) | search box / icon | "Search box" is the option on Personalization > Taskbar; label read from Windows 11 26H2 in English (2026-12-30) |
 | nie skonfigurowano | Not Configured | Group Policy state |
 | izolacja rdzenia / integralność pamięci | Core isolation / memory integrity | Windows Security > Device security > Core isolation details; [Core isolation](https://support.microsoft.com/en-us/windows/core-isolation-e30ed737-17d8-42f3-a2a9-87521df09b78). "memory integrity" lower case mid-sentence, as in the item texts |
 | plik stronicowania | paging file | Windows memory term |

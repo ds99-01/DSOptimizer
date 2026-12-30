@@ -1,7 +1,7 @@
 ﻿BeforeDiscovery {
     $script:HasHyperV = [bool](Get-Module -ListAvailable -Name Hyper-V)
     $script:EffectItemNames = @('classic-menu', 'classic-menu-upgrade', 'classic-menu-nojournal', 'start-section', 'end-task', 'widgets', 'search-web', 'start-tips', 'menu-delay',
-        'session', 'two-accounts', 'rustdesk', 'netfx35')
+        'file-extensions', 'hidden-files', 'this-pc', 'taskbar-left', 'task-view', 'taskbar-search', 'session', 'two-accounts', 'rustdesk', 'netfx35')
 }
 
 BeforeAll {
@@ -14,7 +14,7 @@ BeforeAll {
     # Jak w prawdziwym przebiegu: skrypt włącza tryb ścisły.
     Set-StrictMode -Version Latest
     $script:AllItems = @('classic-menu', 'classic-menu-upgrade', 'classic-menu-nojournal', 'start-section', 'end-task', 'widgets', 'search-web', 'start-tips', 'menu-delay',
-        'session', 'two-accounts', 'rustdesk', 'netfx35')
+        'file-extensions', 'hidden-files', 'this-pc', 'taskbar-left', 'task-view', 'taskbar-search', 'session', 'two-accounts', 'rustdesk', 'netfx35')
 
     function script:Get-PlanText {
         param([string]$Item, [string]$Language = 'en')
@@ -86,6 +86,31 @@ Describe 'Plan elementów' {
         $Net = @(if ($Network) { 'network: network' })
         Get-PlanText $Item | Should -Be (@('build new') + $Net + @("before: probe $Ops", "apply: cli apply $Id", "after-apply: probe $Ops", 'restart: cli execute tools.restart-explorer', "after-restart: probe $Ops",
                 'relogon: relogon', "after-relogon: probe $Ops"))
+    }
+    It '<Item>: zaraz po zmianie, po restarcie Eksploratora, po ponownym logowaniu i po cofnięciu' -ForEach @(
+        @{ Item = 'file-extensions'; Id = 'ux.file-extensions'; Ops = 'Folder Desktop' }
+        @{ Item = 'hidden-files'; Id = 'ux.hidden-files'; Ops = 'Folder Desktop' }
+        @{ Item = 'this-pc'; Id = 'ux.explorer-this-pc'; Ops = 'ExplorerStart' }
+        @{ Item = 'taskbar-left'; Id = 'ux.taskbar-left'; Ops = 'TaskbarIcon' }
+        @{ Item = 'task-view'; Id = 'ux.taskbar-task-view'; Ops = 'TaskbarIcon' }
+        @{ Item = 'taskbar-search'; Id = 'ux.taskbar-search'; Ops = 'TaskbarIcon' }
+    ) {
+        $Expected = @("before: probe $Ops", "apply: cli apply $Id", "after-apply: probe $Ops", 'restart: cli execute tools.restart-explorer', "after-restart: probe $Ops", 'relogon: relogon', "after-relogon: probe $Ops",
+            "undo: cli undo $Id", "undone-now: probe $Ops", 'refresh-undo: cli execute tools.restart-explorer', "undone: probe $Ops")
+        foreach ($Timing in 'Now', 'explorerRestart') { @(Get-EffectSwitchPlan -Item $Item -Timing $Timing | ForEach-Object { Format-EffectStep -Step $_ }) | Should -Be $Expected -Because $Timing }
+        $Expected[9] = 'refresh-undo: relogon'
+        @(Get-EffectSwitchPlan -Item $Item -Timing 'signIn' | ForEach-Object { Format-EffectStep -Step $_ }) | Should -Be $Expected
+        (Get-PlanText $Item)[0] | Should -Be 'build new'
+        @(Get-PlanText $Item).Count | Should -Be 12
+    }
+    It 'moment skutku przełączników pochodzi z pola effectAfter w ux.json' {
+        $Ux = @([System.IO.File]::ReadAllText((Join-Path $PSScriptRoot '..\..\..\src\DSOptimizer.Catalog\catalog\ux.json'), [System.Text.Encoding]::UTF8) | ConvertFrom-Json | ForEach-Object { $_ })
+        foreach ($Entry in $Ux) {
+            $Property = $Entry.PSObject.Properties['effectAfter']
+            Get-EffectTiming -Id $Entry.id | Should -Be $(if ($Property) { $Property.Value } else { 'Now' }) -Because $Entry.id
+        }
+        Get-EffectTiming -Id 'ux.menu-delay' | Should -Be 'signIn'
+        { Get-EffectTiming -Id 'ux.brak' } | Should -Throw '*ux.brak*'
     }
     It 'session, rustdesk, netfx35 i two-accounts' {
         Get-PlanText 'session' | Should -Be @('build new', 'disconnect: disconnect', 'install: cli list-install', 'apps: cli list-apps', 'autostart: cli list-autostart')
@@ -185,6 +210,39 @@ Describe 'Werdykt z zapisanych obserwacji' {
         }
         (Get-EffectVerdict -Item 'widgets' -Observations (New-GoodObservations -Item 'widgets')).Scope | Should -BeNullOrEmpty
     }
+    It 'przełączniki: skutek nie później, niż obiecuje katalog, i trwały po zalogowaniu' {
+        $Rules = Get-EffectSwitchRules -Item 'task-view' -Timing 'Now'
+        $Rules['before.TaskView'] | Should -Be 'Present'
+        foreach ($Step in 'after-apply', 'after-restart', 'after-relogon') { $Rules["$Step.TaskView"] | Should -Be 'Absent' -Because $Step }
+        foreach ($Step in 'undone-now', 'undone') { $Rules["$Step.TaskView"] | Should -Be 'Present' -Because $Step }
+        $Rules = Get-EffectSwitchRules -Item 'task-view' -Timing 'explorerRestart'
+        $Rules['after-apply.TaskView'] | Should -Be '<any>'
+        $Rules['after-restart.TaskView'] | Should -Be 'Absent'
+        $Rules['undone-now.TaskView'] | Should -Be '<any>'
+        $Rules['refresh-undo.Outcome'] | Should -Be 'Executed'
+        $Rules = Get-EffectSwitchRules -Item 'task-view' -Timing 'signIn'
+        $Rules['after-restart.TaskView'] | Should -Be '<any>'
+        $Rules['after-relogon.TaskView'] | Should -Be 'Absent'
+        $Rules['refresh-undo.NewSessionId'] | Should -Be '<any>'
+        $Rules['undone.TaskView'] | Should -Be 'Present'
+    }
+    It 'przełączniki: odsłonięty chroniony plik systemowy = Fail na każdym kroku' -ForEach @('file-extensions', 'hidden-files') {
+        foreach ($Step in 'before', 'after-apply', 'after-restart', 'after-relogon', 'undone-now', 'undone') {
+            (Get-EffectSwitchRules -Item $_ -Timing 'signIn')["$Step.SystemFiles"] | Should -Not -Contain 'Shown'
+        }
+        $Obs = New-GoodObservations -Item $_
+        $Obs['after-relogon'].SystemFiles = 'Shown'
+        (Get-EffectVerdict -Item $_ -Observations $Obs).Verdict | Should -Be 'Fail'
+    }
+    It 'przełączniki: wartość wróciła po zalogowaniu albo cofnięcie nic nie dało = Fail; brak przycisku przed zmianą = NotMeasured' {
+        $Obs = New-GoodObservations -Item 'taskbar-left'; $Obs['after-relogon'].StartSide = 'Center'
+        (Get-EffectVerdict -Item 'taskbar-left' -Observations $Obs).Verdict | Should -Be 'Fail'
+        $Obs = New-GoodObservations -Item 'this-pc'; $Obs['undone'].StartWinE = 'ThisPC'
+        (Get-EffectVerdict -Item 'this-pc' -Observations $Obs).Verdict | Should -Be 'Fail'
+        foreach ($Pair in @(@('task-view', 'TaskView'), @('taskbar-search', 'SearchBox'))) {
+            (Get-EffectVerdict -Item $Pair[0] -Observations @{ before = @{ $Pair[1] = 'Absent' } }).Verdict | Should -Be 'NotMeasured' -Because $Pair[0]
+        }
+    }
     It 'session: niepewny użytkownik, inne konto albo sesja nadal na konsoli = Fail' {
         foreach ($Change in @(@('install', 'UserIsCertain', $false), @('apps', 'UserMatches', $false), @('disconnect', 'Disconnected', $false), @('install', 'WingetState', 'UserUncertain'), @('apps', 'UncertainApps', 25), @('autostart', 'CanToggle', $false))) {
             $Obs = New-GoodObservations -Item 'session'
@@ -253,6 +311,66 @@ Describe 'Stan ekranu z surowych odczytów' {
         Get-EffectWidgetsState -Result ([pscustomobject]@{ Buttons = @('StartButton | Start'); Error = $null }) | Should -Be 'Absent'
         Get-EffectWidgetsState -Result ([pscustomobject]@{ Buttons = @(); Error = $null }) | Should -Be 'Unknown'
         Get-EffectWidgetsState -Result ([pscustomobject]@{ Buttons = @('StartButton | Start'); Error = 'x' }) | Should -Be 'Unknown'
+    }
+    It 'okno folderu: rozszerzenia, ukryty i chroniony plik systemowy z nazw; bez zwykłego pliku Unknown' {
+        $Read = { param([string[]]$Names, $Problem) Get-EffectFileStates -Result ([pscustomobject]@{ Op = 'Folder'; Names = $Names; Error = $Problem }) }
+        $States = & $Read @('zwykly')
+        $States.Extensions | Should -Be 'Hidden'; $States.HiddenFiles | Should -Be 'Hidden'; $States.SystemFiles | Should -Be 'Hidden'
+        $States = & $Read @('ukryty.txt', 'zwykly.txt')
+        $States.Extensions | Should -Be 'Shown'; $States.HiddenFiles | Should -Be 'Shown'; $States.SystemFiles | Should -Be 'Hidden'
+        (& $Read @('systemowy', 'ukryty', 'zwykly')).SystemFiles | Should -Be 'Shown'
+        foreach ($States in (& $Read @()), (& $Read @('ukryty')), (& $Read @('zwykly') 'x'), (Get-EffectFileStates -Result $null)) { @($States.Values | Select-Object -Unique) | Should -Be @('Unknown') }
+    }
+    It 'start Eksploratora z ścieżki powłoki, nie z tytułu' {
+        $Pc = '::{20D04FE0-3AEA-1069-A2D8-08002B30309D}'; $Main = '::{F874310E-B6B7-47DC-BC84-B9E6B38F5903}'
+        Get-EffectStartFolder -Path @($Pc) | Should -Be 'ThisPC'
+        Get-EffectStartFolder -Path @($Main, $Main) | Should -Be 'Home'
+        Get-EffectStartFolder -Path @($Pc, $Main) | Should -Be 'Mixed'
+        Get-EffectStartFolder -Path @('C:\dso-pliki') | Should -Be 'Unknown'
+        Get-EffectStartFolder -Path @() | Should -Be 'Unknown'
+        Get-EffectStartFolder -Path $null | Should -Be 'Unknown'
+    }
+    It 'pasek zadań z odczytów Pro i Home: strona przycisku Start, widok zadań, wyszukiwanie; bez Start Unknown' {
+        $Bar = {
+            param([string]$Field, [object[]]$Rows, $Problem)
+            Get-EffectTaskbarIconState -Result ([pscustomobject]@{ Op = 'TaskbarIcon'; Field = $Field; TrayLeft = 0; Error = $Problem; Buttons = @($Rows | ForEach-Object { [pscustomobject]@{ Id = $_[0]; Left = $_[1]; Width = $_[2] } }) })
+        }
+        $Center = @(@('WidgetsButton', 6, 152), @('StartButton', 263, 45), @('SearchButton', 310, 220), @('TaskViewButton', 532, 44))
+        $Crowded = @(@('WidgetsButton', 10, 44), @('StartButton', 223, 45), @('SearchButton', 268, 44), @('TaskViewButton', 312, 44))
+        $Left = @(@('StartButton', 0, 55), @('Appid: MSEdge', 143, 44), @('WidgetsButton', 646, 152))
+        & $Bar 'StartSide' $Center | Should -Be 'Center'
+        & $Bar 'StartSide' $Crowded | Should -Be 'Center'
+        & $Bar 'StartSide' $Left | Should -Be 'Left'
+        & $Bar 'TaskView' $Center | Should -Be 'Present'
+        & $Bar 'TaskView' $Left | Should -Be 'Absent'
+        & $Bar 'SearchBox' $Center | Should -Be 'Present'
+        & $Bar 'SearchBox' $Left | Should -Be 'Absent'
+        & $Bar 'TaskView' @(, @('WidgetsButton', 6, 152)) | Should -Be 'Unknown'
+        & $Bar 'SearchBox' $Left 'x' | Should -Be 'Unknown'
+        & $Bar 'InnePole' $Left | Should -Be 'Unknown'
+    }
+    It 'wyniki sond przełączników trafiają do właściwych pól, a brak zrzutu pulpitu to Unknown' {
+        $Pc = '::{20D04FE0-3AEA-1069-A2D8-08002B30309D}'
+        $States = ConvertTo-EffectStates -Texts @{} -Results @(
+            [pscustomobject]@{ Op = 'Folder'; Names = @('zwykly.txt'); Shot = 'f.png'; Error = $null }
+            [pscustomobject]@{ Op = 'Desktop'; Shot = 'd.png'; Error = $null }
+            [pscustomobject]@{ Op = 'TaskbarIcon'; Field = 'TaskView'; TrayLeft = 0; Buttons = @([pscustomobject]@{ Id = 'StartButton'; Left = 0; Width = 55 }); Shot = 't.png'; Error = $null }
+            [pscustomobject]@{ Op = 'ExplorerStart'; WinE = @($Pc); Tab = @($Pc, $Pc); Icon = @($Pc); Shot = 'e.png'; Error = $null })
+        $States.Extensions | Should -Be 'Shown'
+        $States.DesktopShot | Should -Be 'd.png'
+        $States.TaskView | Should -Be 'Absent'
+        foreach ($Field in 'StartWinE', 'StartTab', 'StartIcon') { $States[$Field] | Should -Be 'ThisPC' -Because $Field }
+        $States = ConvertTo-EffectStates -Texts @{} -Results @([pscustomobject]@{ Op = 'Desktop'; Shot = $null; Error = $null }, [pscustomobject]@{ Op = 'ExplorerStart'; WinE = @($Pc); Tab = @(); Icon = @(); Shot = $null; Error = 'x' })
+        foreach ($Field in 'DesktopShot', 'StartWinE', 'StartTab', 'StartIcon') { $States[$Field] | Should -Be 'Unknown' -Because $Field }
+    }
+    It 'Ctrl+T bez nowej karty (mniej niż dwie ścieżki) to Unknown, nie start z pierwszego okna' {
+        $Pc = '::{20D04FE0-3AEA-1069-A2D8-08002B30309D}'
+        foreach ($Tab in @(, @($Pc)), @(, @())) {
+            $States = ConvertTo-EffectStates -Texts @{} -Results @([pscustomobject]@{ Op = 'ExplorerStart'; WinE = @($Pc); Tab = $Tab[0]; Icon = @($Pc); Shot = 'e.png'; Error = $null })
+            $States.StartTab | Should -Be 'Unknown' -Because "ścieżek: $(@($Tab[0]).Count)"
+            $States.StartWinE | Should -Be 'ThisPC'
+            $States.StartIcon | Should -Be 'ThisPC'
+        }
     }
     It '„Zakończ zadanie”: z drzewa okien albo ze zrzutu; bez odczytanego menu Unknown' {
         $Items = @('ListItem | Ustawienia', 'ListItem | Zakończ zadanie', 'ListItem | Zamknij okno')
@@ -374,7 +492,7 @@ Describe 'Kod wysyłany do VM' {
         'DsoEffectSession' -as [type] | Should -Not -BeNullOrEmpty
     }
     It 'pierwsza instrukcja to bezpiecznik: <_>' -ForEach @('Invoke-EffectOps', 'Remove-EffectJournal', 'Invoke-EffectRelogon', 'Invoke-EffectDisconnect', 'New-EffectStartContent', 'Get-EffectFileMenu', 'Get-EffectMenuDelay',
-        'Start-EffectOtherExplorer', 'Invoke-EffectOtherCli', 'Get-EffectUnknownFeature') {
+        'Close-EffectFolders', 'Get-EffectFolderPath', 'New-EffectFiles', 'Get-EffectFolder', 'Get-EffectDesktop', 'Get-EffectTaskbarIcon', 'Get-EffectExplorerStart', 'Start-EffectOtherExplorer', 'Invoke-EffectOtherCli', 'Get-EffectUnknownFeature') {
         # Sprawdzamy kod, bo wywołania na hoście nie ryzykujemy.
         (Get-Command $_ -CommandType Function).ScriptBlock.Ast.Body.EndBlock.Statements[0].Extent.Text | Should -Be 'Assert-EffectInsideVm'
     }

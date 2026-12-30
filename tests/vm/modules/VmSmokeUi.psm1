@@ -7,7 +7,8 @@ Opis działania:
     (UI Automation + user32, w kroku 5 mysz) oraz czysta agregacja jego wyniku na hoście. Sonda:
       1. szuka pozycji menu „Historia zmian” (UIA, po nazwie);
       2. stosuje jedną bezpieczną pozycję jak użytkownik: kategoria „Eksplorator i wygoda” → pole wyboru „Szybsze otwieranie podmenu”
-         (ux.menu-delay, safe, bez restartu, bez okna potwierdzenia) → „Zastosuj (1)”, czeka na koniec operacji;
+         (ux.menu-delay, safe, bez restartu, bez okna potwierdzenia; z przewinięciem listy, gdy wiersza nie widać) → „Zastosuj (1)”,
+         czeka na koniec operacji;
       3. otwiera „Historia zmian” i czyta nazwy wierszy listy (AutomationName wiersza = „Tytuł, rodzaj wpisu (kategoria), Stan[ – powód], data”; sonda szuka „Tytuł, *, Aktywna, *”);
       4. mierzy WM_NCHITTEST na pasku marki (44 DIP) w stanie normalnym i po maksymalizacji: punkt w środku paska, 2 px nad
          jego dolną krawędzią i 2 px pod nią (nad treścią), plus pionowy przekrój od 12 px nad paskiem do 12 px pod nim.
@@ -339,6 +340,42 @@ public static class DsoUser32 {
         } while ((Get-Date) -lt $Limit)
         return $null
     }
+    # Uzywane w krokach 2 i 6, dlatego zdefiniowane przed pierwszym krokiem.
+    function Find-ListText($List, [string]$Title, [int]$FirstWait) {
+        # Tekst wiersza listy: najpierw zwykle czekanie ($FirstWait s), potem - gdy go nie ma w drzewie UIA (lista wirtualizowana, strona
+        # "Naprawy i narzedzia" ma ok. 30 wierszy) - przewijanie od 0 do 100 proc. co 10 proc. (11 krokow), po kazdym kroku krotkie czekanie.
+        # Koniec po znalezieniu albo po ostatnim kroku (wtedy $null).
+        $Type = [System.Windows.Automation.ControlType]::Text
+        $Found = Wait-Element $List $Title $Type $FirstWait
+        if ($null -ne $Found) { return $Found }
+        try { $Scroll = $List.GetCurrentPattern([System.Windows.Automation.ScrollPattern]::Pattern) }
+        catch { Add-Step "lista: brak ScrollPattern ($($_.Exception.Message))"; return $null }
+        for ($Percent = 0; $Percent -le 100; $Percent += 10) {
+            try { $Scroll.SetScrollPercent([System.Windows.Automation.ScrollPattern]::NoScroll, $Percent) }
+            catch { Add-Step "lista: przewijanie do $Percent proc. nieudane ($($_.Exception.Message))"; return $null }
+            Start-Sleep -Milliseconds 300
+            $Found = Wait-Element $List $Title $Type 2
+            if ($null -ne $Found) { Add-Step "lista: wiersz znaleziony po przewinieciu do $Percent proc."; return $Found }
+        }
+        Add-Step "lista: wiersza nie znaleziono po przewinieciu 0-100 proc."
+        return $null
+    }
+    function Get-ListRow([string]$NavName, [string]$Title) {
+        $Nav = Find-Element $Root $NavName $ListItem
+        if ($null -eq $Nav) { throw "Brak pozycji menu '$NavName'." }
+        $Nav.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+        $List = Wait-Element $Root $T.Items ([System.Windows.Automation.ControlType]::List) 15
+        if ($null -eq $List) { throw "Brak listy '$($T.Items)'." }
+        $Text = Find-ListText $List $Title 15
+        if ($null -eq $Text) { throw "Brak tytulu wiersza '$Title' na liscie." }
+        $Walker = [System.Windows.Automation.TreeWalker]::ControlViewWalker
+        $Row = $Walker.GetParent($Text)
+        while ($null -ne $Row -and $Row.Current.ControlType.Id -ne $ListItem.Id) { $Row = $Walker.GetParent($Row) }
+        if ($null -eq $Row) { throw "Brak kontenera wiersza '$Title' (ListItem)." }
+        try { $Row.GetCurrentPattern([System.Windows.Automation.ScrollItemPattern]::Pattern).ScrollIntoView() } catch { }
+        Start-Sleep -Milliseconds 400
+        return @{ List = $List; Row = $Row; Text = $Text }
+    }
     $ListItem = [System.Windows.Automation.ControlType]::ListItem
     $Process = @(Get-Process -Name 'DSOptimizer' -ErrorAction Stop)[0]
     $Hwnd = $Process.MainWindowHandle
@@ -358,7 +395,11 @@ public static class DsoUser32 {
         $CategoryItem = Find-Element $Root $T.ProbeCategory $ListItem
         if ($null -eq $CategoryItem) { throw "Brak pozycji menu '$($T.ProbeCategory)'." }
         $CategoryItem.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
-        $Box = Wait-Element $Root $T.TweakTitle ([System.Windows.Automation.ControlType]::CheckBox) 15
+        # Pozycja lezy nisko na liscie i moze nie byc w drzewie UIA bez przewiniecia (lista wirtualizowana).
+        $List = Wait-Element $Root $T.Items ([System.Windows.Automation.ControlType]::List) 15
+        if ($null -eq $List) { throw "Brak listy '$($T.Items)'." }
+        if ($null -eq (Find-ListText $List $T.TweakTitle 15)) { throw "Brak tytulu wiersza '$($T.TweakTitle)' na liscie." }
+        $Box = Find-Element $List $T.TweakTitle ([System.Windows.Automation.ControlType]::CheckBox)
         if ($null -eq $Box) { throw "Brak pola wyboru '$($T.TweakTitle)'." }
         $Toggle = $Box.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern)
         if ($Toggle.Current.ToggleState -ne [System.Windows.Automation.ToggleState]::On) { $Toggle.Toggle() }
@@ -580,41 +621,6 @@ public static class DsoUser32 {
     if ($FilterErrors.Count -gt 0) { $Out.FilterError = $FilterErrors -join '; ' }
     # 6. Wiersze listy klikane prawdziwa mysza (model klikniecia z Task 2): tweak - klik w tytul tylko pokazuje wiersz, dwuklik przelacza pole
     #    wyboru (drugi dwuklik wraca); panel - klik w znacznik uruchomienia (trojkat) uruchamia mmc.exe (nowe okno), dwuklik w niego dokladnie raz.
-    function Find-ListText($List, [string]$Title, [int]$FirstWait) {
-        # Tekst wiersza listy: najpierw zwykle czekanie ($FirstWait s), potem - gdy go nie ma w drzewie UIA (lista wirtualizowana, strona
-        # "Naprawy i narzedzia" ma ok. 30 wierszy) - przewijanie od 0 do 100 proc. co 10 proc. (11 krokow), po kazdym kroku krotkie czekanie.
-        # Koniec po znalezieniu albo po ostatnim kroku (wtedy $null).
-        $Type = [System.Windows.Automation.ControlType]::Text
-        $Found = Wait-Element $List $Title $Type $FirstWait
-        if ($null -ne $Found) { return $Found }
-        try { $Scroll = $List.GetCurrentPattern([System.Windows.Automation.ScrollPattern]::Pattern) }
-        catch { Add-Step "lista: brak ScrollPattern ($($_.Exception.Message))"; return $null }
-        for ($Percent = 0; $Percent -le 100; $Percent += 10) {
-            try { $Scroll.SetScrollPercent([System.Windows.Automation.ScrollPattern]::NoScroll, $Percent) }
-            catch { Add-Step "lista: przewijanie do $Percent proc. nieudane ($($_.Exception.Message))"; return $null }
-            Start-Sleep -Milliseconds 300
-            $Found = Wait-Element $List $Title $Type 2
-            if ($null -ne $Found) { Add-Step "lista: wiersz znaleziony po przewinieciu do $Percent proc."; return $Found }
-        }
-        Add-Step "lista: wiersza nie znaleziono po przewinieciu 0-100 proc."
-        return $null
-    }
-    function Get-ListRow([string]$NavName, [string]$Title) {
-        $Nav = Find-Element $Root $NavName $ListItem
-        if ($null -eq $Nav) { throw "Brak pozycji menu '$NavName'." }
-        $Nav.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
-        $List = Wait-Element $Root $T.Items ([System.Windows.Automation.ControlType]::List) 15
-        if ($null -eq $List) { throw "Brak listy '$($T.Items)'." }
-        $Text = Find-ListText $List $Title 15
-        if ($null -eq $Text) { throw "Brak tytulu wiersza '$Title' na liscie." }
-        $Walker = [System.Windows.Automation.TreeWalker]::ControlViewWalker
-        $Row = $Walker.GetParent($Text)
-        while ($null -ne $Row -and $Row.Current.ControlType.Id -ne $ListItem.Id) { $Row = $Walker.GetParent($Row) }
-        if ($null -eq $Row) { throw "Brak kontenera wiersza '$Title' (ListItem)." }
-        try { $Row.GetCurrentPattern([System.Windows.Automation.ScrollItemPattern]::Pattern).ScrollIntoView() } catch { }
-        Start-Sleep -Milliseconds 400
-        return @{ List = $List; Row = $Row; Text = $Text }
-    }
     function Wait-AppIdle([int]$Seconds) {
         # Po uruchomieniu panelu aplikacja jest zajeta (IsBusy: "Odswiez stan" nieaktywne, ok. 8 s na VM) i ignoruje kolejny klik w znacznik
         # uruchomienia. Kolejny krok sondy czeka na koniec zajetosci - inaczej dwuklik trafialby w zajeta aplikacje i dawal 0 okien.

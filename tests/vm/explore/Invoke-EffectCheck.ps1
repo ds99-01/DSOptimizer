@@ -19,6 +19,10 @@ Opis działania:
       start-section           sekcja „Proponowane”/„Ostatnie”: jest -> znika -> wraca; najpierw powstaje jej treść (skróty i otwarte pliki)
       end-task, widgets       „Zakończ zadanie” w menu na pasku; przycisk widżetów
       search-web, start-tips, menu-delay   po którym kroku widać skutek (tylko zapis)
+      file-extensions, hidden-files, this-pc, taskbar-left, task-view, taskbar-search
+                              przełączniki Eksploratora i paska: skutek zaraz po zmianie, po restarcie Eksploratora, po ponownym zalogowaniu i po
+                              cofnięciu. Kiedy ma być widoczny, mówi pole effectAfter w ux.json. Chronione pliki systemowe nigdy się nie pokazują.
+                              Zrzuty pulpitu (*-desktop.png) przy file-extensions i hidden-files ocenia człowiek. Ok. 10 minut na element.
       session (Pro)           program w sesji odłączonej od konsoli zna użytkownika i nie odmawia
       two-accounts            program uruchomiony drugim kontem w sesji 'dso': użytkownik pewny i odmowa instalacji; gdy w tej sesji działa też
                               explorer.exe drugiego konta – użytkownik niepewny i odmowa. Ten explorer.exe to proces zastępczy o tej nazwie, bo
@@ -79,6 +83,12 @@ function Get-EffectItemInfo {
         @{ Name = 'search-web'; Mode = 'Record' }
         @{ Name = 'start-tips'; Mode = 'Record' }
         @{ Name = 'menu-delay'; Mode = 'Record' }
+        @{ Name = 'file-extensions' }
+        @{ Name = 'hidden-files' }
+        @{ Name = 'this-pc' }
+        @{ Name = 'taskbar-left' }
+        @{ Name = 'task-view'; Precondition = 'TaskView' }
+        @{ Name = 'taskbar-search'; Precondition = 'SearchBox' }
         @{ Name = 'session'; ProOnly = $true }
         @{ Name = 'two-accounts' }
         @{ Name = 'rustdesk' }
@@ -88,6 +98,78 @@ function Get-EffectItemInfo {
         [pscustomobject]@{ Name = $Row.Name; Mode = $(if ($Row.ContainsKey('Mode')) { $Row.Mode } else { 'Check' }); ProOnly = $Row.ContainsKey('ProOnly')
             NeedsPrevious = $Row.ContainsKey('NeedsPrevious'); Precondition = $(if ($Row.ContainsKey('Precondition')) { $Row.Precondition } else { $null }) }
     }
+}
+
+function Get-EffectSwitch {
+    # Przełączniki Eksploratora i paska: pozycja katalogu, operacje sondy, pola oceniane (przed zmianą, po niej) i pola tylko do zapisu.
+    # AppearRetry: brak przycisku przed zmianą i po cofnięciu sprawdzamy ponownie, bo pasek rysuje się z opóźnieniem.
+    [CmdletBinding()]
+    [OutputType([hashtable])]
+    param([Parameter(Mandatory)][string]$Item)
+    $Folder = @(@{ Op = 'Folder' }, @{ Op = 'Desktop' })
+    switch ($Item) {
+        'file-extensions' { return @{ Id = 'ux.file-extensions'; Ops = $Folder; Fields = [ordered]@{ Extensions = @('Hidden', 'Shown'); SystemFiles = @('Hidden', 'Hidden') }; Recorded = @('DesktopShot'); AppearRetry = @() } }
+        'hidden-files' { return @{ Id = 'ux.hidden-files'; Ops = $Folder; Fields = [ordered]@{ HiddenFiles = @('Hidden', 'Shown'); SystemFiles = @('Hidden', 'Hidden') }; Recorded = @('DesktopShot'); AppearRetry = @() } }
+        'this-pc' { return @{ Id = 'ux.explorer-this-pc'; Ops = @(@{ Op = 'ExplorerStart' }); Fields = [ordered]@{ StartWinE = @('Home', 'ThisPC'); StartIcon = @('Home', 'ThisPC') }; Recorded = @('StartTab'); AppearRetry = @() } }
+        'taskbar-left' { return @{ Id = 'ux.taskbar-left'; Ops = @(@{ Op = 'TaskbarIcon'; Field = 'StartSide' }); Fields = [ordered]@{ StartSide = @('Center', 'Left') }; Recorded = @(); AppearRetry = @() } }
+        'task-view' { return @{ Id = 'ux.taskbar-task-view'; Ops = @(@{ Op = 'TaskbarIcon'; Field = 'TaskView' }); Fields = [ordered]@{ TaskView = @('Present', 'Absent') }; Recorded = @(); AppearRetry = @('Absent') } }
+        'taskbar-search' { return @{ Id = 'ux.taskbar-search'; Ops = @(@{ Op = 'TaskbarIcon'; Field = 'SearchBox' }); Fields = [ordered]@{ SearchBox = @('Present', 'Absent') }; Recorded = @(); AppearRetry = @('Absent') } }
+        default { throw "Nieznany przełącznik '$Item'." }
+    }
+}
+
+function Get-EffectTiming {
+    # Kiedy katalog obiecuje skutek pozycji: Now (brak pola effectAfter), explorerRestart albo signIn. Reguły biorą to z katalogu, nie z drugiej listy.
+    [CmdletBinding()]
+    [OutputType([string])]
+    param([Parameter(Mandatory)][string]$Id)
+    $Path = Join-Path (Get-DsoRepoRoot) 'src\DSOptimizer.Catalog\catalog\ux.json'
+    $Entry = @([System.IO.File]::ReadAllText($Path, [System.Text.Encoding]::UTF8) | ConvertFrom-Json | ForEach-Object { $_ } | Where-Object { $_.id -eq $Id })
+    if ($Entry.Count -ne 1) { throw "Pozycji '$Id' nie ma w ux.json." }
+    $Value = [string](Get-EffectProperty -InputObject $Entry[0] -Name 'effectAfter')
+    if ($Value) { return $Value }
+    return 'Now'
+}
+
+function Get-EffectSwitchPlan {
+    # Skutek zaraz po zmianie, po restarcie Eksploratora, po ponownym zalogowaniu i po cofnięciu. Ostatnia sonda jest po tym odświeżeniu, które obiecuje katalog.
+    [CmdletBinding()]
+    param([Parameter(Mandatory)][string]$Item, [Parameter(Mandatory)][ValidateSet('Now', 'explorerRestart', 'signIn')][string]$Timing)
+    $Switch = Get-EffectSwitch -Item $Item
+    $Ops = $Switch.Ops
+    $RestartExplorer = @{ Do = 'cli'; Command = 'execute'; Id = 'tools.restart-explorer' }
+    @{ Key = 'before'; Do = 'probe'; Ops = $Ops; RetryOn = $Switch.AppearRetry }
+    @{ Key = 'apply'; Do = 'cli'; Command = 'apply'; Id = $Switch.Id }
+    @{ Key = 'after-apply'; Do = 'probe'; Ops = $Ops }
+    @{ Key = 'restart' } + $RestartExplorer
+    @{ Key = 'after-restart'; Do = 'probe'; Ops = $Ops }
+    @{ Key = 'relogon'; Do = 'relogon' }
+    @{ Key = 'after-relogon'; Do = 'probe'; Ops = $Ops }
+    @{ Key = 'undo'; Do = 'cli'; Command = 'undo'; Id = $Switch.Id }
+    @{ Key = 'undone-now'; Do = 'probe'; Ops = $Ops }
+    if ($Timing -eq 'signIn') { @{ Key = 'refresh-undo'; Do = 'relogon' } } else { @{ Key = 'refresh-undo' } + $RestartExplorer }
+    @{ Key = 'undone'; Do = 'probe'; Ops = $Ops; RetryOn = $Switch.AppearRetry }
+}
+
+function Get-EffectSwitchRules {
+    # Skutek nie może przyjść później, niż obiecuje katalog, i musi zostać po zalogowaniu. Wcześniejszy tylko zapisujemy ('<any>').
+    [CmdletBinding()]
+    param([Parameter(Mandatory)][string]$Item, [Parameter(Mandatory)][ValidateSet('Now', 'explorerRestart', 'signIn')][string]$Timing)
+    $Switch = Get-EffectSwitch -Item $Item
+    $Any = @('<any>')
+    $Rules = [ordered]@{ 'apply.Outcome' = @('Applied'); 'restart.Outcome' = @('Executed'); 'relogon.NewSessionId' = $Any; 'undo.Outcome' = @('Undone') }
+    if ($Timing -eq 'signIn') { $Rules['refresh-undo.NewSessionId'] = $Any } else { $Rules['refresh-undo.Outcome'] = @('Executed') }
+    foreach ($Field in $Switch.Fields.Keys) {
+        $Off = @($Switch.Fields[$Field][0]); $On = @($Switch.Fields[$Field][1])
+        $Rules["before.$Field"] = $Off
+        $Rules["after-apply.$Field"] = $(if ($Timing -eq 'Now') { $On } else { $Any })
+        $Rules["after-restart.$Field"] = $(if ($Timing -eq 'signIn') { $Any } else { $On })
+        $Rules["after-relogon.$Field"] = $On
+        $Rules["undone-now.$Field"] = $(if ($Timing -eq 'Now') { $Off } else { $Any })
+        $Rules["undone.$Field"] = $Off
+    }
+    foreach ($Field in $Switch.Recorded) { foreach ($Step in 'before', 'after-apply', 'after-restart', 'after-relogon', 'undone-now', 'undone') { $Rules["$Step.$Field"] = $Any } }
+    return $Rules
 }
 
 function Get-EffectPlan {
@@ -168,6 +250,7 @@ function Get-EffectPlan {
         'search-web' { $BuildNew; $Network; & $Timeline 'privacy.search-web-results' @(@{ Op = 'Search'; Query = $(if ($Language -eq 'pl') { 'pogoda' } else { 'weather' }) }) }
         'start-tips' { $BuildNew; $Network; & $Timeline 'privacy.start-recommendations' @(@{ Op = 'Start' }) }
         'menu-delay' { $BuildNew; & $Timeline 'ux.menu-delay' @(@{ Op = 'MenuDelay' }) }
+        { $_ -in 'file-extensions', 'hidden-files', 'this-pc', 'taskbar-left', 'task-view', 'taskbar-search' } { $BuildNew; Get-EffectSwitchPlan -Item $Item -Timing (Get-EffectTiming -Id (Get-EffectSwitch -Item $Item).Id) }
         'session' {
             $BuildNew
             @{ Key = 'disconnect'; Do = 'disconnect' }
@@ -249,6 +332,7 @@ function Get-EffectRules {
         'search-web' { $Rules['network.Connected'] = @('True'); & $Timeline 'Search' }
         'start-tips' { $Rules['network.Connected'] = @('True'); & $Timeline 'StartSection' }
         'menu-delay' { & $Timeline 'MenuDelay' }
+        { $_ -in 'file-extensions', 'hidden-files', 'this-pc', 'taskbar-left', 'task-view', 'taskbar-search' } { $Rules = Get-EffectSwitchRules -Item $Item -Timing (Get-EffectTiming -Id (Get-EffectSwitch -Item $Item).Id) }
         'session' {
             $Rules['disconnect.Disconnected'] = @('True')
             foreach ($Step in 'install', 'apps', 'autostart') { $Rules["$Step.UserIsCertain"] = @('True'); $Rules["$Step.UserMatches"] = @('True') }
@@ -401,6 +485,52 @@ function Get-EffectEndTaskState {
     return 'Absent'
 }
 
+function Get-EffectFileStates {
+    # Trzy pliki sondy (zwykły, ukryty, ukryty systemowy) z nazw widocznych w oknie folderu. Bez zwykłego pliku okno nie jest odczytane: Unknown.
+    [CmdletBinding()]
+    param([AllowNull()]$Result)
+    $States = [ordered]@{ Extensions = 'Unknown'; HiddenFiles = 'Unknown'; SystemFiles = 'Unknown' }
+    if ($null -eq $Result -or (Get-EffectProperty -InputObject $Result -Name 'Error')) { return $States }
+    $Names = @($Result.Names)
+    $Seen = { param([string]$Name) @($Names | Where-Object { $_ -eq $Name -or $_ -eq "$Name.txt" }).Count -gt 0 }
+    if (-not (& $Seen 'zwykly')) { return $States }
+    $States.Extensions = $(if ($Names -contains 'zwykly.txt') { 'Shown' } else { 'Hidden' })
+    $States.HiddenFiles = $(if (& $Seen 'ukryty') { 'Shown' } else { 'Hidden' })
+    $States.SystemFiles = $(if (& $Seen 'systemowy') { 'Shown' } else { 'Hidden' })
+    return $States
+}
+
+function Get-EffectStartFolder {
+    # Od czego zaczyna okno albo karta: ThisPC | Home | Mixed | Unknown. Ścieżki powłoki są takie same w każdym języku Windows.
+    [CmdletBinding()]
+    [OutputType([string])]
+    param([AllowNull()][AllowEmptyCollection()][string[]]$Path)
+    $Kinds = @($Path | Where-Object { $_ } | ForEach-Object {
+            switch ($_) { '::{20D04FE0-3AEA-1069-A2D8-08002B30309D}' { 'ThisPC' } '::{F874310E-B6B7-47DC-BC84-B9E6B38F5903}' { 'Home' } default { 'Other' } }
+        } | Select-Object -Unique)
+    if ($Kinds.Count -eq 0 -or $Kinds -contains 'Other') { return 'Unknown' }
+    if ($Kinds.Count -gt 1) { return 'Mixed' }
+    return $Kinds[0]
+}
+
+function Get-EffectTaskbarIconState {
+    # Jedno pole paska. Bez przycisku Start pasek nie jest odczytany, więc brak innego przycisku nic nie znaczy.
+    [CmdletBinding()]
+    [OutputType([string])]
+    param([AllowNull()]$Result)
+    if ($null -eq $Result -or (Get-EffectProperty -InputObject $Result -Name 'Error')) { return 'Unknown' }
+    $Buttons = @($Result.Buttons | Where-Object { $_ })
+    $Start = @($Buttons | Where-Object { $_.Id -eq 'StartButton' })
+    if ($Start.Count -ne 1) { return 'Unknown' }
+    switch ([string]$Result.Field) {
+        # Wyśrodkowany Start stoi za ikoną widżetów i daleko od krawędzi (223 px na ekranie 1024 px z pięcioma otwartymi programami), po lewej ma 0 px.
+        'StartSide' { if (([int]$Start[0].Left - [int]$Result.TrayLeft) -le [int]$Start[0].Width) { return 'Left' } else { return 'Center' } }
+        'TaskView' { if (@($Buttons | Where-Object { $_.Id -eq 'TaskViewButton' }).Count -gt 0) { return 'Present' } else { return 'Absent' } }
+        'SearchBox' { if (@($Buttons | Where-Object { $_.Id -eq 'SearchButton' }).Count -gt 0) { return 'Present' } else { return 'Absent' } }
+        default { return 'Unknown' }
+    }
+}
+
 function ConvertTo-EffectStates {
     # Wyniki operacji sondy i teksty zrzutów (nazwa pliku -> linie) -> pola obserwacji.
     [CmdletBinding()]
@@ -424,6 +554,14 @@ function ConvertTo-EffectStates {
             'TaskbarMenu' { $States['EndTask'] = Get-EffectEndTaskState -Result $Result -Lines $Lines }
             'Search' { $States['Search'] = $(if ($Failed -or -not $Shot) { 'Unknown' } else { $Shot }) }
             'MenuDelay' { $States['MenuDelay'] = $(if ($Failed) { 'Unknown' } else { [string]$Result.DelayMs }); $States['SubmenuOpenedMs'] = Get-EffectProperty -InputObject $Result -Name 'OpenedMs' }
+            'Folder' { $Files = Get-EffectFileStates -Result $Result; foreach ($Key in $Files.Keys) { $States[$Key] = $Files[$Key] } }
+            'Desktop' { $States['DesktopShot'] = $(if ($Failed -or -not $Shot) { 'Unknown' } else { $Shot }) }
+            'TaskbarIcon' { $States[[string]$Result.Field] = Get-EffectTaskbarIconState -Result $Result }
+            'ExplorerStart' {
+                foreach ($Way in @(@('StartWinE', 'WinE'), @('StartTab', 'Tab'), @('StartIcon', 'Icon'))) { $States[$Way[0]] = $(if ($Failed) { 'Unknown' } else { Get-EffectStartFolder -Path @($Result.($Way[1])) }) }
+                # Ctrl+T dodaje drugą ścieżkę; jedna to tylko okno z Win+E, więc nowej karty nie odczytano.
+                if (@($Result.Tab).Count -lt 2) { $States['StartTab'] = 'Unknown' }
+            }
             'StartContent' { $States['StartContent'] = $(if ($Failed) { 'Unknown' } else { 'Created' }) }
             'OtherExplorer' { $States['OtherExplorer'] = $(if ($Failed) { 'Unknown' } else { 'Running' }) }
             default { throw "Nieznana operacja sondy '$($Result.Op)'." }
@@ -846,6 +984,134 @@ function Get-EffectMenuDelay {
     return [pscustomobject]$Out
 }
 
+function Close-EffectFolders {
+    # Zamyka okna folderów (nie powłokę), żeby następna sonda czytała nowe okno.
+    Assert-EffectInsideVm
+    $Shell = New-Object -ComObject Shell.Application
+    for ($Try = 0; $Try -lt 4; $Try++) {
+        $Open = @($Shell.Windows())
+        if ($Open.Count -eq 0) { return }
+        foreach ($Window in $Open) { try { $Window.Quit() } catch { $null = $_ } }
+        Start-Sleep -Seconds 1
+    }
+}
+
+function Get-EffectFolderPath {
+    # Ścieżki powłoki wszystkich okien i kart Eksploratora, prosto od niego (nie tytuły, bo te zależą od języka).
+    Assert-EffectInsideVm
+    $Shell = New-Object -ComObject Shell.Application
+    return @(foreach ($Window in @($Shell.Windows())) { try { [string]$Window.Document.Folder.Self.Path } catch { $null = $_ } })
+}
+
+function New-EffectFiles {
+    # Trzy pliki w folderze i na pulpicie: zwykły, ukryty, ukryty systemowy.
+    Assert-EffectInsideVm
+    $null = New-Item -ItemType Directory -Path 'C:\dso-pliki' -Force
+    foreach ($Directory in 'C:\dso-pliki', [Environment]::GetFolderPath('Desktop')) {
+        foreach ($Entry in @(@('zwykly.txt', 'Normal'), @('ukryty.txt', 'Hidden'), @('systemowy.txt', 'Hidden, System'))) {
+            $Path = Join-Path $Directory $Entry[0]
+            if (-not (Test-Path -LiteralPath $Path)) { Set-Content -LiteralPath $Path -Value 'test' }
+            [System.IO.File]::SetAttributes($Path, [System.IO.FileAttributes]$Entry[1])
+        }
+    }
+}
+
+function Get-EffectFolder {
+    # Nowe okno folderu z trzema plikami: nazwy elementów listy tak, jak pokazuje je Eksplorator (UIA).
+    [CmdletBinding()]
+    param([Parameter(Mandatory)][ValidatePattern('^[a-z0-9-]+\z')][string]$Label)
+    Assert-EffectInsideVm
+    $Out = [ordered]@{ Op = 'Folder'; Names = @(); Shot = $null; Error = $null }
+    try {
+        Close-E4A1K2Settings
+        Close-EffectFolders
+        New-EffectFiles
+        Start-Process -FilePath (Join-Path $env:SystemRoot 'explorer.exe') -ArgumentList 'C:\dso-pliki'
+        $AE = [System.Windows.Automation.AutomationElement]
+        $IsItem = New-Object System.Windows.Automation.PropertyCondition($AE::ControlTypeProperty, [System.Windows.Automation.ControlType]::ListItem)
+        $Shell = New-Object -ComObject Shell.Application
+        for ($Try = 0; $Try -lt 15 -and @($Out.Names -like 'zwykly*').Count -eq 0; $Try++) {
+            Start-Sleep -Seconds 1
+            foreach ($Window in @($Shell.Windows())) {
+                $Path = $null
+                try { $Path = [string]$Window.Document.Folder.Self.Path } catch { $null = $_ }
+                if ($Path -eq 'C:\dso-pliki') { $Out.Names = @($AE::FromHandle([IntPtr][long]$Window.HWND).FindAll([System.Windows.Automation.TreeScope]::Descendants, $IsItem) | ForEach-Object { [string]$_.Current.Name }) }
+            }
+        }
+        $Out.Shot = Save-E4A1K2Shot -Label $Label
+    }
+    catch { $Out.Error = $_.Exception.Message }
+    finally { try { Close-EffectFolders } catch { $null = $_ } }
+    return [pscustomobject]$Out
+}
+
+function Get-EffectDesktop {
+    # Zrzut pulpitu. UIA nie widzi ikon pulpitu, więc nazwy ocenia człowiek; pulpit może czekać z odświeżeniem na F5.
+    [CmdletBinding()]
+    param([Parameter(Mandatory)][ValidatePattern('^[a-z0-9-]+\z')][string]$Label)
+    Assert-EffectInsideVm
+    $Out = [ordered]@{ Op = 'Desktop'; Shot = $null; Error = $null }
+    $Shell = $null
+    try {
+        New-EffectFiles
+        $Shell = New-Object -ComObject Shell.Application
+        $Shell.MinimizeAll(); Start-Sleep -Seconds 2
+        $Out.Shot = Save-E4A1K2Shot -Label $Label
+    }
+    catch { $Out.Error = $_.Exception.Message }
+    finally { if ($null -ne $Shell) { try { $Shell.UndoMinimizeALL() } catch { $null = $_ } } }
+    return [pscustomobject]$Out
+}
+
+function Get-EffectTaskbarIcon {
+    # Przyciski paska z położeniem (UIA). Przycisk bez prostokąta nie jest na ekranie, więc go pomijamy.
+    [CmdletBinding()]
+    param([Parameter(Mandatory)][ValidatePattern('^[a-z0-9-]+\z')][string]$Label, [string]$Field)
+    Assert-EffectInsideVm
+    $Out = [ordered]@{ Op = 'TaskbarIcon'; Field = $Field; TrayLeft = $null; Buttons = @(); Shot = $null; Error = $null }
+    try {
+        $AE = [System.Windows.Automation.AutomationElement]
+        $Tray = $AE::RootElement.FindFirst([System.Windows.Automation.TreeScope]::Children, (New-Object System.Windows.Automation.PropertyCondition($AE::ClassNameProperty, 'Shell_TrayWnd')))
+        if ($null -eq $Tray) { throw 'brak Shell_TrayWnd' }
+        $Out.TrayLeft = [int]$Tray.Current.BoundingRectangle.Left
+        $IsButton = New-Object System.Windows.Automation.PropertyCondition($AE::ControlTypeProperty, [System.Windows.Automation.ControlType]::Button)
+        $Out.Buttons = @(foreach ($Button in $Tray.FindAll([System.Windows.Automation.TreeScope]::Descendants, $IsButton)) {
+                $Rect = $Button.Current.BoundingRectangle
+                if (-not $Rect.IsEmpty) { [pscustomobject]@{ Id = [string]$Button.Current.AutomationId; Left = [int]$Rect.Left; Top = [int]$Rect.Top; Width = [int]$Rect.Width; Height = [int]$Rect.Height } }
+            })
+        $Out.Shot = Save-E4A1K2Shot -Label $Label
+    }
+    catch { $Out.Error = $_.Exception.Message }
+    return [pscustomobject]$Out
+}
+
+function Get-EffectExplorerStart {
+    # Trzy drogi do nowego Eksploratora: Win+E, nowa karta (Ctrl+T) w tym oknie i ikona na pasku.
+    [CmdletBinding()]
+    param([Parameter(Mandatory)][ValidatePattern('^[a-z0-9-]+\z')][string]$Label)
+    Assert-EffectInsideVm
+    $Out = [ordered]@{ Op = 'ExplorerStart'; WinE = @(); Tab = @(); Icon = @(); Shot = $null; Error = $null }
+    try {
+        Close-E4A1K2Settings
+        Close-EffectFolders
+        [E4A1User32]::Combo(0x5B, 0x45); Start-Sleep -Seconds 4
+        $Out.WinE = @(Get-EffectFolderPath)
+        $Out.Shot = Save-E4A1K2Shot -Label $Label
+        [E4A1User32]::Combo(0x11, 0x54); Start-Sleep -Seconds 3
+        $Out.Tab = @(Get-EffectFolderPath)
+        Close-EffectFolders
+        $Icon = @((Get-EffectTaskbarIcon -Label "$Label-pasek").Buttons | Where-Object { $_.Id -like 'Appid: Microsoft.Windows.Explorer*' }) | Select-Object -First 1
+        if ($null -eq $Icon) { throw 'brak ikony Eksploratora na pasku' }
+        [void][E4A1User32]::SetCursorPos([int]($Icon.Left + $Icon.Width / 2), [int]($Icon.Top + $Icon.Height / 2)); Start-Sleep -Milliseconds 200
+        [E4A1User32]::mouse_event(0x0002, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 60; [E4A1User32]::mouse_event(0x0004, 0, 0, 0, [UIntPtr]::Zero)
+        Start-Sleep -Seconds 4
+        $Out.Icon = @(Get-EffectFolderPath)
+    }
+    catch { $Out.Error = $_.Exception.Message }
+    finally { try { Close-EffectFolders } catch { $null = $_ } }
+    return [pscustomobject]$Out
+}
+
 function New-EffectOtherStartInfo {
     # Proces drugiego konta w sesji 'dso' (CreateProcessWithLogonW). Wbudowany Administrator dostaje od razu pełny token, więc program startuje bez okna UAC.
     [CmdletBinding()]
@@ -921,6 +1187,10 @@ function Invoke-EffectOps {
                 'TaskbarMenu' { Get-E4A1K2TaskbarMenu -Label $Label }
                 'Search' { Get-E4A1K2Search -Query ([string]$Op.Query) -Label $Label }
                 'MenuDelay' { Get-EffectMenuDelay }
+                'Folder' { Get-EffectFolder -Label $Label }
+                'Desktop' { Get-EffectDesktop -Label $Label }
+                'TaskbarIcon' { Get-EffectTaskbarIcon -Label $Label -Field ([string]$Op.Field) }
+                'ExplorerStart' { Get-EffectExplorerStart -Label $Label }
                 'StartContent' { New-EffectStartContent }
                 'OtherExplorer' { Start-EffectOtherExplorer -Op $Op }
                 'OtherCli' { Invoke-EffectOtherCli -Op $Op }
@@ -962,7 +1232,7 @@ function Get-EffectSessionScript {
     [OutputType([string])]
     param()
     $Names = @($script:EffectE4A1Definitions.Keys | Where-Object { $_ -ne 'Get-E4A1ShellProcess' } | Sort-Object) + @('Assert-EffectInsideVm', 'Initialize-EffectDesktop', 'Initialize-EffectMenu', 'New-EffectStartContent',
-        'Get-EffectFileMenu', 'Get-EffectMenuDelay', 'New-EffectOtherStartInfo', 'Start-EffectOtherExplorer', 'Invoke-EffectOtherCli', 'Invoke-EffectOps')
+        'Get-EffectFileMenu', 'Get-EffectMenuDelay', 'Close-EffectFolders', 'Get-EffectFolderPath', 'New-EffectFiles', 'Get-EffectFolder', 'Get-EffectDesktop', 'Get-EffectTaskbarIcon', 'Get-EffectExplorerStart', 'New-EffectOtherStartInfo', 'Start-EffectOtherExplorer', 'Invoke-EffectOtherCli', 'Invoke-EffectOps')
     $Header = @'
 param([Parameter(Mandatory)][string]$ResultFile, [Parameter(Mandatory)][string]$OpsFile)
 $ErrorActionPreference = 'Stop'

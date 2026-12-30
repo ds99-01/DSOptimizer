@@ -711,6 +711,17 @@ $($script:FindListTextSource)
         $script:ProbeScriptText | Should -Match ([regex]::Escape('$Text = Find-ListText $List $Title 15'))
         $script:FindListTextSource | Should -Not -Match 'catch\s*\{\s*\}'
     }
+    It 'krok 2 szuka wiersza przez Find-ListText (z przewijaniem), a obie funkcje listy są zdefiniowane raz i przed krokiem 2' {
+        $Step2 = $script:ProbeScriptText.IndexOf('# 2. Jedna bezpieczna pozycja')
+        $Step3 = $script:ProbeScriptText.IndexOf('# 3. Strona "Historia zmian"')
+        $Text = $script:ProbeScriptText.Substring($Step2, $Step3 - $Step2)
+        $Text | Should -Match ([regex]::Escape('Find-ListText $List $T.TweakTitle 15'))
+        $Text | Should -Not -Match ([regex]::Escape('Wait-Element $Root $T.TweakTitle'))
+        foreach ($Name in 'function Find-ListText', 'function Get-ListRow') {
+            ([regex]::Matches($script:ProbeScriptText, [regex]::Escape($Name))).Count | Should -Be 1 -Because $Name
+            $script:ProbeScriptText.IndexOf($Name) | Should -BeLessThan $Step2 -Because $Name
+        }
+    }
 }
 
 Describe 'Get-GuiRepairTitle' {

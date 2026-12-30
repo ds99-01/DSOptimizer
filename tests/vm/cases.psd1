@@ -748,6 +748,90 @@
             Hypothesis = 'Odczyt VM 26H2 (2026-10-21): wartość TaskbarEndTask i klucz TaskbarDeveloperSettings nie istnieją na świeżej instalacji (Home i Pro); klucz tworzy dopiero przełącznik Ustawień. Setup zapewnia brak klucza. Task 4 nie obserwował usunięcia samego klucza przy cofnięciu (klucz założył wcześniej przełącznik), więc dowodzi tego dopiero ten przypadek (Task 9). Skutek (pozycja Zakończ zadanie w menu przycisku po restarcie Eksploratora) obserwowano w eksploracji.'
         }
         @{
+            Name = 'ux-file-extensions'; TweakId = 'ux.file-extensions'; Flow = 'Full'; Catalog = 'BuiltIn'; RestorePoint = 'skip'
+            Setup = @("Remove-ItemProperty -LiteralPath 'Registry::HKEY_USERS\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' -Name 'HideFileExt' -ErrorAction SilentlyContinue")
+            Snapshot = @{ Registry = @(@{ Path = 'HKU\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'HideFileExt' }); Services = @() }
+            Expect = @{
+                Before = 'NotApplied'; ApplyExit = 0; ApplyOutcome = 'Applied'; AfterApply = 'Applied'
+                UndoExit = 0; UndoOutcome = 'Undone'; AfterUndo = 'NotApplied'
+                UserSid = '{UserSid}'; UserIsCertain = $true
+                NotWrittenTo = @(@{ Path = 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'HideFileExt' })
+                AfterApplySnapshot = @{ Registry = @(@{ Path = 'HKU\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'HideFileExt'; Exists = $true; Kind = 'DWord'; Data = '0' }) }
+                KeyPresentAfterUndo = @('HKU\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced')
+            }
+            Hypothesis = 'Stan startowy celowo inny niż original z katalogu: brak wartości. Cofnięcie ma przywrócić go z historii (SnapshotDiff pusty), klucz zostaje. Ten przypadek sprawdza zapis, detekcję i cofnięcie, nie wygląd ekranu.'
+        }
+        @{
+            Name = 'ux-hidden-files'; TweakId = 'ux.hidden-files'; Flow = 'Full'; Catalog = 'BuiltIn'; RestorePoint = 'skip'
+            Setup = @("Set-ItemProperty -LiteralPath 'Registry::HKEY_USERS\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' -Name 'Hidden' -Value 0 -Type DWord")
+            Snapshot = @{ Registry = @(@{ Path = 'HKU\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'Hidden' }); Services = @() }
+            Expect = @{
+                Before = 'NotApplied'; ApplyExit = 0; ApplyOutcome = 'Applied'; AfterApply = 'Applied'
+                UndoExit = 0; UndoOutcome = 'Undone'; AfterUndo = 'NotApplied'
+                UserSid = '{UserSid}'; UserIsCertain = $true
+                NotWrittenTo = @(@{ Path = 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'Hidden' })
+                AfterApplySnapshot = @{ Registry = @(@{ Path = 'HKU\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'Hidden'; Exists = $true; Kind = 'DWord'; Data = '1' }) }
+                KeyPresentAfterUndo = @('HKU\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced')
+            }
+            Hypothesis = 'Stan startowy celowo inny niż original z katalogu: 0 (tak cofa WinUtil). Cofnięcie ma przywrócić go z historii (SnapshotDiff pusty), klucz zostaje. Ten przypadek sprawdza zapis, detekcję i cofnięcie, nie wygląd ekranu.'
+        }
+        @{
+            Name = 'ux-explorer-this-pc'; TweakId = 'ux.explorer-this-pc'; Flow = 'Full'; Catalog = 'BuiltIn'; RestorePoint = 'skip'
+            Setup = @("Set-ItemProperty -LiteralPath 'Registry::HKEY_USERS\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' -Name 'LaunchTo' -Value 3 -Type DWord")
+            Snapshot = @{ Registry = @(@{ Path = 'HKU\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'LaunchTo' }); Services = @() }
+            Expect = @{
+                Before = 'NotApplied'; ApplyExit = 0; ApplyOutcome = 'Applied'; AfterApply = 'Applied'
+                UndoExit = 0; UndoOutcome = 'Undone'; AfterUndo = 'NotApplied'
+                UserSid = '{UserSid}'; UserIsCertain = $true
+                NotWrittenTo = @(@{ Path = 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'LaunchTo' })
+                AfterApplySnapshot = @{ Registry = @(@{ Path = 'HKU\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'LaunchTo'; Exists = $true; Kind = 'DWord'; Data = '1' }) }
+                KeyPresentAfterUndo = @('HKU\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced')
+            }
+            Hypothesis = 'Stan startowy celowo inny niż original z katalogu: 3 (Pobrane). Cofnięcie ma przywrócić go z historii (SnapshotDiff pusty), klucz zostaje. Ten przypadek sprawdza zapis, detekcję i cofnięcie, nie wygląd ekranu.'
+        }
+        @{
+            Name = 'ux-taskbar-left'; TweakId = 'ux.taskbar-left'; Flow = 'Full'; Catalog = 'BuiltIn'; RestorePoint = 'skip'
+            Setup = @("Set-ItemProperty -LiteralPath 'Registry::HKEY_USERS\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' -Name 'TaskbarAl' -Value 1 -Type DWord")
+            Snapshot = @{ Registry = @(@{ Path = 'HKU\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'TaskbarAl' }); Services = @() }
+            Expect = @{
+                Before = 'NotApplied'; ApplyExit = 0; ApplyOutcome = 'Applied'; AfterApply = 'Applied'
+                UndoExit = 0; UndoOutcome = 'Undone'; AfterUndo = 'NotApplied'
+                UserSid = '{UserSid}'; UserIsCertain = $true
+                NotWrittenTo = @(@{ Path = 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'TaskbarAl' })
+                AfterApplySnapshot = @{ Registry = @(@{ Path = 'HKU\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'TaskbarAl'; Exists = $true; Kind = 'DWord'; Data = '0' }) }
+                KeyPresentAfterUndo = @('HKU\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced')
+            }
+            Hypothesis = 'Stan startowy celowo inny niż original z katalogu: 1 (środek, zapisany jawnie). Cofnięcie ma przywrócić go z historii (SnapshotDiff pusty), klucz zostaje. Ten przypadek sprawdza zapis, detekcję i cofnięcie, nie wygląd ekranu.'
+        }
+        @{
+            Name = 'ux-taskbar-task-view'; TweakId = 'ux.taskbar-task-view'; Flow = 'Full'; Catalog = 'BuiltIn'; RestorePoint = 'skip'
+            Setup = @("Set-ItemProperty -LiteralPath 'Registry::HKEY_USERS\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' -Name 'ShowTaskViewButton' -Value 1 -Type DWord")
+            Snapshot = @{ Registry = @(@{ Path = 'HKU\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'ShowTaskViewButton' }); Services = @() }
+            Expect = @{
+                Before = 'NotApplied'; ApplyExit = 0; ApplyOutcome = 'Applied'; AfterApply = 'Applied'
+                UndoExit = 0; UndoOutcome = 'Undone'; AfterUndo = 'NotApplied'
+                UserSid = '{UserSid}'; UserIsCertain = $true
+                NotWrittenTo = @(@{ Path = 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'ShowTaskViewButton' })
+                AfterApplySnapshot = @{ Registry = @(@{ Path = 'HKU\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'ShowTaskViewButton'; Exists = $true; Kind = 'DWord'; Data = '0' }) }
+                KeyPresentAfterUndo = @('HKU\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced')
+            }
+            Hypothesis = 'Stan startowy celowo inny niż original z katalogu: 1 (przycisk, zapisany jawnie). Cofnięcie ma przywrócić go z historii (SnapshotDiff pusty), klucz zostaje. Ten przypadek sprawdza zapis, detekcję i cofnięcie, nie wygląd ekranu.'
+        }
+        @{
+            Name = 'ux-taskbar-search'; TweakId = 'ux.taskbar-search'; Flow = 'Full'; Catalog = 'BuiltIn'; RestorePoint = 'skip'
+            Setup = @("Set-ItemProperty -LiteralPath 'Registry::HKEY_USERS\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Search' -Name 'SearchboxTaskbarMode' -Value 1 -Type DWord")
+            Snapshot = @{ Registry = @(@{ Path = 'HKU\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Search'; Name = 'SearchboxTaskbarMode' }); Services = @() }
+            Expect = @{
+                Before = 'NotApplied'; ApplyExit = 0; ApplyOutcome = 'Applied'; AfterApply = 'Applied'
+                UndoExit = 0; UndoOutcome = 'Undone'; AfterUndo = 'NotApplied'
+                UserSid = '{UserSid}'; UserIsCertain = $true
+                NotWrittenTo = @(@{ Path = 'HKCU\Software\Microsoft\Windows\CurrentVersion\Search'; Name = 'SearchboxTaskbarMode' })
+                AfterApplySnapshot = @{ Registry = @(@{ Path = 'HKU\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Search'; Name = 'SearchboxTaskbarMode'; Exists = $true; Kind = 'DWord'; Data = '0' }) }
+                KeyPresentAfterUndo = @('HKU\{UserSid}\Software\Microsoft\Windows\CurrentVersion\Search')
+            }
+            Hypothesis = 'Stan startowy celowo inny niż original z katalogu: 1 (sama ikona). Cofnięcie ma przywrócić go z historii (SnapshotDiff pusty), klucz zostaje. Ten przypadek sprawdza zapis, detekcję i cofnięcie, nie wygląd ekranu.'
+        }
+        @{
             Name = 'disk-hibernation-unsupported'; TweakId = 'disk.hibernation'; Flow = 'DetectOnly'; Catalog = 'BuiltIn'; RestorePoint = 'skip'
             Expect = @{ Before = 'NotSupported' }
             Hypothesis = 'Odczyt VM 26H2 (2026-10-18): firmware Hyper-V nie obsługuje hibernacji (powercfg /a), brak hiberfil.sys, brak Control\Power\HibernateEnabled. Detekcja przez CallNtPowerInformation bez parsowania tekstu ma dać NotSupported (SystemS4 = FALSE nie był odczytany osobno; potwierdzone pośrednio: przebieg 2026-10-18 dał NotSupported na Home i Pro). Prawdziwy test, bez apply.'
