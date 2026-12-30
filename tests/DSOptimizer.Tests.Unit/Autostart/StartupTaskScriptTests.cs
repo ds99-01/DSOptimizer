@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using DSOptimizer.Core.Abstractions;
 using DSOptimizer.Core.Autostart;
+using DSOptimizer.Core.Localization;
 using DSOptimizer.Tests.Unit.Support;
 using Xunit;
 
@@ -265,6 +266,24 @@ public sealed class StartupTaskScriptTests : IDisposable
         var skip = Assert.Single(skipped);
         Assert.Equal("P_1_x64__x", skip.PackageFullName);
         Assert.Contains("maybe", skip.Reason, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData(UiLanguage.Polish, "brak TaskId")]
+    [InlineData(UiLanguage.English, "missing TaskId")]
+    public void Parse_MissingTaskId_SkippedWithReason(UiLanguage language, string reason)
+    {
+        using (L.Use(language))
+        {
+            var skipped = new List<SkippedStartupPackage>();
+
+            var tasks = StartupTaskScript.Parse(
+                """[{"PackageName":"P","PackageFullName":"P_1_x64__x","PackageFamilyName":"P_x","InstallLocation":"C:\\P","Enabled":"true"}]""",
+                skipped);
+
+            Assert.Empty(tasks);
+            Assert.Equal(new SkippedStartupPackage("P_1_x64__x", reason), Assert.Single(skipped));
+        }
     }
 
     [Fact]

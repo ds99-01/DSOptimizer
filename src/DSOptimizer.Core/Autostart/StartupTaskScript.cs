@@ -120,7 +120,7 @@ public static class StartupTaskScript
             var taskId = AppxPackages.OptionalText(item, "TaskId");
             if (taskId is null)
             {
-                skipped?.Add(new SkippedStartupPackage(fullName, "TaskId"));
+                skipped?.Add(new SkippedStartupPackage(fullName, AutostartText.MissingTaskId));
                 continue;
             }
 

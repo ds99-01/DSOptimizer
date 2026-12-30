@@ -99,7 +99,7 @@ public class HardwareEnglishTests
                 "  VBS and HVCI: VBS running, HVCI not running\r\n" +
                 "  BitLocker: C: encrypted, protection on\r\n";
             Assert.Equal(expected, SpecificationFormatter.Report(Full(), "KLIENT-PC", Now));
-            Assert.Equal("specyfikacja-2026-10-19_1042.txt", SpecificationFormatter.FileName(Now));
+            Assert.Equal("specification-2026-10-19_1042.txt", SpecificationFormatter.FileName(Now));
         }
     }
 

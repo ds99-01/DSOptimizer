@@ -342,6 +342,14 @@
       "en": "The restore point wasn't created: {0}"
     },
     {
+      "pl": "brak TaskId",
+      "en": "missing TaskId"
+    },
+    {
+      "pl": "specyfikacja-{0}.txt",
+      "en": "specification-{0}.txt"
+    },
+    {
       "pl": "Seria przerwana przed rozpoczęciem.",
       "en": "Batch interrupted before it started."
     },

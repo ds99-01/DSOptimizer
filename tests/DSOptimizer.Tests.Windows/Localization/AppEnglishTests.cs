@@ -198,15 +198,22 @@ public class AppEnglishTests
             Assert.Equal("Batch", SeriesDialogs.Component);
             Assert.Equal("Result copied to the clipboard.", SeriesDialogs.CopiedMessage);
             Assert.Equal("Couldn't copy the result to the clipboard: busy", SeriesDialogs.CopyFailedMessage("busy"));
-            Assert.Equal("The restore point wasn't created (no space). Answer: Yes, continue.", SeriesDialogs.RestorePointAnsweredMessage("no space", "Yes, continue"));
+            Assert.Equal("The restore point wasn't created. Answer: Yes, continue. Reason: no space", SeriesDialogs.RestorePointAnsweredMessage("no space", "Yes, continue"));
             Assert.Equal("Continue without a restore point? Answer: No.", SeriesDialogs.ContinueAnsweredMessage("No"));
+            using (L.Use(UiLanguage.Polish))
+            {
+                Assert.Equal(
+                    "Punkt przywracania nie powstał. Odpowiedź: Nie. Powód: Ochrona systemu jest wyłączona (błąd 1058).",
+                    SeriesDialogs.RestorePointAnsweredMessage("Ochrona systemu jest wyłączona (błąd 1058).", "Nie"));
+            }
+
 
             // Bez trwającego okna serii: ostrzeżenie w logu i „Nie” (żadne okno się nie pokazuje).
             var log = new CapturingLog();
             var dialogs = new SeriesDialogs(log, (_, _, _) => { }, new FixedClock());
             Assert.False(await dialogs.ConfirmContinueWithoutRestorePointAsync("no space"));
             Assert.Equal(
-                "Batch: The restore point wasn't created (no space) and the batch window isn't open – \"No\" was assumed.",
+                "Batch: The restore point wasn't created and the batch window isn't open – \"No\" was assumed. Reason: no space",
                 Assert.Single(log.Lines));
         }
     }

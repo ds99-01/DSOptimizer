@@ -41,7 +41,7 @@ public sealed class SeriesDialogs : ISeriesDialogs
 
     /// <summary>Linia pliku logu po odpowiedzi na pytanie o kontynuację bez punktu przywracania.</summary>
     public static string RestorePointAnsweredMessage(string reason, string answer)
-        => L.F("Punkt przywracania nie powstał ({0}). Odpowiedź: {1}.", reason, answer);
+        => L.F("Punkt przywracania nie powstał. Odpowiedź: {1}. Powód: {0}", reason, answer);
 
     /// <summary>Linia dziennika okna po odpowiedzi na pytanie o kontynuację bez punktu przywracania.</summary>
     public static string ContinueAnsweredMessage(string answer) => L.F("Kontynuować bez punktu przywracania? Odpowiedź: {0}.", answer);
@@ -112,7 +112,7 @@ public sealed class SeriesDialogs : ISeriesDialogs
         var running = _running;
         if (running is null || !running.IsRunning)
         {
-            _log.Warn(Component, L.F("Punkt przywracania nie powstał ({0}), a okno serii nie trwa – przyjęto „Nie”.", reason));
+            _log.Warn(Component, L.F("Punkt przywracania nie powstał, a okno serii nie trwa – przyjęto „Nie”. Powód: {0}", reason));
             return false;
         }
 

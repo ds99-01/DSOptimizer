@@ -570,6 +570,10 @@
       "en": "The copy's path goes through a junction or link: {0}"
     },
     {
+      "pl": "Nie można sprawdzić, dokąd prowadzi ścieżka kopii: {0}",
+      "en": "Can't check where the copy's path leads: {0}"
+    },
+    {
       "pl": "Brak uprawnień, by wylistować folder {0}: {1}",
       "en": "No permission to list the folder {0}: {1}"
     },
@@ -604,6 +608,10 @@
     {
       "pl": "ścieżka prowadzi przez link (junction albo dowiązanie symboliczne): {0} – wybierz inne miejsce",
       "en": "the path leads through a link (junction or symbolic link): {0} – choose another location"
+    },
+    {
+      "pl": "nie można sprawdzić, dokąd prowadzi ścieżka: {0} – wybierz inne miejsce",
+      "en": "can't check where the path leads: {0} – choose another location"
     },
     {
       "pl": "Rozmiar pliku zmienił się w trakcie odczytu.",

@@ -330,12 +330,12 @@
       "en": "Couldn't copy the result to the clipboard: {0}"
     },
     {
-      "pl": "Punkt przywracania nie powstał ({0}), a okno serii nie trwa – przyjęto „Nie”.",
-      "en": "The restore point wasn't created ({0}) and the batch window isn't open – \"No\" was assumed."
+      "pl": "Punkt przywracania nie powstał, a okno serii nie trwa – przyjęto „Nie”. Powód: {0}",
+      "en": "The restore point wasn't created and the batch window isn't open – \"No\" was assumed. Reason: {0}"
     },
     {
-      "pl": "Punkt przywracania nie powstał ({0}). Odpowiedź: {1}.",
-      "en": "The restore point wasn't created ({0}). Answer: {1}."
+      "pl": "Punkt przywracania nie powstał. Odpowiedź: {1}. Powód: {0}",
+      "en": "The restore point wasn't created. Answer: {1}. Reason: {0}"
     },
     {
       "pl": "Kontynuować bez punktu przywracania? Odpowiedź: {0}.",

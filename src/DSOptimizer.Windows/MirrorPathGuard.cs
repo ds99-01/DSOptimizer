@@ -26,9 +26,11 @@ internal static class MirrorPathGuard
 
     private static void RefuseLink(FileSystemInfo entry)
     {
-        if (ReparseLinks.IsLink(entry.FullName))
+        if (ReparseLinks.IsLink(entry.FullName, out var tagUnreadable))
         {
-            throw new IOException(L.F("Ścieżka kopii prowadzi przez junction albo dowiązanie: {0}", entry.FullName));
+            throw new IOException(tagUnreadable
+                ? L.F("Nie można sprawdzić, dokąd prowadzi ścieżka kopii: {0}", entry.FullName)
+                : L.F("Ścieżka kopii prowadzi przez junction albo dowiązanie: {0}", entry.FullName));
         }
     }
 }

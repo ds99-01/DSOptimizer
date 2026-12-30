@@ -19,6 +19,9 @@ public static class AutostartText
 
     public static string SourceUnreadable(string where, string error) => L.F("Nie udało się odczytać {0}: {1}", where, error);
 
+    /// <summary>Powód pominięcia zadania startowego bez <c>TaskId</c> w manifeście.</summary>
+    public static string MissingTaskId => L.T("brak TaskId");
+
     public static string ValueSkipped(string key, string name) => L.F("Pominięto wartość {1} w {0}: nieobsługiwany typ.", key, name);
 
     public static string MeasurementFileSkipped(string file) => L.F("Pominięto plik pomiaru Windows {0}: błędny format.", file);

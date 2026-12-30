@@ -1,5 +1,7 @@
+using System.Globalization;
 using System.IO;
 using System.Security.AccessControl;
+using DSOptimizer.Core.Localization;
 using DSOptimizer.Tests.Windows.Support;
 using DSOptimizer.Windows;
 using Xunit;
@@ -88,6 +90,42 @@ public class ReparseLinksTests
         {
             SetAccess(temp.Sub("j"), "D:P(A;;FA;;;WD)");
         }
+    }
+
+    [Theory]
+    [InlineData(
+        UiLanguage.Polish,
+        "nie można sprawdzić, dokąd prowadzi ścieżka: {0} – wybierz inne miejsce",
+        "Nie można sprawdzić, dokąd prowadzi ścieżka kopii: {0}")]
+    [InlineData(
+        UiLanguage.English,
+        "can't check where the path leads: {0} – choose another location",
+        "Can't check where the copy's path leads: {0}")]
+    public void TagUnreadable_WriteRefused_ReasonDoesNotClaimLink(UiLanguage language, string report, string copy)
+    {
+        using var temp = new TempDirectory();
+        Directory.CreateDirectory(temp.Sub("cel"));
+        Junction.Create(temp.Sub("j"), temp.Sub("cel"));
+        SetAccess(temp.Sub("j"), "D:P(D;;0x100000;;;WD)(A;;FA;;;WD)");
+        try
+        {
+            using (ThreadPrivileges.Disable(ThreadPrivileges.Backup, ThreadPrivileges.Restore))
+            using (L.Use(language))
+            {
+                var result = Assert.Single(new ReportFileWriter(temp.AppRoot, null).Save(temp.Sub(@"j\r.txt"), "x"));
+                Assert.False(result.Saved);
+                Assert.Equal(string.Format(CultureInfo.InvariantCulture, report, temp.Sub("j")), result.Error);
+
+                var ex = Assert.Throws<IOException>(() => MirrorPathGuard.EnsureDirectory(temp.Sub("j")));
+                Assert.Equal(string.Format(CultureInfo.InvariantCulture, copy, temp.Sub("j")), ex.Message);
+            }
+        }
+        finally
+        {
+            SetAccess(temp.Sub("j"), "D:P(A;;FA;;;WD)");
+        }
+
+        Assert.Empty(Directory.GetFileSystemEntries(temp.Sub("cel")));
     }
 
     private static void SetAccess(string directory, string sddl)

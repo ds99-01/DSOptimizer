@@ -41,6 +41,10 @@ public sealed class ReportFileWriter
     internal static string LinkReason(string link)
         => L.F("ścieżka prowadzi przez link (junction albo dowiązanie symboliczne): {0} – wybierz inne miejsce", link);
 
+    /// <summary>Powód odmowy, gdy nie da się sprawdzić, czy <paramref name="path"/> jest linkiem.</summary>
+    internal static string UnreadableReason(string path)
+        => L.F("nie można sprawdzić, dokąd prowadzi ścieżka: {0} – wybierz inne miejsce", path);
+
     /// <summary>
     /// Wyniki: najpierw plik z okna zapisu, potem kopia obok exe (gdy jest). Istniejący plik jest nadpisywany w całości.
     /// Odmowa = jeden wynik z powodem.
@@ -141,8 +145,8 @@ public sealed class ReportFileWriter
             return ProtectedLocationReason;
         }
 
-        var link = ReparseLinks.FirstLink(targetPath);
-        return link is null ? null : LinkReason(link);
+        var link = ReparseLinks.FirstLink(targetPath, out var tagUnreadable);
+        return link is null ? null : tagUnreadable ? UnreadableReason(link) : LinkReason(link);
     }
 
     private static ReportSaveResult WriteCopy(string path, string content, Action prepare)

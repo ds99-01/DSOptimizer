@@ -21,8 +21,15 @@ internal static class ReparseLinks
     /// True, gdy istniejący plik albo folder jest punktem ponownej analizy ze znacznikiem name surrogate albo nieodczytanym.
     /// Brak elementu = false. Otwarcie bez podążania za linkiem nie pobiera placeholdera z chmury.
     /// </summary>
-    public static bool IsLink(string path)
+    public static bool IsLink(string path) => IsLink(path, out _);
+
+    /// <summary>
+    /// Jak <see cref="IsLink(string)"/>; <paramref name="tagUnreadable"/> = true, gdy wynik to odmowa z powodu nieodczytanego
+    /// znacznika (nie wiadomo, czy to link – komunikat nie może tak twierdzić).
+    /// </summary>
+    public static bool IsLink(string path, out bool tagUnreadable)
     {
+        tagUnreadable = false;
         FileAttributes attributes;
         try
         {
@@ -53,6 +60,7 @@ internal static class ReparseLinks
                 out NativeMethods.FileAttributeTagInfo info,
                 (uint)Marshal.SizeOf<NativeMethods.FileAttributeTagInfo>()))
         {
+            tagUnreadable = true;
             return true;
         }
 
@@ -60,11 +68,15 @@ internal static class ReparseLinks
     }
 
     /// <summary>Pierwszy link (pełna ścieżka) na drodze od elementu przez wszystkich przodków; <c>null</c>, gdy żadnego nie ma.</summary>
-    public static string? FirstLink(string path)
+    public static string? FirstLink(string path) => FirstLink(path, out _);
+
+    /// <summary>Jak <see cref="FirstLink(string)"/>; <paramref name="tagUnreadable"/> jak w <see cref="IsLink(string, out bool)"/>.</summary>
+    public static string? FirstLink(string path, out bool tagUnreadable)
     {
+        tagUnreadable = false;
         for (var current = new DirectoryInfo(path); current is not null; current = current.Parent)
         {
-            if (IsLink(current.FullName))
+            if (IsLink(current.FullName, out tagUnreadable))
             {
                 return current.FullName;
             }

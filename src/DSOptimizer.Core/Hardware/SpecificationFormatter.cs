@@ -74,7 +74,7 @@ public static class SpecificationFormatter
     }
 
     public static string FileName(DateTime localNow)
-        => "specyfikacja-" + localNow.ToString("yyyy-MM-dd_HHmm", Invariant) + ".txt";
+        => L.F("specyfikacja-{0}.txt", localNow.ToString("yyyy-MM-dd_HHmm", Invariant));
 
     private static List<BuiltGroup> Build(HardwareSnapshot snapshot, bool forReport) => new()
     {
