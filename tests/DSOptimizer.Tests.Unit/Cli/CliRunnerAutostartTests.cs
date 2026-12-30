@@ -212,6 +212,55 @@ public class CliRunnerAutostartTests
         Assert.Empty(f.Engine.Registry.WriteLog);
     }
 
+    [Fact]
+    public void UndoAutostart_Refused_ReportsIdFromJournal()
+    {
+        var f = new Fixture();
+        f.Run(CliCommand.SetAutostart, OneDriveId, AutostartState.Disabled);
+        f.Run(CliCommand.UndoAutostart, OneDriveId);
+        var writes = f.Engine.Registry.WriteLog.Count;
+
+        var report = f.Run(CliCommand.UndoAutostart, OneDriveId.ToUpperInvariant());
+
+        Assert.Equal(TweakOutcome.Refused, report.Outcome);
+        Assert.Equal(OneDriveId, report.TweakId);
+        Assert.Equal(writes, f.Engine.Registry.WriteLog.Count);
+    }
+
+    [Fact]
+    public void UndoAutostart_Refused_DoesNotReadList()
+    {
+        var f = new Fixture();
+
+        var report = f.Run(CliCommand.UndoAutostart, OneDriveId);
+
+        Assert.Equal(TweakOutcome.Refused, report.Outcome);
+        Assert.Empty(f.Reader.Contexts);
+    }
+
+    [Fact]
+    public void UndoAutostart_JournalUnreadable_ReportsIdAsTyped()
+    {
+        var f = new Fixture();
+        f.Engine.Journal.LoadException = new JournalStoreException("uszkodzony");
+
+        var report = f.Run(CliCommand.UndoAutostart, OneDriveId.ToUpperInvariant());
+
+        Assert.Equal(TweakOutcome.Failed, report.Outcome);
+        Assert.Equal(OneDriveId.ToUpperInvariant(), report.TweakId);
+    }
+
+    [Fact]
+    public void UndoAutostart_UnknownId_ReportsIdAsTyped()
+    {
+        var f = new Fixture();
+
+        var report = f.Run(CliCommand.UndoAutostart, "run:user:BrakTakiej");
+
+        Assert.Equal(TweakOutcome.Refused, report.Outcome);
+        Assert.Equal("run:user:BrakTakiej", report.TweakId);
+    }
+
     // Cofnięcie, które nie przywróciło stanu: kod 4, a raport mówi, czego nie przywrócono (pole notRestored).
     [Fact]
     public void UndoAutostart_RestoreFails_Exit4_ReportsNotRestored()

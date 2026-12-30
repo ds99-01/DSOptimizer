@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using DSOptimizer.Core.Abstractions;
 using DSOptimizer.Core.Errors;
 using DSOptimizer.Core.Journal;
 using DSOptimizer.Core.Localization;
@@ -143,7 +144,7 @@ public sealed partial class TweakEngine
                 {
                     problems.Add(L.F("{0}: po cofnięciu stan różni się od zapisanego ({1})", operation.Describe(), current.Describe()));
                 }
-                else if (record.CreatedKeyRoot is { } root && !string.Equals(root, current.CreatedKeyRoot, StringComparison.OrdinalIgnoreCase))
+                else if (record.CreatedKeyRoot is { } root && !string.Equals(root, current.CreatedKeyRoot, StringComparison.OrdinalIgnoreCase) && KeyMayExist(root))
                 {
                     var warning = L.F("Klucz {0} pozostał po cofnięciu (nie jest pusty).", root);
                     if (!warnings.Contains(warning))
@@ -161,6 +162,20 @@ public sealed partial class TweakEngine
 
                 problems.Add(L.F("{0}: nie można zweryfikować stanu – {1}", operation.Describe(), ex.Message));
             }
+        }
+    }
+
+    /// <summary>False tylko po odpowiedzi „klucza nie ma”; gdy istnienia nie da się odczytać, ostrzeżenie o pozostałym kluczu zostaje.</summary>
+    private bool KeyMayExist(string path)
+    {
+        try
+        {
+            return _s.Registry.KeyStatus(path) != ReadStatus.NotFound;
+        }
+        catch (ArgumentException)
+        {
+            // Ścieżka z journala, której rejestr nie przyjmuje.
+            return true;
         }
     }
 

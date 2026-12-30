@@ -284,9 +284,16 @@ public sealed class AutostartEngine
         }
 
         var entry = AutostartJournal.FindActive(document!, itemId, context.UserSid);
-        return entry is null
-            ? Finish(itemId, TweakOutcome.Refused, AutostartText.NoActiveEntry, warnings)
-            : UndoIn(document!, entry.EntryId, context, warnings);
+        if (entry is null)
+        {
+            // Id w wyniku jak w journalu (wielkość liter), nie jak wpisano.
+            var known = document!.Entries.LastOrDefault(candidate =>
+                string.Equals(candidate.Kind, JournalEntry.AutostartKind, StringComparison.Ordinal)
+                && string.Equals(candidate.TweakId, itemId, StringComparison.OrdinalIgnoreCase));
+            return Finish(known?.TweakId ?? itemId, TweakOutcome.Refused, AutostartText.NoActiveEntry, warnings);
+        }
+
+        return UndoIn(document!, entry.EntryId, context, warnings);
     }
 
     /// <summary>Odmowy i cofnięcie wpisu w już wczytanym journalu (jeden odczyt na wywołanie, ostrzeżenie odczytu w wyniku).</summary>

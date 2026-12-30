@@ -150,8 +150,11 @@ public class CatalogScriptTextRulesTests
     [Fact]
     public void GetDsoTextLiterals_DoNotMentionWindowsVersionName()
     {
-        var hits = LoadCatalogScripts()
+        var literals = LoadCatalogScripts()
             .SelectMany(s => CatalogScriptTextScanner.TextCallLiterals(s.Text).Select(l => (s.Id, Literal: l)))
+            .ToList();
+        Assert.NotEmpty(literals);
+        var hits = literals
             .Where(x => x.Literal.IndexOf("26H2", StringComparison.Ordinal) >= 0)
             .Select(x => x.Id + ": " + x.Literal)
             .ToList();

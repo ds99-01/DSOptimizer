@@ -340,7 +340,7 @@ public class RegistryValueOperationTests
         => Assert.Equal(OperationState.Mismatch, DetectIn(UiLanguage.English));
 
     [Fact]
-    public void Localized_Detect_DwordWithSameNumber_IsMismatch()
+    public void Localized_Detect_OtherValueType_IsMismatch()
     {
         // Wartość innego typu niż String nie jest naszym wpisem, nawet z tą samą treścią (ExpandString) albo liczbą (DWORD).
         _registry.Set(Path, "MUIVerb", RegValue.FromExpandString(EnglishLabel));

@@ -119,6 +119,38 @@ public class EngineUndoTests
         Assert.True(f.Registry.HasKey(TestTweaks.NewKeyPath));
     }
 
+    // Klucz z journala zniknął razem z kluczem nadrzędnym: „najwyższy brakujący” leży wtedy wyżej niż zapisany, ale nic nie zostało.
+    [Fact]
+    public void Undo_CreatedKeyGoneWithItsParent_NoWarning()
+    {
+        var f = new EngineFixture();
+        f.Registry.CreateKey(@"HKLM\SOFTWARE\DSO");
+        var engine = f.CreateEngine();
+        engine.Apply(TestTweaks.TwoValuesInNewKey());
+        f.Registry.DeleteKeyTree(@"HKLM\SOFTWARE\DSO");
+
+        var result = engine.Undo(TestTweaks.TwoValuesInNewKey());
+
+        Assert.Equal(TweakOutcome.Undone, result.Outcome);
+        Assert.Empty(result.Warnings);
+    }
+
+    [Fact]
+    public void Undo_CreatedKeyStatusUnreadable_KeepsWarning()
+    {
+        var f = new EngineFixture();
+        f.Registry.CreateKey(@"HKLM\SOFTWARE\DSO");
+        var engine = f.CreateEngine();
+        engine.Apply(TestTweaks.TwoValuesInNewKey());
+        f.Registry.DeleteKeyTree(@"HKLM\SOFTWARE\DSO");
+        f.Registry.DenyKey(@"HKLM\SOFTWARE\DSO\Nowy");
+
+        var result = engine.Undo(TestTweaks.TwoValuesInNewKey());
+
+        Assert.Equal(TweakOutcome.Undone, result.Outcome);
+        Assert.Contains(result.Warnings, w => w.StartsWith("Klucz ", StringComparison.Ordinal));
+    }
+
     [Fact]
     public void Undo_LegacyJournalEntry_DoesNotDeleteKeys()
     {

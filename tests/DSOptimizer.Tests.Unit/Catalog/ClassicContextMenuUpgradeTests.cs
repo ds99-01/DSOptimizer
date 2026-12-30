@@ -73,6 +73,7 @@ public class ClassicContextMenuUpgradeTests
         var result = engine.Undo(Current());
 
         Assert.Equal(TweakOutcome.Undone, result.Outcome);
+        Assert.Empty(result.Warnings);
         Assert.Equal(DetectionState.NotApplied, result.FinalState);
         Assert.Equal(ReadStatus.NotFound, f.Registry.KeyStatus(ClsidKey(f, Old)));
         Assert.Equal(ReadStatus.NotFound, f.Registry.KeyStatus(ClsidKey(f, New)));

@@ -558,6 +558,29 @@ public class WebDownloaderTests
         Assert.Equal("{\"ok\":true}", result.Body);
     }
 
+    [Fact]
+    public void DirectConnection_GetText_Redirect_NotFollowed()
+    {
+        using var server = new LoopbackHttpServer((c, s) =>
+        {
+            if (c.Request.Url.AbsolutePath == "/a")
+            {
+                LoopbackHttpServer.Respond(c, 302, location: s.Url("/b").AbsoluteUri);
+            }
+            else
+            {
+                LoopbackHttpServer.Respond(c, 200, Encoding.UTF8.GetBytes("b"));
+            }
+        });
+
+        var result = new WebDownloader("DSOptimizer", directConnection: true).GetText(server.Url("/a"), Json, Generous);
+
+        Assert.Equal(WebFailure.HttpStatus, result.Failure);
+        Assert.Equal(302, result.StatusCode);
+        Assert.Null(result.Body);
+        Assert.Equal(new[] { "/a" }, server.Requests.Select(r => r.Path));
+    }
+
     [Theory]
     [InlineData("ftp://localhost/x")]
     [InlineData("file:///C:/x.msi")]

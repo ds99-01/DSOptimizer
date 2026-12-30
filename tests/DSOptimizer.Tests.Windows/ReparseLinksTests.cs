@@ -1,4 +1,5 @@
 using System.IO;
+using System.Security.AccessControl;
 using DSOptimizer.Tests.Windows.Support;
 using DSOptimizer.Windows;
 using Xunit;
@@ -52,6 +53,48 @@ public class ReparseLinksTests
         Junction.Create(temp.Sub("j"), temp.Sub("cel"));
 
         Assert.Equal(temp.Sub("j"), ReparseLinks.FirstLink(temp.Sub(@"j\a\r.txt")));
+    }
+
+    [Fact]
+    public void IsLink_FileSymlink_True()
+    {
+        using var temp = new TempDirectory();
+        File.WriteAllText(temp.Sub("cel.txt"), "x");
+        FileLinks.FileSymlink(temp.Sub("link.txt"), temp.Sub("cel.txt"));
+
+        Assert.True(ReparseLinks.IsLink(temp.Sub("link.txt")));
+        Assert.Equal(temp.Sub("link.txt"), ReparseLinks.FirstLink(temp.Sub("link.txt")));
+    }
+
+    [Fact]
+    public void IsLink_TagUnreadable_True()
+    {
+        // Odmowa SYNCHRONIZE tylko na junction w %TEMP%\dso-tests\<guid>: atrybuty dalej się czytają, a otwarcie po znacznik już nie.
+        using var temp = new TempDirectory();
+        Directory.CreateDirectory(temp.Sub("cel"));
+        Junction.Create(temp.Sub("j"), temp.Sub("cel"));
+        // SDDL, bo FileSystemAccessRule usuwa SYNCHRONIZE z reguł odmowy.
+        SetAccess(temp.Sub("j"), "D:P(D;;0x100000;;;WD)(A;;FA;;;WD)");
+        try
+        {
+            // SeBackupPrivilege/SeRestorePrivilege omijają odmowę z ACL (Git Bash włącza oba), więc wyłączone w tokenie wątku.
+            using (ThreadPrivileges.Disable(ThreadPrivileges.Backup, ThreadPrivileges.Restore))
+            {
+                Assert.True((File.GetAttributes(temp.Sub("j")) & FileAttributes.ReparsePoint) != 0);
+                Assert.True(ReparseLinks.IsLink(temp.Sub("j")));
+            }
+        }
+        finally
+        {
+            SetAccess(temp.Sub("j"), "D:P(A;;FA;;;WD)");
+        }
+    }
+
+    private static void SetAccess(string directory, string sddl)
+    {
+        var acl = Directory.GetAccessControl(directory);
+        acl.SetSecurityDescriptorSddlForm(sddl, AccessControlSections.Access);
+        Directory.SetAccessControl(directory, acl);
     }
 
     [Fact]
