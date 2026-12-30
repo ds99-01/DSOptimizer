@@ -20,7 +20,7 @@ namespace DSOptimizer.Windows;
 /// <c>CreateProcessW</c> pełnej ścieżki przez <see cref="RedirectedProcess.Start"/> (stdout i stderr jednym potokiem, stdin = NUL,
 /// dziedziczone tylko te dwa uchwyty), **bez Job Objectu**. Po <c>waitLimit</c> zwraca od razu <c>TimedOut=true</c> i
 /// <c>ExitCode=null</c>, a proces działa dalej (przeżywa też zamknięcie DSOptimizera). Potoku nie zamykamy pod działającym procesem
-/// (Ruling R16: błąd zapisu na stdout mógłby przerwać narzędzie albo instalator w trakcie pracy): wątek czytający przechodzi w tło
+/// (błąd zapisu na stdout mógłby przerwać narzędzie albo instalator w trakcie pracy): wątek czytający przechodzi w tło
 /// (<see cref="PipeReader.Detach"/>), opróżnia potok do EOF, odrzuca dane i dopiero wtedy zamyka swój koniec. Tak samo, gdy proces
 /// się skończył, a koniec zapisu trzyma jeszcze jego potomek dłużej niż <see cref="System32ToolRunner.ReaderLimit"/>. Bajty z potoku
 /// idą na bieżąco do <see cref="ConsoleLineSplitter"/> z podanym kodowaniem (UTF-16LE wykrywane z pierwszych bajtów), a gotowe linie

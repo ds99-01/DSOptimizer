@@ -173,7 +173,7 @@ public sealed class InstallSession : IInstallPageSession
         {
             sources.Add(InstallText.GitHubSourceValue);
 
-            // „Wymaga internetu.” raz na okno (M4): w serii mieszanej mówi to już ostrzeżenie winget.
+            // „Wymaga internetu.” raz na okno: w serii mieszanej mówi to już ostrzeżenie winget.
             warnings.Add(anyWinget ? InstallText.SeriesWarningGitHub : InstallText.SeriesWarningGitHubOnly);
         }
 

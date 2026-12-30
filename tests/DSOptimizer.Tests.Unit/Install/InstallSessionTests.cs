@@ -196,7 +196,7 @@ public class InstallSessionTests
     [Fact]
     public void Load_ReadFails_NotWorkingWithReaderText_NoWingetCall()
     {
-        // Kontrakt Tasku 5: błąd odczytu listy = NotWorking z tekstem odczytu, a nie „winget nie działa”; strona go zachowuje.
+        // Kontrakt: błąd odczytu listy = NotWorking z tekstem odczytu, a nie „winget nie działa”; strona go zachowuje.
         var f = new Fixture();
         f.Reader.ReadThrows = new InvalidOperationException("brak dostępu");
 
@@ -630,7 +630,7 @@ public class InstallSessionTests
     [Fact]
     public void Install_Timeout_LockReleased()
     {
-        // Review Focus 4: limit minął, instalator dalej działa – pozycja „Nie potwierdzono”, reszta nieuruchomiona, blokada wolna.
+        // Limit minął, instalator dalej działa – pozycja „Nie potwierdzono”, reszta nieuruchomiona, blokada wolna.
         var f = new Fixture();
         f.InstallResult = _ => FakeWingetRunner.TimedOut();
 
@@ -713,7 +713,7 @@ public class InstallSessionTests
 
         Assert.Equal(new[] { SeriesWarning, GitHubWarning }, confirmation.Warnings);
 
-        // M4: „Wymaga internetu.” raz (ostrzeżenie winget), GitHub i PURSLANE raz – w ostrzeżeniu pozycji RustDesk.
+        // „Wymaga internetu.” raz (ostrzeżenie winget), GitHub i PURSLANE raz – w ostrzeżeniu pozycji RustDesk.
         Assert.Equal(1, Occurrences(AllWarnings(confirmation), "Wymaga internetu"));
         Assert.Equal(1, Occurrences(AllWarnings(confirmation), "PURSLANE"));
         Assert.Equal(1, Occurrences(AllWarnings(confirmation), "GitHub"));

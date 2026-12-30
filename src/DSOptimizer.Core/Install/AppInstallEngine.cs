@@ -115,7 +115,7 @@ public sealed class AppInstallEngine
         {
             var target = targets[i];
             var index = i;
-            // Limit czasu, brak sieci i „Zatrzymaj” wygrywają z niedostępnością pozycji (review Tasku 2, M2): reszta serii jest
+            // Limit czasu, brak sieci i „Zatrzymaj” wygrywają z niedostępnością pozycji: reszta serii jest
             // pominięta, a seria po „Zatrzymaj” – zatrzymana, także gdy zostały w niej tylko pozycje, które i tak by nie ruszyły.
             if (endReason is not null)
             {

@@ -62,7 +62,7 @@ $script:CaseLanguages = @('pl', 'en', 'system')
 $script:CliTimeoutRange = @(60, 7200)
 $script:FlowsSupported = @('Full', 'ApplyOnly', 'DetectOnly', 'Execute', 'Reboot', 'AppRemove', 'AppInstall', 'Autostart')
 # Flow AppInstall (Etap 4c): klucze przypadku i Expect; Installed tylko przy list-install, Outcomes i WingetCodes tylko przy
-# install-apps. WingetCodes (M2 final review): id -> dozwolone wartości pola wingetCode raportu (0x + 8 cyfr szesnastkowych,
+# install-apps. WingetCodes: id -> dozwolone wartości pola wingetCode raportu (0x + 8 cyfr szesnastkowych,
 # wielkie litery) albo $null = pozycja bez kodu (winget nie startował).
 $script:AppInstallKeys = @('Name', 'Flow', 'Command', 'AppIds', 'AppsCatalog', 'RunAs', 'Setup', 'Check', 'Cleanup', 'Expect', 'Hypothesis', 'Skip')
 $script:AppInstallCommands = @('install-apps', 'list-install')
@@ -501,7 +501,7 @@ function Import-VmCases {
             foreach ($Key in @('Catalog', 'Snapshot')) {
                 if ($Case.ContainsKey($Key)) { throw "Przypadek '$Label': klucz '$Key' nie dotyczy Flow 'AppRemove' (CLI aplikacji nie używa katalogu tweaków, stan po usunięciu sprawdza Check)." }
             }
-            # Start-Process w VM nie cytuje -ArgumentList, więc id ze spacją rozpadłby się na dwa argumenty (Ruling R6).
+            # Start-Process w VM nie cytuje -ArgumentList, więc id ze spacją rozpadłby się na dwa argumenty.
             if ($Case.AppId -isnot [string] -or [string]::IsNullOrWhiteSpace($Case.AppId) -or $Case.AppId -match '\s') {
                 throw "Przypadek '$Label': 'AppId' musi być niepustym tekstem bez spacji (Start-Process w VM nie cytuje argumentów)."
             }
@@ -785,7 +785,7 @@ function ConvertTo-DsoCliArguments {
     }
     else {
         if ([string]::IsNullOrWhiteSpace($TweakId)) { throw "Polecenie $Command wymaga id." }
-        # Start-Process w VM nie cytuje argumentów: id ze spacją rozpadłby się na dwa (Ruling R6).
+        # Start-Process w VM nie cytuje argumentów: id ze spacją rozpadłby się na dwa.
         if ($TweakId -match '\s') { throw "Id '$TweakId' zawiera spację lub inny biały znak (niedozwolone w argumentach CLI)." }
         $Arguments = @("--$Command", $TweakId)
     }

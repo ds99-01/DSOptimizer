@@ -160,7 +160,7 @@ public class SeriesWindowViewModelInstallTests
         harness.Steps!.Report(Event(BatchStepPhase.Progress, "Pobieranie", 30));
         await WaitFor(() => vm.Steps[0].StatusText == "Pobieranie 30%");
 
-        // Wariant B (pomiar F17): pasek nieokreślony także przy procencie z winget.
+        // Wariant B (z pomiaru): pasek nieokreślony także przy procencie z winget.
         Assert.True(vm.Steps[0].ShowProgress);
         Assert.True(vm.Steps[0].IsIndeterminate);
         Assert.False(vm.Steps[1].ShowProgress);

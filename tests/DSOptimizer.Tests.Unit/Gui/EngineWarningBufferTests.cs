@@ -127,7 +127,7 @@ public class EngineWarningBufferTests
         Assert.Equal(3, log.Warnings.Count);
     }
 
-    /// <summary>U6: ostrzeżenie o braku punktu przy wyłączonej ochronie nie pokazuje nazwy wyliczenia i nie powtarza zdania.</summary>
+    /// <summary>Ostrzeżenie o braku punktu przy wyłączonej ochronie nie pokazuje nazwy wyliczenia i nie powtarza zdania.</summary>
     [Theory]
     [InlineData(false, "punkt przywracania")]
     [InlineData(true, "restore point wasn't created")]

@@ -210,7 +210,7 @@ Describe 'Faza cli-install (Task 11: seria --install-apps przez CLI z siecią)' 
             $Install.Tool | Should -Be 'dso'
             $Install.Arguments | Should -BeExactly ('--install-apps install.vlc,winget:PuTTY.PuTTY --out ' + (Join-Path $Plan.RawDirectory 'cli-install.json'))
             $Install.TimeoutSeconds | Should -Be 7200
-            # Minor T11: RunLevel przekazany jawnie (nie domyślny parametr Invoke-E4CTool) – każde wywołanie jako dso z Highest.
+            # RunLevel przekazany jawnie (nie domyślny parametr Invoke-E4CTool) – każde wywołanie jako dso z Highest.
             @($script:Tools | ForEach-Object { $_.RunLevel }) | Should -Be @('Highest', 'Highest', 'Highest', 'Highest')
             @($script:Tools | ForEach-Object { $_.Name }) | Should -Be @('cli-version-before', 'cli-install', 'cli-list', 'cli-version-after')
             @($R.Visible | ForEach-Object { $_.DisplayName }) | Should -Be @('VLC media player')

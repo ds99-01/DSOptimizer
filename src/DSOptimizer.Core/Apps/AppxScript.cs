@@ -72,7 +72,7 @@ public static class AppxScript
 
     /// <summary>
     /// Obecność jednego pakietu po dokładnej nazwie (<c>Name</c>). Żądanie w <c>$Snapshot</c> (JSON z <see cref="PresenceRequest"/>):
-    /// <c>AllUsers</c> = <c>Get-AppxPackage -AllUsers</c> zamiast <c>-User $UserSid</c> (Ruling R8), <c>Image</c> = także
+    /// <c>AllUsers</c> = <c>Get-AppxPackage -AllUsers</c> zamiast <c>-User $UserSid</c>, <c>Image</c> = także
     /// <c>Get-AppxProvisionedPackage -Online</c> (<c>DisplayName -eq Name</c>). Obraz jest czytany tylko na żądanie (wolny odczyt DISM).
     /// Wyjście: jedna linia JSON <c>{"Installed":bool,"Provisioned":bool}</c> (<see cref="ParsePresence"/>).
     /// </summary>

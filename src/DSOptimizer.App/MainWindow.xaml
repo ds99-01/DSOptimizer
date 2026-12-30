@@ -51,7 +51,7 @@
       </DataTemplate.Triggers>
     </DataTemplate>
 
-    <!-- Przygotowanie (tuż pod Specyfikacją): jak Specyfikacja, ikona I1 (lista z ptaszkami), bez licznika -->
+    <!-- Przygotowanie (tuż pod Specyfikacją): jak Specyfikacja, ikona listy z ptaszkami, bez licznika -->
     <DataTemplate DataType="{x:Type vm:PrepViewModel}">
       <Grid x:Name="Root" Background="Transparent" ToolTipService.IsEnabled="False">
         <Grid.ToolTip>
@@ -157,7 +157,7 @@
       </DataTemplate.Triggers>
     </DataTemplate>
 
-    <!-- Aplikacje (między kategoriami a historią): jak kategoria, ikona K1, licznik = liczba aplikacji (pusty przed pierwszym odczytem) -->
+    <!-- Aplikacje (między kategoriami a historią): jak kategoria, ikona siatki kafli, licznik = liczba aplikacji (pusty przed pierwszym odczytem) -->
     <DataTemplate DataType="{x:Type vm:AppsViewModel}">
       <Grid x:Name="Root" Background="Transparent" ToolTipService.IsEnabled="False">
         <Grid.ToolTip>
@@ -229,7 +229,7 @@
       </DataTemplate.Triggers>
     </DataTemplate>
 
-    <!-- Instalacja (tuż pod Autostartem): jak kategoria, ikona I2, licznik = pozycje listy (pusty przed pierwszym odczytem) -->
+    <!-- Instalacja (tuż pod Autostartem): jak kategoria, ikona strzałki nad tacą, licznik = pozycje listy (pusty przed pierwszym odczytem) -->
     <DataTemplate DataType="{x:Type vm:InstallViewModel}">
       <Grid x:Name="Root" Background="Transparent" ToolTipService.IsEnabled="False">
         <Grid.ToolTip>

@@ -14,8 +14,8 @@ using InstallStrings = DSOptimizer.Core.Install.InstallText;
 namespace DSOptimizer.App.ViewModels;
 
 /// <summary>
-/// Strona „Instalacja” (wariant A, ruling R5): kategorie z licznikami po lewej – na górze „Wszystkie (N)”, wybrane przy każdym wejściu
-/// na stronę (D1, Ruling P3), pod nimi „Zaznaczone (N)” – i jedno pole wyszukiwania w górnym pasku strony (spec poprawek 2026-10-25,
+/// Strona „Instalacja” (wariant A): kategorie z licznikami po lewej – na górze „Wszystkie (N)”, wybrane przy każdym wejściu
+/// na stronę, pod nimi „Zaznaczone (N)” – i jedno pole wyszukiwania w górnym pasku strony (spec poprawek 2026-10-25,
 /// pkt 3–4). Każdy znak od razu filtruje listę (<see cref="InstallSearch"/>, bez winget i bez sieci): niepuste znormalizowane zapytanie
 /// = tryb wyszukiwania – sekcja „Z listy (N)” z nagłówkami kategorii, a po Enterze albo „Szukaj też w winget” pod nią sekcja
 /// „W winget (N)” z wynikami <see cref="InstallSession.Search"/> dla bieżącego tekstu (wynik dla innego tekstu jest odrzucany).
@@ -52,7 +52,7 @@ public sealed class InstallViewModel : ObservableObject
     private IReadOnlyList<InstallRowViewModel> _visibleRows = Array.Empty<InstallRowViewModel>();
     private IReadOnlyList<object> _visibleItems = Array.Empty<object>();
 
-    /// <summary>Nagłówki widoku „Zaznaczone” z wierszami pod nimi: licznik idzie za zaznaczeniem, wiersze zostają (F9).</summary>
+    /// <summary>Nagłówki widoku „Zaznaczone” z wierszami pod nimi: licznik idzie za zaznaczeniem, wiersze zostają.</summary>
     private readonly List<(InstallListLine Line, IReadOnlyList<InstallRowViewModel> Rows, bool IsWinget)> _selectionHeaders = new();
     private InstallRowViewModel? _selectedRow;
     private InstallCategoryOption _selectedGroup;
@@ -111,7 +111,7 @@ public sealed class InstallViewModel : ObservableObject
 
     public string Name { get; } = InstallStrings.PageTitle;
 
-    /// <summary>Rodzaj ikony w menu (I2, klucz z <c>Themes/Icons.xaml</c>).</summary>
+    /// <summary>Rodzaj ikony w menu (klucz z <c>Themes/Icons.xaml</c>).</summary>
     public string IconKind { get; } = GuiIcons.Install;
 
     /// <summary>Licznik w menu: liczba pozycji listy; pusty przed pierwszym odczytem.</summary>
@@ -130,7 +130,7 @@ public sealed class InstallViewModel : ObservableObject
 
     /// <summary>
     /// Podtytuł: odczyt w toku, źródła z liczbą pozycji i zainstalowanych (z GitHubem, gdy lista ma RustDesk), przy niedziałającym
-    /// winget – GitHub dostępny, winget nie (M6), a „niedostępne” tylko przy błędzie odczytu albo bez pozycji z GitHuba.
+    /// winget – GitHub dostępny, winget nie, a „niedostępne” tylko przy błędzie odczytu albo bez pozycji z GitHuba.
     /// </summary>
     public string Subtitle
     {
@@ -174,7 +174,7 @@ public sealed class InstallViewModel : ObservableObject
 
     /// <summary>
     /// Wybrana grupa (start i każde wejście na stronę: „Wszystkie”). Wybór przy niepustym polu: „Zaznaczone” pokazuje zaznaczone (pole
-    /// zostaje, aż do kolejnej zmiany tekstu – spec 11.1), inna grupa czyści pole (Ruling R3); po wyczyszczeniu pola lista wraca do tej grupy.
+    /// zostaje, aż do kolejnej zmiany tekstu – spec 11.1), inna grupa czyści pole; po wyczyszczeniu pola lista wraca do tej grupy.
     /// </summary>
     public InstallCategoryOption SelectedGroup
     {
@@ -243,7 +243,7 @@ public sealed class InstallViewModel : ObservableObject
     /// <summary>
     /// Linia w miejscu pustej listy: w trybie wyszukiwania bez dopasowań <see cref="InstallText.NoCatalogMatch"/> (winget gotowy),
     /// <see cref="InstallText.NoCatalogMatchWingetDown"/> (winget nie działa) albo <see cref="InstallText.NoCatalogMatchPlain"/>
-    /// (odmowa konta – winget działa, tylko nie na tym koncie; Ruling R4), pusta grupa „Zaznaczone” – <see cref="InstallText.SelectedEmpty"/>.
+    /// (odmowa konta – winget działa, tylko nie na tym koncie), pusta grupa „Zaznaczone” – <see cref="InstallText.SelectedEmpty"/>.
     /// </summary>
     public string EmptyText
     {
@@ -333,7 +333,7 @@ public sealed class InstallViewModel : ObservableObject
 
     /// <summary>
     /// Dopisek komunikatu, gdy lista ma pozycję z GitHuba (RustDesk) – ta rusza bez winget; tylko gdy RustDesk da się zaznaczyć
-    /// (nie gdy już zainstalowany – M2).
+    /// (nie gdy już zainstalowany).
     /// </summary>
     public string? GitHubStillAvailable => HasWingetNotice && RustDeskRow() is not null
         ? InstallStrings.GitHubStillAvailable
@@ -341,7 +341,7 @@ public sealed class InstallViewModel : ObservableObject
 
     public bool HasGitHubStillAvailable => GitHubStillAvailable is not null;
 
-    /// <summary>Link „Pokaż RustDesk” w komunikacie nad listą (M5): tylko gdy winget nie działa, a RustDesk da się zaznaczyć.</summary>
+    /// <summary>Link „Pokaż RustDesk” w komunikacie nad listą: tylko gdy winget nie działa, a RustDesk da się zaznaczyć.</summary>
     public bool CanShowRustDesk => HasWingetNotice && RustDeskRow() is not null;
 
     public string ShowRustDeskText { get; } = InstallStrings.ShowRustDeskLink;
@@ -447,7 +447,7 @@ public sealed class InstallViewModel : ObservableObject
 
     private bool IsWingetReady => _state is { ListReadFailed: false } state && state.Winget.State == WingetState.Ready;
 
-    /// <summary>Pole niepuste po normalizacji (same spacje, myślniki, kropki i podkreślenia to brak zapytania – Review Focus 1).</summary>
+    /// <summary>Pole niepuste po normalizacji (same spacje, myślniki, kropki i podkreślenia to brak zapytania).</summary>
     private bool HasQuery => InstallSearch.Normalize(_searchText).Length > 0;
 
     public IAsyncRelayCommand RefreshCommand { get; }
@@ -516,7 +516,7 @@ public sealed class InstallViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Wejście na stronę (menu): wybrane „Wszystkie” (D1) i świeży odczyt (<see cref="RefreshAsync"/>). Zaznaczenie i tekst pola
+    /// Wejście na stronę (menu): wybrane „Wszystkie” i świeży odczyt (<see cref="RefreshAsync"/>). Zaznaczenie i tekst pola
     /// zostają (niepuste pole = dalej wyniki filtra).
     /// </summary>
     public Task EnterAsync()
@@ -594,7 +594,7 @@ public sealed class InstallViewModel : ObservableObject
 
             if (state.ListReadFailed || state.Winget.State != WingetState.Ready)
             {
-                // I1: wyniki wyszukiwania to pozycje winget – przy winget, który nie jest gotowy, wypadają z serii i tracą pole wyboru
+                // Wyniki wyszukiwania to pozycje winget – przy winget, który nie jest gotowy, wypadają z serii i tracą pole wyboru
                 // (zaznaczenie i „Zainstaluj (N)” tylko z pozycji, które mogą ruszyć).
                 _searchRows = _searchRows
                     .Select(row => row.IsSelectable ? new InstallRowViewModel(row.Row with { CanSelect = false }, row.Summary, row.Group, RefreshSelection) : row)
@@ -654,7 +654,7 @@ public sealed class InstallViewModel : ObservableObject
         RowRevealRequested?.Invoke(this, row);
     }
 
-    /// <summary>Link paska serii: „Zaznaczone”, a gdy już są pokazane – świeży widok bez odznaczonych wierszy (F9).</summary>
+    /// <summary>Link paska serii: „Zaznaczone”, a gdy już są pokazane – świeży widok bez odznaczonych wierszy.</summary>
     private void ShowSelected()
     {
         var alreadyShown = _selectedGroup.IsSelection && !IsSearchView;
@@ -672,7 +672,7 @@ public sealed class InstallViewModel : ObservableObject
             : _wingetGroup;
 
     /// <summary>
-    /// Wybór grupy. <paramref name="explicitChoice"/> (klik, link, „Pokaż RustDesk”) przy niepustym polu (Ruling R3, spec 3 + 11.1):
+    /// Wybór grupy. <paramref name="explicitChoice"/> (klik, link, „Pokaż RustDesk”) przy niepustym polu (spec 3 + 11.1):
     /// „Zaznaczone” pokazuje wszystkie zaznaczone, a pole zostaje (kolejny znak wraca do wyników filtra); każda inna grupa (także
     /// „Wszystkie”) czyści pole i pokazuje tę grupę – nigdy tekst w polu, który nie filtruje. Wejście na stronę nie jest wyborem:
     /// niepuste pole dalej filtruje.
@@ -811,7 +811,7 @@ public sealed class InstallViewModel : ObservableObject
     /// <summary>
     /// „Zaznaczone”: zaznaczone pozycje listy z nagłówkami kategorii, potem „W winget (N)” z zaznaczonymi wynikami winget. Nagłówki
     /// trafiają do <see cref="_selectionHeaders"/>: po odznaczeniu wiersz zostaje (można się rozmyślić), a licznik nagłówka spada
-    /// (<see cref="UpdateSelectionHeaders"/>, F9).
+    /// (<see cref="UpdateSelectionHeaders"/>).
     /// </summary>
     private void BuildSelectionView(List<object> items, List<InstallRowViewModel> rows)
     {
@@ -876,7 +876,7 @@ public sealed class InstallViewModel : ObservableObject
 
     /// <summary>
     /// Wyszukiwanie w winget dla bieżącego tekstu (Enter, „Szukaj też w winget”): widok wraca do wyników filtra, pod sekcją „Z listy”
-    /// notatka „Szukanie w winget”. Wynik, który przyszedł po zmianie tekstu, jest odrzucany (Review Focus 2).
+    /// notatka „Szukanie w winget”. Wynik, który przyszedł po zmianie tekstu, jest odrzucany.
     /// </summary>
     private async Task SearchAsync()
     {
@@ -927,7 +927,7 @@ public sealed class InstallViewModel : ObservableObject
     /// <summary>
     /// Nowe wyniki: zaznaczony wcześniej wynik (po <c>PackageKey</c>) wraca zaznaczony, a zaznaczone spoza nowych wyników zostają
     /// w serii (<see cref="_heldSearch"/>), choć ich nie widać w sekcji „W winget” (są w „Zaznaczone”). Gdy w trakcie wyszukiwania
-    /// odczyt przestawił winget z <c>Ready</c> (wejście na stronę nie czeka na <see cref="IsSearching"/> – M1 final review), wyniki
+    /// odczyt przestawił winget z <c>Ready</c> (wejście na stronę nie czeka na <see cref="IsSearching"/>), wyniki
     /// przychodzą bez pola wyboru, jak w <see cref="Rebuild"/>, a seria nie trzyma żadnego wyniku wyszukiwania.
     /// </summary>
     private void ApplySearch(InstallSearchResult result)
@@ -964,7 +964,7 @@ public sealed class InstallViewModel : ObservableObject
         SearchMessage = result.Message;
         if (_groupOverride)
         {
-            // F10: „Zaznaczone” wybrane w trakcie wyszukiwania (tekst bez zmian) – wynik ma być widać od razu, nie dopiero po kolejnym Enterze.
+            // „Zaznaczone” wybrane w trakcie wyszukiwania (tekst bez zmian) – wynik ma być widać od razu, nie dopiero po kolejnym Enterze.
             _groupOverride = false;
             OnViewModeChanged();
         }

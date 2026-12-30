@@ -61,7 +61,7 @@ public class InstallStatusTests
     [Fact]
     public void SystemComponentRuntime_CountsAsInstalled()
     {
-        // Review Focus 3: surowy odczyt (przed AppClassifier) liczy także wpisy SystemComponent i ParentKeyName.
+        // Surowy odczyt (przed AppClassifier) liczy także wpisy SystemComponent i ParentKeyName.
         var entry = Entry(new AppMatch(null, "Microsoft Visual C++ * Runtime*", "Microsoft Corporation"));
         var runtime = Program(
             "Microsoft Visual C++ 2022 X64 Minimum Runtime - 14.51.36247",

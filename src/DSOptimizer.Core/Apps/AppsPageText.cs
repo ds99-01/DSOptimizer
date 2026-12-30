@@ -132,7 +132,7 @@ public static class AppsPageText
     };
 
     /// <summary>
-    /// Zakres usunięcia aplikacji ze Sklepu (Ruling R8): konto zalogowanego (z obrazu systemu dla grupy <c>microsoft</c>) albo,
+    /// Zakres usunięcia aplikacji ze Sklepu: konto zalogowanego (z obrazu systemu dla grupy <c>microsoft</c>) albo,
     /// gdy DSOptimizer działa na innym koncie, wszystkie konta i obraz systemu. Każdy wariant to osobne pełne zdanie.
     /// </summary>
     public static string StoreRemoval(string? userName, bool fromImage, bool allUsers)
@@ -154,7 +154,7 @@ public static class AppsPageText
             : L.F("Dla konta {0}.", userName!.Trim());
     }
 
-    /// <summary>Ostrzeżenie potwierdzenia, gdy SID procesu ≠ SID zalogowanego, a w serii jest aplikacja ze Sklepu (Ruling R8, dosłownie).</summary>
+    /// <summary>Ostrzeżenie potwierdzenia, gdy SID procesu ≠ SID zalogowanego, a w serii jest aplikacja ze Sklepu (tekst dosłowny).</summary>
     public static string RunsAsOtherAccount(string processAccount, string loggedInAccount)
         => L.F("DSOptimizer działa na koncie {0}, innym niż zalogowane ({1}): aplikacje ze Sklepu zostaną usunięte dla wszystkich kont na tym komputerze i z obrazu systemu.",
             processAccount,
@@ -171,7 +171,7 @@ public static class AppsPageText
         return string.IsNullOrWhiteSpace(plan.Arguments) ? $"\"{plan.FileName}\"" : $"\"{plan.FileName}\" {plan.Arguments}";
     }
 
-    /// <summary>Wynik pozycji serii usuwania w dzienniku: porażka to „Nie udało się” (nie „Błąd”), Ruling R17.</summary>
+    /// <summary>Wynik pozycji serii usuwania w dzienniku: porażka to „Nie udało się” (nie „Błąd”).</summary>
     public static string OutcomeName(TweakOutcome outcome) => outcome switch
     {
         TweakOutcome.Removed => L.T("Usunięto"),

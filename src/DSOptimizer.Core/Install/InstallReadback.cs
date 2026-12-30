@@ -7,7 +7,7 @@ namespace DSOptimizer.Core.Install;
 
 /// <summary>
 /// Odczyt zwrotny pozycji listy (reguła <c>match</c>) wspólny dla winget i GitHuba: jeden świeży odczyt albo okno
-/// <see cref="InstallTimeouts.Readback"/> po sukcesie instalatora (Ruling R16). Teksty wyniku składa wywołujący.
+/// <see cref="InstallTimeouts.Readback"/> po sukcesie instalatora. Teksty wyniku składa wywołujący.
 /// </summary>
 internal sealed class InstallReadback
 {
@@ -32,11 +32,11 @@ internal sealed class InstallReadback
     public bool? IsMatched(InstallTarget target, out string? error) => IsMatched(target, out error, null);
 
     /// <summary>
-    /// Ruling R16: wpis Uninstall bywa zapisany chwilę po wyjściu instalatora (Discord) – odczyt co
+    /// Wpis Uninstall bywa zapisany chwilę po wyjściu instalatora (Discord) – odczyt co
     /// <see cref="InstallTimeouts.ReadbackInterval"/> do <see cref="InstallTimeouts.Readback"/>, najwyżej
     /// <see cref="InstallTimeouts.ReadbackAttempts"/> razy; gdy pierwszy odczyt nie pasuje, etap „Sprawdzanie instalacji”.
     /// Błąd odczytu w trakcie = jeszcze nie widać; dopiero ostatni odczyt decyduje (<c>null</c> = błąd, <paramref name="error"/>).
-    /// Limit prób obok zegara: zamrożony albo cofnięty zegar systemowy nie zawiesi serii (M3 final review).
+    /// Limit prób obok zegara: zamrożony albo cofnięty zegar systemowy nie zawiesi serii.
     /// </summary>
     public bool? WaitForMatch(InstallTarget target, Action<string?, int?> progress, out string? error)
     {

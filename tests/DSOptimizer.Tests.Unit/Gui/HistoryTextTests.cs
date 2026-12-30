@@ -56,7 +56,7 @@ public class HistoryTextTests
             "Zainstalowano i sprawdzono – winget: 7zip.7zip, wersja 26.05",
             HistoryText.Event("install-app", "Installed", "winget: 7zip.7zip, wersja 26.05"));
 
-    /// <summary>Fala poprawek F3: wynik instalacji z powodem pokazuje powód zamiast źródła z <c>Message</c>.</summary>
+    /// <summary>Wynik instalacji z powodem pokazuje powód zamiast źródła z <c>Message</c>.</summary>
     [Theory]
     [InlineData("Failed", "Nie wykonano – brak połączenia z GitHubem", "Nie wykonano – brak połączenia z GitHubem")]
     [InlineData("NotConfirmed", "Nie potwierdzono – instalacja nadal trwa w tle", "Nie potwierdzono instalacji – instalacja nadal trwa w tle")]

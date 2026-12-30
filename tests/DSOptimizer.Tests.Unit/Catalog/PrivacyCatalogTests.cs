@@ -278,7 +278,7 @@ public class PrivacyCatalogTests
     [Fact]
     public void EveryPrivacyItem_HasDocWithObservationSection()
     {
-        // Egzekwowanie reguły Etapu 4a (R3) także dla pozycji dopisanych później niż lista Expected.
+        // Egzekwowanie reguły Etapu 4a także dla pozycji dopisanych później niż lista Expected.
         foreach (var def in Privacy())
         {
             Assert.Contains("## Obserwacja skutku", Doc(def.Id), StringComparison.Ordinal);
@@ -357,7 +357,7 @@ public class PrivacyCatalogTests
             Assert.DoesNotContain(name, registryNames);
         }
 
-        // Usługa WSAIFabricSvc (C9) nie wchodzi: żadna pozycja nie zmienia jej typu uruchomienia.
+        // Usługa WSAIFabricSvc nie wchodzi: żadna pozycja nie zmienia jej typu uruchomienia.
         Assert.DoesNotContain(definitions.SelectMany(d => d.Services), s => string.Equals(s.Name, "WSAIFabricSvc", StringComparison.OrdinalIgnoreCase));
 
         var ids = definitions.Select(d => d.Id).ToList();
@@ -643,7 +643,7 @@ public class PrivacyCatalogTests
             Assert.DoesNotContain("wyłącz telemetri", text, StringComparison.OrdinalIgnoreCase);
         }
 
-        // Spec opisów 2026-10-26 (przegląd T3, R5): komunikat „zarządza organizacja” to uwaga, nie zysk.
+        // Spec opisów 2026-10-26 (przegląd T3): komunikat „zarządza organizacja” to uwaga, nie zysk.
         Assert.Contains("zarządza organizacja", string.Join(" ", def.Warnings), StringComparison.Ordinal);
         var doc = Doc(def.Id);
         Assert.Contains("AllowTelemetry=0", doc, StringComparison.Ordinal);

@@ -290,7 +290,7 @@ public class BatchRunTests
     [Fact]
     public void Complete_RemoveApps_StoreOnly_RestorePointFailed_IsWarningStep()
     {
-        // R20: seria samych aplikacji ze Sklepu idzie dalej bez pytania – krok żółty (Warning) jak w tweakach.
+        // Seria samych aplikacji ze Sklepu idzie dalej bez pytania – krok żółty (Warning) jak w tweakach.
         var run = new BatchRun(Confirmation(GuiOperation.RemoveApps, true, 1));
 
         run.Complete(Report(new BatchResult
@@ -670,7 +670,7 @@ public class BatchRunTests
     [Fact]
     public void Install_NextSkipsItemFinishedBeforeStart()
     {
-        // M6 z review Tasku 2: pozycja odrzucona przed startem (wczesne Finished bez Started) nie jest „Dalej”.
+        // Pozycja odrzucona przed startem (wczesne Finished bez Started) nie jest „Dalej”.
         var run = Install(4);
         run.OnStep(Started("id1", 0, 4));
         Assert.Equal("Aplikacja 1 z 4 · Dalej: Pozycja 2", run.Subtitle);
@@ -724,7 +724,7 @@ public class BatchRunTests
     [Fact]
     public void Install_PercentWithoutStage_NoPercentInText()
     {
-        // Pomiar F17: przy pierwszym winget w sesji procent pobierania indeksu źródła przychodzi bez etapu („W toku 100%” przed pobieraniem).
+        // Z pomiaru: przy pierwszym winget w sesji procent pobierania indeksu źródła przychodzi bez etapu („W toku 100%” przed pobieraniem).
         var run = Install();
         run.OnStep(Started("id1", 0));
 
@@ -749,7 +749,7 @@ public class BatchRunTests
     [Fact]
     public void Install_ProgressWithPercent_StaysIndeterminate()
     {
-        // Wariant B (pomiar F17): procent winget przychodzi dopiero w ostatnich sekundach pobierania, więc pasek zostaje nieokreślony.
+        // Wariant B (z pomiaru): procent winget przychodzi dopiero w ostatnich sekundach pobierania, więc pasek zostaje nieokreślony.
         var run = Install();
         run.OnStep(Started("id1", 0));
 

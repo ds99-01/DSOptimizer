@@ -10,8 +10,8 @@ using Xunit;
 namespace DSOptimizer.Tests.Windows;
 
 /// <summary>
-/// Review Focus 1: proces uruchomiony ze skryptu ginie razem z Job Objectem runnera, a proces z <c>launch</c> przeżywa Execute.
-/// Jedyny proces, jaki te testy uruchamiają, to ukryty powershell.exe ze Start-Sleep (ruling R6), zatrzymywany w Dispose.
+/// Proces uruchomiony ze skryptu ginie razem z Job Objectem runnera, a proces z <c>launch</c> przeżywa Execute.
+/// Jedyny proces, jaki te testy uruchamiają, to ukryty powershell.exe ze Start-Sleep, zatrzymywany w Dispose.
 /// </summary>
 [Trait("Category", "Windows")]
 public class ProcessLifetimeTests

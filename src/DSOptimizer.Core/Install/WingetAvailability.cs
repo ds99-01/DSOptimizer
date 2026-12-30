@@ -125,7 +125,7 @@ public static class WingetAvailability
 
         if (!string.Equals(processSid, user.Sid, StringComparison.OrdinalIgnoreCase))
         {
-            // Nazwa konta procesu tylko do rozpoznania Administrator Protection (Ruling R17); nieznana = zwykły tekst.
+            // Nazwa konta procesu tylko do rozpoznania Administrator Protection; nieznana = zwykły tekst.
             var text = InstallText.OtherAccount(NameOf(user.Sid, accountName) ?? user.Sid, NameOf(processSid, accountName));
             return new WingetStatus(WingetState.OtherAccount, null, text);
         }

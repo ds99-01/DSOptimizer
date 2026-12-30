@@ -37,7 +37,7 @@ public static class InstallText
     private const string AdministratorProtectionPrefix = "ADMIN_";
 
     /// <summary>
-    /// Odmowa: proces działa na innym koncie niż zalogowane (spec 2; skrypt <c>repair.winget</c> ma własny, krótszy tekst). Ruling R17: gdy nazwa
+    /// Odmowa: proces działa na innym koncie niż zalogowane (spec 2; skrypt <c>repair.winget</c> ma własny, krótszy tekst). Gdy nazwa
     /// konta procesu zaczyna się od <c>ADMIN_</c> (Administrator Protection, KB5120998 – ukryte konto z innym SID), tekst mówi
     /// o tej przyczynie i nie radzi zmiany konta (każde podniesienie da ukryte konto). Ten tekst idzie do strony „Instalacja” i do CLI (<see cref="WingetAvailability"/>).
     /// </summary>
@@ -90,7 +90,7 @@ public static class InstallText
 
     public static string StageInstalling => L.T("Instalowanie");
 
-    /// <summary>Etap po wyjściu winget, gdy programu nie widać jeszcze na liście zainstalowanych (odczyt zwrotny do 60 s, R16).</summary>
+    /// <summary>Etap po wyjściu winget, gdy programu nie widać jeszcze na liście zainstalowanych (odczyt zwrotny do 60 s).</summary>
     public static string StageVerifying => L.T("Sprawdzanie instalacji");
 
     public static string StartFailed(string message) => L.F("Nie wykonano – nie udało się uruchomić winget: {0}", message);
@@ -117,7 +117,7 @@ public static class InstallText
     }
 
     /// <summary>
-    /// Ruling R21: nieznany kod ≠ 0, ale program pozycji listy jest widoczny na liście zainstalowanych. Tekst mówi tylko o kodzie
+    /// Nieznany kod ≠ 0, ale program pozycji listy jest widoczny na liście zainstalowanych. Tekst mówi tylko o kodzie
     /// i o tym, co widać – bez zgadywania przyczyny.
     /// </summary>
     public static string FailedButVisible(int exitCode, string? logPath)
@@ -171,7 +171,7 @@ public static class InstallText
     public static string GitHubNoConnection => L.T("Nie wykonano – brak połączenia z GitHubem");
 
     /// <summary>
-    /// Limit <c>RustDeskSource.DownloadTimeout</c> (10 min) przy pobieraniu pliku – wolne albo zerwane łącze (M2 final review); seria i tak
+    /// Limit <c>RustDeskSource.DownloadTimeout</c> (10 min) przy pobieraniu pliku – wolne albo zerwane łącze; seria i tak
     /// się kończy jak przy braku sieci (decyzja planu 4). Limit przy API (15 s) zostaje <see cref="GitHubNoConnection"/>.
     /// </summary>
     public static string GitHubDownloadTimedOut => L.T("Nie wykonano – pobieranie z GitHuba przekroczyło limit 10 min (wolne lub zerwane łącze)");
@@ -192,7 +192,7 @@ public static class InstallText
     public static string DownloadCheckFailed(string reason)
         => L.F("Nie wykonano – pobrany plik nie przeszedł sprawdzenia ({0})", reason);
 
-    /// <summary>Błąd zapisu pobieranego pliku (pełny dysk, plik istnieje) – porażka pozycji, nie brak sieci (ruling, Task 3).</summary>
+    /// <summary>Błąd zapisu pobieranego pliku (pełny dysk, plik istnieje) – porażka pozycji, nie brak sieci.</summary>
     public static string DownloadWriteFailed(string message)
         => L.F("Nie wykonano – nie udało się zapisać pobranego pliku ({0})", message);
 
@@ -281,12 +281,12 @@ public static class InstallText
 
     public static string NoCatalogMatchWingetDown => L.T("Brak na liście. winget nie działa – wyszukiwanie w winget niedostępne.");
 
-    /// <summary>Brak dopasowań przy odmowie konta (inne konto, niepewny użytkownik): winget działa, tylko nie na tym koncie (Ruling R4).</summary>
+    /// <summary>Brak dopasowań przy odmowie konta (inne konto, niepewny użytkownik): winget działa, tylko nie na tym koncie.</summary>
     public static string NoCatalogMatchPlain => L.T("Brak na liście.");
 
     /// <summary>
     /// CLI: <c>winget:</c> z aliasem pozycji z GitHuba (<see cref="GitHubSources.WingetAliases"/>) to nie druga droga instalacji
-    /// (spec 11.2, Ruling R5) – błędne argumenty z podpowiedzią właściwego id.
+    /// (spec 11.2) – błędne argumenty z podpowiedzią właściwego id.
     /// </summary>
     public static string CliGitHubAlias(string title, string listId) => L.F("{0} instaluje się z listy: użyj {1}.", title, listId);
 
@@ -302,7 +302,7 @@ public static class InstallText
 
     public static string QueryInvalidChars => L.T("Zapytanie nie może zawierać cudzysłowu ani znaków sterujących.");
 
-    /// <summary>M6 final review: zapytanie od „-” winget mógłby wziąć za opcję (obejście stałego <c>--source winget</c>).</summary>
+    /// <summary>Zapytanie od „-” winget mógłby wziąć za opcję (obejście stałego <c>--source winget</c>).</summary>
     public static string QueryLeadingDash => L.T("Zapytanie nie może zaczynać się od „-”.");
 
     public static string Searching => L.T("Szukanie w winget");
@@ -326,7 +326,7 @@ public static class InstallText
 
     /// <summary>
     /// Podtytuł strony po odczycie: źródło, liczba pozycji listy i zainstalowanych. <paramref name="withGitHub"/> = lista ma pozycję
-    /// z GitHuba (RustDesk) – wtedy oba źródła (M6 review Tasku 5).
+    /// z GitHuba (RustDesk) – wtedy oba źródła.
     /// </summary>
     public static string PageSummary(int total, int installed, bool withGitHub)
     {
@@ -337,8 +337,8 @@ public static class InstallText
     }
 
     /// <summary>
-    /// Podtytuł, gdy winget nie działa, ale lista ma pozycję z GitHuba do zaznaczenia (decyzja planu 1): GitHub działa, winget nie
-    /// (M6 review Tasku 5). Bez pozycji z GitHuba i przy błędzie odczytu listy – <see cref="PageUnavailable"/>.
+    /// Podtytuł, gdy winget nie działa, ale lista ma pozycję z GitHuba do zaznaczenia (decyzja planu 1): GitHub działa, winget nie.
+    /// Bez pozycji z GitHuba i przy błędzie odczytu listy – <see cref="PageUnavailable"/>.
     /// </summary>
     public static string PageWingetUnavailable(int total, int installed)
     {
@@ -414,7 +414,7 @@ public static class InstallText
                 : L.F("Z {0} kategorii, pobierane z GitHuba RustDesk. Wymaga internetu.", count);
     }
 
-    /// <summary>Pierwsza pozycja listy kategorii (D1, Ruling P3): cała lista pogrupowana nagłówkami kategorii.</summary>
+    /// <summary>Pierwsza pozycja listy kategorii: cała lista pogrupowana nagłówkami kategorii.</summary>
     public static string AllCategoriesName => L.T("Wszystkie");
 
     /// <summary>Źródło wiersza pozycji z GitHuba drobnym drukiem (zamiast identyfikatora winget).</summary>
@@ -423,13 +423,13 @@ public static class InstallText
     /// <summary>Dopisek komunikatu „winget nie działa” nad listą, gdy lista ma pozycję z GitHuba (decyzja planu 1).</summary>
     public static string GitHubStillAvailable => L.T("RustDesk (z GitHuba) można zainstalować także bez winget.");
 
-    /// <summary>Link w komunikacie „winget nie działa” (M5): kategoria pozycji z GitHuba i jej wiersz na liście.</summary>
+    /// <summary>Link w komunikacie „winget nie działa”: kategoria pozycji z GitHuba i jej wiersz na liście.</summary>
     public static string ShowRustDeskLink => L.T("Pokaż RustDesk");
 
     /// <summary>Przycisk serii (pasek strony i okno potwierdzenia).</summary>
     public static string InstallButton(int count) => L.F("Zainstaluj ({0})", count.ToString(CultureInfo.InvariantCulture));
 
-    /// <summary>Notatka wiersza wyszukiwania z Id obciętym „…”, pustym albo przesuniętym znakiem szerokim (spec 7, R8).</summary>
+    /// <summary>Notatka wiersza wyszukiwania z Id obciętym „…”, pustym albo przesuniętym znakiem szerokim (spec 7).</summary>
     public static string TruncatedIdNote => L.T("nazwa pakietu skrócona – zawęź wyszukiwanie");
 
     public static string SearchBusy => L.T("Trwa inna operacja – spróbuj za chwilę.");
@@ -462,7 +462,7 @@ public static class InstallText
         => L.T("Aplikacje zostaną pobrane z oficjalnego źródła winget (Microsoft) i zainstalowane bez okien instalatorów. Wymaga internetu. Instalacja może potrwać kilka–kilkanaście minut.");
 
     /// <summary>
-    /// Ostrzeżenie serii z pozycją z GitHuba (decyzja planu, Task 5; skrócone rulingiem M4): GitHub i PURSLANE podają już
+    /// Ostrzeżenie serii z pozycją z GitHuba (skrócone): GitHub i PURSLANE podają już
     /// fakt „Źródło” i ostrzeżenie pozycji RustDesk (spec 4), a „Wymaga internetu.” mówi w serii mieszanej <see cref="SeriesWarning"/>.
     /// </summary>
     public static string SeriesWarningGitHub
@@ -522,7 +522,7 @@ public static class InstallText
     /// <param name="result">Wynik pozycji serii instalacji.</param>
     /// <param name="capitalize">
     /// <c>true</c> (okno serii: szczegół w osobnej linii) = pierwsza litera po zdjętym prefiksie wielka; <c>false</c> (linia dziennika
-    /// „Tytuł: Status – szczegół”, M8) = tekst jak w komunikacie, bo po półpauzie w środku zdania zaczyna się małą literą.
+    /// „Tytuł: Status – szczegół”) = tekst jak w komunikacie, bo po półpauzie w środku zdania zaczyna się małą literą.
     /// </param>
     public static string? ResultDetail(TweakResult result, bool capitalize = true)
     {

@@ -318,7 +318,7 @@ public class AppsInstallCatalogTests
         Assert.Contains("packageName", ex.Message, StringComparison.Ordinal);
     }
 
-    /// <summary>M7: jedna reguła Id pozycji listy dla <c>apps.json</c> i <c>CliParser</c>; <c>\z</c>, więc bez znaku nowej linii na końcu.</summary>
+    /// <summary>Jedna reguła Id pozycji listy dla <c>apps.json</c> i <c>CliParser</c>; <c>\z</c>, więc bez znaku nowej linii na końcu.</summary>
     [Theory]
     [InlineData("install.7zip", true)]
     [InlineData("install.k-lite", true)]
@@ -529,7 +529,7 @@ public class AppsInstallCatalogTests
     [Fact]
     public void BuiltIn_RustDeskSourceIsGitHubReleases()
     {
-        // Jedyna pozycja z GitHuba (review Tasku 1): źródło = strona wydań repozytorium, z którego program pobiera MSI.
+        // Jedyna pozycja z GitHuba: źródło = strona wydań repozytorium, z którego program pobiera MSI.
         var gitHub = Assert.Single(BuiltIn().Entries, e => e.Origin == InstallOrigin.GitHub);
 
         Assert.Equal("install.rustdesk", gitHub.Id);
@@ -685,7 +685,7 @@ public class AppsInstallCatalogTests
         yield return new object?[] { "Microsoft Visual C++ v14 Redistributable (x64) - 14.51.36247", "Microsoft Corporation", false, "install.vcredist-x64" };
         yield return new object?[] { "Microsoft Visual C++ v14 Redistributable (x86) - 14.51.36247", "Microsoft Corporation", false, "install.vcredist-x86" };
 
-        // Starsza nazwa wpisu tej samej rodziny 14.x (T11 Home: doinstalowana przez inny instalator serii) – M4 final review.
+        // Starsza nazwa wpisu tej samej rodziny 14.x (przebieg Home: doinstalowana przez inny instalator serii).
         yield return new object?[] { "Microsoft Visual C++ 2015-2022 Redistributable (x64) - 14.51.36231", "Microsoft Corporation", false, "install.vcredist-x64" };
         yield return new object?[] { "Microsoft Visual C++ 2015-2022 Redistributable (x86) - 14.51.36231", "Microsoft Corporation", false, "install.vcredist-x86" };
         yield return new object?[] { "Microsoft Windows Desktop Runtime - 8.0.32 (x64)", "Microsoft Corporation", false, "install.dotnet-desktop-8" };
@@ -762,17 +762,17 @@ public class AppsInstallCatalogTests
 
     /// <summary>
     /// Wpisy SYNTETYCZNE (nazwy na wzór pomiarów z README, nie z VM), które nie mogą dostać statusu „Zainstalowana”: fałszywe
-    /// dopasowanie chowa pole wyboru i aplikacji nie da się zainstalować (M4, M12 final review).
+    /// dopasowanie chowa pole wyboru i aplikacji nie da się zainstalować.
     /// </summary>
     public static IEnumerable<object?[]> SyntheticNonMatchingEntries()
     {
-        // Visual C++ spoza rodzin 12.x i 14.x i składniki Minimum/Additional Runtime (M4).
+        // Visual C++ spoza rodzin 12.x i 14.x i składniki Minimum/Additional Runtime.
         yield return new object?[] { "Microsoft Visual C++ 2012 Redistributable (x64) - 11.0.61030", "Microsoft Corporation" };
         yield return new object?[] { "Microsoft Visual C++ 2010  x64 Redistributable - 10.0.40219", "Microsoft Corporation" };
         yield return new object?[] { "Microsoft Visual C++ 2022 X64 Minimum Runtime - 14.51.36231", "Microsoft Corporation" };
         yield return new object?[] { "Microsoft Visual C++ 2022 X86 Additional Runtime - 14.51.36231", "Microsoft Corporation" };
 
-        // Warianty innych produktów o podobnej nazwie (M12).
+        // Warianty innych produktów o podobnej nazwie.
         yield return new object?[] { "Opera GX Stable 117.0.5408.197", "Opera Software" };
         yield return new object?[] { "Mozilla Firefox ESR (x64 en-US)", "Mozilla" };
         yield return new object?[] { "Zoom Rooms", "Zoom" };

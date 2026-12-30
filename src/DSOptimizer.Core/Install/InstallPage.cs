@@ -16,7 +16,7 @@ public sealed record InstallRow(InstallTarget Target, bool IsInstalled, bool Can
 /// <summary>Rodzaj pozycji listy kategorii strony „Instalacja”.</summary>
 public enum InstallGroupKind
 {
-    /// <summary>„Wszystkie” – cała lista z nagłówkami kategorii (D1).</summary>
+    /// <summary>„Wszystkie” – cała lista z nagłówkami kategorii.</summary>
     All,
 
     Category,
@@ -201,7 +201,7 @@ public static class InstallPage
     }
 
     /// <summary>
-    /// Lista kategorii strony (D1, Ruling P3): „Wszystkie” na górze, potem kategorie, które mają pozycje, w kolejności
+    /// Lista kategorii strony: „Wszystkie” na górze, potem kategorie, które mają pozycje, w kolejności
     /// <see cref="InstallCategory"/>. Grupa „Wyniki wyszukiwania” (<see cref="InstallGroup.Search"/>) jest osobno, na końcu.
     /// </summary>
     public static IReadOnlyList<InstallGroup> Groups(AppsInstallCatalog catalog)
@@ -217,7 +217,7 @@ public static class InstallPage
     }
 
     /// <summary>
-    /// Wiersz, który pokazuje link „Pokaż RustDesk” w komunikacie „winget nie działa” (M5): pierwsza pozycja z GitHuba z polem wyboru;
+    /// Wiersz, który pokazuje link „Pokaż RustDesk” w komunikacie „winget nie działa”: pierwsza pozycja z GitHuba z polem wyboru;
     /// zainstalowana albo zablokowana (konto, brak odczytu) = <c>null</c> – link i dopisek o RustDesk znikają.
     /// </summary>
     public static InstallRow? GitHubRowToShow(IReadOnlyList<InstallRow> rows)

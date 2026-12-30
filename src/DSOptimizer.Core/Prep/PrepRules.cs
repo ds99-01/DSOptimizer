@@ -25,7 +25,7 @@ public static class PrepRules
 
     private static readonly Regex PciVendor = new(@"^PCI\\VEN_([0-9A-F]{4})", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
-    // Nazwy z display.inf / displayoverride.inf (docs/prep/README.md); InfFileName tej karty nie zaobserwowano (R14).
+    // Nazwy z display.inf / displayoverride.inf (docs/prep/README.md); InfFileName tej karty nie zaobserwowano.
     private static readonly string[] BasicDisplayPrefixes =
     {
         "Microsoft Basic Display Adapter",

@@ -110,7 +110,7 @@ function Get-E4CPlan {
         LongSearches          = @('Microsoft Visual C++ Redistributable', 'codec pack', 'runtime desktop')
         # Dodatkowe zapytania z długimi nazwami w wynikach (pierwszy przebieg Home: trzy z planu nie dały obcięcia).
         ExtraSearches         = @('redistributable', 'visual c++', 'windows desktop runtime', 'microsoft')
-        # Kandydat winget:<id> spoza listy dla przebiegu Home w T11: mały instalator Win32 (MSI) znaleziony w search.
+        # Kandydat winget:<id> spoza listy dla przebiegu Home: mały instalator Win32 (MSI) znaleziony w search.
         SearchCandidate       = [ordered]@{ Query = 'putty'; WingetId = 'PuTTY.PuTTY' }
         OfflineFreshInstall   = '7zip.7zip'
         OfflineSearch         = 'vlc'
@@ -119,7 +119,7 @@ function Get-E4CPlan {
         FinalShow             = '7zip.7zip'
         FinalListIds          = @('7zip.7zip', 'Discord.Discord')
         # Faza cli-install (Task 11): seria DSOptimizer.exe --install-apps jako dso. Pro = cała lista apps.json (CliIds ustawia host),
-        # Home = po jednej pozycji z każdej kategorii (inne niż w pomiarze Tasku 2, Discord zostaje dla R16) + kandydat z wyszukiwania.
+        # Home = po jednej pozycji z każdej kategorii (inne niż w pomiarze Tasku 2 i Discord) + kandydat z wyszukiwania.
         CliHomeIds               = @('install.firefox', 'install.discord', 'install.vlc', 'install.sumatrapdf', 'install.7zip', 'install.cpu-z', 'install.teamviewer', 'install.gog-galaxy', 'install.dotnet-desktop-8', 'winget:PuTTY.PuTTY')
         CliIds                   = @()
         # -CliRepeat (plan RustDesk): po --list-install drugie --install-apps z tymi samymi id (cli-install-again.json).
@@ -1245,7 +1245,7 @@ function Invoke-E4CCliInstall {
     $InstallOut = Join-Path $Raw 'cli-install.json'
     $ListOut = Join-Path $Raw 'cli-list.json'
     $Out = [ordered]@{ Connectivity = $Connectivity; CliIds = $Ids; FreeBefore = (Get-E4CFreeBytes) }
-    # RunLevel jawnie (minor T11): CLI i winget jako dso z zadania Harmonogramu Interactive + Highest, jak właściciel laptopa po UAC.
+    # RunLevel jawnie: CLI i winget jako dso z zadania Harmonogramu Interactive + Highest, jak właściciel laptopa po UAC.
     $Out.VersionBefore = Invoke-E4CTool -Plan $Plan -Name 'cli-version-before' -Tool 'winget' -Arguments '--version' -TimeoutSeconds $Command -RunLevel 'Highest'
     $UninstallBefore = @(Get-E4CUninstallSnapshot -UserSid $UserSid)
     $Out.Install = Invoke-E4CTool -Plan $Plan -Name 'cli-install' -Tool 'dso' -Arguments (Get-E4CCliArguments -Command 'install-apps' -AppIds $Ids -OutPath $InstallOut) -TimeoutSeconds ([int]$Plan.CliInstallTimeoutSeconds) -RunLevel 'Highest'

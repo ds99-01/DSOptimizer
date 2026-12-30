@@ -164,7 +164,7 @@ public class AppCompositionTests
         Assert.DoesNotContain("[WARN] [Start]", log, StringComparison.Ordinal);
     }
 
-    // Review Focus 2: komputer przemianowany po zapisaniu historii, potem odłożenie folderu.
+    // Komputer przemianowany po zapisaniu historii, potem odłożenie folderu.
     [Fact]
     public void Create_UntrustedRootJournalFromOtherComputer_OneHistoryLostWarning_ThenSilent()
     {
@@ -295,7 +295,7 @@ public class AppCompositionTests
         Assert.Empty(second.StartupWarnings);
     }
 
-    // Review Focus 4: zwykłe konto zakłada w C:\ProgramData własny folder <korzeń>.untrusted-x z plikiem historii. Folder ma
+    // Zwykłe konto zakłada w C:\ProgramData własny folder <korzeń>.untrusted-x z plikiem historii. Folder ma
     // właściciela = to konto, więc ani skan ratowania, ani opis odłożonych journali go nie biorą: bez okna przy każdym starcie.
     [Fact]
     public void Create_UserPlantedOldAside_NoStartupWarning()
@@ -570,7 +570,7 @@ public class AppCompositionTests
         Assert.Empty(Directory.GetDirectories(temp.Root, "*.untrusted-*", SearchOption.AllDirectories));
     }
 
-    // Review Focus 1: podfolder z 4.0.7 z ACE konta trafia na bok z jedną linią WARN, bez okna; korzeń zostaje.
+    // Podfolder z 4.0.7 z ACE konta trafia na bok z jedną linią WARN, bez okna; korzeń zostaje.
     [Fact]
     public void Create_UntrustedBackupsLeaf_WarnLineWithoutStartupWarning()
     {

@@ -212,7 +212,7 @@ public class CliRunnerAppsTests
         Assert.Null(report.Apps);
     }
 
-    /// <summary>Obrona w głąb (Review Focus 1): wiersz w grupie Protected z Removability=Removable (np. przerobiony przez `with`) też jest odrzucany.</summary>
+    /// <summary>Obrona w głąb: wiersz w grupie Protected z Removability=Removable (np. przerobiony przez `with`) też jest odrzucany.</summary>
     [Fact]
     public void RemoveApp_ProtectedGroupWithRemovableFlag_RefusedExit1_EngineNotCalled()
     {
@@ -383,7 +383,7 @@ public class CliRunnerAppsTests
         Assert.Contains(AppsText.RemovedForAllUsers, report.Warnings);
     }
 
-    /// <summary>R20: `required` (domyślne) znaczy to samo co przy --apply także dla serii samych AppX – bez punktu nic nie usuwamy.</summary>
+    /// <summary>`required` (domyślne) znaczy to samo co przy --apply także dla serii samych AppX – bez punktu nic nie usuwamy.</summary>
     [Fact]
     public void RemoveApp_StoreAppRequired_RestorePointFails_AbortedBeforeRemoval_PackageStays()
     {

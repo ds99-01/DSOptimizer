@@ -7,7 +7,7 @@ using Xunit;
 
 namespace DSOptimizer.Tests.Unit.Model;
 
-/// <summary>Review Focus 2: launch uruchamia wyłącznie pliki z System32 (i stałą ścieżkę powershell.exe) albo shell:::{GUID}.</summary>
+/// <summary>Launch uruchamia wyłącznie pliki z System32 (i stałą ścieżkę powershell.exe) albo shell:::{GUID}.</summary>
 public class LaunchTargetTests
 {
     private const string System32 = @"C:\Windows\System32";

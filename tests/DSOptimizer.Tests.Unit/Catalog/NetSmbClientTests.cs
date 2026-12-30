@@ -306,7 +306,7 @@ public class NetSmbClientTests
 
         var undone = engine.Undo(def);
         Assert.Equal(TweakOutcome.Undone, undone.Outcome);
-        Assert.Equal(RegValue.Absent, f.Registry.Get(ParametersKey, name)); // R4: brak wartości wraca jako brak
+        Assert.Equal(RegValue.Absent, f.Registry.Get(ParametersKey, name)); // Brak wartości wraca jako brak
         Assert.Equal(before, engine.Detect(def)); // odczyt cmdletu wraca do stanu sprzed apply
         Assert.Equal(editionDefault, model.Effective()); // wartość usunięta: obowiązuje domyślna edycji
         Assert.True(f.Registry.HasKey(ParametersKey)); // klucz Parameters istniał przed apply i zostaje

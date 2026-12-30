@@ -23,7 +23,7 @@ public sealed class BatchResult
 
     public int SucceededCount => Results.Count(result => result.IsSuccess);
 
-    /// <summary>Nieudane; <see cref="TweakOutcome.NotConfirmed"/> też (nigdy „wykonano” bez sprawdzenia, Ruling R3).</summary>
+    /// <summary>Nieudane; <see cref="TweakOutcome.NotConfirmed"/> też (nigdy „wykonano” bez sprawdzenia).</summary>
     public int FailedCount => Results.Count(result => result.Outcome is TweakOutcome.Failed or TweakOutcome.FailedRolledBack
         or TweakOutcome.FailedRollbackIncomplete or TweakOutcome.UndoIncomplete or TweakOutcome.NotConfirmed);
 

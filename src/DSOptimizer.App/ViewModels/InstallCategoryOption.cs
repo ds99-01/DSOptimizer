@@ -6,7 +6,7 @@ using DSOptimizer.Core.Install;
 namespace DSOptimizer.App.ViewModels;
 
 /// <summary>
-/// Pozycja listy kategorii strony „Instalacja” (wariant A): „Wszystkie” na górze (D1), pod nią „Zaznaczone” (licznik = liczba
+/// Pozycja listy kategorii strony „Instalacja” (wariant A): „Wszystkie” na górze, pod nią „Zaznaczone” (licznik = liczba
 /// zaznaczonych, także 0), potem kategorie listy <c>apps.json</c>. Które wiersze kategorii pokazuje – <see cref="InstallGroup.Contains"/>
 /// w Core; „Zaznaczone” składa ViewModel (zaznaczenie zna tylko on). Licznik = liczba wierszy grupy; przed pierwszym odczytem pusty.
 /// Grupa wyników winget (<see cref="InstallGroup.Search"/>) nie jest na liście kategorii – służy tylko jako grupa wiersza winget.

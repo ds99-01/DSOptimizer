@@ -173,7 +173,7 @@ public class WebDownloaderTests
         Assert.True(AclTrust.IsProtectedAdminOnlyFile(RawDescriptors.OfFile(target)));
     }
 
-    // Review Focus 4: odrzucony skok = drugi serwer nie dostaje żadnego żądania, plik nie powstaje.
+    // Odrzucony skok = drugi serwer nie dostaje żadnego żądania, plik nie powstaje.
     [Fact]
     public void Download_RedirectRefused_SecondHopNotRequested()
     {
@@ -419,7 +419,7 @@ public class WebDownloaderTests
         Assert.Single(server.Requests);
     }
 
-    // R4: SystemDefault (domyślne na net481) zostaje – system sam wybiera TLS 1.2/1.3; inna wartość dostaje bit Tls12.
+    // SystemDefault (domyślne na net481) zostaje – system sam wybiera TLS 1.2/1.3; inna wartość dostaje bit Tls12.
     [Theory]
     [InlineData(SecurityProtocolType.SystemDefault, SecurityProtocolType.SystemDefault)]
     [InlineData(SecurityProtocolType.Tls13, SecurityProtocolType.Tls13 | SecurityProtocolType.Tls12)]
@@ -450,7 +450,7 @@ public class WebDownloaderTests
         Assert.True(protocol == SecurityProtocolType.SystemDefault || (protocol & SecurityProtocolType.Tls12) == SecurityProtocolType.Tls12);
     }
 
-    // I1: serwer zapowiada 1000 B, wysyła 100 B i zamyka połączenie – zerwane pobranie to Network, nie sukces.
+    // Serwer zapowiada 1000 B, wysyła 100 B i zamyka połączenie – zerwane pobranie to Network, nie sukces.
     [Fact]
     public void Download_BodyShorterThanContentLength_Network()
     {
@@ -489,7 +489,7 @@ public class WebDownloaderTests
         Assert.Equal(new WebFile(WebFailure.None, 200, 100, null, null), result);
     }
 
-    // M1: skok bez poprawnego adresu docelowego = odmowa bez pytania predykatu, jedno połączenie.
+    // Skok bez poprawnego adresu docelowego = odmowa bez pytania predykatu, jedno połączenie.
     [Theory]
     [InlineData("HTTP/1.1 302 Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")]
     [InlineData("HTTP/1.1 302 Found\r\nLocation: \r\nContent-Length: 0\r\nConnection: close\r\n\r\n")]
@@ -517,7 +517,7 @@ public class WebDownloaderTests
 
         var request = WebDownloader.CreateRequest(url, "application/octet-stream", "DSOptimizer", TimeSpan.FromSeconds(3), directConnection: false);
 
-        // Warunek z review Tasku 1: żądanie niesie dokładnie ten obiekt Uri, który ocenił predykat.
+        // Żądanie niesie dokładnie ten obiekt Uri, który ocenił predykat.
         Assert.Same(url, request.RequestUri);
         Assert.Equal("GET", request.Method);
         Assert.False(request.AllowAutoRedirect);

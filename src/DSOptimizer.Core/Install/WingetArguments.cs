@@ -106,7 +106,7 @@ public static class WingetArguments
     /// <summary>
     /// <c>install --id &lt;id&gt; --exact --source winget --silent --no-upgrade --accept-package-agreements
     /// --accept-source-agreements --disable-interactivity --log &lt;plik&gt;</c> (spec 5.1, kolejność stała). Bez <c>--locale</c>
-    /// (Ruling R14: z <c>pl-PL</c> winget wybierał stare wydania, a większość pakietów nie ma instalatora w tym języku).
+    /// (z <c>pl-PL</c> winget wybierał stare wydania, a większość pakietów nie ma instalatora w tym języku).
     /// </summary>
     public static string Install(string wingetId, string logPath)
     {

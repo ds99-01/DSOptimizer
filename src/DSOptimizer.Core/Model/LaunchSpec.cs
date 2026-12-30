@@ -2,7 +2,7 @@ namespace DSOptimizer.Core.Model;
 
 /// <summary>
 /// Deklaratywne uruchomienie programu systemowego (panel, launcher) przez CreateProcess poza Job Objectem skryptów.
-/// Dozwolone pliki opisuje <see cref="LaunchTarget"/> (spec, sekcja 4, A6).
+/// Dozwolone pliki opisuje <see cref="LaunchTarget"/> (spec, sekcja 4).
 /// </summary>
 public sealed record LaunchSpec
 {

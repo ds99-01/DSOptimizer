@@ -13,7 +13,7 @@ namespace DSOptimizer.Core.Apps;
 /// Seria usuwania aplikacji: strażnik wierszy, punkt przywracania, potem każda pozycja osobno (<see cref="AppRemovalStep"/>:
 /// obecność → journal → próba → weryfikacja).
 /// Sukces = aplikacja zniknęła w niezależnym, świeżym odczycie; nigdy „usunięte” bez sprawdzenia. Bez cofania.
-/// AppX: zakres wybiera porównanie SID procesu z SID zalogowanego (Ruling R8).
+/// AppX: zakres wybiera porównanie SID procesu z SID zalogowanego.
 /// </summary>
 public sealed class AppRemovalEngine
 {
@@ -80,7 +80,7 @@ public sealed class AppRemovalEngine
         }
 
         var hasProgram = rows.Any(row => row.App.Kind == AppKind.Program);
-        // Punkt wymagany: zawsze przy programie (spec 6.3), przy samych AppX tylko na żądanie CLI `required` (R20).
+        // Punkt wymagany: zawsze przy programie (spec 6.3), przy samych AppX tylko na żądanie CLI `required`.
         var required = hasProgram || options.RestorePointRequired;
         var withRestorePoint = required || options.RestorePointSetting;
         var offset = withRestorePoint ? 1 : 0;
@@ -160,7 +160,7 @@ public sealed class AppRemovalEngine
         }
 
         // Ta sama reguła co pole wyboru i strażnik CLI (AppRow.CanRemove): usuwalny, spoza grupy chronionej (obrona w głąb przed
-        // wierszem przerobionym przez `with`, Review Focus 1) i z danymi do usunięcia.
+        // wierszem przerobionym przez `with`) i z danymi do usunięcia.
         if (!row.CanRemove)
         {
             throw new ArgumentException($"Aplikacji {row.App.Id} nie wolno usunąć ({row.Removability}, grupa {row.Group}).", nameof(row));

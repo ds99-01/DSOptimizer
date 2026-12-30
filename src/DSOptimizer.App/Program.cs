@@ -272,7 +272,7 @@ internal static class Program
     /// <summary>
     /// Strona „Aplikacje”: odczyt (AppX przez runner skryptów, rejestr Uninstall), usuwanie (AppX przez skrypt, deinstalator przez
     /// CreateProcessW z pełnej ścieżki) i silnik serii z punktem przywracania, journalem i weryfikacją. Zakres AppX wg SID procesu
-    /// i zalogowanego (Ruling R8). Konstruktory niczego nie uruchamiają; lista śmieci i chronionych z zasobu Catalog.
+    /// i zalogowanego. Konstruktory niczego nie uruchamiają; lista śmieci i chronionych z zasobu Catalog.
     /// </summary>
     private static AppsSession CreateApps(AppComposition composition, GuiSession session, IAccountNames accountNames)
     {

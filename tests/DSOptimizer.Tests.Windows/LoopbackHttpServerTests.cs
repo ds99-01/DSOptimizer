@@ -8,7 +8,7 @@ using Xunit;
 namespace DSOptimizer.Tests.Windows;
 
 /// <summary>
-/// Pomocnik serwera testowego (Task 5, D4): port zajęty między sondą a startem <see cref="HttpListener"/> nie wywraca testu – serwer
+/// Pomocnik serwera testowego (Task 5): port zajęty między sondą a startem <see cref="HttpListener"/> nie wywraca testu – serwer
 /// próbuje na nowym porcie. Wyłącznie pętla zwrotna; zajęty port trzyma w teście zwykłe gniazdo, nikt się z nim nie łączy.
 /// </summary>
 [Trait("Category", "Windows")]

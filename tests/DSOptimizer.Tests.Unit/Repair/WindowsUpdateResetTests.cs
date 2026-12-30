@@ -329,7 +329,7 @@ public class WindowsUpdateResetTests
         Assert.DoesNotContain(fixture.Services.MutationCalls, c => c.Contains("msiserver"));
     }
 
-    // ---- Review Focus 1: zatrzymanie ----
+    // ---- zatrzymanie ----
 
     [Fact]
     public void StopFails_NoFolderTouched_ServicesRestored()
@@ -488,7 +488,7 @@ public class WindowsUpdateResetTests
         Assert.Empty(fixture.Events);
     }
 
-    // ---- Review Focus 2: foldery, wszystko albo nic ----
+    // ---- foldery, wszystko albo nic ----
 
     [Fact]
     public void FirstRenameFails_NothingMoved_ServicesRestored()
@@ -684,7 +684,7 @@ public class WindowsUpdateResetTests
         Assert.EndsWith(StartTypesUnchanged, header, StringComparison.Ordinal);
     }
 
-    // ---- Review Focus 3: kopie ----
+    // ---- kopie ----
 
     [Fact]
     public void OldBackupsPruned_OnlyAfterSuccess()
@@ -832,7 +832,7 @@ public class WindowsUpdateResetTests
         Assert.Contains(CrCopy, Lines(result)[0], StringComparison.Ordinal);
     }
 
-    // ---- Review Focus 4: wariant rozszerzony ----
+    // ---- wariant rozszerzony ----
 
     [Fact]
     public void Full_DomainJoined_Refused()
@@ -917,7 +917,7 @@ public class WindowsUpdateResetTests
 
     private const string NothingChanged = "Nic nie zmieniono.";
 
-    /// <summary>R13: błąd na etapie kopii polityk = żadne zatrzymanie, przeniesienie, usunięcie ani zmiana typu startu.</summary>
+    /// <summary>Błąd na etapie kopii polityk = żadne zatrzymanie, przeniesienie, usunięcie ani zmiana typu startu.</summary>
     private static void AssertNothingChangedBeyondExport(Fixture fixture)
     {
         Assert.All(fixture.Events, e => Assert.StartsWith("Tool:reg.exe export ", e, StringComparison.Ordinal));

@@ -1,4 +1,4 @@
-<!-- source: docs/autostart/README.md sha256: e6d98b85da8c41bd13acfc535c6dbe7a5c591c2d192d086b81d891e6277b4b4d -->
+<!-- source: docs/autostart/README.md sha256: 05c8f3c5fbd873efa0d18196753fa215ddd4ebccba1656f5f8eb509a54fae47e -->
 
 # Startup apps – known items file `autostart-known.json`
 
@@ -56,20 +56,20 @@ Patterns are compared case-insensitively, `*` covers any text (including `\`). A
 
 The thresholds are different on purpose:
 
-- `can-disable` requires `confirmed: true`, a document with a reading on a test machine (file name, folder, publisher and value name,
-  `docs/zrodla/2026-11-02-autostart-programy.md` (in Polish)) and at least one `https://` address about the effect of turning it off. The loader enforces this.
+- `can-disable` requires `confirmed: true`, a document with a reading on a test machine (file name, folder, publisher and value name),
+  recorded in `docs/zrodla/2026-11-02-autostart-programy.md` (in Polish), and at least one `https://` address about the effect of turning it off. The loader enforces this.
 - `protected` may have `confirmed: false`. An unneeded padlock costs less than a suggestion to turn off an antivirus or a touchpad
   driver, so descriptive sources are enough. Entries with `confirmed: false` haven't been confirmed on real hardware yet.
 - When the sources don't name a folder (`asus-hotkeys`, `kaspersky`, `avast`, `bitdefender`, `logitech-g-hub`), the folder is
   `%ProgramFiles%\*` or `%ProgramFiles(x86)%\*` and the publisher is required: a file with that name in `%TEMP%` or `AppData` gets no padlock.
-- `security-health` is the only confirmed `protected` entry: the `SecurityHealth` value in `HKLM\…\Run` is there on a clean system
-  (`docs/zrodla/2026-11-02-autostart-pomiar.md` (in Polish)).
+- `security-health` is the only confirmed `protected` entry: the `SecurityHealth` value in `HKLM\…\Run` is there on a clean system,
+  see `docs/zrodla/2026-11-02-autostart-pomiar.md` (in Polish); that reading did not record the publisher name (`CompanyName`).
 
 ## Missing file = suggested
 
 An item whose file certainly doesn't exist (the path is fully expanded and the system answers "does not exist") goes to the "File missing"
 group and is suggested for turning off without any entry in this file – nothing can start it. When the file can't be resolved (an unknown
-variable, an unquoted command with no matching file), the item is neither "file missing" nor suggested. A padlock wins here too.
+variable, an unquoted command with no matching file), the item is neither "file missing" nor suggested.
 
 ## Entries
 
@@ -123,7 +123,7 @@ These items have no entry – the program gives them neither a padlock nor a sug
 ## How to add an entry
 
 1. Install the program on a clean test machine and read its startup entry: location, value name, command, the file's `CompanyName`.
-   Record the reading in a source document of the repository (like `docs/zrodla/2026-11-02-autostart-programy.md` (in Polish)).
+   Record the reading in a source document of the repository, like `docs/zrodla/2026-11-02-autostart-programy.md` (in Polish).
 2. Find an `https://` source about the effect of turning it off (the vendor's documentation or a tech site). Without a source, the entry stays out.
 3. Add the entry to `autostart-known.json`: `can-disable` only with `confirmed: true`, a reading and an `https://` address; `protected` only
    with the folders `%SystemRoot%`, `%ProgramFiles%`, `%ProgramFiles(x86)%` and with a publisher.

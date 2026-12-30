@@ -9,7 +9,7 @@ Instrukcja uruchomienia:
     -OutDirectory jest wymagany: ścieżka bezwzględna (dysk albo UNC) poza repo; w repo tylko katalog ignorowany przez git.
     Czas: ok. 25-35 minut na VM (panele 2 x 30 wariantów po ok. 13 s, Store, Explorer, start i revert VM).
     Tylko sonda uzupełniająca paneli (3 warianty, K1 i K2): ok. 5 minut na VM.
-    Bez trybu ręcznego (ruling R9): oba konteksty (K1, K2) automatycznie; potwierdzenie wzrokowe okien idzie do smoke z autorem.
+    Bez trybu ręcznego: oba konteksty (K1, K2) automatycznie; potwierdzenie wzrokowe okien idzie do smoke z autorem.
 Opis działania:
     Skrypt zbiera dowody z prawdziwej VM 26H2 dla partii C5 (panele systemowe, restart Explorera, ponowna rejestracja Store, launcher WinUtil).
     Zapisuje FAKTY (surowe wartości), bez interpretacji. Wszystko dzieje się WYŁĄCZNIE wewnątrz VM (na hoście nic się nie uruchamia ani nie zmienia),
@@ -23,7 +23,7 @@ Opis działania:
            brak wyniku w limicie), rekord ma Available=false i powód "K2 niedostępne: ...", a pozostałe sondy idą dalej.
     Sondy (numery = "Otwarte pytania dla eksploracji VM" w docs\zrodla\2026-10-19-partia-c5-zrodla.md), kolejność stała:
       panels   (1)-(4) - 14 pozycji WinUtil (config/feature.json @ 144d516) + warianty MS (control.exe /name, netconnections,
-                         SystemPropertiesPerformance.exe) i v3.2 (sysdm.cpl,,3, control powercfg.cpl) oraz sonda uzupełniająca R20/R21 (CreateProcess jak
+                         SystemPropertiesPerformance.exe) i v3.2 (sysdm.cpl,,3, control powercfg.cpl) oraz sonda uzupełniająca (CreateProcess jak
                          launcher DSOptimizer: control.exe wscui.cpl, control.exe sysdm.cpl po zamknięciu SystemPropertiesAdvanced.exe z tego przebiegu,
                          %SystemRoot%\explorer.exe shell:::{CLSID} z tokenami nowych explorer.exe i właścicieli okien), razem 30, w K1 i w K2:
                          uruchomienie (Start-Process = ShellExecute, plik z System32), odczyt po 3 s i po 10 s (nowe procesy: nazwa, PID,
@@ -380,7 +380,7 @@ function Get-C5ShellDetail {
 }
 
 function Get-C5SettingsHosts {
-    # SystemSettings.exe / ApplicationFrameHost.exe obecne w migawce, z flagą IsNew (przekierowanie do Ustawień, decyzja D2 = tylko odnotować).
+    # SystemSettings.exe / ApplicationFrameHost.exe obecne w migawce, z flagą IsNew (przekierowanie do Ustawień, decyzja: tylko odnotować).
     [CmdletBinding()]
     param(
         [AllowEmptyCollection()][object[]]$After = @(),
@@ -576,7 +576,7 @@ function Resolve-C5SystemFile {
 }
 
 function Start-C5CreateProcess {
-    # CreateProcess (Process.Start z UseShellExecute=$false): tak uruchamia launcher DSOptimizer (R16) - bez asocjacji powłoki.
+    # CreateProcess (Process.Start z UseShellExecute=$false): tak uruchamia launcher DSOptimizer - bez asocjacji powłoki.
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)][string]$FilePath,
@@ -789,12 +789,12 @@ function Get-C5PanelAllowNames {
 }
 
 function Get-C5PanelPlan {
-    # D1: wszystkie 14 pozycji WinUtil (config/feature.json @ 144d516, polecenie dosłownie w Literal) + warianty MS (Executing Control Panel Items,
+    # Wszystkie 14 pozycji WinUtil (config/feature.json @ 144d516, polecenie dosłownie w Literal) + warianty MS (Executing Control Panel Items,
     # Canonical Names) i v3.2 z research. File = nazwa z System32 (Resolve-C5SystemFile) albo shell:::{CLSID}; Arguments = jeden łańcuch.
     [CmdletBinding()]
     param()
     $Plan = New-Object System.Collections.Generic.List[object]
-    # Launcher: ShellExecute (Start-Process) albo CreateProcess (jak launcher DSOptimizer, R16); Root: katalog pliku; PreCloseNames: procesy
+    # Launcher: ShellExecute (Start-Process) albo CreateProcess (jak launcher DSOptimizer); Root: katalog pliku; PreCloseNames: procesy
     # z tego przebiegu zamykane PRZED wariantem (kontaminacja); ExplorerDetail: odczyt nowych explorer.exe, właścicieli okien i ich tokenów.
     $Add = {
         param($Id, $Variant, $Source, $WinUtilKey, $Literal, $File, $Arguments, $Launcher = 'ShellExecute', $Root = 'System32', $PreCloseNames = @(), $ExplorerDetail = $false)
@@ -816,20 +816,20 @@ function Get-C5PanelPlan {
     & $Add 'panels.mouse' 'ms-name' 'MS' $null 'control.exe /name Microsoft.Mouse' 'control.exe' '/name Microsoft.Mouse'
     & $Add 'panels.devices-printers' 'winutil' 'WinUtil' 'WPFPanelPrinter' "Start-Process 'shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}'" 'shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}' ''
     & $Add 'panels.devices-printers' 'ms-name' 'MS' $null 'control.exe /name Microsoft.DevicesAndPrinters' 'control.exe' '/name Microsoft.DevicesAndPrinters'
-    # Sonda uzupełniająca (R20/R21, t3-vm-results "Mechanizm shell:::"): CreateProcess %SystemRoot%\explorer.exe z argumentem shell:::{CLSID}.
+    # Sonda uzupełniająca (t3-vm-results "Mechanizm shell:::"): CreateProcess %SystemRoot%\explorer.exe z argumentem shell:::{CLSID}.
     & $Add 'panels.devices-printers' 'explorer' 'R16' $null 'explorer.exe shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}' 'explorer.exe' 'shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}' 'CreateProcess' 'SystemRoot' @() $true
     & $Add 'panels.programs-features' 'winutil' 'WinUtil' 'WPFPanelPrograms' 'appwiz.cpl' 'appwiz.cpl' ''
     & $Add 'panels.programs-features' 'ms-name' 'MS' $null 'control.exe /name Microsoft.ProgramsAndFeatures' 'control.exe' '/name Microsoft.ProgramsAndFeatures'
     & $Add 'panels.region' 'winutil' 'WinUtil' 'WPFPanelRegion' 'intl.cpl' 'intl.cpl' ''
     & $Add 'panels.region' 'ms-name' 'MS' $null 'control.exe /name Microsoft.RegionAndLanguage' 'control.exe' '/name Microsoft.RegionAndLanguage'
     & $Add 'panels.security-maintenance' 'winutil' 'WinUtil' 'WPFPanelSecurity' 'wscui.cpl' 'wscui.cpl' ''
-    # Sonda uzupełniająca (R20/R21, "Panele warunkowe"): forma launchera control.exe wscui.cpl przez CreateProcess.
+    # Sonda uzupełniająca ("Panele warunkowe"): forma launchera control.exe wscui.cpl przez CreateProcess.
     & $Add 'panels.security-maintenance' 'control' 'R16' $null 'control.exe wscui.cpl' 'control.exe' 'wscui.cpl' 'CreateProcess'
     & $Add 'panels.sound' 'winutil' 'WinUtil' 'WPFPanelSound' 'mmsys.cpl' 'mmsys.cpl' ''
     & $Add 'panels.sound' 'ms-name' 'MS' $null 'control.exe /name Microsoft.Sound' 'control.exe' '/name Microsoft.Sound'
     & $Add 'panels.system-properties' 'winutil' 'WinUtil' 'WPFPanelSystem' 'sysdm.cpl' 'sysdm.cpl' ''
     & $Add 'panels.system-properties' 'ms-name' 'MS' $null 'control.exe /name Microsoft.System' 'control.exe' '/name Microsoft.System'
-    # Sonda uzupełniająca (R20/R21): control.exe sysdm.cpl przez CreateProcess; przedtem zamknięcie SystemPropertiesAdvanced.exe z tego przebiegu.
+    # Sonda uzupełniająca: control.exe sysdm.cpl przez CreateProcess; przedtem zamknięcie SystemPropertiesAdvanced.exe z tego przebiegu.
     & $Add 'panels.system-properties' 'control' 'R16' $null 'control.exe sysdm.cpl' 'control.exe' 'sysdm.cpl' 'CreateProcess' 'System32' @('SystemPropertiesAdvanced.exe')
     & $Add 'panels.date-time' 'winutil' 'WinUtil' 'WPFPanelTimedate' 'timedate.cpl' 'timedate.cpl' ''
     & $Add 'panels.date-time' 'ms-name' 'MS' $null 'control.exe /name Microsoft.DateAndTime' 'control.exe' '/name Microsoft.DateAndTime'

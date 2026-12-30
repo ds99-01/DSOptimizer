@@ -25,7 +25,7 @@ public sealed class CliInstallServices
     /// <summary>SID → nazwa konta (do tekstu odmowy); null = nieznana.</summary>
     public required Func<string, string?> AccountName { get; init; }
 
-    /// <summary>Uśpienie między odczytami zwrotnymi po instalacji (R16); null = <c>Thread.Sleep</c>.</summary>
+    /// <summary>Uśpienie między odczytami zwrotnymi po instalacji; null = <c>Thread.Sleep</c>.</summary>
     public Action<TimeSpan>? Sleep { get; init; }
 
     /// <summary>

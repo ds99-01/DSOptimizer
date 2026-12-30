@@ -45,7 +45,7 @@ public class CatalogCopyRulesTests
         new(@"\bFailed\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant),
     };
 
-    /// <summary>Skróty z kropką, które nie kończą zdania (Ruling R2).</summary>
+    /// <summary>Skróty z kropką, które nie kończą zdania.</summary>
     private static readonly Regex Abbreviations = new(@"(?<![\p{L}])(np|m\.in|tzn|itp|ok|ang)\.", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     private static readonly Regex SentenceEnd = new(@"[.!?](\s|$)", RegexOptions.CultureInvariant);
@@ -182,7 +182,7 @@ public class CatalogCopyRulesTests
         var violations = new List<string>();
         foreach (var d in InCategory(category))
         {
-            // Ruling R3: brak cofania wymagany tylko dla tweaków; restart dla każdej pozycji z restartem.
+            // Brak cofania wymagany tylko dla tweaków; restart dla każdej pozycji z restartem.
             if (d.Kind == TweakKind.Tweak && !d.Reversible
                 && !d.Warnings.Any(w => Mentions(w, "cof")))
             {

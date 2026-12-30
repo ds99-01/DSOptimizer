@@ -18,7 +18,7 @@ namespace DSOptimizer.Core.Repair;
 /// Jeden przebieg resetu Windows Update (wartości z pomiaru VM 26H2 Home i Pro, Task 2, sekcje 3–4). Zasada „wszystko albo nic”:
 /// błąd zatrzymania albo przeniesienia folderu cofa to, co już zrobiono, i przywraca usługi w każdej ścieżce; <c>Executed</c> tylko
 /// po odczycie zwrotnym (usługi działające przed działają, kopie folderów istnieją). Kroki:
-/// 1 (F) odmowa w domenie; 2 odczyt usług; 2a (F) kopia polityk (<c>reg export</c>, przed jakąkolwiek zmianą – R13);
+/// 1 (F) odmowa w domenie; 2 odczyt usług; 2a (F) kopia polityk (<c>reg export</c>, przed jakąkolwiek zmianą);
 /// 3 zatrzymanie (cryptsvc razem z działającymi zależnymi); 4 przeniesienie SoftwareDistribution i catroot2 na
 /// <c>&lt;nazwa&gt;.dso-&lt;rrrrMMdd-HHmmss&gt;</c>; 5 (F) usunięcie klucza polityk;
 /// 6 start usług; 7 (F) kopia i zmiana typów startu; 8 diagnoza polityk (podstawowy); 9 odczyt zwrotny; 10 usunięcie starszych kopii.
@@ -61,10 +61,10 @@ public sealed class WindowsUpdateReset
         _stopper = new ServiceStopRestore(services.Services, services.Log, Component, ServiceTimeout, Attempt);
     }
 
-    /// <summary>Usługi zatrzymywane na czas przeniesienia folderów, w tej kolejności (R12: bez UsoSvc i msiserver).</summary>
+    /// <summary>Usługi zatrzymywane na czas przeniesienia folderów, w tej kolejności (bez UsoSvc i msiserver).</summary>
     public static IReadOnlyList<string> StoppedServices { get; } = new[] { "wuauserv", "bits", CryptSvc };
 
-    /// <summary>Typy startu świeżej 26H2, identyczne na Home i Pro (R10); wariant rozszerzony ustawia je po resecie.</summary>
+    /// <summary>Typy startu świeżej 26H2, identyczne na Home i Pro; wariant rozszerzony ustawia je po resecie.</summary>
     public static IReadOnlyList<(string Name, ServiceStartType StartType)> FreshStartTypes { get; } = new[]
     {
         ("wuauserv", ServiceStartType.Manual),
@@ -73,7 +73,7 @@ public sealed class WindowsUpdateReset
         ("UsoSvc", ServiceStartType.AutomaticDelayed),
     };
 
-    /// <summary>Usługi chronione przez system (zapis typu startu = odmowa 5): nigdy nie zmieniane, wspominane tylko gdy są Disabled (R11).</summary>
+    /// <summary>Usługi chronione przez system (zapis typu startu = odmowa 5): nigdy nie zmieniane, wspominane tylko gdy są Disabled.</summary>
     public static IReadOnlyList<string> ProtectedServices { get; } = new[] { "msiserver", "WaaSMedicSvc", "DoSvc" };
 
     private string SoftwareDistribution => Path.Combine(_s.Paths.SystemRoot, "SoftwareDistribution");
@@ -106,7 +106,7 @@ public sealed class WindowsUpdateReset
         var local = TimeZoneInfo.ConvertTime(_s.Clock.UtcNow, _s.TimeZone);
         _timestamp = local.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture);
 
-        // R13: kopia polityk powstaje przed jakąkolwiek zmianą – nieudany eksport = nic nie zmieniono.
+        // Kopia polityk powstaje przed jakąkolwiek zmianą – nieudany eksport = nic nie zmieniono.
         if (_full && ExportPolicies() is { } exportFailure)
         {
             return exportFailure;
@@ -237,7 +237,7 @@ public sealed class WindowsUpdateReset
                 continue;
             }
 
-            // R8: catroot2 trzymają cryptsvc i jego zależne (na 26H2 AppIDSvc i sterownik applockerfltr) – lista z systemu, nie na sztywno.
+            // Catroot2 trzymają cryptsvc i jego zależne (na 26H2 AppIDSvc i sterownik applockerfltr) – lista z systemu, nie na sztywno.
             var withDependents = string.Equals(name, CryptSvc, StringComparison.OrdinalIgnoreCase);
             var error = _stopper.Stop(name, withDependents, out var dependents);
 
@@ -341,7 +341,7 @@ public sealed class WindowsUpdateReset
     // ---- 5. polityki (F) ----
 
     /// <summary>
-    /// Przed jakąkolwiek zmianą (R13): gdy klucz polityk istnieje, kopia <c>.reg</c> w katalogu kopii. Każdy błąd (także nieczytelny
+    /// Przed jakąkolwiek zmianą: gdy klucz polityk istnieje, kopia <c>.reg</c> w katalogu kopii. Każdy błąd (także nieczytelny
     /// klucz) = <c>Failed</c> „… Nic nie zmieniono.”. Plik zostaje w backups także wtedy, gdy późniejszy krok resetu się nie uda.
     /// </summary>
     private ActionHandlerResult? ExportPolicies()

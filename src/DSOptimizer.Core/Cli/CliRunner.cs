@@ -173,7 +173,7 @@ public static class CliRunner
     /// <summary>
     /// Lista: odczyt dla zalogowanego konta i klasyfikacja (widoczne wiersze). Usunięcie: ten sam odczyt, wiersz po Id; wiersz
     /// chroniony albo zablokowany = <see cref="TweakOutcome.Refused"/> (kod 1) zanim cokolwiek się uruchomi, inaczej
-    /// <see cref="AppRemovalEngine"/> z odpowiedzią na „Kontynuować bez punktu przywracania?” wynikającą z <c>--restore-point</c> (R15; <c>required</c> wymaga punktu także dla samych AppX, R20).
+    /// <see cref="AppRemovalEngine"/> z odpowiedzią na „Kontynuować bez punktu przywracania?” wynikającą z <c>--restore-point</c> (<c>required</c> wymaga punktu także dla samych AppX).
     /// </summary>
     private static CliReport RunApps(CliOptions options, CliCatalogResult catalog, EngineServices services, CliAppServices apps,
                                      DateTimeOffset startedAt, List<string> warnings, CancellationToken cancellationToken)
@@ -216,7 +216,7 @@ public static class CliRunner
             new AppRemovalOptions
             {
                 RestorePointSetting = policy != RestorePointPolicy.Skip,
-                // R20: `required` znaczy to samo co przy --apply – także seria samych AppX bez punktu nic nie usuwa.
+                // `required` znaczy to samo co przy --apply – także seria samych AppX bez punktu nic nie usuwa.
                 RestorePointRequired = policy == RestorePointPolicy.Required,
                 ContinueWithoutRestorePoint = _ => policy != RestorePointPolicy.Required,
             },

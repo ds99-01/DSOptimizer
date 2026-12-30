@@ -6,7 +6,7 @@ using Xunit;
 
 namespace DSOptimizer.Tests.Unit.Model;
 
-/// <summary>R23: podniesiony Eksplorer startuje tylko, gdy w sesji procesu działa już Eksplorer tego samego konta.</summary>
+/// <summary>Podniesiony Eksplorer startuje tylko, gdy w sesji procesu działa już Eksplorer tego samego konta.</summary>
 public class ShellSessionGuardTests
 {
     private const string Me = "S-1-5-21-1-2-3-1000";

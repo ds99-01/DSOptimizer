@@ -291,7 +291,7 @@ public class AppsBloatCatalogTests
     public void OtherNamesWithDSOptimizer_AreNotProtectedByThisEntry(string name)
         => Assert.NotEqual(AppGroup.Protected, ClassifyOne(Program(name)).Group);
 
-    // R21: zależności uruchomieniowe Win32– nazwy wpisów Uninstall widocznych na liście (bez SystemComponent), odczyt hosta Windows 11
+    // Zależności uruchomieniowe Win32 – nazwy wpisów Uninstall widocznych na liście (bez SystemComponent), odczyt hosta Windows 11
     // 2026-10-21 (Microsoft GameInput to MSI, nie pakiet AppX) oraz nazwy instalatorów .NET z Microsoft Learn.
     [Theory]
     [InlineData("Microsoft Visual C++ 2005 Redistributable")]

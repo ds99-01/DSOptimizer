@@ -11,7 +11,7 @@ using Xunit;
 namespace DSOptimizer.Tests.Windows;
 
 /// <summary>
-/// Review Focus 2 na prawdziwym systemie plików, ale bez uruchamiania czegokolwiek: start procesu jest podmieniony,
+/// Test na prawdziwym systemie plików, ale bez uruchamiania czegokolwiek: start procesu jest podmieniony,
 /// sprawdzamy tylko, co trafiłoby do <see cref="NativeProcessStarter.Start"/> (CreateProcess pełnej ścieżki z System32 dla exe/msc/cpl,
 /// <c>%SystemRoot%\explorer.exe shell:::{GUID}</c> za strażnikiem powłoki; katalog roboczy, argumenty). ShellExecute nie istnieje.
 /// </summary>

@@ -433,7 +433,7 @@ public class SystemFilesHandlerTests
         Assert.Throws<InvalidOperationException>(() => f.Run());
     }
 
-    // ---- limit czasu (Review Focus 3) ----
+    // ---- limit czasu ----
 
     [Fact]
     public void DismTimeout_NotConfirmed_SfcNotStarted()
@@ -485,7 +485,7 @@ public class SystemFilesHandlerTests
         Assert.StartsWith("SFC nadal działa w tle", Lines(result)[1], StringComparison.Ordinal);
     }
 
-    // ---- „Zatrzymaj” między krokami (R10) ----
+    // ---- „Zatrzymaj” między krokami ----
 
     [Fact]
     public void StopBetweenSteps_SfcSkipped()

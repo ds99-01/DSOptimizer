@@ -459,7 +459,7 @@ public class AppInstallEngineTests
         Assert.Contains("po 7 min", batch.Items[0].Message, StringComparison.Ordinal);
     }
 
-    /// <summary>Brak instalatora (<c>0x8A150010</c>) = jedno uruchomienie, bez ponowienia (ścieżka <c>--locale</c> usunięta, R14).</summary>
+    /// <summary>Brak instalatora (<c>0x8A150010</c>) = jedno uruchomienie, bez ponowienia (ścieżka <c>--locale</c> usunięta).</summary>
     [Fact]
     public void NoApplicableInstaller_SingleAttempt_Failed()
     {
@@ -565,7 +565,7 @@ public class AppInstallEngineTests
         Assert.Equal(TweakOutcome.NotConfirmed, batch.Items[0].Outcome);
         Assert.Contains("odczyt padł", batch.Items[0].Message, StringComparison.Ordinal);
 
-        // M3: 61 nieudanych odczytów w oknie = jeden wpis ERROR ze stosem, ten sam tekst błędu nie wraca jako WARN.
+        // 61 nieudanych odczytów w oknie = jeden wpis ERROR ze stosem, ten sam tekst błędu nie wraca jako WARN.
         Assert.Equal(61, f.Reader.ReadSids.Count - 2);
         Assert.Single(f.Log.Lines, l => l.StartsWith("ERROR [Install] Odczyt listy zainstalowanych", StringComparison.Ordinal));
         Assert.DoesNotContain(f.Log.Lines, l => l.StartsWith("WARN [Install] Odczyt listy zainstalowanych", StringComparison.Ordinal));
@@ -598,7 +598,7 @@ public class AppInstallEngineTests
         Assert.EndsWith("błąd B", readLines[1], StringComparison.Ordinal);
     }
 
-    /// <summary>M3: zamrożony (albo cofnięty) zegar systemowy nie zawiesza serii – najwyżej 61 odczytów (60 s / 1 s + 1).</summary>
+    /// <summary>Zamrożony (albo cofnięty) zegar systemowy nie zawiesza serii – najwyżej 61 odczytów (60 s / 1 s + 1).</summary>
     [Fact]
     public void FrozenClock_ReadbackEndsAfter61Attempts()
     {
@@ -615,7 +615,7 @@ public class AppInstallEngineTests
         Assert.Equal(61, InstallTimeouts.ReadbackAttempts);
     }
 
-    /// <summary>M3: gdy pierwszy odczyt nie pasuje, okno serii dostaje etap „Sprawdzanie instalacji” (raz).</summary>
+    /// <summary>Gdy pierwszy odczyt nie pasuje, okno serii dostaje etap „Sprawdzanie instalacji” (raz).</summary>
     [Fact]
     public void ReadbackWaiting_ReportsVerifyingStageOnce()
     {
@@ -856,7 +856,7 @@ public class AppInstallEngineTests
     }
 
     /// <summary>
-    /// Ruling R21 (HWMonitor na Pro, T11): nieznany kod ≠ 0, a program pozycji listy jest widoczny w jednym świeżym odczycie =
+    /// Przypadek HWMonitor na Pro: nieznany kod ≠ 0, a program pozycji listy jest widoczny w jednym świeżym odczycie =
     /// <see cref="TweakOutcome.NotConfirmed"/>, nigdy <see cref="TweakOutcome.Installed"/>; bez okna 60 s.
     /// </summary>
     [Fact]
@@ -919,7 +919,7 @@ public class AppInstallEngineTests
         Assert.DoesNotContain("Log winget:", last.Reason, StringComparison.Ordinal);
     }
 
-    /// <summary>R21 także dla nieudanego pobrania, błędu instalatora i pliku w użyciu: program widać, więc nie „nie wykonano”.</summary>
+    /// <summary>Tak samo dla nieudanego pobrania, błędu instalatora i pliku w użyciu: program widać, więc nie „nie wykonano”.</summary>
     [Theory]
     [InlineData(0x8A150006u)]
     [InlineData(0x8A150008u)]

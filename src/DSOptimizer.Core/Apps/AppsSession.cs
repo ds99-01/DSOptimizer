@@ -63,7 +63,7 @@ public sealed class AppsSession
     /// <summary>SID zalogowanego użytkownika (konto aplikacji ze Sklepu na liście).</summary>
     public string UserSid => _user.Sid;
 
-    /// <summary>Zakres usuwania aplikacji ze Sklepu: <see cref="StoreRemovalScope.AllUsers"/>, gdy SID procesu ≠ SID zalogowanego (R8).</summary>
+    /// <summary>Zakres usuwania aplikacji ze Sklepu: <see cref="StoreRemovalScope.AllUsers"/>, gdy SID procesu ≠ SID zalogowanego.</summary>
     public StoreRemovalScope StoreScope => string.Equals(_processSid, _user.Sid, StringComparison.OrdinalIgnoreCase)
         ? StoreRemovalScope.CurrentUser
         : StoreRemovalScope.AllUsers;
@@ -79,7 +79,7 @@ public sealed class AppsSession
 
     /// <summary>
     /// Treść okna „Usuń zaznaczone”: fakty (punkt przywracania wg reguły silnika i stanu ochrony systemu, restart, cofanie),
-    /// ostrzeżenia (ochrona systemu, inne konto procesu – R8, brak cofania) i pozycje z trybem usunięcia.
+    /// ostrzeżenia (ochrona systemu, inne konto procesu, brak cofania) i pozycje z trybem usunięcia.
     /// Wiersz chroniony albo zablokowany = <see cref="ArgumentException"/> (do serii trafiają tylko <see cref="AppRemovability.Removable"/>).
     /// </summary>
     public SeriesConfirmation ConfirmationFor(IReadOnlyList<AppRow> rows, bool restorePointSetting)

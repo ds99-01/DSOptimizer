@@ -84,7 +84,7 @@ public class DiskCatalogTests
         Assert.Equal(RegValue.FromDWord(2), entry.Original);
         var warnings = string.Join(" ", def.Warnings);
         Assert.Contains("instalator", warnings, StringComparison.OrdinalIgnoreCase);
-        // Spec opisów 2026-10-26 (przegląd T3, R5): „tylko nowe nazwy” to uwaga techniczna – w szczegółach, nie w uwagach.
+        // Spec opisów 2026-10-26 (przegląd T3): „tylko nowe nazwy” to uwaga techniczna – w szczegółach, nie w uwagach.
         Assert.Contains("nowych", def.Description, StringComparison.OrdinalIgnoreCase);
         Assert.Null(def.Script);
     }
@@ -468,7 +468,7 @@ public class DiskCatalogTests
     [Fact]
     public void NtfsLastAccess_RegistryIsTouchedOnlyThroughMockableHelpers()
     {
-        // Bezpieczniki harnessu nie łapią .NET Registry, więc to jedyna ochrona prawdziwego rejestru hosta (ruling R1).
+        // Bezpieczniki harnessu nie łapią .NET Registry, więc to jedyna ochrona prawdziwego rejestru hosta.
         // 1) Statycznie: poza blokiem definiującym funkcje pomocnicze (haczyk testowy) skrypt nie zawiera żadnego dostępu do rejestru.
         var script = LastAccessScript();
         foreach (var (step, body) in new[] { ("detect", script.Detect!), ("capture", script.Capture!), ("apply", script.Apply!), ("undo", script.Undo!) })

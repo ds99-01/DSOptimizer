@@ -501,7 +501,7 @@ public class AppInstallEngineGitHubTests
     [Fact]
     public void DownloadTimedOut_LimitText_SeriesEnds_FileDeleted()
     {
-        // M2 final review: limit 10 min pobierania ma własny tekst (wolne łącze), ale nadal kończy serię jak brak sieci (decyzja planu 4).
+        // Limit 10 min pobierania ma własny tekst (wolne łącze), ale nadal kończy serię jak brak sieci (decyzja planu 4).
         var f = new Fixture();
         f.Web.FileResult = new WebFile(WebFailure.TimedOut, 200, 500, null, "limit czasu");
 
@@ -520,7 +520,7 @@ public class AppInstallEngineGitHubTests
     [Fact]
     public void Installed_LogsFileHashAndSigner_BeforeMsi()
     {
-        // M3 final review: przy sukcesie log mówi, CO zostało pobrane i zweryfikowane (plik, bajty, SHA256, podmiot podpisu).
+        // Przy sukcesie log mówi, CO zostało pobrane i zweryfikowane (plik, bajty, SHA256, podmiot podpisu).
         var f = new Fixture();
         int? linesAtMsi = null;
         f.Msi.OnInstall = () =>
@@ -569,7 +569,7 @@ public class AppInstallEngineGitHubTests
     [Fact]
     public void DownloadWriteFails_Failed_SeriesContinues_FileDeleted()
     {
-        // Ruling (Task 3): IOException zapisu z downloadera = porażka pozycji, nie brak sieci.
+        // IOException zapisu z downloadera = porażka pozycji, nie brak sieci.
         var f = new Fixture();
         f.Web.OnDownload = () => throw new IOException("Za mało miejsca na dysku.");
         f.Runner.Enqueue(f.Installs("Steam"));
@@ -843,7 +843,7 @@ public class AppInstallEngineGitHubTests
     [Fact]
     public void StopAfterGitHub_RemainingUnavailableItemsSkipped_SeriesStopped()
     {
-        // Review Tasku 2, M2: po „Zatrzymaj” pozycja winget przy niedziałającym winget też jest pominięta, a seria – zatrzymana.
+        // Po „Zatrzymaj” pozycja winget przy niedziałającym winget też jest pominięta, a seria – zatrzymana.
         var f = new Fixture(FakeWingetRunner.Exit(5));
         f.Steps.OnReport = e =>
         {
@@ -863,7 +863,7 @@ public class AppInstallEngineGitHubTests
     [Fact]
     public void TimeoutOnWinget_GitHubWithoutServicesSkipped()
     {
-        // Review Tasku 2, M2: po limicie czasu reszta to „poprzednia instalacja nadal trwa”, także pozycja z GitHuba bez usług.
+        // Po limicie czasu reszta to „poprzednia instalacja nadal trwa”, także pozycja z GitHuba bez usług.
         var f = new Fixture { WithGitHub = false };
         f.Runner.Enqueue(FakeWingetRunner.TimedOut());
 
@@ -940,7 +940,7 @@ public class AppInstallEngineGitHubTests
     [Fact]
     public void GitHubServicesMissing_Failed()
     {
-        // Review Tasku 1, M5: pozycja bez WingetId (np. z --apps-catalog) nigdy nie idzie do winget.
+        // Pozycja bez WingetId (np. z --apps-catalog) nigdy nie idzie do winget.
         var f = new Fixture { WithGitHub = false };
         f.Runner.Enqueue(f.Installs("7-Zip 26.05 (x64)"));
 

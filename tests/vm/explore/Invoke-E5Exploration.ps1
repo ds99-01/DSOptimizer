@@ -51,7 +51,7 @@ Opis działania:
     Faza motw (z siecią): kopia wydania z ZoneId=3 na pulpit dso (Folder: zip wypakowany przez powłokę), start przez explorer.exe jako dso
     (Limited, jak dwuklik), zrzut po 5 s (motw.png), co się pokazało (SmartScreen / UAC / Aplikacja), zamknięcie.
     Faza dpi (bez sieci): LogPixels = 144 dla dso, restart VM, GUI z nośnika, zrzut okna (dpi-150.png); skala, która się nie przyjęła =
-    'niezweryfikowane' z powodem (K7).
+    'niezweryfikowane' z powodem.
     Przebieg jednej VM: [VHDX] -> revert do 'czysta-26H2' -> karta odłączona -> [VHDX podłączony] -> start (bez sieci) -> gotowość
     (zalogowany dso) -> fazy (sieć tylko na ich czas) -> [surowe pliki z C:\dso\e5\raw do <OutDirectory>\<VmName>\raw] -> ZAWSZE (finally)
     revert, odłączenie VHDX i karty oraz sprawdzenie stanu końcowego (VM Off, karta bez przełącznika, VHDX odłączony) przed zapisem JSON.
@@ -105,7 +105,7 @@ function Get-E5Plan {
         # Okno WinUtil = tytuł okna z drzewa procesu wariantu zawierający ten wzorzec (bez rozróżniania wielkości liter).
         WinUtilTitlePattern   = 'winutil'
         Variants              = @('A', 'B', 'C')
-        # Liść pobrań programu (SecureRoot.DownloadsDirectory); na czystej VM go nie ma – skrypt go tworzy (ruling T1).
+        # Liść pobrań programu (SecureRoot.DownloadsDirectory); na czystej VM go nie ma – skrypt go tworzy.
         DownloadsDirectory    = 'C:\ProgramData\DSOptimizer\downloads'
         DefenderEventLog      = 'Microsoft-Windows-Windows Defender/Operational'
         DefenderEventIds      = @(1006, 1007, 1015, 1116, 1117, 1118, 1119, 1121, 1122, 1126)
@@ -119,7 +119,7 @@ function Get-E5Plan {
         WorkDirectory         = 'C:\dso\e5'
         UserName              = 'dso'
         # --- Task 6: wydanie z nośnika (VHDX), funkcje z siecią, SmartScreen, start, 150% ---
-        # VHDX tworzony na hoście: MBR + exFAT jak pendrive, program w katalogu ze spacją i polskim znakiem (Review Focus 4),
+        # VHDX tworzony na hoście: MBR + exFAT jak pendrive, program w katalogu ze spacją i polskim znakiem,
         # oryginalny plik wydania osobno w 'wydanie' (źródło fazy motw).
         UsbFolderName         = 'Narzędzia DSO'
         UsbReleaseFolder      = 'wydanie'
@@ -415,7 +415,7 @@ function Select-E5WinUtilAsset {
 }
 
 function Invoke-E5HttpText {
-    # GET tekstu (UTF-8) przez HttpWebRequest (User-Agent wymagany przez API GitHuba). TLS jak WebDownloader (R4): SystemDefault bez zmian,
+    # GET tekstu (UTF-8) przez HttpWebRequest (User-Agent wymagany przez API GitHuba). TLS jak WebDownloader: SystemDefault bez zmian,
     # inaczej dopisane Tls12.
     [CmdletBinding()]
     [OutputType([string])]
@@ -2384,7 +2384,7 @@ function Get-E5MotwSummary {
 
 function Get-E5DpiSummary {
     # Podsumowanie fazy dpi z rekordu {set, restartError, start, screenshot, screenshotError, stop} (czysta logika). Status 'zweryfikowane',
-    # gdy okno główne pojawiło się przy skutecznym DPI = Plan.DpiLogPixels; inaczej 'niezweryfikowane' z powodem (K7). Skala, która się nie
+    # gdy okno główne pojawiło się przy skutecznym DPI = Plan.DpiLogPixels; inaczej 'niezweryfikowane' z powodem. Skala, która się nie
     # przyjęła (DPI inne niż w planie), to wynik, nie awaria; awarie (zapis, restart, sonda, zrzut, brak okna, detekcje) to problemy.
     [CmdletBinding()]
     param(
@@ -2612,7 +2612,7 @@ function Restart-E5VmAndWait {
 
 function Invoke-E5DpiPhase {
     # Faza dpi (host, bez sieci): LogPixels = 144 dla dso w VM -> restart VM (nowe logowanie dso) -> GUI z nośnika i okno główne -> zrzut
-    # -> zamknięcie i detekcje. Sesja po restarcie trafia do Context.Session. Wynik: Status 'zweryfikowane'/'niezweryfikowane' z powodem (K7).
+    # -> zamknięcie i detekcje. Sesja po restarcie trafia do Context.Session. Wynik: Status 'zweryfikowane'/'niezweryfikowane' z powodem.
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)][System.Collections.IDictionary]$Context,

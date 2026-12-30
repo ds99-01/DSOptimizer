@@ -2,7 +2,7 @@ using DSOptimizer.Core.Model;
 
 namespace DSOptimizer.Core.Abstractions;
 
-/// <summary>Uruchamianie pozycji <c>launch</c> (panele, launchery) poza Job Objectem skryptów (spec, sekcja 4, A6).</summary>
+/// <summary>Uruchamianie pozycji <c>launch</c> (panele, launchery) poza Job Objectem skryptów (spec, sekcja 4).</summary>
 public interface IProcessLauncher
 {
     /// <summary>

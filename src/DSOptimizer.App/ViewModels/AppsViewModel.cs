@@ -82,7 +82,7 @@ public sealed class AppsViewModel : ObservableObject
 
     public string Name { get; } = AppsPageText.PageTitle;
 
-    /// <summary>Rodzaj ikony w menu (K1, klucz z <c>Themes/Icons.xaml</c>).</summary>
+    /// <summary>Rodzaj ikony w menu (klucz z <c>Themes/Icons.xaml</c>).</summary>
     public string IconKind { get; } = GuiIcons.Apps;
 
     /// <summary>Licznik w menu: liczba aplikacji na liście; pusty przed pierwszym odczytem.</summary>

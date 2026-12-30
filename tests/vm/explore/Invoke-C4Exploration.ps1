@@ -43,7 +43,7 @@ Opis działania:
     (bez prób na drugiej VM, blokada konta). Inny błąd jednej VM jest zapisany i nie przerywa drugiej.
     Wynik: <OutDirectory>\<VmName>\c4-exploration.json (UTF-8).
     Wybór sond: -Probe menu,cmdline (nazwy: bitlockerPolicy, bitlockerState, shellClasses, guestPolicy, takeown, menu, cmdline); bez -Probe wszystkie.
-    Ręczny test UAC (PS Direct ma pełny token Administratora bez UAC, więc G1 rozstrzyga człowiek w sesji użytkownika dso), jedna VM:
+    Ręczny test UAC (PS Direct ma pełny token Administratora bez UAC, więc wynik rozstrzyga człowiek w sesji użytkownika dso), jedna VM:
         .\tests\vm\explore\Invoke-C4Exploration.ps1 -PrepareManualUacTest -VmName DSO-PL-Pro -Variant Subkey [-WithExtended] -OutDirectory <katalog>
           => revert, start, zapis wariantu menu, pliki testowe C:\DsoTest\manual-uac (właściciel: dso), VM ZOSTAJE URUCHOMIONA, skrypt drukuje instrukcję.
         .\tests\vm\explore\Invoke-C4Exploration.ps1 -FinishManualUacTest -VmName DSO-PL-Pro -OutDirectory <katalog>
@@ -872,7 +872,7 @@ function Invoke-C4CommandLineProbe {
 }
 
 function Invoke-C4ManualUacCollection {
-    # Ręczny test UAC (G1). Prepare: wariant menu pod * i Directory (ten sam zapis co sondy, Assert-C4WritePath), drzewo C:\DsoTest\manual-uac z właścicielem
+    # Ręczny test UAC. Prepare: wariant menu pod * i Directory (ten sam zapis co sondy, Assert-C4WritePath), drzewo C:\DsoTest\manual-uac z właścicielem
     # dso (SID, ACL zapisane). Finish: odczyt właściciela i ACL tych samych elementów po ręcznym użyciu verbu. Zwraca JSON jak inne punkty wejścia.
     [CmdletBinding()]
     param(

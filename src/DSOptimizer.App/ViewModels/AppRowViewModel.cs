@@ -18,7 +18,7 @@ public sealed class AppRowViewModel : ObservableObject
 
     /// <param name="accountName">Nazwa konta wiersza per użytkownik (właściciel programu albo zalogowany dla Sklepu); null = nieznana.</param>
     /// <param name="userName">Nazwa zalogowanego użytkownika do opisu usunięcia aplikacji ze Sklepu; null = nieznana.</param>
-    /// <param name="storeScope">Zakres usuwania aplikacji ze Sklepu (Ruling R8).</param>
+    /// <param name="storeScope">Zakres usuwania aplikacji ze Sklepu.</param>
     public AppRowViewModel(AppRow row, string? accountName, string? userName, StoreRemovalScope storeScope, Action selectionChanged)
     {
         Row = row ?? throw new ArgumentNullException(nameof(row));

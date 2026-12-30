@@ -129,7 +129,7 @@ public class SecureDirectoryTests
         AssertMigrated(dir);
     }
 
-    // Review Focus 3: Eksplorator albo program użytkownika trzyma plik w migrowanym folderze.
+    // Eksplorator albo program użytkownika trzyma plik w migrowanym folderze.
     [Fact]
     public void Ensure_TrustedLegacyWithOpenFileInside_StillRewritten()
     {

@@ -7,7 +7,7 @@ namespace DSOptimizer.Windows;
 
 /// <summary>
 /// Start procesu przez <c>CreateProcessW</c> z <c>bInheritHandles=FALSE</c>. <c>Process.Start</c> z <c>UseShellExecute=false</c>
-/// dziedziczy uchwyty (w tym przekierowany stdout), więc CLI przechwytujące wyjście czekałoby na zamknięcie okna panelu (R32).
+/// dziedziczy uchwyty (w tym przekierowany stdout), więc CLI przechwytujące wyjście czekałoby na zamknięcie okna panelu.
 /// Bez czekania na proces: oba uchwyty z <c>PROCESS_INFORMATION</c> są zamykane od razu.
 /// </summary>
 internal static class NativeProcessStarter

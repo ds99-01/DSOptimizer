@@ -18,28 +18,28 @@ public static class AppsText
 
     public static string ContinueWithoutRestorePoint => L.T("Kontynuować bez punktu przywracania?");
 
-    /// <summary>Ostrzeżenie usunięcia w trybie <see cref="StoreRemovalScope.AllUsers"/> (Ruling R8).</summary>
+    /// <summary>Ostrzeżenie usunięcia w trybie <see cref="StoreRemovalScope.AllUsers"/>.</summary>
     public static string RemovedForAllUsers => L.T("Usunięta dla wszystkich kont na tym komputerze.");
 
     /// <summary>Wynik „Nie udało się”: po próbie aplikacja nadal jest na komputerze.</summary>
     public static string StillPresent => L.T("Nie udało się – aplikacja nadal jest na komputerze.");
 
-    /// <summary>Wynik „Nie potwierdzono”: deinstalator zwrócił 3010/1641, a wpis jeszcze jest (Ruling R12).</summary>
+    /// <summary>Wynik „Nie potwierdzono”: deinstalator zwrócił 3010/1641, a wpis jeszcze jest.</summary>
     public static string NotConfirmedUntilReboot => L.T("Deinstalator dokończy usuwanie po ponownym uruchomieniu komputera.");
 
     /// <summary>Wynik „Nie potwierdzono”: interaktywny deinstalator skończył, a wpis został (użytkownik mógł nie dokończyć).</summary>
     public static string InteractiveMayNotHaveFinished => L.T("Deinstalator mógł nie dokończyć – sprawdź listę po odświeżeniu.");
 
     /// <summary>
-    /// Wynik „Nie potwierdzono”: cichy deinstalator zakończył się kodem 0, a wpis został po oknie weryfikacji (R18; Inno Setup
+    /// Wynik „Nie potwierdzono”: cichy deinstalator zakończył się kodem 0, a wpis został po oknie weryfikacji (Inno Setup
     /// usuwa wpis na końcu, często po więcej niż 60 s).
     /// </summary>
     public static string QuietMayFinishInBackground => L.T("Deinstalator mógł dokończyć w tle – sprawdź listę po odświeżeniu.");
 
-    /// <summary>Wynik „Nie potwierdzono”: po próbie nie udało się odczytać, czy aplikacja jest (np. limit odczytu obrazu, R19).</summary>
+    /// <summary>Wynik „Nie potwierdzono”: po próbie nie udało się odczytać, czy aplikacja jest (np. limit odczytu obrazu).</summary>
     public static string PresenceUnknown => L.T("Nie udało się sprawdzić, czy aplikacja zniknęła.");
 
-    /// <summary>Wynik „Nie udało się”: aplikacja ze Sklepu zniknęła z konta (kont), ale została w obrazie systemu (R19).</summary>
+    /// <summary>Wynik „Nie udało się”: aplikacja ze Sklepu zniknęła z konta (kont), ale została w obrazie systemu.</summary>
     public static string LeftInImage => L.T("Usunięta z konta, ale została w obrazie systemu (wróci na nowym koncie).");
 
     /// <summary>Wynik „Nie potwierdzono”: sprawdzanie przerwane („Zatrzymaj” albo anulowanie), zanim aplikacja zniknęła.</summary>

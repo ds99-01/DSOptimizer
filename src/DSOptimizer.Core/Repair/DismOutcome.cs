@@ -33,7 +33,7 @@ public enum DismVerdict
 /// <summary>
 /// Wynik DISM z kodu wyjścia i bloku „Checking System Update Readiness.” w segmencie CBS.log z tego przebiegu (pomiar Task 2,
 /// pkt 1z: samo wyjście konsoli i dism.log nie odróżniają „zdrowy” od „naprawiony”, a zdania bywają zlokalizowane).
-/// <c>0x800F0950</c> nie jest brakiem źródła (Ruling R13: MS go nie opisuje).
+/// <c>0x800F0950</c> nie jest brakiem źródła (MS go nie opisuje).
 /// </summary>
 public sealed record DismOutcome(DismVerdict Verdict, int ExitCode, int? Detected, int? Repaired)
 {

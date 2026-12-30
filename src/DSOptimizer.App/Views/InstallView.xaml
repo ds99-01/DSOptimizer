@@ -6,7 +6,7 @@
              xmlns:l="clr-namespace:DSOptimizer.App.Gui"
              xmlns:gui="clr-namespace:DSOptimizer.Core.Gui;assembly=DSOptimizer.Core"
              xmlns:install="clr-namespace:DSOptimizer.Core.Install;assembly=DSOptimizer.Core">
-  <!-- Strona „Instalacja” (render Tasku 1 Etapu 4c, wariant A – ruling R5; poprawki po przeklikaniu 2026-10-25): nagłówek
+  <!-- Strona „Instalacja” (render Tasku 1 Etapu 4c, wariant A; poprawki po przeklikaniu 2026-10-25): nagłówek
        z „Odśwież”, jedno pole wyszukiwania (każdy znak filtruje listę; Enter albo „Szukaj też w winget” dokłada wyniki winget),
        po lewej kategorie z licznikami – „Wszystkie”, „Zaznaczone”, potem kategorie listy – po prawej płaska lista: wiersze jak na
        stronie „Aplikacje” (pole wyboru | ikona | tytuł, identyfikator winget drobnym drukiem, opis | status „Zainstalowana”) przeplecione
@@ -71,7 +71,7 @@
     </Style>
 
     <!-- Wiersz aplikacji: pole wyboru (do zaznaczenia) albo nic | ikona programu | tytuł z identyfikatorem winget, opis, ostrzeżenie pozycji, notatka
-         (Id skrócone) | status „Zainstalowana”. Krawędź w kolorze akcentu = zaznaczona do instalacji (jak na stronie „Aplikacje”, ruling R6).
+         (Id skrócone) | status „Zainstalowana”. Krawędź w kolorze akcentu = zaznaczona do instalacji (jak na stronie „Aplikacje”).
          Szablon domyślny dla typu (lista ma też linie InstallListLine – osobny szablon niżej). -->
     <DataTemplate DataType="{x:Type vm:InstallRowViewModel}">
       <Border x:Name="SeriesEdge" BorderThickness="3,0,0,0" BorderBrush="Transparent">
@@ -146,7 +146,7 @@
     </DataTemplate>
 
     <!-- Linia listy (InstallListLine), cztery odmiany:
-         Header – nazwa (i liczba) + cienka linia, jak dotąd nagłówek kategorii w „Wszystkie” (D1); tak samo sekcje „Z listy (N)” i
+         Header – nazwa (i liczba) + cienka linia, jak dotąd nagłówek kategorii w „Wszystkie”; tak samo sekcje „Z listy (N)” i
          „W winget (N)”; odstęp 16 nad każdym poza pierwszym. SubHeader – kategoria w sekcji „Z listy”: drobny półgruby tekst z liczbą,
          bez linii. Note – zdanie drobnym drukiem (SubText). Message – komunikat winget (BodyText), trójkąt tylko przy ostrzeżeniu. -->
     <DataTemplate DataType="{x:Type vm:InstallListLine}">
@@ -298,7 +298,7 @@
           <TextBlock Style="{StaticResource BodyText}" Margin="0,2,0,0" Text="{Binding GitHubStillAvailable}"
                      Visibility="{Binding HasGitHubStillAvailable, Converter={StaticResource BoolToVisibility}}" />
         </StackPanel>
-        <!-- „Pokaż RustDesk” (M5): link tekstowy obok przycisku naprawy – kategoria RustDeska i jego wiersz (fokus), nic nie zaznacza -->
+        <!-- „Pokaż RustDesk”: link tekstowy obok przycisku naprawy – kategoria RustDeska i jego wiersz (fokus), nic nie zaznacza -->
         <StackPanel Grid.Column="2" Margin="16,0,0,0" Orientation="Horizontal" VerticalAlignment="Top">
           <Button x:Name="ShowRustDeskButton" Margin="0,0,16,0" VerticalAlignment="Center" Style="{StaticResource TextLinkButton}"
                   Content="{Binding ShowRustDeskText}" Command="{Binding ShowRustDeskCommand}"

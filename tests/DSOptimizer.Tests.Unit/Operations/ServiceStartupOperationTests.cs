@@ -102,7 +102,7 @@ public class ServiceStartupOperationTests
     [Fact]
     public void Restore_ServiceStartPendingAtCapture_RestoresStartTypeFromSnapshot()
     {
-        // Review Focus 5: usługa przy capture w StartPending (typ Automatic). WindowsServiceManager raportuje wtedy IsRunning=false
+        // Usługa przy capture w StartPending (typ Automatic). WindowsServiceManager raportuje wtedy IsRunning=false
         // (Status != Running), więc fake ma running: false. Undo musi przywrócić typ startu ze snapshotu.
         _services.Add("DiagTrack", ServiceStartType.Automatic, running: false);
         var operation = new ServiceStartupOperation(

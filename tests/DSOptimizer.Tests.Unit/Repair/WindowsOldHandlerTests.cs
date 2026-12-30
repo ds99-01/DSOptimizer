@@ -477,7 +477,7 @@ public class WindowsOldHandlerTests
     [Fact]
     public void CancelledTokenDuringCleanmgr_Ignored_VerifiedRemovalIsExecuted()
     {
-        // Ruling R30: krok nieprzerywalny – okno nie oferuje „Zatrzymaj”, a token (gdyby jednak przyszedł) niczego nie zmienia.
+        // Krok nieprzerywalny – okno nie oferuje „Zatrzymaj”, a token (gdyby jednak przyszedł) niczego nie zmienia.
         var f = new Fixture();
         using var cts = new CancellationTokenSource();
         f.Cleanmgr = fx =>
@@ -666,7 +666,7 @@ public class WindowsOldHandlerTests
 
         f.Run();
 
-        // Mechanizm A (R8/R18): folder usuwa wyłącznie cleanmgr; handler niczego nie usuwa ani nie przejmuje.
+        // Mechanizm A: folder usuwa wyłącznie cleanmgr; handler niczego nie usuwa ani nie przejmuje.
         Assert.Empty(f.Files.Calls);
         Assert.Empty(f.Tools.Calls);
     }

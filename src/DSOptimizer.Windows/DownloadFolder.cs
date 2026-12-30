@@ -51,7 +51,7 @@ public sealed class DownloadFolder : IDownloadFiles
     }
 
     /// <summary>
-    /// Osierocone pobrania (M4 final review): plik po limicie <c>msiexec</c> (decyzja planu 7) albo po zabiciu programu w trakcie
+    /// Osierocone pobrania: plik po limicie <c>msiexec</c> (decyzja planu 7) albo po zabiciu programu w trakcie
     /// pobierania. Usuwa bezpośrednie dzieci folderu pobrań z rozszerzeniem <c>.msi</c> albo <c>.ps1</c> i <c>LastWriteTimeUtc</c> starszym
     /// niż <see cref="OrphanAge"/>, tą samą drogą co <see cref="TryDelete"/>; bez podfolderów i linków (punkt ponownej analizy
     /// pomijany). Błąd = ostrzeżenie w logu, nigdy wyjątek.

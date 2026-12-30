@@ -14,7 +14,7 @@ public static class InstallTimeouts
     /// <summary><c>winget search</c> (może pobierać źródło).</summary>
     public static readonly TimeSpan Search = TimeSpan.FromMinutes(2);
 
-    /// <summary>Jak długo po sukcesie winget czekamy, aż program z regułą <c>match</c> pojawi się na liście zainstalowanych (Ruling R16, np. Discord).</summary>
+    /// <summary>Jak długo po sukcesie winget czekamy, aż program z regułą <c>match</c> pojawi się na liście zainstalowanych (np. Discord).</summary>
     public static readonly TimeSpan Readback = TimeSpan.FromSeconds(60);
 
     /// <summary>Odstęp między odczytami listy zainstalowanych w oknie <see cref="Readback"/>.</summary>

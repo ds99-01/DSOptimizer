@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:views="clr-namespace:DSOptimizer.App.Views">
   <!--
-    Ikony stylu A: kontur 1,5 px, zaokrąglone końce i złącza, jeden kolor, siatka 20×20 (spec §10, render 07/09/D3).
+    Ikony stylu A: kontur 1,5 px, zaokrąglone końce i złącza, jeden kolor, siatka 20×20 (spec §10).
     Geometrie wygenerowane ze słownika A w icons.py (archiwum ux-propozycje-2026-10-20); obrót ikony „tools” (45°) wpieczony.
     Icon{Rodzaj}Stroke = kontur (rysowany linią), Icon{Rodzaj}Fill = część wypełniona (kropki), gdy ikona ją ma.
     Używa ich BrandIcon (Views/BrandIcon.cs).
@@ -32,17 +32,17 @@
   <Geometry x:Key="IconPrivacyStroke">M2.75,10 A7.63,7.63 0 0 1 4.09,7.55 M8.18,4.97 A7.63,7.63 0 0 1 17.25,10 A7.63,7.63 0 0 1 15.91,12.45 M11.82,15.03 A7.63,7.63 0 0 1 2.75,10 M9.25,12.65 A2.75,2.75 0 0 1 7.35,10.75 M10.75,7.35 A2.75,2.75 0 0 1 12.65,9.25 M3.5,3.5 L16.5,16.5</Geometry>
   <!-- Pozycja sugerowana (wariant C): żarówka -->
   <Geometry x:Key="IconSuggestedStroke">M7.5,14.25 V12.9 A5.25,5.25 0 1 1 12.5,12.9 V14.25 Z M8.25,17 H11.75</Geometry>
-  <!-- Aplikacje (K1, wybór autora 2026-10-21): siatka 2×2 zaokrąglonych kafli -->
+  <!-- Aplikacje (wybór autora 2026-10-21): siatka 2×2 zaokrąglonych kafli -->
   <Geometry x:Key="IconAppsStroke">M4.5,3.25 H7.5 A1.25,1.25 0 0 1 8.75,4.5 V7.5 A1.25,1.25 0 0 1 7.5,8.75 H4.5 A1.25,1.25 0 0 1 3.25,7.5 V4.5 A1.25,1.25 0 0 1 4.5,3.25 Z M12.5,3.25 H15.5 A1.25,1.25 0 0 1 16.75,4.5 V7.5 A1.25,1.25 0 0 1 15.5,8.75 H12.5 A1.25,1.25 0 0 1 11.25,7.5 V4.5 A1.25,1.25 0 0 1 12.5,3.25 Z M4.5,11.25 H7.5 A1.25,1.25 0 0 1 8.75,12.5 V15.5 A1.25,1.25 0 0 1 7.5,16.75 H4.5 A1.25,1.25 0 0 1 3.25,15.5 V12.5 A1.25,1.25 0 0 1 4.5,11.25 Z M12.5,11.25 H15.5 A1.25,1.25 0 0 1 16.75,12.5 V15.5 A1.25,1.25 0 0 1 15.5,16.75 H12.5 A1.25,1.25 0 0 1 11.25,15.5 V12.5 A1.25,1.25 0 0 1 12.5,11.25 Z</Geometry>
-  <!-- Instalacja (I2, render Tasku 1 Etapu 4c, ruling R5): strzałka w dół nad tacą -->
+  <!-- Instalacja (render Tasku 1 Etapu 4c): strzałka w dół nad tacą -->
   <Geometry x:Key="IconInstallStroke">M10,3 V11.5 M6.5,8 L10,11.5 L13.5,8 M4,12.5 V14.75 A1.5,1.5 0 0 0 5.5,16.25 H14.5 A1.5,1.5 0 0 0 16,14.75 V12.5</Geometry>
   <!-- Biblioteka uruchomieniowa bez własnej ikony (Visual C++, Java): pudełko z wiekiem i etykietą -->
   <Geometry x:Key="IconLibraryStroke">M4,3.5 H16 V7 H4 Z M5,7 V16.5 H15 V7 M8,10.5 H12</Geometry>
   <!-- Autostart (render strony): przycisk zasilania – łuk otwarty u góry i kreska od środka w górę -->
   <Geometry x:Key="IconAutostartStroke">M5.98,5.96 A6.25,6.25 0 1 0 14.02,5.96 M10,2.75 V9.5</Geometry>
-  <!-- Przygotowanie (I1, wybór autora 2026-10-21): lista z ptaszkami – dwa wiersze odhaczone, trzeci (kółko) czeka -->
+  <!-- Przygotowanie (wybór autora 2026-10-21): lista z ptaszkami – dwa wiersze odhaczone, trzeci (kółko) czeka -->
   <Geometry x:Key="IconPrepStroke">M3.25,5.25 L4.75,6.75 L7.25,4 M10,5.5 H16.75 M3.25,10.25 L4.75,11.75 L7.25,9 M10,10.5 H16.75 M3.6,15.25 A1.65,1.65 0 1 1 6.9,15.25 A1.65,1.65 0 1 1 3.6,15.25 Z M10,15.25 H16.75</Geometry>
-  <!-- Aplikacja chroniona (render Tasku 1): kłódka z kropką zamiast pola wyboru -->
+  <!-- Aplikacja chroniona: kłódka z kropką zamiast pola wyboru -->
   <Geometry x:Key="IconLockStroke">M5.5,9 H14.5 A1.5,1.5 0 0 1 16,10.5 V15.5 A1.5,1.5 0 0 1 14.5,17 H5.5 A1.5,1.5 0 0 1 4,15.5 V10.5 A1.5,1.5 0 0 1 5.5,9 Z M6.75,9 V6.25 A3.25,3.25 0 0 1 13.25,6.25 V9</Geometry>
   <Geometry x:Key="IconLockFill">M9.1,13 A0.9,0.9 0 1 1 10.9,13 A0.9,0.9 0 1 1 9.1,13 Z</Geometry>
   <!-- Naprawy (wariant A, wybór autora 2026-10-22): klucz płaski dwustronny, oba końce otwarte, ukośnie TL-BR; tylko kontur. -->

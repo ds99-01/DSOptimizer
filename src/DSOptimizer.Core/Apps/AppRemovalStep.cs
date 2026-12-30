@@ -15,8 +15,8 @@ namespace DSOptimizer.Core.Apps;
 /// <list type="bullet">
 /// <item>zniknęła → <see cref="TweakOutcome.Removed"/> (3010/1641 = restart, inny niezerowy kod = ostrzeżenie);</item>
 /// <item>została, a deinstalator nie skończył w limicie → <see cref="TweakOutcome.NotConfirmed"/>;</item>
-/// <item>odczyt obecności po próbie się nie udał → <see cref="TweakOutcome.NotConfirmed"/> (R19);</item>
-/// <item>AppX zniknął z konta, ale został w obrazie → <see cref="TweakOutcome.Failed"/> z osobnym tekstem (R19);</item>
+/// <item>odczyt obecności po próbie się nie udał → <see cref="TweakOutcome.NotConfirmed"/>;</item>
+/// <item>AppX zniknął z konta, ale został w obrazie → <see cref="TweakOutcome.Failed"/> z osobnym tekstem;</item>
 /// <item>została inaczej → <see cref="TweakOutcome.Failed"/> z kodem wyjścia albo błędem skryptu.</item>
 /// </list>
 /// Wpis journala (<c>Kind="app-removal"</c>) powstaje przed próbą; do potwierdzenia ma status <see cref="JournalEntryStatus.Aborted"/>.
@@ -133,7 +133,7 @@ internal sealed class AppRemovalStep
             warnings.Add(AppsText.CleanupHint(row.CleanupUrl!));
         }
 
-        // Restart zgłoszony przez deinstalator (także przy NotConfirmed, R12) idzie do journala jako PendingReboot – baner czyta journal.
+        // Restart zgłoszony przez deinstalator (także przy NotConfirmed) idzie do journala jako PendingReboot – baner czyta journal.
         entry.Status = requiresReboot ? JournalEntryStatus.PendingReboot
             : outcome == TweakOutcome.Removed ? JournalEntryStatus.Active
             : JournalEntryStatus.Aborted;
@@ -184,13 +184,13 @@ internal sealed class AppRemovalStep
     /// <summary>
     /// Aplikacja została po próbie. Kolejność reguł:
     /// <list type="number">
-    /// <item>kod 3010/1641 → <see cref="TweakOutcome.NotConfirmed"/> z restartem (R12);</item>
+    /// <item>kod 3010/1641 → <see cref="TweakOutcome.NotConfirmed"/> z restartem;</item>
     /// <item>minął limit (deinstalator działa dalej albo skrypt AppX przerwany) → <see cref="TweakOutcome.NotConfirmed"/>;</item>
     /// <item>sprawdzanie przerwane przez „Zatrzymaj”/anulowanie → <see cref="TweakOutcome.NotConfirmed"/>;</item>
-    /// <item>ostatni odczyt w oknie się nie udał → <see cref="TweakOutcome.NotConfirmed"/> „Nie udało się sprawdzić…” (R19);</item>
-    /// <item>AppX tylko w obrazie systemu → <see cref="TweakOutcome.Failed"/> „Usunięta z konta, ale została w obrazie…” (R19);</item>
+    /// <item>ostatni odczyt w oknie się nie udał → <see cref="TweakOutcome.NotConfirmed"/> „Nie udało się sprawdzić…”;</item>
+    /// <item>AppX tylko w obrazie systemu → <see cref="TweakOutcome.Failed"/> „Usunięta z konta, ale została w obrazie…”;</item>
     /// <item>interaktywny deinstalator skończył (użytkownik mógł nie dokończyć) → <see cref="TweakOutcome.NotConfirmed"/>;</item>
-    /// <item>cichy deinstalator z kodem 0 (mógł dokończyć w tle, R18) → <see cref="TweakOutcome.NotConfirmed"/>;</item>
+    /// <item>cichy deinstalator z kodem 0 (mógł dokończyć w tle) → <see cref="TweakOutcome.NotConfirmed"/>;</item>
     /// <item>inaczej → <see cref="TweakOutcome.Failed"/> z kodem wyjścia albo błędem.</item>
     /// </list>
     /// </summary>
@@ -226,7 +226,7 @@ internal sealed class AppRemovalStep
             return (TweakOutcome.NotConfirmed, AppsText.InteractiveMayNotHaveFinished, false);
         }
 
-        // R18: cichy deinstalator z kodem 0 mógł dokończyć w tle (Inno Setup usuwa wpis na końcu). Msi i kod niezerowy = porażka.
+        // Cichy deinstalator z kodem 0 mógł dokończyć w tle (Inno Setup usuwa wpis na końcu). Msi i kod niezerowy = porażka.
         if (row.Plan is { Mode: UninstallMode.Quiet } && attempt.ExitCode == 0)
         {
             return (TweakOutcome.NotConfirmed, AppsText.QuietMayFinishInBackground, false);

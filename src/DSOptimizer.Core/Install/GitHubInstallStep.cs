@@ -182,7 +182,7 @@ internal sealed class GitHubInstallStep
         WebFile file;
         try
         {
-            // Ten sam obiekt Uri, który sprawdziła reguła – bez ponownego składania adresu (review Tasku 1).
+            // Ten sam obiekt Uri, który sprawdziła reguła – bez ponownego składania adresu.
             file = _services.Web.Download(
                 release.DownloadUrl,
                 RustDeskSource.IsAllowedRedirect,
@@ -193,7 +193,7 @@ internal sealed class GitHubInstallStep
         }
         catch (IOException ex)
         {
-            // Ruling (Task 3): błąd zapisu pliku (pełny dysk, plik istnieje) to wyjątek, nie WebFailure – porażka
+            // Błąd zapisu pliku (pełny dysk, plik istnieje) to wyjątek, nie WebFailure – porażka
             // tej pozycji, nie brak sieci, więc seria idzie dalej; plik częściowy usuwa finally.
             _log.Fail(Component, L.F("Nie udało się zapisać pobranego pliku {0}.", path), ex);
             attempt.Fail(InstallText.DownloadWriteFailed(ex.Message));
@@ -216,7 +216,7 @@ internal sealed class GitHubInstallStep
                 attempt.NoNetwork = true;
                 break;
             case WebFailure.TimedOut:
-                // M2 final review: własny tekst (wolne łącze), ale seria kończy się jak przy braku sieci (decyzja planu 4).
+                // Własny tekst (wolne łącze), ale seria kończy się jak przy braku sieci (decyzja planu 4).
                 attempt.Fail(InstallText.GitHubDownloadTimedOut);
                 attempt.NoNetwork = true;
                 break;

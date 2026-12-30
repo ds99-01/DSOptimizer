@@ -82,7 +82,7 @@ public class JsonFileJournalStoreTests
         Assert.Equal(SetAsideText.History(Path.Combine(aside, "journal", "journal.json")), result.Warning);
     }
 
-    // Review Focus 4: folder <korzeń>.untrusted-x założony przez zwykłe konto (jego właściciel) – plik w nim nie daje ostrzeżenia.
+    // Folder <korzeń>.untrusted-x założony przez zwykłe konto (jego właściciel) – plik w nim nie daje ostrzeżenia.
     [Fact]
     public void Load_UserOwnedRootAsideWithJournal_NoWarning()
     {

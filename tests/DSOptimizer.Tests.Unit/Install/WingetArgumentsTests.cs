@@ -6,7 +6,7 @@ namespace DSOptimizer.Tests.Unit.Install;
 
 public class WingetArgumentsTests
 {
-    /// <summary>Kolejność argumentów stała (spec 5.1); bez <c>--locale</c> (Ruling R14).</summary>
+    /// <summary>Kolejność argumentów stała (spec 5.1); bez <c>--locale</c>.</summary>
     [Fact]
     public void Install_ExactCommand_NoLocale()
     {
@@ -100,7 +100,7 @@ public class WingetArgumentsTests
         Assert.False(string.IsNullOrWhiteSpace(error));
     }
 
-    /// <summary>M6: zapytanie zaczynające się od „-” mogłoby zostać wzięte za opcję winget (np. „--source msstore”).</summary>
+    /// <summary>Zapytanie zaczynające się od „-” mogłoby zostać wzięte za opcję winget (np. „--source msstore”).</summary>
     [Theory]
     [InlineData("-e")]
     [InlineData("--source msstore")]

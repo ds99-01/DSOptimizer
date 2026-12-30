@@ -242,7 +242,7 @@ public class InstallPageTests
     [InlineData(WingetState.NotWorking)]
     public void CatalogRows_ListNotRead_GitHubNotSelectable(WingetState state)
     {
-        // Review Focus 2: bez odczytu listy zainstalowanych nie ma dopasowania ani odczytu zwrotnego – RustDesk bez pola wyboru.
+        // Bez odczytu listy zainstalowanych nie ma dopasowania ani odczytu zwrotnego – RustDesk bez pola wyboru.
         var rows = InstallPage.CatalogRows(GitHubCatalog, Array.Empty<InstalledApp>(), Status(state), listRead: false);
 
         Assert.All(rows, row => Assert.False(row.CanSelect));
@@ -300,7 +300,7 @@ public class InstallPageTests
         Assert.Null(InstallGroup.Selected.Category);
     }
 
-    // --- pozycja „Wszystkie” (D1, Ruling P3) ---
+    // --- pozycja „Wszystkie” ---
 
     [Fact]
     public void Groups_AllFirstThenCategoriesWithEntries()
@@ -347,7 +347,7 @@ public class InstallPageTests
         Assert.Throws<ArgumentNullException>(() => InstallGroup.All.Contains(null!));
     }
 
-    // --- „Pokaż RustDesk” w komunikacie winget (M5) ---
+    // --- „Pokaż RustDesk” w komunikacie winget ---
 
     [Theory]
     [InlineData(WingetState.NotWorking)]

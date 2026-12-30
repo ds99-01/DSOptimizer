@@ -409,7 +409,7 @@ public class ShowFilterTests
     }
 
     /// <summary>
-    /// Wariant P1 (b) w MainWindow.xaml: wiersz szukania to <see cref="SearchFilterRow"/> z wyszukiwarką i listami „Pokaż”, „Ryzyko” (każda z etykietą),
+    /// Wariant (b) w MainWindow.xaml: wiersz szukania to <see cref="SearchFilterRow"/> z wyszukiwarką i listami „Pokaż”, „Ryzyko” (każda z etykietą),
     /// w tej kolejności nazw dla czytnika ekranu i klawisza Tab; opcje list w kolejności z modelu okna.
     /// </summary>
     [Fact]

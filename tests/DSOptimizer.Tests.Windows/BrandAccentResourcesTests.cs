@@ -7,7 +7,7 @@ using Xunit;
 
 namespace DSOptimizer.Tests.Windows;
 
-/// <summary>Akcent zależny od motywu (S4, wariant B): ThemeController wybiera paletę, BrandAccentResources wpisuje ją do zasobów.</summary>
+/// <summary>Akcent zależny od motywu (wariant B): ThemeController wybiera paletę, BrandAccentResources wpisuje ją do zasobów.</summary>
 [Trait("Category", "Windows")]
 public class BrandAccentResourcesTests
 {

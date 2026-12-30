@@ -1049,7 +1049,7 @@ Describe 'Etap 4a T7: AppRemove w Import-VmCases' {
         ($Apps | Where-Object Name -eq 'app-store-allusers').Expect.WarningContains | Should -Be 'Usunięta dla wszystkich kont na tym komputerze.'
         ($Apps | Where-Object Name -eq 'app-store-user').RunAs | Should -Be 'dso'
         ($Apps | Where-Object Name -eq 'app-win32-required-aborted').RestorePoint | Should -Be 'required'
-        # R20: `required` przy samych AppX = bez punktu nic nie usuwamy; na VM bez ochrony systemu pozostałe przypadki AppX podają skip/ifavailable jawnie.
+        # `required` przy samych AppX = bez punktu nic nie usuwamy; na VM bez ochrony systemu pozostałe przypadki AppX podają skip/ifavailable jawnie.
         $StoreRequired = $Apps | Where-Object Name -eq 'app-store-required-aborted'
         $StoreRequired.RestorePoint | Should -Be 'required'
         $StoreRequired.AppId | Should -BeLike 'appx:*'
@@ -1384,7 +1384,7 @@ Describe 'Etap 4c T7: AppInstall w Import-VmCases' {
         $Offline.RunAs | Should -Be 'dso'
         @($Offline.AppIds) | Should -Be @('install.7zip', 'install.vlc')
         $Offline.Expect.Exit | Should -Be 1
-        # M2 (R19): kolejność serii = kolejność apps.json (VLC, multimedia, przed 7-Zip, narzędzia) -> dokładne wyniki i kody.
+        # Kolejność serii = kolejność apps.json (VLC, multimedia, przed 7-Zip, narzędzia) -> dokładne wyniki i kody.
         $Offline.Expect.Outcomes['install.vlc'] | Should -Be 'Failed'
         $Offline.Expect.Outcomes['install.7zip'] | Should -Be 'Skipped'
         @($Offline.Expect.WingetCodes['install.vlc']) | Should -Be @('0x8A15000F', '0x8A150107', '0x80072EE7')

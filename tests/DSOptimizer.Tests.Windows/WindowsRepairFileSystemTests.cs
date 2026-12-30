@@ -57,7 +57,7 @@ public class WindowsRepairFileSystemTests
         Directory.SetAccessControl(locked, acl);
         try
         {
-            // M10: SeBackupPrivilege/SeRestorePrivilege omijają odmowę z ACL, a Git Bash (MSYS) uruchamia procesy z oboma
+            // SeBackupPrivilege/SeRestorePrivilege omijają odmowę z ACL, a Git Bash (MSYS) uruchamia procesy z oboma
             // włączonymi (PowerShell – wyłączonymi). Wyłączone tylko w tokenie tego wątku, więc wynik nie zależy od powłoki.
             using (ThreadPrivileges.Disable(ThreadPrivileges.Backup, ThreadPrivileges.Restore))
             {

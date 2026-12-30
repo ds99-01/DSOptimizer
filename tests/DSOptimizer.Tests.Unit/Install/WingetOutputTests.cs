@@ -228,7 +228,7 @@ public class WingetOutputTests
     [Fact]
     public void E4c_FirefoxWithLocale_FoundOldVersion()
     {
-        // Ruling R14: z --locale pl-PL winget wybrał 129.0.2 zamiast 157.0.1 – dlatego polecenie jest bez --locale.
+        // Z --locale pl-PL winget wybrał 129.0.2 zamiast 157.0.1 – dlatego polecenie jest bez --locale.
         Assert.Equal("129.0.2", WingetOutput.FoundVersion(InstallSamples.Lines("e4c-install-locale-firefox-pl-home.bin"), "Mozilla.Firefox"));
     }
 

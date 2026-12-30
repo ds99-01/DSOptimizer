@@ -11,7 +11,7 @@ public sealed class AppRemovalOptions
     public bool RestorePointSetting { get; init; }
 
     /// <summary>
-    /// Punkt wymagany także dla serii samych aplikacji ze Sklepu (CLI <c>--restore-point required</c>, Ruling R20): punkt powstaje
+    /// Punkt wymagany także dla serii samych aplikacji ze Sklepu (CLI <c>--restore-point required</c>): punkt powstaje
     /// zawsze, a gdy nie powstanie, seria pyta jak przy programie. GUI tego nie ustawia (działa według przełącznika z Ustawień).
     /// </summary>
     public bool RestorePointRequired { get; init; }

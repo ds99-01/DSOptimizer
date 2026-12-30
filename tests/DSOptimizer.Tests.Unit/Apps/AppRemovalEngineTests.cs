@@ -412,7 +412,7 @@ public class AppRemovalEngineTests
     [Fact]
     public void Remove_UninstallerExitsAtOnce_EntryVanishesWithinWindow_Removed()
     {
-        // Review Focus 2: Inno Setup kopiuje się do %TEMP% i wychodzi od razu – wynik decyduje zniknięcie wpisu, nie kod wyjścia.
+        // Inno Setup kopiuje się do %TEMP% i wychodzi od razu – wynik decyduje zniknięcie wpisu, nie kod wyjścia.
         var f = new Fixture();
         f.Remover.Lag = 5;
 
@@ -515,7 +515,7 @@ public class AppRemovalEngineTests
     [Fact]
     public void Remove_AlreadyGone_RemovedWithoutRunning()
     {
-        // Review Focus 5: aplikacja zniknęła między odczytem listy a „Usuń”.
+        // Aplikacja zniknęła między odczytem listy a „Usuń”.
         var f = new Fixture();
         var row = ProgramRow("Odinstalowany");
 
@@ -552,7 +552,7 @@ public class AppRemovalEngineTests
     [Fact]
     public void Remove_ProcessSidDiffersFromLoggedOnUser_UsesAllUsers_ChecksImage_AndWarns()
     {
-        // Ruling R8 (b): nigdy -User <inny SID>; -AllUsers usuwa wszystkim kontom i z obrazu, więc weryfikacja patrzy na wszystkie konta i obraz.
+        // Nigdy -User <inny SID>; -AllUsers usuwa wszystkim kontom i z obrazu, więc weryfikacja patrzy na wszystkie konta i obraz.
         var f = new Fixture(processSid: OtherSid);
         var producent = StoreRow("Vendor.Helper", "producent");
 
@@ -624,7 +624,7 @@ public class AppRemovalEngineTests
     [InlineData(1641)]
     public void Remove_Exit3010_StillPresent_NotConfirmed_RequiresReboot(int code)
     {
-        // R12: deinstalator zgłasza „dokończę po restarcie”, a wpis jeszcze jest – nie sukces, ale restart do banera (journal).
+        // Deinstalator zgłasza „dokończę po restarcie”, a wpis jeszcze jest – nie sukces, ale restart do banera (journal).
         var f = new Fixture();
         f.Remover.Run = new UninstallerRun(code, false);
         f.Remover.Removes = false;
@@ -662,7 +662,7 @@ public class AppRemovalEngineTests
     [Fact]
     public void Remove_QuietUninstallerExitedZero_StillPresentAfterWindow_NotConfirmed_MayFinishInBackground()
     {
-        // R18: Inno Setup usuwa wpis Uninstall na końcu, często po więcej niż 60 s – „Nie udało się” byłoby fałszywe.
+        // Inno Setup usuwa wpis Uninstall na końcu, często po więcej niż 60 s – „Nie udało się” byłoby fałszywe.
         var f = new Fixture();
         f.Remover.Run = new UninstallerRun(0, false);
         f.Remover.Removes = false;
@@ -683,7 +683,7 @@ public class AppRemovalEngineTests
     [Fact]
     public void Remove_MsiExitedZero_StillPresent_StaysFailed()
     {
-        // R18 dotyczy tylko cichego deinstalatora: msiexec /x kończy się po usunięciu, więc kod 0 + wpis = porażka.
+        // Wyjątek dotyczy tylko cichego deinstalatora: msiexec /x kończy się po usunięciu, więc kod 0 + wpis = porażka.
         var f = new Fixture();
         f.Remover.Run = new UninstallerRun(0, false);
         f.Remover.Removes = false;
@@ -764,7 +764,7 @@ public class AppRemovalEngineTests
 
         var result = Assert.Single(f.Engine.Remove(new[] { ProgramRow("X", UninstallMode.Msi) }, new AppRemovalOptions(), CancellationToken.None).Results);
 
-        // R19: błąd odczytu po próbie to „nie wiadomo”, nie „zniknęła” ani „nadal jest”.
+        // Błąd odczytu po próbie to „nie wiadomo”, nie „zniknęła” ani „nadal jest”.
         Assert.Equal(TweakOutcome.NotConfirmed, result.Outcome);
         Assert.Equal(AppsText.PresenceUnknown, result.Message);
         Assert.Equal(1, f.Remover.Attempts);
@@ -830,7 +830,7 @@ public class AppRemovalEngineTests
     [InlineData("other")]
     public void Remove_StoreGoneFromAccountButLeftInImage_Failed_WithImageText(string? processSid)
     {
-        // R19: konto bez pakietu, ale deprovisioning nie zadziałał – pakiet wróci na nowym koncie.
+        // Konto bez pakietu, ale deprovisioning nie zadziałał – pakiet wróci na nowym koncie.
         var f = new Fixture(processSid: processSid is null ? null : OtherSid);
         f.Remover.OnAttempt = () => f.Reader.Answer = AppPresence.ImageOnly;
 

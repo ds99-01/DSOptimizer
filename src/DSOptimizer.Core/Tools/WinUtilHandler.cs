@@ -18,7 +18,7 @@ namespace DSOptimizer.Core.Tools;
 /// <see cref="WinUtilSource"/>, nie w JSON. Przebieg: API → reguły wydania → adres pobrania → pobranie do folderu pobrań z kontrolą
 /// przekierowań i rozmiaru → SHA256 pliku na dysku = <c>digest</c> z API, liczony tuż przed startem → <c>powershell.exe -File</c>
 /// przez <see cref="IProcessLauncher"/> (poza Job Objectem, bez czekania). Każda porażka po utworzeniu ścieżki usuwa
-/// plik; po starcie plik zostaje (K4: PowerShell czyta go po uruchomieniu; usuwa go sprzątanie osieroconych pobrań przy kolejnym
+/// plik; po starcie plik zostaje (PowerShell czyta go po uruchomieniu; usuwa go sprzątanie osieroconych pobrań przy kolejnym
 /// pobraniu – WinUtil albo RustDesk – gdy ma ponad 24 h).
 /// SHA256 potwierdza tylko zgodność z wydaniem GitHuba, nie bezpieczeństwo kodu – treści skryptu handler nie ocenia.
 /// </summary>
@@ -172,7 +172,7 @@ public sealed class WinUtilHandler : IActionHandler
         return file.Failure == WebFailure.TooLarge ? CheckFailed : WebFailureText(file.Failure, file.StatusCode);
     }
 
-    /// <summary>SHA256 pliku na dysku (tuż przed startem, Review Focus 2) = <c>digest</c> z API; błąd odczytu = niezgodność.</summary>
+    /// <summary>SHA256 pliku na dysku (tuż przed startem) = <c>digest</c> z API; błąd odczytu = niezgodność.</summary>
     private bool HashMatches(string path, WinUtilRelease release)
     {
         string hash;

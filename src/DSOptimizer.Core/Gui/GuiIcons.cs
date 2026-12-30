@@ -11,13 +11,13 @@ public static class GuiIcons
     public const string History = "History";
     public const string Suggested = "Suggested";
 
-    /// <summary>Strona „Aplikacje” (K1: siatka 2×2 kafli, wybór autora 2026-10-21).</summary>
+    /// <summary>Strona „Aplikacje” (siatka 2×2 kafli, wybór autora 2026-10-21).</summary>
     public const string Apps = "Apps";
 
-    /// <summary>Strona „Instalacja” (I2: strzałka w dół nad tacą, render Tasku 1 Etapu 4c, ruling R5).</summary>
+    /// <summary>Strona „Instalacja” (strzałka w dół nad tacą, render Tasku 1 Etapu 4c).</summary>
     public const string Install = "Install";
 
-    /// <summary>Strona „Przygotowanie” (I1: lista z ptaszkami, wybór autora 2026-10-21).</summary>
+    /// <summary>Strona „Przygotowanie” (lista z ptaszkami, wybór autora 2026-10-21).</summary>
     public const string Prep = "Prep";
 
     /// <summary>Strona „Autostart” i jej wpisy w Historii zmian (przycisk zasilania, z renderu strony).</summary>

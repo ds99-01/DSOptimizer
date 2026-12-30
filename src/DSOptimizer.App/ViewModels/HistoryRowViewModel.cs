@@ -89,7 +89,7 @@ public sealed class HistoryRowViewModel
     public string? UndoBlockedReason => Entry.UndoBlockedReason;
 
     /// <summary>
-    /// Powód blokady nad miejscem „Cofnij”. Ruling R11: także dla wpisu, który nie jest aktywny – wpis instalacji aplikacji niesie
+    /// Powód blokady nad miejscem „Cofnij”. Także dla wpisu, który nie jest aktywny – wpis instalacji aplikacji niesie
     /// stałą podpowiedź <see cref="HistoryText.InstallUndoBlocked"/> bez przycisku. Wpis tweaka ma powód tylko, gdy jest aktywny.
     /// </summary>
     public bool HasUndoBlockedReason => Entry.UndoBlockedReason is not null;

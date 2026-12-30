@@ -15,7 +15,7 @@ Instrukcja uruchomienia:
     Czas: przebieg A ok. 15 minut na VM (restart po resecie sieci), przebieg B do ok. 45 minut (czekanie na pierwszy wpis historii WU).
 Opis działania:
     Pomiar partii 1 Etapu 4b (kategoria „Naprawy”, krótkie naprawy): DNS, reset sieci, reset Windows Update (usługi, foldery, polityki),
-    Sklep (R33), winget, ochrona systemu. Wszystkie zmiany WYŁĄCZNIE w VM DSO-PL-Home/Pro; na hoście skrypt tylko podłącza/odłącza kartę
+    Sklep, winget, ochrona systemu. Wszystkie zmiany WYŁĄCZNIE w VM DSO-PL-Home/Pro; na hoście skrypt tylko podłącza/odłącza kartę
     sieciową VM (Default Switch, wyłącznie od pierwszej do ostatniej fazy z siecią: wuhistory, network) i zapisuje wyniki.
     Przebieg jednej VM: revert do 'czysta-26H2' -> start (bez sieci) -> gotowość (zalogowany dso) -> kopia buildu DSOptimizera do C:\dso ->
     fazy -> kopia zrzutów -> ZAWSZE (finally) revert, odłączenie karty i sprawdzenie stanu końcowego (VM Off, karta bez przełącznika) przed zapisem JSON.
@@ -1284,7 +1284,7 @@ function Invoke-E4B1PolicyProbe {
 }
 
 function Invoke-E4B1StoreProbe {
-    # Pkt 5 (R33): stan Sklepu -> start jako dso -> Remove-AppxPackage jako dso -> stan (PackageUserInformation) -> start (oczekiwany brak) ->
+    # Pkt 5: stan Sklepu -> start jako dso -> Remove-AppxPackage jako dso -> stan (PackageUserInformation) -> start (oczekiwany brak) ->
     # Add-AppxPackage -Register <InstallLocation>\AppxManifest.xml -DisableDevelopmentMode jako dso -> stan (InstallState) -> start Sklepu.
     [CmdletBinding()]
     param(

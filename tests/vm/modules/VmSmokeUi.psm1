@@ -95,9 +95,9 @@ $script:ProbeTextsPolish = [ordered]@{
     InstallFormat = 'Zainstaluj ({0})'                # InstallText.InstallButton
     InstallCategoryList = 'Kategorie'                 # InstallView.xaml
     InstallAppList = 'Aplikacje do instalacji'        # InstallView.xaml
-    InstallAll = 'Wszystkie'                          # InstallText.AllCategoriesName (D1 planu RustDesk): pierwsza pozycja listy kategorii
+    InstallAll = 'Wszystkie'                          # InstallText.AllCategoriesName: pierwsza pozycja listy kategorii
     InstallSelected = 'Zaznaczone'                    # InstallText.SelectedGroupName: druga pozycja; bez zaznaczania pusta
-    # Podtytuły strony (InstallText.PageSummary/PageUnavailable). Oczekiwany: winget działa i lista repo z RustDeskiem (M6 planu RustDesk).
+    # Podtytuły strony (InstallText.PageSummary/PageUnavailable). Oczekiwany: winget działa i lista repo z RustDeskiem.
     InstallSummaryGitHub = 'Źródła: winget (Microsoft) i GitHub (RustDesk) · {0} · zainstalowane: {1}'
     InstallSummaryWinget = 'Źródło: winget (Microsoft) · {0} · zainstalowane: {1}'
     InstallSummaryWingetDown = 'Źródła: GitHub (RustDesk) · winget (Microsoft) niedostępny · {0} · zainstalowane: {1}'
@@ -1126,7 +1126,7 @@ function Get-GuiRepairTitle {
 
 function Get-GuiInstallTitle {
     # Oczekiwania strony „Instalacja” (krok 11 sondy) z apps.json (wbudowana lista repo: src\DSOptimizer.Catalog\catalog\apps.json):
-    # Titles = tytuły wpisów w kolejności pliku, Categories = „Wszystkie” (D1), „Zaznaczone”, potem nazwy kategorii w UI (InstallText.CategoryName)
+    # Titles = tytuły wpisów w kolejności pliku, Categories = „Wszystkie”, „Zaznaczone”, potem nazwy kategorii w UI (InstallText.CategoryName)
     # w kolejności strony (InstallCategory), tylko te, które mają wpisy. Brak pliku, pusta lista albo nieznana kategoria = błąd.
     # -Language en: nazwy kategorii z tabel tłumaczeń repo (brak = wyjątek); tytuły to nazwy produktów – w obu językach te same.
     [CmdletBinding()]

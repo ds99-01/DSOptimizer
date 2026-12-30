@@ -243,7 +243,7 @@
     </Grid>
 
     <!-- Postęp: cienka linia akcentu pod paskiem, długość = ukończone kroki (tylko w trakcie serii; okno długiej naprawy ma pasek
-         w treści, Ruling R6) -->
+         w treści) -->
     <Grid DockPanel.Dock="Top" Height="3" Background="{DynamicResource DividerStrokeColorDefaultBrush}"
           Visibility="{Binding ShowSeriesProgressLine, Converter={StaticResource BoolToVisibility}}">
       <Grid.ColumnDefinitions>

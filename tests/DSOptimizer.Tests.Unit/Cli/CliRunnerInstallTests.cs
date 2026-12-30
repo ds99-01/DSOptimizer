@@ -110,7 +110,7 @@ public class CliRunnerInstallTests
 
         public EngineFixture Engine { get; } = new();
 
-        /// <summary>Odstępy fałszywego sleep odczytu zwrotnego (R16); prawdziwy <c>Thread.Sleep</c> przy stałym FakeClock = pętla bez końca.</summary>
+        /// <summary>Odstępy fałszywego sleep odczytu zwrotnego; prawdziwy <c>Thread.Sleep</c> przy stałym FakeClock = pętla bez końca.</summary>
         public List<TimeSpan> Sleeps { get; } = new();
 
         private void Sleep(TimeSpan span)
@@ -227,7 +227,7 @@ public class CliRunnerInstallTests
             new[] { TweakOutcome.Installed, TweakOutcome.AlreadyInstalled, TweakOutcome.Installed },
             report.InstallItems!.Select(i => i.Outcome));
         Assert.Equal("0x00000000", report.InstallItems![0].WingetCode);
-        Assert.Null(report.InstallItems[1].WingetCode); // dopasowane przed startem – winget nie ruszył (Review Focus 3)
+        Assert.Null(report.InstallItems[1].WingetCode); // dopasowane przed startem – winget nie ruszył
         Assert.Equal(
             new[]
             {
@@ -265,11 +265,11 @@ public class CliRunnerInstallTests
         Assert.Equal(CliExitCode.Incomplete, report.Result);
         Assert.Equal(4, report.ExitCode);
         Assert.Equal(TweakOutcome.NotConfirmed, report.InstallItems![0].Outcome);
-        Assert.Equal(60, f.Sleeps.Count); // okno odczytu zwrotnego 60 s co 1 s (R16) przez sleep wstrzyknięty w CLI
+        Assert.Equal(60, f.Sleeps.Count); // okno odczytu zwrotnego 60 s co 1 s przez sleep wstrzyknięty w CLI
         Assert.All(f.Sleeps, s => Assert.Equal(TimeSpan.FromSeconds(1), s));
     }
 
-    /// <summary>Ruling R21: nieznany kod ≠ 0 przy programie widocznym na liście = NotConfirmed i kod 4 (jak „sukces bez dowodu”).</summary>
+    /// <summary>Nieznany kod ≠ 0 przy programie widocznym na liście = NotConfirmed i kod 4 (jak „sukces bez dowodu”).</summary>
     [Fact]
     public void InstallApps_UnknownCodeButVisible_NotConfirmed_Exit4()
     {
@@ -314,7 +314,7 @@ public class CliRunnerInstallTests
         Assert.Equal(CliExitCode.OperationFailed, report.Result);
     }
 
-    /// <summary>Review Focus 5: inne konto niż zalogowane = każda pozycja Refused z kodem 1, a fake runnera nie dostał żadnego wywołania (także --version).</summary>
+    /// <summary>Inne konto niż zalogowane = każda pozycja Refused z kodem 1, a fake runnera nie dostał żadnego wywołania (także --version).</summary>
     [Fact]
     public void InstallApps_OtherAccount_AllRefused_NoWingetCall_Exit1()
     {
@@ -379,7 +379,7 @@ public class CliRunnerInstallTests
         Assert.Empty(f.Runner.Calls);
     }
 
-    /// <summary>Obrona w głąb Review Focus 1: Id z „…” podane z pominięciem parsera też nie uruchamia winget.</summary>
+    /// <summary>Obrona w głąb: Id z „…” podane z pominięciem parsera też nie uruchamia winget.</summary>
     [Theory]
     [InlineData("winget:Microsoft.VisualStudioCode.Ins…")]
     [InlineData("Microsoft.VisualStudioCode")]
@@ -457,7 +457,7 @@ public class CliRunnerInstallTests
         Assert.Equal(3010, (int)JObject.Parse(CliReportSerializer.Serialize(report))["installItems"]![0]!["msiCode"]!);
     }
 
-    /// <summary>msiexec ≠ 0/3010/1641 (M6 final review): Failed, <c>msiCode</c> dziesiętnie, bez <c>wingetCode</c>, tekst z kodem i logiem MSI, kod wyjścia 1.</summary>
+    /// <summary>msiexec ≠ 0/3010/1641: Failed, <c>msiCode</c> dziesiętnie, bez <c>wingetCode</c>, tekst z kodem i logiem MSI, kod wyjścia 1.</summary>
     [Fact]
     public void InstallApps_RustDeskMsi1603_FailedExit1MsiCode()
     {
@@ -505,7 +505,7 @@ public class CliRunnerInstallTests
     }
 
     /// <summary>
-    /// Fala poprawek F13 (spec 11.2, Ruling R5): alias winget RustDeska (<see cref="GitHubSources.WingetAliases"/>) to nie druga droga
+    /// Alias winget RustDeska (<see cref="GitHubSources.WingetAliases"/>) to nie druga droga
     /// instalacji – błędne argumenty (kod 2), nic nie startuje; także z <c>install.rustdesk</c> obok i w innej wielkości liter.
     /// </summary>
     [Theory]

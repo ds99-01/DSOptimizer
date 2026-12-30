@@ -909,7 +909,7 @@ Describe 'Get-GuiInstallTitle' {
             if (@($Entries | Where-Object { [string]$_.category -eq $M.Groups[1].Value }).Count -gt 0) { $Names[$M.Groups[2].Value] }
         }
         $Names.Count | Should -Be 9
-        # „Wszystkie” na górze (D1) – ta sama nazwa co InstallText.AllCategoriesName w Core.
+        # „Wszystkie” na górze – ta sama nazwa co InstallText.AllCategoriesName w Core.
         $All = Get-CsText $Text 'AllCategoriesName'
         $Sel = Get-CsText $Text 'SelectedGroupName'
         @($R.Categories) | Should -Be @(@($All, $Sel) + @($Expected))

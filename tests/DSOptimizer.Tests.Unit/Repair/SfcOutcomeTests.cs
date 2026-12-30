@@ -5,7 +5,7 @@ namespace DSOptimizer.Tests.Unit.Repair;
 
 /// <summary>
 /// Werdykt SFC /scannow ze znaczników <c>[SR]</c> segmentu CBS.log z tego przebiegu (pomiar Task 2, pkt 2r). „Brak naruszeń”
-/// zmierzony na VM; znaczniki naprawy z KB 928228 (niezmierzone, R8); „czeka na restart” = klucz RebootPending, który
+/// zmierzony na VM; znaczniki naprawy z KB 928228 (niezmierzone); „czeka na restart” = klucz RebootPending, który
 /// pojawił się w trakcie SFC, razem ze śladem naprawy w [SR].
 /// </summary>
 public class SfcOutcomeTests

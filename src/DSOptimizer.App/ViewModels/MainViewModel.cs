@@ -353,7 +353,7 @@ public sealed class MainViewModel : ObservableObject
             }
             else if (value is InstallViewModel install)
             {
-                // Każde wejście na stronę = „Wszystkie” (D1) i świeży odczyt.
+                // Każde wejście na stronę = „Wszystkie” i świeży odczyt.
                 _ = install.EnterAsync();
             }
         }

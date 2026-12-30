@@ -275,7 +275,7 @@ public class EngineApplyTests
     [Fact]
     public void Apply_ScriptThrows_UndoSucceeds_IsRolledBackAndEntryAborted()
     {
-        // Review C1 (Review Focus pkt 4): runner rzuca przy APPLY (np. zerwany proces), UNDO zwraca 0 - rollback udany.
+        // Runner rzuca przy APPLY (np. zerwany proces), UNDO zwraca 0 - rollback udany.
         var f = new EngineFixture();
         var script = new ToggleScript();
         script.Register(f.Scripts);

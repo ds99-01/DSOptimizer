@@ -78,7 +78,7 @@ public class CliParserInstallTests
     }
 
     /// <summary>
-    /// Review Focus 1: Id obcięte „…” w tabeli <c>winget search</c> (także puste) nie przechodzi jako <c>winget:&lt;id&gt;</c>, więc
+    /// Id obcięte „…” w tabeli <c>winget search</c> (także puste) nie przechodzi jako <c>winget:&lt;id&gt;</c>, więc
     /// nic się nie uruchamia (kod 2), zamiast instalować pakiet zgadnięty z ucięcia.
     /// </summary>
     [Theory]

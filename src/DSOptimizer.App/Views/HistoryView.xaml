@@ -63,7 +63,7 @@
          czeka na restart (także cofnięta) = pierścień w kolorze ostrzeżenia (jak trójkąt banera),
          przerwana = pionowa kreska w kolorze błędu (jak krawędź linii błędu w dzienniku). Treść = HistoryState.
          Usunięcia aplikacji tym samym kluczem: usunięta = pełne koło (jak aktywna), nie potwierdzono = pierścień ostrzeżenia,
-         nie powiodło się = kreska błędu (jak przerwana). Instalacje aplikacji tak samo (Ruling R11): zainstalowana = pełne koło,
+         nie powiodło się = kreska błędu (jak przerwana). Instalacje aplikacji tak samo: zainstalowana = pełne koło,
          nie potwierdzono instalacji = pierścień ostrzeżenia, nie zainstalowano = kreska błędu. -->
     <DataTemplate x:Key="HistoryStateMarkerTemplate">
       <Grid Width="12" Height="12" HorizontalAlignment="Left">
@@ -273,7 +273,7 @@
       </DockPanel.Style>
       <StackPanel DockPanel.Dock="Bottom" Visibility="{Binding ShowUndoArea, Converter={StaticResource BoolToVisibility}}">
         <Border Height="1" Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
-        <!-- Powód blokady także bez przycisku (Ruling R11: wpis instalacji – aplikację usuwa się na stronie „Aplikacje”) -->
+        <!-- Powód blokady także bez przycisku (wpis instalacji – aplikację usuwa się na stronie „Aplikacje”) -->
         <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding UndoBlockedReason}"
                    Visibility="{Binding HasUndoBlockedReason, Converter={StaticResource BoolToVisibility}}">
           <TextBlock.Style>

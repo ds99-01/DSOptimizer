@@ -99,7 +99,7 @@ public class SecCatalogTests
         Assert.Contains("vm-run-20261019-002807", doc, StringComparison.Ordinal);
     }
 
-    // ---- Silnik na fake'ach (Review Focus 5) ----
+    // ---- Silnik na fake'ach ----
 
     [Fact]
     public void PreventAuto_ApplyUndo_WhenValueWasAbsent_RemovesItAgain()
@@ -137,7 +137,7 @@ public class SecCatalogTests
     [Fact]
     public void PreventAuto_WhenValueOneExistedBeforeApply_IsDetectedAppliedAndApplyChangesNothing()
     {
-        // Review Focus 5: wartość 1 ustawiona wcześniej (np. przez OEM) -> detect Applied; apply to AlreadyApplied bez zapisu
+        // Wartość 1 ustawiona wcześniej (np. przez OEM) -> detect Applied; apply to AlreadyApplied bez zapisu
         // i bez wpisu w journalu, czyli narzędzie nie przejmuje własności tej wartości.
         var f = new EngineFixture();
         f.Registry.Set(BitLockerKey, "PreventDeviceEncryption", RegValue.FromDWord(1));

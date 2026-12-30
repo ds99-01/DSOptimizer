@@ -88,7 +88,7 @@ public class WingetAvailabilityTests
         Assert.Empty(runner.Calls);
     }
 
-    /// <summary>Ruling R17 (pomiar VM 4c): Administrator Protection = proces na ukrytym koncie ADMIN_&lt;nazwa&gt; z innym SID.</summary>
+    /// <summary>Pomiar na VM: Administrator Protection = proces na ukrytym koncie ADMIN_&lt;nazwa&gt; z innym SID.</summary>
     [Fact]
     public void OtherAccount_AdministratorProtection_HiddenAccountNamed()
     {

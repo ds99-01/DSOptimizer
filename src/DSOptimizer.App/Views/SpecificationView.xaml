@@ -85,7 +85,7 @@
     </Style>
   </UserControl.Resources>
 
-  <!-- Tytuł + Odśwież stan, grupy w dwóch kolumnach (przewijane), przyciski raportu przyklejone pod treścią (R16) -->
+  <!-- Tytuł + Odśwież stan, grupy w dwóch kolumnach (przewijane), przyciski raportu przyklejone pod treścią -->
   <DockPanel>
     <Grid DockPanel.Dock="Top" Margin="0,0,0,14">
       <Grid.ColumnDefinitions>

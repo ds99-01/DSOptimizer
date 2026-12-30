@@ -12,7 +12,7 @@ namespace DSOptimizer.Core.Install;
 /// Krok serii instalacji (jedna aplikacja) dla <see cref="AppInstallEngine"/>, wzorem <c>AppRemovalStep</c>:
 /// dopasowanie przed próbą (już jest = <see cref="TweakOutcome.AlreadyInstalled"/> bez journala i bez winget) → wpis journala
 /// <c>Kind="app-install"</c> ze zdarzeniem <c>Started</c> i statusem <see cref="JournalEntryStatus.Aborted"/> <b>przed</b> winget →
-/// <c>winget install</c> (jedno uruchomienie, bez <c>--locale</c> – R14) → wynik z kodu (spec 5.3) i odczyt zwrotny → zamknięcie wpisu.
+/// <c>winget install</c> (jedno uruchomienie, bez <c>--locale</c>) → wynik z kodu (spec 5.3) i odczyt zwrotny → zamknięcie wpisu.
 /// Tylko pozycje z <see cref="InstallTarget.WingetId"/>; pozycja z GitHuba idzie do <see cref="GitHubInstallStep"/>.
 /// </summary>
 internal sealed class AppInstallStep
@@ -45,7 +45,7 @@ internal sealed class AppInstallStep
     /// <param name="progress">Etap („Pobieranie”/„Instalowanie”/„Sprawdzanie instalacji”) i procent; wołane tylko przy zmianie.</param>
     public InstallStepOutcome Run(InstallTarget target, InstallOptions options, Action<string?, int?> progress)
     {
-        // Review Tasku 1 (M5): pozycja bez identyfikatora winget nigdy nie trafia do winget (rozgałęzienie po Origin w silniku).
+        // Pozycja bez identyfikatora winget nigdy nie trafia do winget (rozgałęzienie po Origin w silniku).
         var wingetId = target.WingetId
             ?? throw new InvalidOperationException(L.F("Pozycja {0} nie ma identyfikatora winget – nie może iść do winget.", target.Id));
 
@@ -102,7 +102,7 @@ internal sealed class AppInstallStep
                 case WingetVerdict.Unknown or WingetVerdict.Cancelled or WingetVerdict.BlockedByAntivirus
                     or WingetVerdict.DownloadFailed or WingetVerdict.InstallerFailed or WingetVerdict.InUse
                     when target.Match is not null && _readback.IsMatched(target, out _) == true:
-                    // Ruling R21 (HWMonitor, 0x80004004 na Pro; wygrywa też z kodami przerwania, antywirusa, nieudanego pobrania, błędu
+                    // Przypadek z pomiaru (HWMonitor, 0x80004004 na Pro; wygrywa też z kodami przerwania, antywirusa, nieudanego pobrania, błędu
                     // instalatora i pliku w użyciu): taki kod, a program pozycji listy widać w jednym świeżym
                     // odczycie – lustro „sukcesu bez dowodu”, nigdy Installed. Bez okna 60 s: instalator skończył przed winget.
                     outcome = TweakOutcome.NotConfirmed;

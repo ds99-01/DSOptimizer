@@ -436,7 +436,7 @@ public class EngineUndoTests
     [Fact]
     public void UndoWithoutJournal_WhenRestoreThrows_DoesNotClaimDefaultsWereRestored()
     {
-        // N-2: ostrzeżenie "przywrócono wartości domyślne" dodawane przed pętlą było fałszywe, gdy break przerwał undo.
+        // Ostrzeżenie "przywrócono wartości domyślne" dodawane przed pętlą było fałszywe, gdy break przerwał undo.
         var f = new EngineFixture();
         f.Services.Add("SysMain", ServiceStartType.Disabled, running: false);
         f.Services.FailSetStartType("SysMain");
@@ -451,7 +451,7 @@ public class EngineUndoTests
     [Fact]
     public void UndoWithoutJournal_WhenRestoreThrows_ListsSkippedOperationsAsNotRestored()
     {
-        // N-3: operacje pominięte po break (tu wpis rejestru, bo usługa jest cofana pierwsza) trafiają do NotRestored.
+        // Operacje pominięte po break (tu wpis rejestru, bo usługa jest cofana pierwsza) trafiają do NotRestored.
         var f = new EngineFixture();
         f.Registry.Set(TestTweaks.Path, "A", RegValue.FromDWord(1));
         f.Services.Add("SysMain", ServiceStartType.Disabled, running: false);

@@ -577,7 +577,7 @@ public class RepairCatalogTests
     [Fact]
     public void SystemProtection_Warnings_AreTheMeasuredR7Text_NotTheOldClaim()
     {
-        // Spec opisów 2026-10-26: pełny tekst R7 w docs/tweaks, w programie skrót tej samej treści (≤ 140 znaków).
+        // Spec opisów 2026-10-26: pełny tekst w docs/tweaks, w programie skrót tej samej treści (≤ 140 znaków).
         var def = Get(SystemProtectionId);
         var text = string.Join(" ", def.Warnings);
         Assert.Contains(R7Warning, Doc(SystemProtectionId).Replace("\n", " "), StringComparison.Ordinal);
@@ -1264,7 +1264,7 @@ public class RepairCatalogTests
         Assert.Contains("niezmierzone", doc, StringComparison.Ordinal);
         Assert.Contains("45 min", def.Description, StringComparison.Ordinal);
         Assert.Contains("w tle", def.Description, StringComparison.Ordinal);
-        // Ruling R30: po potwierdzeniu bez „Zatrzymaj” (nie ma już ścieżki „zatrzymaj przed cleanmgr”).
+        // Po potwierdzeniu bez „Zatrzymaj” (nie ma już ścieżki „zatrzymaj przed cleanmgr”).
         Assert.Contains("Po potwierdzeniu nie da się przerwać", text, StringComparison.Ordinal);
         Assert.DoesNotContain("działa tylko przed", text + " " + def.Description, StringComparison.Ordinal);
     }
@@ -1354,7 +1354,7 @@ public class RepairCatalogTests
 }
 
 /// <summary>
-/// Kategoria repair, pozycja repair.store (dawniej tools.store-repair; partia C5 Task 7, ruling R19, decyzja D4; Etap 4b Task 9, R33): ponowna rejestracja pakietu Microsoft Store
+/// Kategoria repair, pozycja repair.store (dawniej tools.store-repair; partia C5 Task 7, Etap 4b Task 9): ponowna rejestracja pakietu Microsoft Store
 /// z jego manifestu dla konta, które uruchomiło DSOptimizer. Skrypt idzie przez harness wyłącznie z mockami helperów
 /// (Get-DsoProcessSid, Get-DsoStorePackage, Register-DsoStorePackage). Bezpieczniki harnessu (Get-/Add-/Remove-AppxPackage, wsreset)
 /// rzucają przy każdym niezamockowanym wywołaniu. Żadna ścieżka nie może dać sukcesu bez odczytu zwrotnego pakietu.
@@ -1569,7 +1569,7 @@ public class RepairStoreCatalogTests
     [Fact]
     public void PackageInstalledOnlyForOtherAccount_OnDisk_RegistersForThisAccount_R33()
     {
-        // R33: pakiet jest na dysku (wpis innego konta), ale bez wpisu Installed dla SID konta: rejestracja z manifestu i odczyt zwrotny.
+        // Pakiet jest na dysku (wpis innego konta), ale bez wpisu Installed dla SID konta: rejestracja z manifestu i odczyt zwrotny.
         using var dir = new StoreDir(true);
         var before = Pkg(StoreName, dir.Path, "Ok", "22506.1400.2.0", User(OtherSid));
         var after = Pkg(StoreName, dir.Path, "Ok", "22506.1400.2.0", User(OtherSid), User(UserSid));

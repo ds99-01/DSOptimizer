@@ -6,7 +6,7 @@ using Microsoft.Win32.SafeHandles;
 namespace DSOptimizer.Tests.Windows.Support;
 
 /// <summary>
-/// Wyłącza przywileje tylko w tokenie bieżącego wątku testu (M10 final review): <c>ImpersonateSelf(SecurityImpersonation)</c> daje
+/// Wyłącza przywileje tylko w tokenie bieżącego wątku testu: <c>ImpersonateSelf(SecurityImpersonation)</c> daje
 /// wątkowi kopię tokenu procesu, <c>AdjustTokenPrivileges</c> wyłącza w niej przywileje, a <see cref="Dispose"/> woła
 /// <c>RevertToSelf</c> – token procesu i inne wątki zostają bez zmian. Powód: Git Bash (MSYS) uruchamia procesy z włączonymi
 /// <c>SeBackupPrivilege</c>/<c>SeRestorePrivilege</c>, które omijają odmowę z ACL, więc test odmowy dostępu zależał od powłoki.

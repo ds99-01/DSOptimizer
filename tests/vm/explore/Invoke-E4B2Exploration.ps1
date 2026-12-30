@@ -15,7 +15,7 @@ Opis działania:
     serwisowania, czyszczenie dysku (stare pliki tymczasowe, Optymalizacja dostarczania, SoftwareDistribution\Download,
     StartComponentCleanup, miniatury, porównanie z cleanmgr /sagerun) i Windows.old przez cleanmgr („Previous Installations”) – raz
     z PowerShell Direct (sesja 0) i raz w sesji dso (zadanie Harmonogramu Interactive + Highest, czyli jak DSOptimizer po UAC).
-    Zakres zawężony decyzją autora (R8, 2026-10-22): żadnego uszkadzania plików systemowych, żadnej zmiany właściciela ani ACL;
+    Zakres zawężony decyzją autora (2026-10-22): żadnego uszkadzania plików systemowych, żadnej zmiany właściciela ani ACL;
     SFC i DISM tylko na zdrowej VM; Windows.old = zwykły folder z plikami testowymi utworzony kontem Administratora.
     Wszystkie zmiany WYŁĄCZNIE w VM DSO-PL-Home/Pro; na hoście skrypt tylko podłącza/odłącza kartę sieciową VM (Default Switch,
     wyłącznie na fazę network), kopiuje surowe pliki wyników z VM i zapisuje JSON.
@@ -46,7 +46,7 @@ param(
 Import-Module (Join-Path $PSScriptRoot 'ExploreCommon.psm1') -Force
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Plan (dane z planu Tasku 2 partii 2 Etapu 4b, zakres R8).
+# Plan (dane z planu Tasku 2 partii 2 Etapu 4b).
 # ---------------------------------------------------------------------------------------------------------------------
 
 function Get-E4B2Plan {
@@ -875,7 +875,7 @@ function Close-E4B2TempSet {
 
 function New-E4B2WindowsOld {
     # Zwykły folder z plikami testowymi (układ jak w Windows.old: Windows\System32, Users, Program Files), tworzony bieżącym kontem.
-    # Bez zmiany właściciela i ACL (R8). Istniejący folder = odmowa (nigdy nie dopisujemy do prawdziwego Windows.old).
+    # Bez zmiany właściciela i ACL. Istniejący folder = odmowa (nigdy nie dopisujemy do prawdziwego Windows.old).
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)][string]$Path,

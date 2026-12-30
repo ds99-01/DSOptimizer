@@ -202,9 +202,9 @@ public class SecTakeOwnershipTests
         Assert.Contains("Windows Resource Protection", text, StringComparison.Ordinal);
         Assert.Contains("nie cofa", text, StringComparison.OrdinalIgnoreCase); // undo usuwa tylko menu
         Assert.Contains("Shift", text, StringComparison.Ordinal);
-        Assert.Contains("zastępuje całą listę ACL", text, StringComparison.Ordinal); // R11
+        Assert.Contains("zastępuje całą listę ACL", text, StringComparison.Ordinal);
         Assert.Contains("WindowsApps", text, StringComparison.Ordinal);
-        Assert.Contains("%", text, StringComparison.Ordinal); // R6
+        Assert.Contains("%", text, StringComparison.Ordinal);
         Assert.Contains(@"C:\Windows", text, StringComparison.Ordinal);
         Assert.Contains("nie są wykluczone", text, StringComparison.Ordinal); // pliki pod C:\Windows
         Assert.Contains("inną literę", text, StringComparison.OrdinalIgnoreCase); // Windows na innej literze
@@ -258,7 +258,7 @@ public class SecTakeOwnershipTests
         Assert.Contains("sec_take_ownership_remove", doc, StringComparison.Ordinal);
     }
 
-    // ---- silnik na fake'ach (Review Focus 3) ----
+    // ---- silnik na fake'ach ----
 
     private static EngineFixture NewFixture()
     {
@@ -344,7 +344,7 @@ public class SecTakeOwnershipTests
     [Fact]
     public void Undo_LeavesForeignRunasUntouched_AndNeverWritesToIt()
     {
-        // Review Focus 3: cudzy `*\shell\runas` (i jego `command`) przed apply = taki sam po undo.
+        // Cudzy `*\shell\runas` (i jego `command`) przed apply = taki sam po undo.
         var f = NewFixture();
         const string foreign = ClassesRoot + @"\*\shell\runas";
         f.Registry.Set(foreign, string.Empty, RegValue.FromString("Obcy verb"));
@@ -371,7 +371,7 @@ public class SecTakeOwnershipTests
     [Fact]
     public void Undo_ValueAddedByOthersToOurKey_KeepsTheKeyAndWarns()
     {
-        // Review Focus 3 / A1: ktoś dopisał wartość do naszego klucza -> klucz zostaje, ostrzeżenie; nasze wartości znikają.
+        // Ktoś dopisał wartość do naszego klucza -> klucz zostaje, ostrzeżenie; nasze wartości znikają.
         var f = NewFixture();
         var engine = f.CreateEngine();
         var def = Get();

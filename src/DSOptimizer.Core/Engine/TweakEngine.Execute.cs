@@ -48,7 +48,7 @@ public sealed partial class TweakEngine
         }
 
         _s.Log.Info(Component, $"Execute {tweak.Id}: start");
-        // R18: linie zbieramy sami (synchronicznie), żeby przy wyjątku runnera (limit czasu) wyjście do chwili błędu trafiło do logu.
+        // Linie zbieramy sami (synchronicznie), żeby przy wyjątku runnera (limit czasu) wyjście do chwili błędu trafiło do logu.
         var collector = new CollectingProgress(output);
         // Niepewny użytkownik: Sid to konto procesu, które skrypt wziąłby za zalogowane. Pusty SID = skrypty używające $UserSid odmawiają.
         var userSid = _s.User.IsCertain ? _s.User.Sid : string.Empty;

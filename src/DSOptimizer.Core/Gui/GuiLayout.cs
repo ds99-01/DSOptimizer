@@ -33,7 +33,7 @@ public static class GuiLayout
     public const double NavPinnedHeight = 53;
     public const double BrandBarHeight = 44;
 
-    /// <summary>Najmniejsza czytelna szerokość wyszukiwarki obok list „Pokaż” i „Ryzyko” (decyzja P1, wariant b).</summary>
+    /// <summary>Najmniejsza czytelna szerokość wyszukiwarki obok list „Pokaż” i „Ryzyko” (wariant b).</summary>
     public const double SearchMinWidth = 170;
 
     /// <summary>Odstęp między wyszukiwarką a listami, gdy stoją w jednym wierszu.</summary>

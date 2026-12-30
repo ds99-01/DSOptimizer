@@ -4,7 +4,7 @@ using Xunit;
 
 namespace DSOptimizer.Tests.Unit.Install;
 
-/// <summary>Teksty strony „Instalacja” i odmowy konta (Ruling R17).</summary>
+/// <summary>Teksty strony „Instalacja” i odmowy konta.</summary>
 public class InstallTextTests
 {
     internal const string OtherAccountDso =
@@ -50,7 +50,7 @@ public class InstallTextTests
         Assert.Equal(expected, InstallText.PageSummary(total, installed, withGitHub));
     }
 
-    /// <summary>M6 (review Tasku 5): winget nie działa, ale lista ma RustDesk z GitHuba – podtytuł nie mówi „niedostępne” o całej stronie.</summary>
+    /// <summary>Winget nie działa, ale lista ma RustDesk z GitHuba – podtytuł nie mówi „niedostępne” o całej stronie.</summary>
     [Theory]
     [InlineData(34, 0, "Źródła: GitHub (RustDesk) · winget (Microsoft) niedostępny · 34 aplikacje · zainstalowane: 0")]
     [InlineData(4, 1, "Źródła: GitHub (RustDesk) · winget (Microsoft) niedostępny · 4 aplikacje · zainstalowane: 1")]
@@ -89,7 +89,7 @@ public class InstallTextTests
     public void GitHubTexts_ExactValues()
     {
         Assert.Equal("GitHub: rustdesk/rustdesk", InstallText.GitHubLabel("rustdesk/rustdesk"));
-        // M4: GitHub i PURSLANE mówi już fakt „Źródło” i ostrzeżenie pozycji RustDesk (spec 4), a „Wymaga internetu.”
+        // GitHub i PURSLANE mówi już fakt „Źródło” i ostrzeżenie pozycji RustDesk (spec 4), a „Wymaga internetu.”
         // pada raz – w ostrzeżeniu winget przy serii mieszanej albo w wariancie samego RustDeska.
         Assert.Equal(
             "RustDesk zostanie pobrany i zainstalowany bez okna instalatora dopiero po sprawdzeniu skrótu SHA256 i podpisu wydawcy.",
@@ -114,7 +114,7 @@ public class InstallTextTests
     }
 
     /// <summary>
-    /// Okno serii: szczegół w osobnej linii, z wielkiej litery. Dziennik (M8): szczegół po „ – ” w środku zdania, więc bez
+    /// Okno serii: szczegół w osobnej linii, z wielkiej litery. Dziennik: szczegół po „ – ” w środku zdania, więc bez
     /// podnoszenia litery (tekst zostaje jak w komunikacie). Komunikat bez prefiksu statusu przechodzi bez zmian w obu trybach.
     /// </summary>
     [Fact]

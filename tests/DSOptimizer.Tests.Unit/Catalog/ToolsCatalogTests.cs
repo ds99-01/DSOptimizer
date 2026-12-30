@@ -13,7 +13,7 @@ using Xunit;
 namespace DSOptimizer.Tests.Unit.Catalog;
 
 /// <summary>
-/// Kategoria tools, pozycja tools.restart-explorer (partia C5, Task 6, ruling R18): zatrzymuje Explorera zalogowanego użytkownika
+/// Kategoria tools, pozycja tools.restart-explorer (partia C5, Task 6): zatrzymuje Explorera zalogowanego użytkownika
 /// i potwierdza, że winlogon sam go wznowił (nowy PID). Skrypt NIGDY nie uruchamia explorer.exe (błąd v3.2: podniesiony Explorer).
 /// Skrypty idą przez harness wyłącznie z mockami helperów (Get-DsoAutoRestartShell, Get-DsoUserShellProcess, Stop-DsoShellProcess);
 /// <c>Start-Sleep</c> jest mockiem bez czekania, więc pętla 20 x 0,5 s (limit 10 s) kończy się natychmiast. Bezpieczniki harnessu
@@ -333,7 +333,7 @@ public class ToolsCatalogTests
 }
 
 /// <summary>
-/// Kategoria tools, pozycja tools.winutil (Etap 5, Task 4; wcześniej partia C5, D5): handler C# <c>winutil</c> pobiera
+/// Kategoria tools, pozycja tools.winutil (Etap 5, Task 4; wcześniej partia C5): handler C# <c>winutil</c> pobiera
 /// <c>winutil.ps1</c> z ostatniego wydania GitHuba, sprawdza SHA256 i otwiera go w oknie PowerShell (<c>-File</c>).
 /// Testy NIE uruchamiają niczego: sprawdzają wyłącznie dane katalogu (handler, ostrzeżenia, docs).
 /// </summary>

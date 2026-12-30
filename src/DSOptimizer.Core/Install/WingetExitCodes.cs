@@ -93,7 +93,7 @@ public static class WingetExitCodes
     };
 
     /// <summary>
-    /// Brak sieci albo źródła: tylko <c>0x8A15000F</c>, <c>0x8A150107</c>, <c>0x80072EE7</c> (WININET_E_NAME_NOT_RESOLVED, Ruling R15);
+    /// Brak sieci albo źródła: tylko <c>0x8A15000F</c>, <c>0x8A150107</c>, <c>0x80072EE7</c> (WININET_E_NAME_NOT_RESOLVED);
     /// na pierwszej pozycji kończy serię. Nieudane pobranie (<see cref="WingetVerdict.DownloadFailed"/>) dotyczy serwera jednego
     /// producenta, więc serii nie kończy.
     /// </summary>

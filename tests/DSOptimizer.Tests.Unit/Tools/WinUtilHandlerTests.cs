@@ -110,7 +110,7 @@ public class WinUtilHandlerTests
         var launch = Assert.Single(rig.Launcher.Calls);
         Assert.Equal("powershell.exe", launch.File);
         Assert.Equal(WinUtilSource.LaunchArguments(Path1), launch.Arguments);
-        Assert.Empty(rig.Files.Deleted); // K4: plik zostaje, PowerShell czyta go po starcie
+        Assert.Empty(rig.Files.Deleted); // Plik zostaje, PowerShell czyta go po starcie
         Assert.Contains(rig.Log.Lines, l => l.StartsWith("INFO ", StringComparison.Ordinal)
                                              && l.Contains("26.10.07", StringComparison.Ordinal)
                                              && l.Contains(Path1, StringComparison.Ordinal)
@@ -251,7 +251,7 @@ public class WinUtilHandlerTests
         FirstAsset(root)["browser_download_url"] = "https://github.com/someone/winutil/releases/download/26.10.07/winutil.ps1";
         var rig = new Rig().Api(root);
 
-        // Nic nie pobrano, więc tekst o odpowiedzi GitHuba, nie o „pobranym pliku” (review końcowe, uwaga 7).
+        // Nic nie pobrano, więc tekst o odpowiedzi GitHuba, nie o „pobranym pliku”.
         AssertFailed(rig.Run(), "Nie wykonano – GitHub zwrócił nieoczekiwaną odpowiedź.");
         Assert.Empty(rig.Files.Paths);
         Assert.Empty(rig.Web.DownloadCalls);

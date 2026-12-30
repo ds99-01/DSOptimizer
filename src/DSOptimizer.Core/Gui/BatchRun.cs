@@ -47,7 +47,7 @@ public sealed class BatchRunStep
     public bool ShowsProgress { get; internal set; }
 
     /// <summary>
-    /// Procent paska; null = pasek nieokreślony. Wariant B pomiaru F17: winget 1.11 podaje procent pobierania dopiero w ostatnich
+    /// Procent paska; null = pasek nieokreślony. Wariant B z pomiaru: winget 1.11 podaje procent pobierania dopiero w ostatnich
     /// sekundach, więc w trakcie instalacji zawsze null (procent widać tylko w <see cref="StatusText"/>).
     /// </summary>
     public int? ProgressPercent { get; internal set; }
@@ -142,7 +142,7 @@ public sealed class BatchRun
 
     public int RebootCount { get; private set; }
 
-    /// <summary>Blok restartu w wyniku; dla serii usuwania tekst o dokończeniu usuwania (Ruling R17), dla instalacji – o aplikacjach.</summary>
+    /// <summary>Blok restartu w wyniku; dla serii usuwania tekst o dokończeniu usuwania, dla instalacji – o aplikacjach.</summary>
     public string? RebootText => RebootCount <= 0
         ? null
         : _install ? InstallText.RebootText(RebootCount)
@@ -347,7 +347,7 @@ public sealed class BatchRun
         }
 
         // Instalacja (spec 5.2): „Aplikacja N z M · Dalej: <tytuł>”. „Dalej” = pierwsza czekająca pozycja po bieżącej – pozycja
-        // odrzucona przed startem (wczesne Finished bez Started) już ma wynik, więc jest pomijana (M6 z review Tasku 2); bez
+        // odrzucona przed startem (wczesne Finished bez Started) już ma wynik, więc jest pomijana; bez
         // czekających – bez „Dalej”.
         var items = _steps.Where(step => step.TweakId is not null).ToList();
         var index = _steps.Count == 0 ? 0 : Math.Max(0, items.IndexOf(_steps[_currentIndex]));
@@ -359,7 +359,7 @@ public sealed class BatchRun
 
     /// <summary>
     /// Status kroku w trakcie instalacji: „Pobieranie 45%”, „Pobieranie”, „Instalowanie”; bez etapu – „W toku”, także z procentem
-    /// (pomiar F17: przy pierwszym winget w sesji procent pobierania indeksu źródła przychodzi bez etapu, przed pobieraniem aplikacji).
+    /// (z pomiaru: przy pierwszym winget w sesji procent pobierania indeksu źródła przychodzi bez etapu, przed pobieraniem aplikacji).
     /// </summary>
     private static string InstallProgressText(string? stage, int? percent)
     {
@@ -395,7 +395,7 @@ public sealed class BatchRun
         else
         {
             // Usuwanie z programem: punkt nie powstał = porażka kroku (render pytania). Seria samych AppX idzie dalej bez pytania,
-            // więc jak tweaki: ostrzeżenie (R20).
+            // więc jak tweaki: ostrzeżenie.
             step.State = _remove && _restorePointRequired ? BatchStepState.Failed : BatchStepState.Warning;
             step.StatusText = L.T("Nie powstał");
             if (!string.IsNullOrEmpty(result.Message))
@@ -559,7 +559,7 @@ public sealed class BatchRun
             default:
                 if (remove)
                 {
-                    // Usuwanie (R17): „Nie udało się” z powodem, bez powtórzonego „Nie udało się – ” w szczegółach.
+                    // Usuwanie: „Nie udało się” z powodem, bez powtórzonego „Nie udało się – ” w szczegółach.
                     Set(step, BatchStepState.Failed, AppsPageText.FailedStatus);
                     if (!string.IsNullOrEmpty(result.Message))
                     {

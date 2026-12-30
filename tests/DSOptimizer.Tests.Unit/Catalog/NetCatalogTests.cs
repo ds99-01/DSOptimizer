@@ -180,7 +180,7 @@ public class NetCatalogTests
         Assert.Equal(DetectionState.NotApplied, f.CreateEngine().Detect(Get("net.ipv6-disable")));
     }
 
-    // ---- Konflikt obu pozycji (ta sama wartość rejestru): silnik odmawia Apply, gdy konfliktująca pozycja jest aktywna (R5) ----
+    // ---- Konflikt obu pozycji (ta sama wartość rejestru): silnik odmawia Apply, gdy konfliktująca pozycja jest aktywna ----
 
     [Theory]
     [InlineData("net.ipv6-prefer-ipv4", "net.ipv6-disable", 0x20u)]

@@ -5,7 +5,7 @@ using Newtonsoft.Json.Linq;
 namespace DSOptimizer.Core.Apps;
 
 /// <summary>
-/// Skrypt usuwania pakietu AppX (uruchamiany przez <c>IScriptRunner</c>, <c>-File</c>). Mechanizm z pomiaru VM 26H2 i Ruling R8:
+/// Skrypt usuwania pakietu AppX (uruchamiany przez <c>IScriptRunner</c>, <c>-File</c>). Mechanizm z pomiaru VM 26H2:
 /// <list type="bullet">
 /// <item><see cref="StoreRemovalScope.CurrentUser"/>: <c>Remove-AppxPackage -Package &lt;PackageFullName&gt; -User $UserSid</c>
 /// (tylko gdy SID procesu = SID zalogowanego);</item>

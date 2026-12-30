@@ -13,7 +13,7 @@ namespace DSOptimizer.Core.Repair;
 
 /// <summary>
 /// Handler <c>windows-old</c> (<c>repair.windows-old</c>): usuwa poprzednią instalację Windows (<c>&lt;SystemDrive&gt;\Windows.old</c>)
-/// programem obsługi „Previous Installations” Oczyszczania dysku – tylko mechanizm A z pomiaru (Task 2 pkt 5, Ruling R8/R18):
+/// programem obsługi „Previous Installations” Oczyszczania dysku – tylko mechanizm A z pomiaru (Task 2 pkt 5):
 /// <list type="number">
 /// <item>strażnik trwającej operacji serwisowania; brak folderu (<see cref="IRepairFileSystem.ProbeDirectory"/>) =
 /// <see cref="TweakOutcome.NotSupported"/> bez żadnego kroku, błąd sprawdzenia = <see cref="TweakOutcome.Failed"/> „nic nie zmieniono”;</item>
@@ -29,7 +29,7 @@ namespace DSOptimizer.Core.Repair;
 /// błąd sprawdzenia = <see cref="TweakOutcome.NotConfirmed"/> z treścią błędu (uwaga o kodzie cleanmgr i nieusunięta flaga zostają).</item>
 /// </list>
 /// Po limicie czekania wynik to <see cref="TweakOutcome.NotConfirmed"/> „Czyszczenie nadal działa w tle” ze stanem folderu.
-/// Przebieg jest nieprzerywalny (Ruling R30): oba zdarzenia postępu mają <see cref="ActionProgress.Stoppable"/> = <c>false</c>, więc
+/// Przebieg jest nieprzerywalny: oba zdarzenia postępu mają <see cref="ActionProgress.Stoppable"/> = <c>false</c>, więc
 /// okno nie oferuje „Zatrzymaj”, a handler nie czyta <c>cancellationToken</c> – token anulowany przed startem obsługuje silnik
 /// (<c>TweakEngine.RunHandler</c>: „Anulowano przed uruchomieniem”), a cleanmgr po potwierdzeniu i tak nie da się przerwać.
 /// Handler niczego sam nie usuwa i nie zmienia właściciela ani ACL.
@@ -114,7 +114,7 @@ public sealed class WindowsOldHandler : IActionHandler
             return Result(TweakOutcome.Failed, blocked);
         }
 
-        // Krok 1 z 2: flaga + cleanmgr; własna wartość zawsze usuwana w finally. Nieprzerywalny (R30) – bez „Zatrzymaj”.
+        // Krok 1 z 2: flaga + cleanmgr; własna wartość zawsze usuwana w finally. Nieprzerywalny – bez „Zatrzymaj”.
         var checkStage = CheckStage;
         progress?.Report(new ActionProgress(CleanupStage, null, 0, StepCount, checkStage, Stoppable: false));
         Cleanmgr run;

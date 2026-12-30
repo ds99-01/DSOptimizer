@@ -51,7 +51,7 @@ public class WingetSearchParserTests
     [Fact]
     public void TruncatedId_NotInstallable_Synthetic()
     {
-        // Review Focus 1: Id obcięte „…” albo puste = wiersz widoczny, ale nie do instalacji.
+        // Id obcięte „…” albo puste = wiersz widoczny, ale nie do instalacji.
         var rows = WingetSearchParser.Parse(InstallSamples.Lines("synthetic-search-truncated.txt"));
 
         Assert.Equal(4, rows.Count);
@@ -66,7 +66,7 @@ public class WingetSearchParserTests
     {
         // Nagłówek po polsku (parser nie czyta słów) i nazwa wypełniająca kolumnę do samego Id, bez spacji między nimi. Kolumny
         // dzieli się nadal z nagłówka, ale prawdziwy winget zawsze stawia spację między kolumnami (wszystkie próbki e4c-*), więc
-        // od M5 taki wiersz jest traktowany jak przesunięty: widoczny, bez instalacji (zachowawczo).
+        // taki wiersz jest traktowany jak przesunięty: widoczny, bez instalacji (zachowawczo).
         var rows = WingetSearchParser.Parse(InstallSamples.Lines("synthetic-search-truncated.txt"));
 
         Assert.Equal(new WingetSearchRow("Visual Studio Code", "Microsoft.VisualStudioCode", "1.95.0", true), rows[0]);
@@ -77,7 +77,7 @@ public class WingetSearchParserTests
     [Fact]
     public void WideCharsInName_NotInstallable_Synthetic()
     {
-        // Ruling R8: winget wyrównuje kolumny po szerokości wyświetlania, parser po znakach UTF-16. Znak szeroki (CJK, pełna
+        // Winget wyrównuje kolumny po szerokości wyświetlania, parser po znakach UTF-16. Znak szeroki (CJK, pełna
         // szerokość) albo para zastępcza przed kolumną Id = wiersz zachowawczo nie do instalacji, bo Id może być ucięte z przodu
         // („腾讯QQ” przesuwa wiersz o 2 znaki: wycięte „ncent.QQ” wygląda na poprawny identyfikator).
         var rows = WingetSearchParser.Parse(InstallSamples.Lines("synthetic-search-wide.txt"));
@@ -140,8 +140,8 @@ public class WingetSearchParserTests
         Assert.True(Assert.Single(rows).Installable);
     }
 
-    // M5 (final review): winget wyrównuje kolumny po szerokości wyświetlania. Znak zerowej szerokości (łączący U+0301) przesuwa
-    // wiersz w prawo o +1 jednostkę UTF-16, znak szeroki spoza zakresów R8 (emoji z BMP, U+2615) – w lewo. Strażnik: znak tuż
+    // Winget wyrównuje kolumny po szerokości wyświetlania. Znak zerowej szerokości (łączący U+0301) przesuwa
+    // wiersz w prawo o +1 jednostkę UTF-16, znak szeroki spoza zakresów znaków szerokich (emoji z BMP, U+2615) – w lewo. Strażnik: znak tuż
     // przed kolumną Id i tuż przed kolumną Version musi być biały.
     private const string ShiftHeader = "Name      Id          Version";
 

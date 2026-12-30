@@ -15,7 +15,7 @@ namespace DSOptimizer.Windows;
 /// domyślnym <c>SystemDefault</c> wersję wybiera system (1.2/1.3), przy jawnie ustawionej liście protokołów dodawany jest TLS 1.2
 /// (<see cref="EnsureTls12"/>). Proxy systemowe z poświadczeniami domyślnymi (tylko dla proxy – serwer nie dostaje poświadczeń), bez
 /// dekompresji i bez automatycznych przekierowań: każdy skok ocenia predykat wywołującego przed kolejnym żądaniem, a żądanie idzie dokładnie tym obiektem
-/// <see cref="Uri"/>, który predykat ocenił (adres nigdy nie jest składany ponownie z tekstu ani przekodowywany – warunek review Tasku 1;
+/// <see cref="Uri"/>, który predykat ocenił (adres nigdy nie jest składany ponownie z tekstu ani przekodowywany – celowo;
 /// pierwszy adres to obiekt podany przez wywołującego, zbudowany z surowego <c>browser_download_url</c>). Jeden termin
 /// (<see cref="Stopwatch"/>) na całe wywołanie: <c>Timeout</c>/<c>ReadWriteTimeout</c> żądania i limit każdego odczytu = pozostały czas.
 /// Ciało krótsze niż <c>Content-Length</c> (zerwane połączenie) = <see cref="WebFailure.Network"/>.

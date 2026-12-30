@@ -6,9 +6,9 @@ using DSOptimizer.Core.Localization;
 namespace DSOptimizer.Core.Model;
 
 /// <summary>
-/// Strażnik <c>shell:::{GUID}</c> (spec, sekcja 4, A6): <c>explorer.exe</c> uruchomiony z procesu podniesionego oddaje otwarcie
+/// Strażnik <c>shell:::{GUID}</c> (spec, sekcja 4): <c>explorer.exe</c> uruchomiony z procesu podniesionego oddaje otwarcie
 /// istniejącej powłoki tylko wtedy, gdy w tej samej sesji działa powłoka (explorer.exe bez /factory) tego samego konta; inaczej powstaje osobny,
-/// podniesiony Eksplorer (błąd v3.2, zmierzony w VM jako K1). Launcher nie startuje wtedy niczego.
+/// podniesiony Eksplorer (błąd v3.2, zmierzony w VM). Launcher nie startuje wtedy niczego.
 /// </summary>
 public static class ShellSessionGuard
 {
@@ -40,7 +40,7 @@ public static class ShellSessionGuard
     }
 
     /// <summary>
-    /// Powłoka = <c>explorer.exe</c> bez <c>/factory</c> w linii poleceń (jak w R18). Procesy <c>explorer.exe /factory,{…} -Embedding</c>
+    /// Powłoka = <c>explorer.exe</c> bez <c>/factory</c> w linii poleceń. Procesy <c>explorer.exe /factory,{…} -Embedding</c>
     /// (rodzic svchost.exe) przeżywają śmierć powłoki, więc nie dowodzą jej obecności. Brak linii poleceń = nie powłoka (odmowa):
     /// administrator dostaje <c>CommandLine</c> z WMI dla procesów swojej sesji, a pomyłka w drugą stronę oznaczałaby start podniesionego Eksploratora.
     /// Strażnik nie sprawdza tokena znalezionej powłoki (świadome ograniczenie).

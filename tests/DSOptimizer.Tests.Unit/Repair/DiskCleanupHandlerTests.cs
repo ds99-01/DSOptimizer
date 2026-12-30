@@ -281,7 +281,7 @@ public class DiskCleanupHandlerTests
         Assert.Equal(DiskCleanupHandler.DefaultWaitLimit, Assert.Single(f.Scripts.Calls).Timeout);
     }
 
-    // ---- wolne miejsce (Review Focus 1) ----
+    // ---- wolne miejsce ----
 
     [Fact]
     public void FreeSpaceShrank_NoFakeNumber_StepsStillListed()
@@ -312,7 +312,7 @@ public class DiskCleanupHandlerTests
         Assert.Equal(TweakOutcome.Executed, result.Outcome);
     }
 
-    // ---- konto (Review Focus 5) ----
+    // ---- konto ----
 
     [Fact]
     public void UserUncertain_UserStepsSkippedWithNote()
@@ -850,7 +850,7 @@ public class DiskCleanupHandlerTests
 
         var result = f.Run(cts.Token);
 
-        // R20: odczytana porażka wcześniejszego kroku wygrywa z „zatrzymano”.
+        // Odczytana porażka wcześniejszego kroku wygrywa z „zatrzymano”.
         Assert.Equal(TweakOutcome.Failed, result.Outcome);
         Assert.Equal("Pobrane aktualizacje: pominięto – zatrzymano.", Line(result, "Pobrane aktualizacje"));
     }

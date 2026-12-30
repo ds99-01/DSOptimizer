@@ -203,7 +203,7 @@ public sealed class SeriesWindowViewModel : ObservableObject
     /// <summary>Blok postępu akcji (procent, etap, pasek) w postępie i wyniku.</summary>
     public bool ShowActionPanel => IsActionMode && !IsConfirm;
 
-    /// <summary>Cienka linia 3 px pod paskiem tytułu – tylko seria; okno akcji ma pasek w treści (Ruling R6).</summary>
+    /// <summary>Cienka linia 3 px pod paskiem tytułu – tylko seria; okno akcji ma pasek w treści.</summary>
     public bool ShowSeriesProgressLine => IsRunning && !IsActionMode;
 
     /// <summary>Procent jest znany; przy nieokreślonym okno pokazuje sam etap, bez liczby i bez paska.</summary>
@@ -679,7 +679,7 @@ public sealed class SeriesItemViewModel : ObservableObject
 {
     private bool _isExpanded;
 
-    /// <param name="showRisk">Miernik ryzyka przed tytułem (tweaki); usuwanie aplikacji go nie ma (render Tasku 1).</param>
+    /// <param name="showRisk">Miernik ryzyka przed tytułem (tweaki); usuwanie aplikacji go nie ma.</param>
     public SeriesItemViewModel(SeriesItem item, bool showRisk = true)
     {
         if (item is null)

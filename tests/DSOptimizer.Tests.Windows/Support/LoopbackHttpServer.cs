@@ -16,7 +16,7 @@ public sealed record SeenRequest(string Method, string Path, string? UserAgent, 
 /// Serwer testowy <see cref="HttpListener"/> wyłącznie na <c>http://localhost:&lt;wolny port&gt;/</c> (pętla zwrotna, nigdy internet).
 /// Każde żądanie obsługuje <c>handler</c> na osobnym zadaniu; serwer zapisuje żądania. <see cref="Release"/> (sygnalizowany też
 /// w <see cref="Dispose"/>) zwalnia handlery, które celowo „wiszą” (test limitu czasu).
-/// Start odporny na wyścig o port (Task 5, D4): wolny port z <see cref="FreePort"/> może zająć inny proces albo http.sys może jeszcze
+/// Start odporny na wyścig o port (Task 5): wolny port z <see cref="FreePort"/> może zająć inny proces albo http.sys może jeszcze
 /// trzymać prefiks („plik używany przez inny proces”) – wtedy nowy <see cref="HttpListener"/> na nowym porcie, najwyżej
 /// <see cref="StartAttempts"/> prób.
 /// </summary>

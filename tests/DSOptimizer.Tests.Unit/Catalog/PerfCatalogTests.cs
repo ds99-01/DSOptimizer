@@ -104,20 +104,20 @@ public class PerfCatalogTests
         Assert.Equal(RegValue.FromDWord(0), entry.Original); // VM 26H2 Home i Pro: wartość istnieje, DWORD 0
         var warnings = string.Join(" ", def.Warnings);
         Assert.Contains("pamięci", warnings, StringComparison.OrdinalIgnoreCase);
-        // Spec opisów 2026-10-26 (przegląd T3, R5): archiwalne źródła Microsoftu w szczegółach technicznych, nie w uwagach.
+        // Spec opisów 2026-10-26 (przegląd T3): archiwalne źródła Microsoftu w szczegółach technicznych, nie w uwagach.
         Assert.Contains("archiw", def.Description, StringComparison.OrdinalIgnoreCase);
         // „restart” zamiast „restarc”: reguła CatalogCopyRules wymaga słowa „restart”/„ponown” (forma „restarcie” go nie zawiera).
         Assert.Contains("restart", warnings, StringComparison.OrdinalIgnoreCase);
     }
 
-    // ---- Silnik na fake'ach (Review Focus 1, 2, 5) ----
+    // ---- Silnik na fake'ach ----
 
     [Theory]
     [InlineData(OperationErrorKind.Timeout)]
     [InlineData(OperationErrorKind.Unexpected)] // prawdziwa odmowa przy działających zależnych (WindowsServiceManager)
     public void SysMain_Apply_WhenStopRejected_RollsBackStartTypeAndLeavesServiceRunning(OperationErrorKind kind)
     {
-        // Review Focus 1: odmowa stopu (zależne działają / timeout) -> czytelny błąd, typ startu wraca, nie zostaje Disabled bez śladu.
+        // Odmowa stopu (zależne działają / timeout) -> czytelny błąd, typ startu wraca, nie zostaje Disabled bez śladu.
         var f = new EngineFixture();
         f.Services.Add("SysMain", ServiceStartType.Automatic, running: true);
         f.Services.FailStop("SysMain", kind);
@@ -134,7 +134,7 @@ public class PerfCatalogTests
     [Fact]
     public void SysMain_Undo_RestartsServiceThatWasRunningBeforeApply()
     {
-        // Review Focus 2: działała przed apply -> po undo znowu Automatic + Running.
+        // Działała przed apply -> po undo znowu Automatic + Running.
         var f = new EngineFixture();
         f.Services.Add("SysMain", ServiceStartType.Automatic, running: true);
         var engine = f.CreateEngine();
@@ -152,7 +152,7 @@ public class PerfCatalogTests
     [Fact]
     public void SysMain_Undo_KeepsStoppedManualServiceStopped()
     {
-        // Review Focus 2: stała (Manual) przed apply -> po undo Manual i dalej stoi, nie jest startowana.
+        // Stała (Manual) przed apply -> po undo Manual i dalej stoi, nie jest startowana.
         var f = new EngineFixture();
         f.Services.Add("SysMain", ServiceStartType.Manual, running: false);
         var engine = f.CreateEngine();
@@ -169,7 +169,7 @@ public class PerfCatalogTests
     [Fact]
     public void PagingExecutive_Undo_WhenValueWasAbsent_RemovesItInsteadOfWritingZero()
     {
-        // Review Focus 5 (mechanizm): wartość nieistniejąca przed apply nie może wrócić jako 0. Na 26H2 Home/Pro wartość istnieje (DWORD 0),
+        // Wartość nieistniejąca przed apply nie może wrócić jako 0. Na 26H2 Home/Pro wartość istnieje (DWORD 0),
         // ale kod katalogu ma zachować brak, jeśli na innym obrazie go nie ma; snapshot z journala wygrywa z `original`.
         var f = new EngineFixture();
         var engine = f.CreateEngine();

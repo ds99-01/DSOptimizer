@@ -12,7 +12,7 @@ namespace DSOptimizer.Windows;
 /// konta procesu; nigdy <c>PATH</c> ani ShellExecute) z katalogiem roboczym <see cref="Environment.SystemDirectory"/> (nigdy katalog
 /// pendrive'a). Przebieg jak <see cref="ServicingToolRunner"/> (<see cref="UnkilledProcess"/>): stdout i stderr jednym potokiem,
 /// stdin = NUL, **bez Job Objectu i bez zabijania** – po <c>waitLimit</c> wraca od razu z <c>TimedOut=true</c>, a winget (i instalator)
-/// pracuje dalej, potok opróżnia w tle wątek czytający do EOF (Ruling R16). Wyjście dekodowane jako UTF-8 bez BOM.
+/// pracuje dalej, potok opróżnia w tle wątek czytający do EOF. Wyjście dekodowane jako UTF-8 bez BOM.
 /// Bezpiecznik testów: przy zmiennej środowiskowej <c>DSO_BLOCK_REAL_WINGET=1</c> plik o nazwie <c>winget.exe</c> nie startuje
 /// (<see cref="InvalidOperationException"/> „Bezpiecznik testów: …” przed czymkolwiek innym) – ustawia ją proces <c>Tests.Windows</c>.
 /// </summary>

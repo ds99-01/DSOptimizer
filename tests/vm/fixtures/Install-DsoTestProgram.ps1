@@ -9,7 +9,7 @@ Opis działania:
     DsoTestUninstaller.cs przez csc.exe z .NET Framework 4 (bez sieci). Kopiuje exe do C:\DsoTest\<KeyName>\ (ścieżka bez spacji)
     i zakłada wpis Uninstall <KeyName> (HKLM widok 64-bit albo, z -UserSid, HKU\<SID> - program per użytkownik) z DisplayName,
     Publisher, DisplayVersion, QuietUninstallString i UninstallString = "<exe>" <Mode> <KeyName> [<MarkerPath>].
-    Nazwa klucza bez spacji (Ruling R6), więc id aplikacji (win32:<ścieżka klucza>) przechodzi przez Start-Process w VM.
+    Nazwa klucza bez spacji, więc id aplikacji (win32:<ścieżka klucza>) przechodzi przez Start-Process w VM.
     Odmawia poza VM (nazwa komputera), bo zapisuje HKLM.
 #>
 [CmdletBinding()]

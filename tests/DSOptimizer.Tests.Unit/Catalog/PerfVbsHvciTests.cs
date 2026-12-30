@@ -149,7 +149,7 @@ public class PerfVbsHvciTests
     [Fact]
     public void Detect_WhenEnabledIsMissing_IsNotAppliedAndCimIsNeverAsked()
     {
-        // E3-P2: bez wpisu Enabled = 0 nic nie zastosowano; stan usługi nie ma znaczenia, więc CIM nie jest wołany (mock rzuca).
+        // Bez wpisu Enabled = 0 nic nie zastosowano; stan usługi nie ma znaczenia, więc CIM nie jest wołany (mock rzuca).
         var run = PowerShellHarness.Run(Get().Script!.Detect!, VbsMocks("throw 'CIM wołany mimo braku Enabled'", NoLock, "$null"), string.Empty);
         Assert.Equal(0, run.ExitCode);
         Assert.Equal("NotApplied", run.LastLine);
@@ -209,7 +209,7 @@ public class PerfVbsHvciTests
     [Fact]
     public void Capture_WhenUefiLocked_RefusesWithUefiMessage()
     {
-        // Review Focus 3: Locked = 1 -> odmowa przed jakąkolwiek zmianą, z komunikatem o blokadzie UEFI.
+        // Locked = 1 -> odmowa przed jakąkolwiek zmianą, z komunikatem o blokadzie UEFI.
         var run = PowerShellHarness.Run(Get().Script!.Capture!, VbsMocks("@(2)", Locked("DWord", 1)), string.Empty);
         Assert.NotEqual(0, run.ExitCode);
         Assert.Contains("UEFI", run.Error, StringComparison.Ordinal);
@@ -279,7 +279,7 @@ public class PerfVbsHvciTests
     [Fact]
     public void Undo_WithEmptySnapshot_FailsAndChangesNothing()
     {
-        // Brak wpisu w journalu: nie wiadomo, czy memory integrity było włączone, więc skrypt undo odmawia (C-1).
+        // Brak wpisu w journalu: nie wiadomo, czy memory integrity było włączone, więc skrypt undo odmawia.
         var run = PowerShellHarness.Run(Get().Script!.Undo!, VbsMocks("@(2)", NoLock), string.Empty);
         Assert.NotEqual(0, run.ExitCode);
         Assert.Contains("historii zmian", run.Error, StringComparison.Ordinal);
@@ -293,12 +293,12 @@ public class PerfVbsHvciTests
         Assert.Contains("tylko po zmianie wykonanej w DSOptimizerze", text, StringComparison.Ordinal);
     }
 
-    // ---- silnik na fake'ach (Review Focus 3, 4; reguła A1) ----
+    // ---- silnik na fake'ach ----
 
     private static void WireScripts(EngineFixture f, TweakDefinition def, Func<bool> memoryIntegrityRunning, bool uefiLocked = false)
     {
         var script = def.Script!;
-        // Model skryptu detect (E3-P2): bez Enabled = DWord 0 -> NotApplied, bez pytania o usługę; z Enabled = 0 -> wg SecurityServicesRunning.
+        // Model skryptu detect: bez Enabled = DWord 0 -> NotApplied, bez pytania o usługę; z Enabled = 0 -> wg SecurityServicesRunning.
         f.Scripts.On(script.Detect!, _ => FakeScriptRunner.Result(
             0,
             !RegValue.FromDWord(0).Equals(f.Registry.Get(HvciKey, "Enabled")) || memoryIntegrityRunning() ? "NotApplied" : "Applied"));
@@ -326,14 +326,14 @@ public class PerfVbsHvciTests
         var undone = engine.Undo(def);
         Assert.Equal(TweakOutcome.Undone, undone.Outcome);
         Assert.Equal(RegValue.Absent, f.Registry.Get(HvciKey, "Enabled"));
-        Assert.False(f.Registry.HasKey(HvciKey)); // A1: klucz utworzony przez apply znika po undo
+        Assert.False(f.Registry.HasKey(HvciKey)); // Klucz utworzony przez apply znika po undo
         Assert.Equal(DetectionState.NotApplied, engine.Detect(def)); // po undo znów niezastosowane, GUI nie ma czego "cofać"
     }
 
     [Fact]
     public void Engine_FullCycle_FreshApplyRestartUndo_EndsNotApplied()
     {
-        // Świeży system -> apply przed restartem (HVCI działa) -> restart -> undo; stan po każdym kroku wg tabeli E3-P2.
+        // Świeży system -> apply przed restartem (HVCI działa) -> restart -> undo; stan po każdym kroku wg tabeli stanów.
         var f = new EngineFixture();
         var def = Get();
         var running = true; // HVCI działa na tym sprzęcie od początku
@@ -360,7 +360,7 @@ public class PerfVbsHvciTests
     [Fact]
     public void Engine_WhenConfigIsOffButMemoryIntegrityStillRunning_IsPendingRebootThenAppliedAfterRestart()
     {
-        // Review Focus 4: Enabled = 0 zapisane, SecurityServicesRunning dalej zawiera 2 -> PendingReboot (nie Applied, nie błąd).
+        // Enabled = 0 zapisane, SecurityServicesRunning dalej zawiera 2 -> PendingReboot (nie Applied, nie błąd).
         var f = new EngineFixture();
         var def = Get();
         var running = true;
@@ -432,7 +432,7 @@ public class PerfVbsHvciTests
     [Fact]
     public void Engine_WhenUefiLocked_ApplyRefusesBeforeAnyChangeAndIsNotSuccess()
     {
-        // Review Focus 3: capture rzuca przy Locked = 1 -> silnik przerywa przed zapisem rejestru i journala.
+        // Capture rzuca przy Locked = 1 -> silnik przerywa przed zapisem rejestru i journala.
         var f = new EngineFixture();
         var def = Get();
         WireScripts(f, def, () => true, uefiLocked: true);

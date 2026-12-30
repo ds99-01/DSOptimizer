@@ -179,7 +179,7 @@ public class DownloadFolderTests
         Assert.Contains(log.Warnings, w => w.Contains(path));
     }
 
-    // --- M4 final review: sprzątanie osieroconych pobrań (limit msiexec, zabity program) ---
+    // --- sprzątanie osieroconych pobrań (limit msiexec, zabity program) ---
 
     private static string Orphan(SecureRoot root, string name, TimeSpan age)
     {

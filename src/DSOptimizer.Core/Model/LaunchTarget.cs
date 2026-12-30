@@ -7,7 +7,7 @@ using DSOptimizer.Core.Localization;
 namespace DSOptimizer.Core.Model;
 
 /// <summary>
-/// Reguły pola <c>launch</c> (spec, sekcja 4, A6), wspólne dla walidatora katalogu (statycznie, bez dysku) i launchera
+/// Reguły pola <c>launch</c> (spec, sekcja 4), wspólne dla walidatora katalogu (statycznie, bez dysku) i launchera
 /// (w czasie wykonania). Dozwolona jest sama nazwa pliku <c>*.exe|*.cpl|*.msc</c> (litery i cyfry ASCII, w środku też
 /// <c>_</c> i <c>-</c>; bez ścieżki, separatorów, <c>..</c>, spacji, znaków wieloznacznych i cudzysłowów) albo dokładnie
 /// <c>shell:::{GUID}</c>. Wszystko inne, także <c>ms-settings:</c> i inne schematy, jest odrzucane.

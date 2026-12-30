@@ -29,8 +29,8 @@ namespace DSOptimizer.Core.Repair;
 /// Każdy krok kończy się „wykonano”, „pominięto – powód” albo „błąd – powód”; błąd kroku nie zatrzymuje pozostałych. Kroki konta
 /// są pomijane, gdy nie wiadomo, kto jest zalogowany (<see cref="IUserContext.IsCertain"/>) albo profil nie ma ścieżki. Wynik:
 /// <see cref="TweakOutcome.Executed"/> bez błędów i bez pracy w tle; błąd kroku = <see cref="TweakOutcome.Failed"/> (wygrywa z
-/// zatrzymaniem i limitem – Ruling R20); DISM po limicie albo „Zatrzymaj” między krokami = <see cref="TweakOutcome.NotConfirmed"/>
-/// (Ruling R10). Kosz, Pobrane, zrzuty pamięci, punkty przywracania i Windows.old nie są ruszane (spec 5.2).
+/// zatrzymaniem i limitem); DISM po limicie albo „Zatrzymaj” między krokami = <see cref="TweakOutcome.NotConfirmed"/>.
+/// Kosz, Pobrane, zrzuty pamięci, punkty przywracania i Windows.old nie są ruszane (spec 5.2).
 /// </summary>
 public sealed class DiskCleanupHandler : IActionHandler
 {
@@ -232,7 +232,7 @@ public sealed class DiskCleanupHandler : IActionHandler
 
             return result.LastLine switch
             {
-                // Bez odczytu zwrotnego rozmiaru pamięci podręcznej: jedynym dowodem jest brak błędu cmdletu (final review, drobne 5).
+                // Bez odczytu zwrotnego rozmiaru pamięci podręcznej: jedynym dowodem jest brak błędu cmdletu.
                 DiskCleanupScripts.DoneMarker => Done(L.T("wykonano – polecenie zakończyło się bez błędu (pliki pobierane w tej chwili zostają).")),
                 DiskCleanupScripts.MissingMarker => Skipped(L.T("pominięto – w tym systemie nie ma polecenia Delete-DeliveryOptimizationCache.")),
                 _ => Error(L.T("skrypt nie potwierdził wyczyszczenia pamięci podręcznej (brak znacznika wyniku)")),
@@ -405,7 +405,7 @@ public sealed class DiskCleanupHandler : IActionHandler
 
         /// <summary>
         /// Profil zalogowanego konta z <c>ProfileList\&lt;SID&gt;\ProfileImagePath</c> (raz na przebieg). <c>null</c> = kroki konta
-        /// pomijane z powodem w <see cref="_profileSkip"/>: niepewne konto (Review Focus 5), zły SID, brak wartości, ścieżka nielokalna.
+        /// pomijane z powodem w <see cref="_profileSkip"/>: niepewne konto, zły SID, brak wartości, ścieżka nielokalna.
         /// </summary>
         private string? ResolveProfile()
         {

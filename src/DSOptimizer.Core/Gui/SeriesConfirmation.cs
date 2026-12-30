@@ -35,7 +35,7 @@ public sealed record SeriesConfirmation(
 
     /// <summary>
     /// Punkt przywracania jest wymagany: bez niego seria pyta „Kontynuować bez punktu przywracania?” (usuwanie z programem Win32).
-    /// Wtedy krok „Nie powstał” jest porażką (czerwony); w serii samych aplikacji ze Sklepu – ostrzeżeniem (R20).
+    /// Wtedy krok „Nie powstał” jest porażką (czerwony); w serii samych aplikacji ze Sklepu – ostrzeżeniem.
     /// </summary>
     public bool RestorePointRequired { get; init; }
 }

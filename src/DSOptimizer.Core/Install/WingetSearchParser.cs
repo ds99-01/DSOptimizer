@@ -14,8 +14,8 @@ public sealed record WingetSearchRow(string Name, string WingetId, string? Versi
 /// niepustą linię nad nią. Kreski nie mają przerw między kolumnami (pomiar), więc początki kolumn bierzemy z nagłówka: indeks znaku
 /// niebiałego na początku linii albo po spacji. Kolejność kolumn: Name, Id, Version, reszta pominięta; słów nagłówka parser nie czyta
 /// (są tłumaczone). Linie przed nagłówkiem (spinner, komunikaty źródła) i linie po tabeli zaczynające się od <c>&lt;</c> są
-/// pomijane; brak linii kresek = pusta lista. Znak szeroki przed kolumną Id (R8) albo wiersz przesunięty względem nagłówka (znak
-/// niebiały tuż przed kolumną Id albo Version – M5 final review) = <see cref="WingetSearchRow.Installable"/> false.
+/// pomijane; brak linii kresek = pusta lista. Znak szeroki przed kolumną Id albo wiersz przesunięty względem nagłówka (znak
+/// niebiały tuż przed kolumną Id albo Version) = <see cref="WingetSearchRow.Installable"/> false.
 /// </summary>
 public static class WingetSearchParser
 {
@@ -76,7 +76,7 @@ public static class WingetSearchParser
     }
 
     /// <summary>
-    /// Ogólny strażnik przesunięcia kolumn (M5 final review): winget wyrównuje kolumny po szerokości wyświetlania i zawsze stawia
+    /// Ogólny strażnik przesunięcia kolumn: winget wyrównuje kolumny po szerokości wyświetlania i zawsze stawia
     /// spację między kolumnami, więc w wierszu zgodnym z nagłówkiem znak tuż przed początkiem kolumny Id i tuż przed początkiem
     /// kolumny Version (gdy jest i wiersz do niej sięga) jest biały. Znak zerowej szerokości (łączący, U+200B, selektor wariantu)
     /// przesuwa wiersz w prawo, znak szeroki spoza zakresów <see cref="HasWideChar"/> (np. emoji U+2615) – w lewo; oba
@@ -94,7 +94,7 @@ public static class WingetSearchParser
     }
 
     /// <summary>
-    /// Ruling R8: winget wyrównuje kolumny po szerokości wyświetlania, a parser tnie po znakach UTF-16, więc znak szeroki przed
+    /// Winget wyrównuje kolumny po szerokości wyświetlania, a parser tnie po znakach UTF-16, więc znak szeroki przed
     /// kolumną Id przesuwa wiersz i Id może być ucięte z przodu (np. „ncent.QQ”). Szerokości nie liczymy (reguły winget nie
     /// zmierzono): para zastępcza albo znak East Asian Wide/Fullwidth przed początkiem kolumny Id = wiersz nie do instalacji.
     /// </summary>

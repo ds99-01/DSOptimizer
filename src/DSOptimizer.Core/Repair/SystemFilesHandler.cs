@@ -17,7 +17,7 @@ namespace DSOptimizer.Core.Repair;
 /// <see cref="RepairServices.LongTools"/> (poza Job Objectem, bez zabijania). Werdykty z kodów wyjścia i segmentów CBS.log od
 /// offsetu sprzed startu narzędzia (<see cref="DismOutcome"/>, <see cref="SfcOutcome"/>). Po porażce DISM SFC i tak startuje
 /// (spec 5.1). Po limicie DISM program przestaje czekać, a SFC nie startuje; „Zatrzymaj” działa tylko między krokami
-/// i nigdy nie daje <see cref="TweakOutcome.Executed"/> (Ruling R10).
+/// i nigdy nie daje <see cref="TweakOutcome.Executed"/>.
 /// </summary>
 public sealed class SystemFilesHandler : IActionHandler
 {

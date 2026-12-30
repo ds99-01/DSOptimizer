@@ -61,13 +61,13 @@ Progi są celowo różne:
 - Gdy źródła nie podają folderu (`asus-hotkeys`, `kaspersky`, `avast`, `bitdefender`, `logitech-g-hub`), folder to
   `%ProgramFiles%\*` albo `%ProgramFiles(x86)%\*`, a wydawca jest wymagany: plik o tej nazwie z `%TEMP%` albo `AppData` nie dostaje kłódki.
 - `security-health` jest jedynym potwierdzonym wpisem `protected`: wartość `SecurityHealth` w `HKLM\…\Run` jest na czystym systemie
-  (`docs/zrodla/2026-11-02-autostart-pomiar.md`).
+  (`docs/zrodla/2026-11-02-autostart-pomiar.md`); nazwy wydawcy (`CompanyName`) w tym odczycie nie zapisano.
 
 ## Brak pliku = sugerowane
 
 Pozycja, której plik na pewno nie istnieje (ścieżka rozwinięta w całości, system odpowiada „nie istnieje”), trafia do grupy „bez pliku”
 i jest sugerowana do wyłączenia bez wpisu w bazie – nic jej nie uruchomi. Gdy pliku nie da się ustalić (nieznana zmienna, polecenie bez
-cudzysłowu bez pasującego pliku), pozycja nie jest ani „bez pliku”, ani sugerowana. Kłódka wygrywa także tu.
+cudzysłowu bez pasującego pliku), pozycja nie jest ani „bez pliku”, ani sugerowana.
 
 ## Wpisy
 

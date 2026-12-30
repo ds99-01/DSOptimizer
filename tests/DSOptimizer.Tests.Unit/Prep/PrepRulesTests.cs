@@ -48,7 +48,7 @@ public class PrepRulesTests
     [InlineData(null, false)]
     public void IsBasicDisplay_ByNameOnly(string? name, bool expected)
     {
-        // InfFileName celowo ignorowany (R14): nie zaobserwowano go dla tej karty.
+        // InfFileName celowo ignorowany: nie zaobserwowano go dla tej karty.
         Assert.Equal(expected, PrepRules.IsBasicDisplay(new PrepGpu(name, null, "display.inf", null, null, null)));
         Assert.Equal(expected, PrepRules.IsBasicDisplay(new PrepGpu(name, null, null, null, null, null)));
     }

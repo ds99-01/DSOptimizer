@@ -192,7 +192,7 @@ internal static class CliInstallRunner
                 var entry = list.FindByWingetId(wingetId);
                 if (entry is null && GitHubSources.WingetAliases.TryGetValue(wingetId, out var listId))
                 {
-                    // Spec 11.2 (Ruling R5): pakiet winget pozycji z GitHuba to nie druga droga jej instalacji.
+                    // Spec 11.2: pakiet winget pozycji z GitHuba to nie druga droga jej instalacji.
                     return InstallText.CliGitHubAlias(list.Find(listId)?.Title ?? wingetId, listId);
                 }
 

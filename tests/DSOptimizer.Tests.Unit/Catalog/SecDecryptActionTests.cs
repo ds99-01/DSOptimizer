@@ -122,7 +122,7 @@ public class SecDecryptActionTests
 
     private static ScriptRun Run(string mocks) => PowerShellHarness.Run(Apply(), mocks, string.Empty);
 
-    // ---- Review Focus 1: już odszyfrowany dysk ----
+    // ---- już odszyfrowany dysk ----
 
     [Fact]
     public void AlreadyDecrypted_IsExecuted_SaysNothingChanged_AndNeverCallsDecrypt()
@@ -191,7 +191,7 @@ public class SecDecryptActionTests
         Assert.Contains(run.Output, line => Has(line, "Odszyfrowywanie C: w toku: 39% zaszyfrowane. Windows kontynuuje w tle, także po restarcie"));
     }
 
-    // ---- Review Focus 2: kody błędów Decrypt ----
+    // ---- kody błędów Decrypt ----
 
     [Fact]
     public void AutoUnlockKeys_FailsWithPolishMessageAndHexCode_WithoutClearingKeys()
@@ -257,7 +257,7 @@ public class SecDecryptActionTests
         Assert.DoesNotContain(run.Output, line => Has(line, "Odszyfrowywanie C:"));
     }
 
-    // ---- carry z Tasku 4 (m1): wynik helpera bez ReturnValue/ConversionStatus to błąd, nie „0” ----
+    // ---- wynik helpera bez ReturnValue/ConversionStatus to błąd, nie „0” ----
 
     [Theory]
     [InlineData("[pscustomobject]@{ ConversionStatus = [uint32]0; EncryptionPercentage = [uint32]0 }")] // brak ReturnValue

@@ -18,7 +18,7 @@ public interface IInstalledAppsReader
     /// wpis w obrazie systemu (sam obraz = <see cref="AppPresence.ImageOnly"/>).
     /// Win32: istnieje klucz <c>KeyPath</c> (zakres bez znaczenia; niezaładowany <c>HKU\&lt;SID&gt;</c> innego konta daje
     /// <see cref="AppPresence.Absent"/>, więc to nie jest dowód zniknięcia – takie wiersze są zablokowane do usuwania).
-    /// Gdy odczytu nie da się wykonać: <see cref="AppPresence.Unknown"/> – brak dowodu zniknięcia to nie „usunięte” (R19).
+    /// Gdy odczytu nie da się wykonać: <see cref="AppPresence.Unknown"/> – brak dowodu zniknięcia to nie „usunięte”.
     /// </summary>
     AppPresence ReadPresence(InstalledApp app, string userSid, AppPresenceScope scope);
 }

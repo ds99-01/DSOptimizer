@@ -14,7 +14,7 @@ namespace DSOptimizer.Tests.Windows;
 
 /// <summary>
 /// Model strony „Instalacja” (plan RustDesk, Task 5): lista także przy niedziałającym winget (komunikat nad listą, decyzja planu 1),
-/// RustDesk z GitHuba do zaznaczenia, „Wszystkie (N)” (D1). Bez okna WPF i bez winget: sesja fałszywa (<see cref="FakeSession"/>),
+/// RustDesk z GitHuba do zaznaczenia, „Wszystkie (N)”. Bez okna WPF i bez winget: sesja fałszywa (<see cref="FakeSession"/>),
 /// seria to delegat jak w <see cref="SeriesWindowViewModelInstallTests"/>.
 /// </summary>
 [Trait("Category", "Windows")]
@@ -326,7 +326,7 @@ public class InstallViewModelTests
         Assert.Null(vm.SelectedCategory);
         Assert.Equal("winget:Notepad++.Notepad++", Assert.Single(vm.WingetResults).Target.Id);
 
-        // Ruling R3: kliknięcie „Wszystkie” w trakcie wyszukiwania czyści pole i pokazuje całą listę, bez wyników winget.
+        // Kliknięcie „Wszystkie” w trakcie wyszukiwania czyści pole i pokazuje całą listę, bez wyników winget.
         vm.SelectedCategory = vm.Categories[0];
 
         Assert.False(vm.IsSearchView);
@@ -340,7 +340,7 @@ public class InstallViewModelTests
     [Fact]
     public async Task CategoryClickWhileFiltering_ClearsSearchText_ShowsCategory_KeepsSelectedWingetResult()
     {
-        // Ruling R3: inna grupa niż „Zaznaczone” przy niepustym polu = przeglądanie – pole czyszczone, nigdy tekst, który nie filtruje.
+        // Inna grupa niż „Zaznaczone” przy niepustym polu = przeglądanie – pole czyszczone, nigdy tekst, który nie filtruje.
         var h = await Loaded(State(Ready));
         var vm = h.ViewModel;
         h.Session.SearchResult = WingetResult(new[] { new WingetSearchRow("Notepad++", "Notepad++.Notepad++", "8.7", true) }, Catalog);
@@ -390,7 +390,7 @@ public class InstallViewModelTests
     [Fact]
     public async Task Filter_SeparatorsOnly_ShowsSelectedGroup()
     {
-        // Review Focus 1: zapytanie z samych separatorów = brak zapytania, widok „Wszystkie”, nie „Brak na liście”.
+        // Zapytanie z samych separatorów = brak zapytania, widok „Wszystkie”, nie „Brak na liście”.
         var h = await Loaded(State(Ready));
         var vm = h.ViewModel;
 
@@ -433,7 +433,7 @@ public class InstallViewModelTests
     [Fact]
     public async Task WingetNotWorking_FilterRust_RustDeskSelectable_NoWingetSearch()
     {
-        // Review Focus 4: winget nie działa – filtr działa, RustDesk do zaznaczenia, Enter/przycisk nieaktywne.
+        // Winget nie działa – filtr działa, RustDesk do zaznaczenia, Enter/przycisk nieaktywne.
         var h = await Loaded(State(new WingetStatus(WingetState.NotWorking, null, NotWorkingText)));
         var vm = h.ViewModel;
 
@@ -541,7 +541,7 @@ public class InstallViewModelTests
     [Fact]
     public async Task WingetSearch_TextChangedWhileSearching_ResultDiscarded()
     {
-        // Review Focus 2: wynik starego zapytania nie trafia do sekcji „W winget”.
+        // Wynik starego zapytania nie trafia do sekcji „W winget”.
         var h = await Loaded(State(Ready, catalog: DiscordCatalog), DiscordCatalog);
         var vm = h.ViewModel;
         h.Session.SearchResult = WingetResult(DiscordFound, DiscordCatalog);
@@ -566,7 +566,7 @@ public class InstallViewModelTests
     [Fact]
     public async Task WingetSearch_TextChanged_ClearsWingetSection_SelectedResultHeld()
     {
-        // Review Focus 3 + spec 11.5: zaznaczony wynik winget po zmianie i wyczyszczeniu pola dalej w „Zaznaczone (N)” i w serii.
+        // Spec 11.5: zaznaczony wynik winget po zmianie i wyczyszczeniu pola dalej w „Zaznaczone (N)” i w serii.
         var h = await Loaded(State(Ready, catalog: DiscordCatalog), DiscordCatalog);
         var vm = h.ViewModel;
         h.Session.SearchResult = WingetResult(DiscordFound, DiscordCatalog);
@@ -631,7 +631,7 @@ public class InstallViewModelTests
         Assert.Equal("0", selected.CountText);
     }
 
-    /// <summary>Fala poprawek F9: w „Zaznaczone” liczniki nagłówków idą za odznaczeniem, a ponowny klik linku paska odświeża widok.</summary>
+    /// <summary>W „Zaznaczone” liczniki nagłówków idą za odznaczeniem, a ponowny klik linku paska odświeża widok.</summary>
     [Fact]
     public async Task SelectedGroup_UncheckRow_HeaderCountsUpdate_LinkAgainRefreshesView()
     {
@@ -663,7 +663,7 @@ public class InstallViewModelTests
         Assert.Equal(new[] { "Zdalna pomoc", "W winget (1)" }, Lines(vm));
     }
 
-    /// <summary>Fala poprawek F10: wynik winget, który przyszedł przy wybranym „Zaznaczone” (tekst bez zmian), od razu widać.</summary>
+    /// <summary>Wynik winget, który przyszedł przy wybranym „Zaznaczone” (tekst bez zmian), od razu widać.</summary>
     [Fact]
     public async Task WingetResultArrivesWhileSelectedGroupShown_SwitchesToSearchView()
     {
@@ -690,7 +690,7 @@ public class InstallViewModelTests
         Assert.Contains("W winget (2)", Lines(vm));
     }
 
-    /// <summary>Fala poprawek F12 (Ruling R4): przy odmowie konta brak dopasowań to sam „Brak na liście.” – winget działa, tylko nie na tym koncie.</summary>
+    /// <summary>Przy odmowie konta brak dopasowań to sam „Brak na liście.” – winget działa, tylko nie na tym koncie.</summary>
     [Theory]
     [InlineData(WingetState.OtherAccount)]
     [InlineData(WingetState.UserUncertain)]
@@ -762,7 +762,7 @@ public class InstallViewModelTests
         Assert.Equal("install.rustdesk", vm.SelectedRow?.Target.Id);
     }
 
-    // --- Runda poprawek 1 (review Tasku 5) ---
+    // --- Runda poprawek 1 ---
 
     private static InstalledApp RustDeskInstalled() => new(
         @"win32:HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\RustDesk", AppKind.Program, "RustDesk", "Purslane Tech Pte. Ltd.", "1.4.2",
@@ -772,8 +772,8 @@ public class InstallViewModelTests
     [Fact]
     public async Task WingetBrokeAfterSearchSelection_SearchRowDropped_OnlyRustDeskInSeries()
     {
-        // I1: zaznaczony wynik wyszukiwania winget nie może przeżyć odczytu, w którym winget już nie działa.
-        // RustDesk najpierw (widok „Wszystkie”), potem wynik winget – sekcja „W winget” zostaje bieżąca (klik kategorii czyściłby pole, R3).
+        // Zaznaczony wynik wyszukiwania winget nie może przeżyć odczytu, w którym winget już nie działa.
+        // RustDesk najpierw (widok „Wszystkie”), potem wynik winget – sekcja „W winget” zostaje bieżąca (klik kategorii czyściłby pole).
         var h = await Loaded(State(Ready));
         var vm = h.ViewModel;
         h.Row("install.rustdesk").IsSelected = true;
@@ -824,7 +824,7 @@ public class InstallViewModelTests
     [Fact]
     public async Task SearchFinishesAfterRefreshWithWingetNotWorking_ResultsNotSelectable_CannotInstall()
     {
-        // M1 final review: wejście na stronę w trakcie wyszukiwania (Refresh nie czeka na IsSearching) przestawia winget na NotWorking,
+        // Wejście na stronę w trakcie wyszukiwania (Refresh nie czeka na IsSearching) przestawia winget na NotWorking,
         // a spóźnione wyniki nie mogą wrócić z polem wyboru ani z zaznaczeniem z wcześniejszego wyszukiwania.
         var h = await Loaded(State(Ready));
         var vm = h.ViewModel;
@@ -856,7 +856,7 @@ public class InstallViewModelTests
     [Fact]
     public async Task WingetNotWorking_RustDeskInstalled_NoGitHubNote_NoShowLink()
     {
-        // M2: dopisek i „Pokaż RustDesk” tylko, gdy RustDesk da się zaznaczyć.
+        // Dopisek i „Pokaż RustDesk” tylko, gdy RustDesk da się zaznaczyć.
         var h = await Loaded(State(new WingetStatus(WingetState.NotWorking, null, NotWorkingText), raw: new[] { RustDeskInstalled() }));
         var vm = h.ViewModel;
 
@@ -870,7 +870,7 @@ public class InstallViewModelTests
     [Fact]
     public async Task WingetNotWorking_ShowRustDesk_SelectsCategoryAndRow_RequestsReveal()
     {
-        // M5: „Pokaż RustDesk” wybiera kategorię pozycji i jej wiersz; widok przewija i ustawia fokus (zdarzenie).
+        // „Pokaż RustDesk” wybiera kategorię pozycji i jej wiersz; widok przewija i ustawia fokus (zdarzenie).
         var h = await Loaded(State(new WingetStatus(WingetState.NotWorking, null, NotWorkingText)));
         var vm = h.ViewModel;
         InstallRowViewModel? revealed = null;

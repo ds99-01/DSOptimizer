@@ -247,7 +247,7 @@ public static class CliParser
                 SearchQuery = commands[0].Command == CliCommand.SearchApps ? commands[0].Id : null,
                 AutostartTarget = commands[0].Target,
                 OutPath = outPath!,
-                // --remove-app: domyślnie „required” = bez punktu przywracania seria nie rusza – z programem (spec 6.3, R15) i z samymi AppX (R20).
+                // --remove-app: domyślnie „required” = bez punktu przywracania seria nie rusza – z programem (spec 6.3) i z samymi AppX.
                 RestorePointPolicy = restorePoint
                     ?? (commands[0].Command == CliCommand.RemoveApp ? RestorePointPolicy.Required : RestorePointPolicy.IfAvailable),
             },
@@ -272,7 +272,7 @@ public static class CliParser
     /// <summary>
     /// Wartość <c>--install-apps</c>: id rozdzielone przecinkiem, bez spacji. Każde to <c>install.&lt;nazwa&gt;</c> albo
     /// <c>winget:&lt;pełny identyfikator&gt;</c> (<see cref="WingetArguments.IsValidWingetId"/>: Id obcięte „…” z <c>winget search</c> nie
-    /// przechodzi, Review Focus 1). Pusty element i duplikat (bez wielkości liter) to błąd. Zwraca komunikat błędu albo <c>null</c>.
+    /// przechodzi). Pusty element i duplikat (bez wielkości liter) to błąd. Zwraca komunikat błędu albo <c>null</c>.
     /// </summary>
     private static string? ParseInstallIds(string value, out IReadOnlyList<string> ids)
     {

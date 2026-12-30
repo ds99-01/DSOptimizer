@@ -6,7 +6,7 @@ using Xunit;
 namespace DSOptimizer.Tests.Windows;
 
 /// <summary>
-/// Ruling R11: panel szczegółów historii pokazuje powód blokady „Cofnij” także dla wpisu instalacji, który nie jest aktywny
+/// Panel szczegółów historii pokazuje powód blokady „Cofnij” także dla wpisu instalacji, który nie jest aktywny
 /// (bez przycisku „Cofnij”); wpis tweaka pokazuje powód tylko razem z przyciskiem.
 /// </summary>
 [Trait("Category", "Windows")]
@@ -74,7 +74,7 @@ public class HistoryRowViewModelTests
         Assert.True(row.IsInstall);
     }
 
-    /// <summary>Fala poprawek F1 + F5: wiersz – stan osobno (zawija się), powód w drugiej linii; nazwa UIA z rodzajem i powodem.</summary>
+    /// <summary>Wiersz – stan osobno (zawija się), powód w drugiej linii; nazwa UIA z rodzajem i powodem.</summary>
     [Fact]
     public void InstallNotDone_WithReason_RowSplitsStateAndReason_AutomationNameHasKindAndReason()
     {

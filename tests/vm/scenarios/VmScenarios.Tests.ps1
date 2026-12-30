@@ -327,7 +327,7 @@ Describe '<Name> (<Id>)' -ForEach $script:CaseData {
         }
         if ($Expect.ContainsKey('WingetCodes')) {
             It 'install-apps: kod winget pozycji' -Skip:$IsSkipped {
-                # M2: dozwolone wartości pola wingetCode; $null = pozycja bez kodu (winget dla niej nie startował, np. Skipped).
+                # Dozwolone wartości pola wingetCode; $null = pozycja bez kodu (winget dla niej nie startował, np. Skipped).
                 $Step = Get-DsoStepResult -StepName 'install-apps'
                 $Items = @(Get-DsoReportProperty -Step $Step -Name 'installItems' | Where-Object { $null -ne $_ })
                 foreach ($Id in $Expect.WingetCodes.Keys) {

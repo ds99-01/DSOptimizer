@@ -241,7 +241,7 @@ public static class CliHost
 
     /// <summary>
     /// Usługi poleceń instalacji na prawdziwym systemie: winget przez alias z profilu konta procesu (<see cref="AppComposition.Winget"/>),
-    /// logi winget w korzeniu programu i odczyt listy zainstalowanych jak na stronie „Aplikacje”. Bez <c>--locale</c> (Ruling R14).
+    /// logi winget w korzeniu programu i odczyt listy zainstalowanych jak na stronie „Aplikacje”. Bez <c>--locale</c>.
     /// RustDesk z GitHuba: te same usługi co reszta programu (<see cref="AppComposition.GitHub"/>) – tylko składane, startują dopiero
     /// w serii <c>--install-apps</c> z pozycją z GitHuba.
     /// </summary>

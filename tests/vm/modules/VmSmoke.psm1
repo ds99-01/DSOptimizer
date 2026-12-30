@@ -421,8 +421,8 @@ function Get-DsoPrivacyDetection {
 function Get-DsoAppsListing {
     # W VM: CLI DSOptimizer.exe --list-apps --out <json> (wbudowana klasyfikacja apps-bloat.json) jako konto 'dso' przez zadanie Harmonogramu
     # (Interactive + Highest, VmRun\Invoke-DsoCli -RunAsUser) - te same warunki co okno z Start-DsoGuiInUserSession: konto procesu = konto
-    # zalogowane, więc ten sam zakres AppX i te same programy per użytkownik. CLI jako Administrator PS Direct dałoby inny zakres (R8:
-    # tryb AllUsers) i programy konta dso jako „innego konta”. Tylko odczyt. Zwraca wynik Invoke-DsoCli (ExitCode, TimedOut, Report, Json, ReportError).
+    # zalogowane, więc ten sam zakres AppX i te same programy per użytkownik. CLI jako Administrator PS Direct dałoby inny zakres
+    # (tryb AllUsers) i programy konta dso jako „innego konta”. Tylko odczyt. Zwraca wynik Invoke-DsoCli (ExitCode, TimedOut, Report, Json, ReportError).
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)][AllowNull()][System.Management.Automation.Runspaces.PSSession]$Session,
