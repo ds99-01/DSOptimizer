@@ -41,10 +41,11 @@ public sealed class NetFx35Handler : IActionHandler
     /// <summary>Zasada komputera zabrania pobierania z Windows Update (dokumentacja Microsoftu, niezmierzone).</summary>
     private const int PolicyCode = unchecked((int)0x800F0907);
 
-    /// <summary>Windows nie pobrał plików: 0x80240438 zmierzone na VM bez sieci, pozostałe z dokumentacji Microsoftu.</summary>
+    /// <summary>Windows nie pobrał plików: 0x80240438 i 0x8024402C zmierzone na VM bez sieci (w różnych przebiegach), pozostałe z dokumentacji Microsoftu.</summary>
     private static readonly HashSet<int> DownloadFailedCodes = new()
     {
         unchecked((int)0x80240438),
+        unchecked((int)0x8024402C),
         unchecked((int)0x800F081F),
         unchecked((int)0x800F0906),
     };

@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/tools.netfx35.md sha256: 1df4a9d93dbc2c98cf36521bae9d76e916b10b70ea2d1e6278d63f65a2158a68 -->
+<!-- source: docs/tweaks/tools.netfx35.md sha256: ce1bb9178b86d077fba745d56f6f0cebbc81c4f4d4a09f79f14e1768dd886c43 -->
 
 # tools.netfx35 – Turn on .NET Framework 3.5
 
@@ -36,7 +36,7 @@ Result of turning on:
 | code 0 or 3010, but the component is still off | `Failed` |
 | code 0 or 3010, but the state can't be read | `NotConfirmed` |
 | `Enabled`, but no `Install` = 1 in the registry | `NotConfirmed` |
-| `0x80240438`, `0x800F081F`, `0x800F0906` | `Failed`, "Not done – Windows couldn't download the component. Check the internet connection and try again." |
+| `0x80240438`, `0x8024402C`, `0x800F081F`, `0x800F0906` | `Failed`, "Not done – Windows couldn't download the component. Check the internet connection and try again." |
 | `0x800F0907` | `Failed`, "Not done – this computer's policies don't allow downloading the component from Windows Update. Ask the administrator." |
 | `0x800F0954` | `Failed`, a message about the company's update server |
 | any other code | `Failed` with the code in hexadecimal and the path `%SystemRoot%\Logs\DISM\dism.log` |
@@ -49,6 +49,7 @@ The program doesn't change Windows Update policies here, even when a company ser
 - .NET Framework 3.5 in Windows 11: https://learn.microsoft.com/en-us/dotnet/framework/install/dotnet-35-windows-11 and https://learn.microsoft.com/en-us/dotnet/framework/install/dotnet-35-windows-11-faq (accessed 2026-12-27, MS Learn). Windows 11 26H2 (build 26300) has this component; measured on Home. Only Windows from build 28000 on (26H1) doesn't have it, there is only a standalone installer there.
 - The "Windows Features" window and the component name: https://learn.microsoft.com/en-us/dotnet/framework/install/dotnet-35-windows (accessed 2026-12-28, MS Learn).
 - Codes `0x800F0906`, `0x800F081F`, `0x800F0907`: https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/dotnet-framework-35-installation-error (KB 2734782, accessed 2026-12-28, MS Learn). There, `0x800F0907` means a policy that forbids downloading from Windows Update.
+- Code `0x8024402C` (`WU_E_PT_WINHTTP_NAME_NOT_RESOLVED`: the proxy server or target server name can't be resolved): https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference (accessed 2026-12-30, MS Learn).
 - Code `0x800F080C` ("A Windows feature name was not recognized", an example for SNMP): https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-install-snmp-wmisnmpprovider (accessed 2026-12-28, MS Learn).
 - Features on demand and WSUS: https://learn.microsoft.com/en-us/windows/deployment/update/fod-and-lang-packs (accessed 2026-12-27, MS Learn). Since 22H2 the features are available from WSUS, and since 24H2 the policy no longer has the option to download them directly from Windows Update. This page doesn't list the code `0x800F0954`.
 
@@ -71,5 +72,6 @@ Case `tools-netfx35-offline` in `tests/vm/cases.psd1`: `Flow='Execute'`, a VM wi
 Method: the same DISM commands run from an administrator account on a clean VM, then compiling and running a small program for .NET 3.5.
 - **Home** (`DSO-EN-Home`, 26300.9457), 2026-12-27/28: turning on ended with code 0 after 517 s and 372 s (two runs from a clean VM), state `Enabled`, `Install` = 1, `Version` = `3.5.30729.4926`, no restart required. Before turning on there was no compiler `%SystemRoot%\Microsoft.NET\Framework64\v3.5\csc.exe` and no `v2.0.50727\mscorwks.dll`. Afterwards the compiler built the test program (code 0), and the program printed `CLR=2.0.50727.9179` (code 0).
 - Home without a network: `0x80240438` after 11 s, state unchanged.
+- Without a network on 2026-12-30, English Windows, Home and Pro (build 26300.9457) and Pro (build 26300.10251): `0x8024402C`. What decides which of the two codes DISM returns was not established.
 - **Home** (`DSO-PL-Home`, 26300.10251), 2026-12-28, through the program: the first run turned the component on, the second returned ".NET Framework 3.5 is already on – nothing was changed."
 - **Pro** (`DSO-EN-Pro`, 26300.10251), 2026-12-28, through the program: the same check passed. DISM run directly and the test program weren't measured on Pro.

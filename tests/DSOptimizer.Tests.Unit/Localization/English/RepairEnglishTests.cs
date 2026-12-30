@@ -541,6 +541,7 @@ public class RepairEnglishTests
 
     [Theory]
     [InlineData(0x80240438u, "Not done – Windows couldn't download the component. Check the internet connection and try again.")]
+    [InlineData(0x8024402Cu, "Not done – Windows couldn't download the component. Check the internet connection and try again.")]
     [InlineData(0x800F0954u, "Not done – this computer gets updates from a company server that doesn't offer this component. Contact your administrator.")]
     [InlineData(0x800F0922u, @"DISM: error 0x800F0922. Details: %SystemRoot%\Logs\DISM\dism.log.")]
     public void NetFx35_EnableFailed_English(uint code, string expected)

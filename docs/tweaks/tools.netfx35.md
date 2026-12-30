@@ -34,7 +34,7 @@ Wynik włączania:
 | kod 0 albo 3010, a składnik dalej wyłączony | `Failed` |
 | kod 0 albo 3010, a stanu nie da się odczytać | `NotConfirmed` |
 | `Enabled`, ale bez `Install` = 1 w rejestrze | `NotConfirmed` |
-| `0x80240438`, `0x800F081F`, `0x800F0906` | `Failed`, „Nie wykonano – Windows nie pobrał składnika. Sprawdź połączenie z internetem i spróbuj ponownie.” |
+| `0x80240438`, `0x8024402C`, `0x800F081F`, `0x800F0906` | `Failed`, „Nie wykonano – Windows nie pobrał składnika. Sprawdź połączenie z internetem i spróbuj ponownie.” |
 | `0x800F0907` | `Failed`, „Nie wykonano – zasady tego komputera nie pozwalają pobrać składnika z Windows Update. Zapytaj administratora.” |
 | `0x800F0954` | `Failed`, komunikat o serwerze aktualizacji firmy |
 | inny kod | `Failed` z kodem szesnastkowo i ścieżką `%SystemRoot%\Logs\DISM\dism.log` |
@@ -47,6 +47,7 @@ Zasad Windows Update program tu nie zmienia, także gdy pobieranie blokuje serwe
 - .NET Framework 3.5 w Windows 11: https://learn.microsoft.com/en-us/dotnet/framework/install/dotnet-35-windows-11 i https://learn.microsoft.com/en-us/dotnet/framework/install/dotnet-35-windows-11-faq (dostęp 2026-12-27, MS Learn). Windows 11 26H2 (kompilacja 26300) ma ten składnik; zmierzone na Home. Nie ma go dopiero Windows od kompilacji 28000 (26H1), tam jest tylko osobny instalator.
 - Okno „Funkcje systemu Windows” i nazwa składnika: https://learn.microsoft.com/en-us/dotnet/framework/install/dotnet-35-windows (dostęp 2026-12-28, MS Learn).
 - Kody `0x800F0906`, `0x800F081F`, `0x800F0907`: https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/dotnet-framework-35-installation-error (KB 2734782, dostęp 2026-12-28, MS Learn). `0x800F0907` oznacza tam zasadę, która zabrania pobierania z Windows Update.
+- Kod `0x8024402C` (`WU_E_PT_WINHTTP_NAME_NOT_RESOLVED`: nie można rozwiązać nazwy serwera docelowego albo proxy): https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference (dostęp 2026-12-30, MS Learn).
 - Kod `0x800F080C` („A Windows feature name was not recognized”, przykład dla SNMP): https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-install-snmp-wmisnmpprovider (dostęp 2026-12-28, MS Learn).
 - Składniki na żądanie i WSUS: https://learn.microsoft.com/en-us/windows/deployment/update/fod-and-lang-packs (dostęp 2026-12-27, MS Learn). Od 22H2 składniki są dostępne z WSUS, a od 24H2 zasada nie ma już opcji pobierania ich wprost z Windows Update. Kodu `0x800F0954` ta strona nie wymienia.
 
@@ -69,5 +70,6 @@ Przypadek `tools-netfx35-offline` w `tests/vm/cases.psd1`: `Flow='Execute'`, VM 
 Metoda: te same polecenia DISM uruchomione z konta administratora na czystej VM, potem kompilacja i uruchomienie małego programu dla .NET 3.5.
 - **Home** (`DSO-EN-Home`, 26300.9457), 2026-12-27/28: włączanie kod 0 po 517 s i 372 s (dwa przebiegi od czystej VM), stan `Enabled`, `Install` = 1, `Version` = `3.5.30729.4926`, bez wymaganego restartu. Przed włączeniem nie było kompilatora `%SystemRoot%\Microsoft.NET\Framework64\v3.5\csc.exe` ani `v2.0.50727\mscorwks.dll`. Po włączeniu kompilator zbudował program testowy (kod 0), a program wypisał `CLR=2.0.50727.9179` (kod 0).
 - Home bez sieci: `0x80240438` po 11 s, stan bez zmian.
+- Bez sieci 2026-12-30, angielski Windows, Home i Pro (build 26300.9457) oraz Pro (build 26300.10251): `0x8024402C`. Od czego zależy, który z dwóch kodów zwróci DISM, nie ustalono.
 - **Home** (`DSO-PL-Home`, 26300.10251), 2026-12-28, przez program: pierwsze uruchomienie włączyło składnik, drugie zwróciło „.NET Framework 3.5 jest już włączony – nic nie zmieniono.”
 - **Pro** (`DSO-EN-Pro`, 26300.10251), 2026-12-28, przez program: to samo sprawdzenie przeszło. DISM uruchamianego wprost ani programu testowego na Pro nie mierzono.

@@ -352,6 +352,7 @@ public class NetFx35HandlerTests
 
     [Theory]
     [InlineData(0x80240438u)]
+    [InlineData(0x8024402Cu)]
     [InlineData(0x800F081Fu)]
     [InlineData(0x800F0906u)]
     public void NoNetwork_Failed(uint code)
