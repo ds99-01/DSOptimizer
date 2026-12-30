@@ -239,8 +239,8 @@ Describe 'Get-MissingTranslations.ps1' {
     }
 
     It 'teksty pozycji katalogu: przetłumaczony tytuł nie jest brakiem, nieprzetłumaczona uwaga jest, z miejscem pliku i pola' {
-        $Catalog = '[{"id":"x.y","kind":"tweak","title":"Tytuł pozycji","summary":"Opis.","benefit":"Zysk.","description":"Szczegóły.","warnings":["Uwaga bez tłumaczenia."],"script":{"apply":["throw ''Komunikat skryptu''"]}}]'
-        $Translations = '{"language":"en","data":true,"entries":[{"pl":"Tytuł pozycji","en":"Item title"},{"pl":"Opis.","en":"Summary."},{"pl":"Zysk.","en":"Gain."},{"pl":"Szczegóły.","en":"Details."}]}'
+        $Catalog = '[{"id":"x.y","kind":"tweak","title":"Tytuł pozycji","summary":"Opis.","description":"Szczegóły.","warnings":["Uwaga bez tłumaczenia."],"script":{"apply":["throw ''Komunikat skryptu''"]}}]'
+        $Translations = '{"language":"en","data":true,"entries":[{"pl":"Tytuł pozycji","en":"Item title"},{"pl":"Opis.","en":"Summary."},{"pl":"Szczegóły.","en":"Details."}]}'
         $Root = New-TestTree -Files @{ 'src\DSOptimizer.Catalog\catalog\x.json' = $Catalog } -Translations $Translations
         $Result = Invoke-Report -Root $Root
         $Result.Code | Should -Be 0
@@ -250,16 +250,25 @@ Describe 'Get-MissingTranslations.ps1' {
         $Result.Text | Should -Not -Match 'Komunikat skryptu'
     }
 
-    It 'katalog: brakujące title, summary, benefit i description mają własne miejsca' {
+    It 'katalog: brakujące title, summary i description mają własne miejsca, usunięte pole benefit nie jest czytane' {
         $Catalog = '[{"id":"a.b","title":"T","summary":"S","benefit":"B","description":"D","warnings":[]},{"id":"a.c","title":"T2","summary":"S2","description":"D2"}]'
         $Root = New-TestTree -Files @{ 'src\DSOptimizer.Catalog\catalog\a.json' = $Catalog }
         $Result = Invoke-Report -Root $Root
-        $Result.Text | Should -Match 'Braki: 7, nieużywane: 0'
+        $Result.Text | Should -Match 'Braki: 6, nieużywane: 0'
         $Result.Text | Should -Match '(?m)^  src/DSOptimizer\.Catalog/catalog/a\.json#a\.b\.title  T$'
         $Result.Text | Should -Match '(?m)^  src/DSOptimizer\.Catalog/catalog/a\.json#a\.b\.summary  S$'
-        $Result.Text | Should -Match '(?m)^  src/DSOptimizer\.Catalog/catalog/a\.json#a\.b\.benefit  B$'
+        $Result.Text | Should -Not -Match 'benefit'
         $Result.Text | Should -Match '(?m)^  src/DSOptimizer\.Catalog/catalog/a\.json#a\.b\.description  D$'
         $Result.Text | Should -Match '(?m)^  src/DSOptimizer\.Catalog/catalog/a\.json#a\.c\.description  D2$'
+    }
+
+    It 'katalog: każda uwaga z notes jest zbierana' {
+        $Catalog = '[{"id":"a.b","title":"T","summary":"S","description":"","warnings":[],"notes":["Uwaga pierwsza.","Uwaga druga."],"organizationNotice":"edge"}]'
+        $Translations = '{"language":"en","data":true,"entries":[{"pl":"T","en":"T1"},{"pl":"S","en":"S1"},{"pl":"Uwaga pierwsza.","en":"First note."}]}'
+        $Root = New-TestTree -Files @{ 'src\DSOptimizer.Catalog\catalog\a.json' = $Catalog } -Translations $Translations
+        $Result = Invoke-Report -Root $Root
+        $Result.Text | Should -Match 'Braki: 1, nieużywane: 0'
+        $Result.Text | Should -Match '(?m)^  src/DSOptimizer\.Catalog/catalog/a\.json#a\.b\.notes  Uwaga druga\.$'
     }
 
     It 'apps.json: summary i warning są zbierane, title nie' {

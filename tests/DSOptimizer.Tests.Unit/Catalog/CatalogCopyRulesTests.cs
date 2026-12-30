@@ -33,7 +33,7 @@ public class CatalogCopyRulesTests
         new(@"nie zostało (to |jeszcze )?(sprawdzone|potwierdzone)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant),
     };
 
-    /// <summary>Elementy techniczne, których nie ma w polach widocznych od razu (tytuł, opis, zysk, uwagi).</summary>
+    /// <summary>Elementy techniczne, których nie ma w polach widocznych od razu (tytuł, opis, ostrzeżenia, uwagi).</summary>
     private static readonly Regex[] TechnicalTokens =
     {
         new(@"HK(LM|CU|U|CR)\\", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant),
@@ -54,7 +54,6 @@ public class CatalogCopyRulesTests
     private const int MaxSummaryLength = 160;
     private const int MaxWarnings = 2;
     private const int MaxWarningLength = 140;
-    private const int MaxBenefitSentences = 2;
 
     /// <summary>Wbudowany katalog wczytany raz dla wszystkich przypadków testu.</summary>
     private static readonly IReadOnlyList<TweakDefinition> Definitions = CatalogLoader.Load(BuiltInCatalog.Sources).Definitions;
@@ -75,14 +74,9 @@ public class CatalogCopyRulesTests
     {
         yield return d.Title;
         yield return d.Summary;
-        if (d.Benefit is not null)
+        foreach (var text in d.Warnings.Concat(d.Notes))
         {
-            yield return d.Benefit;
-        }
-
-        foreach (var warning in d.Warnings)
-        {
-            yield return warning;
+            yield return text;
         }
     }
 
@@ -92,11 +86,7 @@ public class CatalogCopyRulesTests
     private static bool Mentions(string text, string fragment)
         => text.IndexOf(fragment, StringComparison.OrdinalIgnoreCase) >= 0;
 
-    /// <summary>Uwaga o restarcie: „restart”, odmiana „restarcie”/„restartu” albo „ponowne uruchomienie/zalogowanie”.</summary>
-    private static bool MentionsRestart(string text)
-        => Mentions(text, "restar") || Mentions(text, "ponown");
-
-    private static int CountSentences(string text)
+    internal static int CountSentences(string text)
         => SentenceEnd.Matches(Abbreviations.Replace(text, "x")).Count;
 
     private static List<string> ForbiddenMatches(string label, IEnumerable<string?> fields)
@@ -157,6 +147,11 @@ public class CatalogCopyRulesTests
                 violations.Add($"{d.Id}: tytuł ma {d.Title.Length} znaków (limit {MaxTitleLength})");
             }
 
+            if (d.Kind != TweakKind.Panel)
+            {
+                continue; // Pozostałe limity ustawień i akcji są w CatalogTextLimitsTests.
+            }
+
             if (d.Warnings.Count > MaxWarnings)
             {
                 violations.Add($"{d.Id}: {d.Warnings.Count} uwag (limit {MaxWarnings})");
@@ -165,11 +160,6 @@ public class CatalogCopyRulesTests
             violations.AddRange(d.Warnings
                 .Where(w => w.Length > MaxWarningLength)
                 .Select(w => $"{d.Id}: uwaga ma {w.Length} znaków (limit {MaxWarningLength}): „{w}”"));
-
-            if (d.Benefit is not null && CountSentences(d.Benefit) > MaxBenefitSentences)
-            {
-                violations.Add($"{d.Id}: zysk ma więcej niż {MaxBenefitSentences} zdania: „{d.Benefit}”");
-            }
         }
 
         Assert.True(violations.Count == 0, string.Join(Environment.NewLine, violations));
@@ -182,16 +172,11 @@ public class CatalogCopyRulesTests
         var violations = new List<string>();
         foreach (var d in InCategory(category))
         {
-            // Brak cofania wymagany tylko dla tweaków; restart dla każdej pozycji z restartem.
+            // Brak cofania wymagany tylko dla tweaków (akcje mówią o nim z danych); o restarcie mówi requiresReboot, nie ostrzeżenie.
             if (d.Kind == TweakKind.Tweak && !d.Reversible
                 && !d.Warnings.Any(w => Mentions(w, "cof")))
             {
                 violations.Add($"{d.Id}: nieodwracalny tweak bez uwagi o braku cofania");
-            }
-
-            if (d.RequiresReboot && !d.Warnings.Any(MentionsRestart))
-            {
-                violations.Add($"{d.Id}: pozycja wymagająca restartu bez uwagi o restarcie");
             }
         }
 
@@ -204,14 +189,6 @@ public class CatalogCopyRulesTests
     [InlineData("Jedno zdanie bez kropki", 0)]
     public void CountSentences_IgnoresAbbreviations(string text, int expected)
         => Assert.Equal(expected, CountSentences(text));
-
-    [Theory]
-    [InlineData("Działa po restarcie komputera.", true)]
-    [InlineData("Wymaga restartu.", true)]
-    [InlineData("Zadziała po ponownym zalogowaniu.", true)]
-    [InlineData("Zmiana działa od razu.", false)]
-    public void MentionsRestart_AcceptsPolishInflection(string text, bool expected)
-        => Assert.Equal(expected, MentionsRestart(text));
 
     [Fact]
     public void AppsTexts_HaveNoForbiddenPhrases()

@@ -442,20 +442,16 @@
       "en": "Install"
     },
     {
-      "pl": "{0}. Czeka na ponowne uruchomienie.",
-      "en": "{0}. Waiting for a restart."
+      "pl": "{0}. Czeka na restart.",
+      "en": "{0}. Waiting for restart."
     },
     {
-      "pl": "Cofnięta. Czeka na ponowne uruchomienie.",
-      "en": "Undone. Waiting for a restart."
+      "pl": "Cofnięta. Czeka na restart.",
+      "en": "Undone. Waiting for restart."
     },
     {
-      "pl": "Sugerowane.",
-      "en": "Suggested."
-    },
-    {
-      "pl": "{0} Sugerowane.",
-      "en": "{0} Suggested."
+      "pl": "Sugerowana",
+      "en": "Suggested"
     },
     {
       "pl": "{0}: nie ma pozycji „{1}” w katalogu – nic nie zmieniono.",
@@ -542,18 +538,6 @@
       "en": "{0} apps"
     },
     {
-      "pl": "{0} aplikacja na liście",
-      "en": "{0} app on the list"
-    },
-    {
-      "pl": "{0} aplikacje na liście",
-      "en": "{0} apps on the list"
-    },
-    {
-      "pl": "{0} aplikacji na liście",
-      "en": "{0} apps on the list"
-    },
-    {
       "pl": "{0} aktywna zmiana",
       "en": "{0} active change"
     },
@@ -598,16 +582,16 @@
       "en": "Nothing matches \"{0}\"."
     },
     {
-      "pl": "Dwuklik albo „Uruchom” uruchamia pozycję.",
-      "en": "Double-click or Run starts an item."
+      "pl": "Naprawę uruchamia przycisk w wierszu albo „Uruchom” w panelu.",
+      "en": "Start a repair with the button in its row or with \"Run\" in the panel."
     },
     {
-      "pl": "Ochronę systemu dodaje się do zmiany polem wyboru albo dwuklikiem.",
-      "en": "Add System Protection to a change with its checkbox or by double-clicking it."
+      "pl": "uruchamiane od razu po potwierdzeniu, bez cofania",
+      "en": "run right after you confirm, can't be undone"
     },
     {
-      "pl": "Kliknij dwukrotnie wiersz albo pole wyboru, żeby dodać do zmiany.",
-      "en": "Double-click a row or checkbox to add the item to the batch."
+      "pl": "Zaznacz to, co chcesz zmienić.",
+      "en": "Select what you want to change."
     },
     {
       "pl": "Zaznaczono {0} pozycję",
@@ -656,26 +640,6 @@
     {
       "pl": "Punkt przywracania nie zostanie utworzony (wyłączony w Ustawieniach).",
       "en": "A restore point won't be created (turned off in Settings)."
-    },
-    {
-      "pl": "Nie w serii – kliknij dwukrotnie wiersz, żeby dodać",
-      "en": "Not in the batch – double-click the row to add it"
-    },
-    {
-      "pl": "W serii – trafi do „Zastosuj”",
-      "en": "In the batch – goes to \"Apply\""
-    },
-    {
-      "pl": "W serii – już zastosowana, trafi do „Cofnij”",
-      "en": "In the batch – already applied, goes to \"Undo\""
-    },
-    {
-      "pl": "W serii – możesz ją zastosować albo cofnąć",
-      "en": "In the batch – you can apply or undo it"
-    },
-    {
-      "pl": "W serii – teraz nie da się jej zastosować ani cofnąć",
-      "en": "In the batch – it can't be applied or undone right now"
     },
     {
       "pl": "Zaznacz, żeby zastosować w serii (przycisk „Zastosuj”)",
@@ -762,20 +726,20 @@
       "en": "{0} changes take effect only after the computer restarts."
     },
     {
-      "pl": "Efekt będzie widać po restarcie Eksploratora.",
-      "en": "You'll see the effect after File Explorer restarts."
+      "pl": "{0} zmiana czeka na restart Eksploratora.",
+      "en": "{0} change is waiting for File Explorer to restart."
     },
     {
-      "pl": "{0} zmiana czeka na restart Eksploratora. Restart zamknie otwarte okna folderów i przerwie trwające w nich kopiowanie.",
-      "en": "{0} change is waiting for File Explorer to restart. The restart closes open folder windows and stops any copying in them."
+      "pl": "{0} zmiany czekają na restart Eksploratora.",
+      "en": "{0} changes are waiting for File Explorer to restart."
     },
     {
-      "pl": "{0} zmiany czekają na restart Eksploratora. Restart zamknie otwarte okna folderów i przerwie trwające w nich kopiowanie.",
-      "en": "{0} changes are waiting for File Explorer to restart. The restart closes open folder windows and stops any copying in them."
+      "pl": "{0} zmian czeka na restart Eksploratora.",
+      "en": "{0} changes are waiting for File Explorer to restart."
     },
     {
-      "pl": "{0} zmian czeka na restart Eksploratora. Restart zamknie otwarte okna folderów i przerwie trwające w nich kopiowanie.",
-      "en": "{0} changes are waiting for File Explorer to restart. The restart closes open folder windows and stops any copying in them."
+      "pl": "Restart zamknie otwarte okna folderów i przerwie kopiowanie.",
+      "en": "The restart closes open folder windows and stops copying."
     },
     {
       "pl": "Uruchom ponownie Eksplorator",
@@ -934,8 +898,8 @@
       "en": "Couldn't read the change history: {0}"
     },
     {
-      "pl": "Aktywna",
-      "en": "Active"
+      "pl": "Zastosowana",
+      "en": "Applied"
     },
     {
       "pl": "Czeka na restart",
@@ -1078,6 +1042,18 @@
       "en": "The program will try to create one before the first change"
     },
     {
+      "pl": "Nie powstanie – ochrona systemu jest wyłączona",
+      "en": "Won't be created – System Protection is turned off"
+    },
+    {
+      "pl": "Włączysz ją w „Naprawach i narzędziach”, pozycja „Ochrona systemu”.",
+      "en": "You can turn it on in \"Repairs and tools\", item \"System Protection\"."
+    },
+    {
+      "pl": "Punkt przywracania nie powstanie – ochrona systemu jest wyłączona.",
+      "en": "A restore point won't be created – System Protection is turned off."
+    },
+    {
       "pl": "Nie – wyłączony w Ustawieniach",
       "en": "No – turned off in Settings"
     },
@@ -1124,6 +1100,94 @@
     {
       "pl": "Dotyczy konta {0}.",
       "en": "Applies to account {0}."
+    },
+    {
+      "pl": "{0} zmianę widać po restarcie Eksploratora",
+      "en": "{0} change shows after File Explorer restarts"
+    },
+    {
+      "pl": "{0} zmiany widać po restarcie Eksploratora",
+      "en": "{0} changes show after File Explorer restarts"
+    },
+    {
+      "pl": "{0} zmian widać po restarcie Eksploratora",
+      "en": "{0} changes show after File Explorer restarts"
+    },
+    {
+      "pl": "{0} zmianę widać po ponownym zalogowaniu",
+      "en": "{0} change shows after you sign in again"
+    },
+    {
+      "pl": "{0} zmiany widać po ponownym zalogowaniu",
+      "en": "{0} changes show after you sign in again"
+    },
+    {
+      "pl": "{0} zmian widać po ponownym zalogowaniu",
+      "en": "{0} changes show after you sign in again"
+    },
+    {
+      "pl": "Zakres",
+      "en": "Scope"
+    },
+    {
+      "pl": "{0} dla konta {1}, {2} dla całego komputera",
+      "en": "{0} for account {1}, {2} for the whole computer"
+    },
+    {
+      "pl": "{0} dla bieżącego konta, {1} dla całego komputera",
+      "en": "{0} for the current account, {1} for the whole computer"
+    },
+    {
+      "pl": "konto {0}",
+      "en": "account {0}"
+    },
+    {
+      "pl": "bieżące konto",
+      "en": "the current account"
+    },
+    {
+      "pl": "tylko cały komputer",
+      "en": "the whole computer only"
+    },
+    {
+      "pl": "Ustawienia Windows",
+      "en": "Windows Settings"
+    },
+    {
+      "pl": "pojawi się napis o zarządzaniu przez organizację ({0})",
+      "en": "a notice about management by your organization will appear ({0})"
+    },
+    {
+      "pl": "traktuje zmienione ustawienia jako narzucone przez organizację i nie pozwala ich zmienić ({0})",
+      "en": "treats the changed settings as managed by your organization and won't let you change them ({0})"
+    },
+    {
+      "pl": "{0} zmiana",
+      "en": "{0} change"
+    },
+    {
+      "pl": "{0} zmiany",
+      "en": "{0} changes"
+    },
+    {
+      "pl": "{0} zmian",
+      "en": "{0} changes"
+    },
+    {
+      "pl": "Przeczytaj przed zastosowaniem ({0})",
+      "en": "Read before applying ({0})"
+    },
+    {
+      "pl": "Przeczytaj przed cofnięciem ({0})",
+      "en": "Read before undoing ({0})"
+    },
+    {
+      "pl": "Pozostałe ({0})",
+      "en": "Other items ({0})"
+    },
+    {
+      "pl": "Szczegóły techniczne: {0}",
+      "en": "Technical details: {0}"
     },
     {
       "pl": "Zadziała po ponownym uruchomieniu.",
@@ -1224,6 +1288,74 @@
     {
       "pl": "Zwiń dziennik",
       "en": "Collapse log"
+    },
+    {
+      "pl": "Sugerowane",
+      "en": "Suggested"
+    },
+    {
+      "pl": "Zaznaczona do cofnięcia",
+      "en": "Selected to undo"
+    },
+    {
+      "pl": "Wymaga restartu",
+      "en": "Requires a restart"
+    },
+    {
+      "pl": "Bez cofania",
+      "en": "Can't be undone"
+    },
+    {
+      "pl": "Efekt po restarcie Eksploratora",
+      "en": "Takes effect after File Explorer restarts"
+    },
+    {
+      "pl": "Efekt po ponownym zalogowaniu",
+      "en": "Takes effect after you sign in again"
+    },
+    {
+      "pl": "W Ustawieniach pojawi się napis, że niektórymi ustawieniami zarządza organizacja.",
+      "en": "Settings will show a notice that some settings are managed by your organization."
+    },
+    {
+      "pl": "Edge traktuje te ustawienia jako narzucone przez organizację i nie pozwala ich zmienić.",
+      "en": "Edge treats these settings as managed by your organization and won't let you change them."
+    },
+    {
+      "pl": "Cofnięcie",
+      "en": "Undo"
+    },
+    {
+      "pl": "usługa {0}",
+      "en": "service {0}"
+    },
+    {
+      "pl": "typ startu: Wyłączony",
+      "en": "startup type: Disabled"
+    },
+    {
+      "pl": "usługa zatrzymana",
+      "en": "service stopped"
+    },
+    {
+      "pl": "(wartość domyślna)",
+      "en": "(default value)"
+    },
+    {
+      "pl": "{0}: usunięta",
+      "en": "{0}: removed"
+    },
+    {
+      "pl": "przywraca stan sprzed zmiany",
+      "en": "restores the state from before the change"
+    },
+    {
+      "pl": "przywraca poprzedni typ startu i uruchamia usługę, jeśli działała",
+      "en": "restores the previous startup type and starts the service if it was running"
+    },
+    {
+      "pl": "Pełny opis",
+      "en": "Full description"
     }
   ]
 }

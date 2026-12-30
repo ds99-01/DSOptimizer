@@ -35,6 +35,10 @@ public class RepairCatalogTests
     private static string Doc(string id)
         => File.ReadAllText(RepoRoot.Combine("docs", "tweaks", id + ".md"), Encoding.UTF8).Replace("\r\n", "\n");
 
+    /// <summary>Wszystkie teksty pozycji poza tytułem, razem z uwagami: zakaz ma widzieć zdanie w każdym polu.</summary>
+    internal static string AllText(TweakDefinition def)
+        => string.Join(" ", new[] { def.Summary, def.Description }.Concat(def.Warnings).Concat(def.Notes));
+
     // ---- katalog ----
 
     [Fact]
@@ -64,8 +68,6 @@ public class RepairCatalogTests
         Assert.Null(script.Detect);
         Assert.Null(script.Undo);
         Assert.True(def.Timeout >= TimeSpan.FromSeconds(60), "timeoutSeconds: zmierzony czas x 3, min. 60");
-        Assert.True(def.Summary.Length <= 160);
-        Assert.True(def.Benefit!.Length <= 220);
     }
 
     [Theory]
@@ -109,19 +111,20 @@ public class RepairCatalogTests
     }
 
     [Fact]
-    public void NetworkReset_Warnings_MatchMeasurement()
+    public void NetworkReset_WarningsAndNotes_MatchMeasurement()
     {
+        // Restart i brak cofania niosą dane (requiresReboot, kind=action); ostrzeżenia mówią, co przepada, a uwagi, co zostaje.
         var def = Get(NetResetId);
+        Assert.True(def.RequiresReboot);
         var text = string.Join(" ", def.Warnings);
-        Assert.Contains("restart", text, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("adres IP", text, StringComparison.Ordinal);
         Assert.Contains("maska", text, StringComparison.Ordinal);
         Assert.Contains("brama", text, StringComparison.Ordinal);
+        Assert.Contains("znikną", text, StringComparison.Ordinal);
         Assert.Contains("DHCP", text, StringComparison.Ordinal);
-        Assert.Contains("DNS", text, StringComparison.Ordinal);
-        Assert.Contains("zostają", text, StringComparison.Ordinal);
         Assert.Contains("VPN", text, StringComparison.Ordinal);
-        Assert.Contains("w logu", text, StringComparison.Ordinal);
+        Assert.Contains(def.Notes, n => n.Contains("serwery DNS zostają", StringComparison.Ordinal));
+        Assert.Contains(def.Notes, n => n.Contains("w logu", StringComparison.Ordinal));
     }
 
     [Theory]
@@ -142,8 +145,6 @@ public class RepairCatalogTests
         Assert.Empty(def.Registry);
         Assert.Empty(def.Services);
         Assert.True(def.Timeout >= TimeSpan.FromSeconds(60), "timeoutSeconds: zmierzony czas x 3, min. 60");
-        Assert.True(def.Summary.Length <= 160);
-        Assert.True(def.Benefit!.Length <= 220);
     }
 
     [Theory]
@@ -155,8 +156,10 @@ public class RepairCatalogTests
         // pełne zdanie o wpisach definicji Defendera w docs/tweaks.
         var def = Get(id);
         Assert.Contains("Historia aktualizacji zniknie (mogą zostać definicje Defendera), a aktualizacje pobiorą się od nowa.", string.Join(" ", def.Warnings), StringComparison.Ordinal);
-        Assert.Contains("AppIDSvc", def.Description, StringComparison.Ordinal);
-        Assert.Contains(".dso-", def.Description, StringComparison.Ordinal);
+        // Pełny opis zwykłego resetu jest w docs wu-reset; wariant rozszerzony odsyła do niego.
+        var doc = Doc(WuResetId);
+        Assert.Contains("AppIDSvc", doc, StringComparison.Ordinal);
+        Assert.Contains("`<folder>.dso-<rrrrMMdd-HHmmss>`", doc, StringComparison.Ordinal);
         Assert.Contains("zostać mogą tylko wpisy definicji Microsoft Defender", Doc(id), StringComparison.Ordinal);
     }
 
@@ -164,16 +167,26 @@ public class RepairCatalogTests
     public void WuResetFull_Warnings_CoverPoliciesDomainMdmAndBackups()
     {
         var def = Get(WuResetFullId);
-        Assert.Contains("świadomie", string.Join(" ", def.Warnings), StringComparison.Ordinal);
+        var warnings = string.Join(" ", def.Warnings);
+        Assert.Contains("celowo przez właściciela", warnings, StringComparison.Ordinal);
+        Assert.Contains("przywraca się ją ręcznie", warnings, StringComparison.Ordinal);
         Assert.Contains(@"%ProgramData%\DSOptimizer\backups", def.Description, StringComparison.Ordinal);
         Assert.Contains("domenie", def.Description, StringComparison.Ordinal);
         Assert.Contains("Intune/MDM", def.Description, StringComparison.Ordinal);
-        Assert.Contains("typy uruchamiania", def.Description, StringComparison.Ordinal);
+        Assert.Contains("typów uruchamiania", def.Description, StringComparison.Ordinal);
+        Assert.Contains("reg import", def.Description, StringComparison.Ordinal);
+        Assert.Contains("sc.exe config", def.Description, StringComparison.Ordinal);
+        Assert.Contains("na prywatnym komputerze", Assert.Single(def.Notes), StringComparison.Ordinal);
+        Assert.Contains("przywraca domyślne uruchamianie usług", def.Summary, StringComparison.Ordinal);
     }
 
     [Fact]
     public void WuReset_Basic_SaysPoliciesAreOnlyListed()
-        => Assert.Contains("tylko je wypisuje", Get(WuResetId).Description, StringComparison.Ordinal);
+    {
+        var def = Get(WuResetId);
+        Assert.Contains("Blokad aktualizacji nie usuwa.", def.Summary, StringComparison.Ordinal);
+        Assert.Contains("tylko wypisuje w wyniku", def.Description, StringComparison.Ordinal);
+    }
 
     [Theory]
     [InlineData(DnsId)]
@@ -549,8 +562,17 @@ public class RepairCatalogTests
         Assert.False(def.RequiresReboot);
         Assert.False(def.Suggested);
         Assert.True(def.Timeout >= TimeSpan.FromSeconds(60));
-        Assert.True(def.Summary.Length <= 160);
-        Assert.True(def.Benefit!.Length <= 220);
+    }
+
+    [Fact]
+    public void RestorePoint_WarnsItIsNotBackup_AndNotesProtectionMustBeOn()
+    {
+        var def = Get(RestorePointId);
+        Assert.Contains("nie jest kopią dokumentów", Assert.Single(def.Warnings), StringComparison.Ordinal);
+        var note = Assert.Single(def.Notes);
+        Assert.Contains("ochrona systemu jest wyłączona, punkt nie powstanie", note, StringComparison.Ordinal);
+        Assert.Contains("„Ochrona systemu”", note, StringComparison.Ordinal);
+        Assert.Contains("pliki systemowe, rejestr i sterowniki", def.Description, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -570,8 +592,6 @@ public class RepairCatalogTests
         Assert.NotNull(script.Apply);
         Assert.NotNull(script.Undo);
         Assert.True(def.Timeout >= TimeSpan.FromSeconds(60));
-        Assert.True(def.Summary.Length <= 160);
-        Assert.True(def.Benefit!.Length <= 220);
     }
 
     [Fact]
@@ -582,9 +602,11 @@ public class RepairCatalogTests
         var text = string.Join(" ", def.Warnings);
         Assert.Contains(R7Warning, Doc(SystemProtectionId).Replace("\n", " "), StringComparison.Ordinal);
         Assert.Contains("Cofnięcie wyłącza ochronę", text, StringComparison.Ordinal);
-        Assert.Contains("z istniejących nie przywrócisz systemu", text, StringComparison.Ordinal);
-        Assert.Contains("zostają na dysku", text, StringComparison.Ordinal);
-        Assert.DoesNotContain("usuwa wszystkie", text + " " + def.Description, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("nie utworzysz nowych punktów przywracania", text, StringComparison.Ordinal);
+        Assert.Contains("nie wrócisz do starych", text, StringComparison.Ordinal);
+        Assert.Contains("istniejące punkty zostają na dysku i wrócą po ponownym włączeniu", def.Description, StringComparison.Ordinal);
+        Assert.Contains("Pierwszy punkt powstanie dopiero", Assert.Single(def.Notes), StringComparison.Ordinal);
+        Assert.DoesNotContain("usuwa wszystkie", AllText(def), StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
@@ -822,8 +844,6 @@ public class RepairCatalogTests
         Assert.Null(script.Detect);
         Assert.Null(script.Undo);
         Assert.True(def.Timeout >= TimeSpan.FromSeconds(60));
-        Assert.True(def.Summary.Length <= 160);
-        Assert.True(def.Benefit!.Length <= 220);
     }
 
     [Fact]
@@ -851,13 +871,14 @@ public class RepairCatalogTests
     [Fact]
     public void Winget_Warnings_MatchMeasurement()
     {
-        // Spec opisów 2026-10-26: uwagi o wersji i sieci przeniesione do description.
+        // Bez szkody, więc bez ostrzeżeń: zakres i brak pakietu to uwagi, sieć jest w description, a brak sprawdzania wersji minimalnej w docs.
         var def = Get(WingetId);
-        var text = def.Description + " " + string.Join(" ", def.Warnings);
-        Assert.Contains("nie pobiera", text, StringComparison.Ordinal);
-        Assert.Contains("wersji", text, StringComparison.Ordinal);
-        Assert.Contains("sieci", text, StringComparison.Ordinal);
-        Assert.Contains("konta", text, StringComparison.Ordinal);
+        Assert.Empty(def.Warnings);
+        Assert.Contains("Niczego nie pobiera", def.Summary, StringComparison.Ordinal);
+        Assert.Contains("sieci", def.Description, StringComparison.Ordinal);
+        Assert.Contains(def.Notes, n => n.Contains("na innym koncie administratora naprawa odmówi", StringComparison.Ordinal));
+        Assert.Contains(def.Notes, n => n.Contains("Microsoft Store", StringComparison.Ordinal));
+        Assert.Contains("Program nie sprawdza minimalnej wersji", Doc(WingetId), StringComparison.Ordinal);
     }
 
     private static string WingetPackage(string sid, string state = "Installed", string name = "Microsoft.DesktopAppInstaller")
@@ -1098,19 +1119,18 @@ public class RepairCatalogTests
         Assert.Empty(def.Registry);
         Assert.Empty(def.Services);
         Assert.Equal(TimeSpan.FromSeconds(2700), def.Timeout);
-        Assert.True(def.Summary.Length <= 160);
-        Assert.True(def.Benefit!.Length <= 220);
-        Assert.DoesNotContain("przyspiesz", def.Benefit, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("szybsz", def.Benefit, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("przyspiesz", AllText(def), StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("szybsz", AllText(def), StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
-    public void SystemFiles_Warnings_MatchMeasurement()
+    public void SystemFiles_Notes_MatchMeasurement()
     {
-        // Spec opisów 2026-10-26: czas i „Zatrzymaj” zmieniają decyzję (uwagi); limit 45 min i praca w tle – description.
+        // Czas, „Zatrzymaj” i internet to uwagi, nie szkoda; limit 45 min i praca w tle – description.
         var def = Get(SystemFilesId);
-        var text = string.Join(" ", def.Warnings);
-        Assert.Contains("zwykle 2–3 min", text, StringComparison.Ordinal);
+        Assert.Empty(def.Warnings);
+        var text = string.Join(" ", def.Notes);
+        Assert.Contains("Zwykle trwa 2–3 min", text, StringComparison.Ordinal);
         Assert.Contains("ok. 10 min", text, StringComparison.Ordinal);
         Assert.Contains("Zatrzymaj", text, StringComparison.Ordinal);
         Assert.Contains("internet", text, StringComparison.Ordinal);
@@ -1119,9 +1139,14 @@ public class RepairCatalogTests
     }
 
     [Fact]
-    public void SystemFiles_Description_NamesMechanismAndLogs()
+    public void SystemFiles_Description_NamesMechanismAndLogs_DetailsInDocs()
     {
-        var text = Get(SystemFilesId).Description;
+        var description = Get(SystemFilesId).Description;
+        Assert.Contains("DISM /RestoreHealth", description, StringComparison.Ordinal);
+        Assert.Contains("sfc /scannow", description, StringComparison.Ordinal);
+        Assert.Contains("CBS.log", description, StringComparison.Ordinal);
+        Assert.Contains("dism.log", description, StringComparison.Ordinal);
+        var text = Doc(SystemFilesId);
         Assert.Contains("/Online /Cleanup-Image /RestoreHealth", text, StringComparison.Ordinal);
         Assert.Contains("sfc /scannow", text, StringComparison.Ordinal);
         Assert.Contains("[SR]", text, StringComparison.Ordinal);
@@ -1162,47 +1187,49 @@ public class RepairCatalogTests
         Assert.Empty(def.Registry);
         Assert.Empty(def.Services);
         Assert.Equal(TimeSpan.FromSeconds(1200), def.Timeout);
-        Assert.True(def.Summary.Length <= 160);
-        Assert.True(def.Benefit!.Length <= 220);
-        Assert.DoesNotContain("przyspiesz", def.Benefit, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("szybsz", def.Benefit, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("przyspiesz", AllText(def), StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("szybsz", AllText(def), StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
-    public void DiskCleanup_Warnings_MatchMeasurementAndScope()
+    public void DiskCleanup_Texts_MatchMeasurementAndScope()
     {
-        // Spec opisów 2026-10-26: w uwagach czas, „Zatrzymaj” i zakres; limity, praca w tle i /ResetBase – description.
+        // W uwagach czas i „Zatrzymaj”, w summary to, co zostaje, w description wiek plików, praca w tle i /ResetBase; limity w docs.
         var def = Get(DiskCleanupId);
-        var text = string.Join(" ", def.Warnings);
-        Assert.Contains("zwykle poniżej 1 min", text, StringComparison.Ordinal);
+        Assert.Empty(def.Warnings);
+        var text = string.Join(" ", def.Notes);
+        Assert.Contains("Zwykle trwa poniżej minuty", text, StringComparison.Ordinal);
         Assert.Contains("kilkadziesiąt minut", text, StringComparison.Ordinal); // zgodnie z opisem: w najgorszym razie ok. 40 min
-        Assert.Contains("aktualizacja pobierana w tej chwili może pobrać się od nowa", def.Description, StringComparison.Ordinal);
         Assert.Contains("Zatrzymaj", text, StringComparison.Ordinal);
-        Assert.Contains("24 h", text, StringComparison.Ordinal);
-        Assert.Contains("Kosz", text, StringComparison.Ordinal);
-        Assert.Contains("Pobrane", text, StringComparison.Ordinal);
-        Assert.Contains("znikają w całości", text, StringComparison.Ordinal); // pobrane aktualizacje i pamięci podręczne bez limitu wieku
+        Assert.Contains("Kosz i Pobrane zostają.", def.Summary, StringComparison.Ordinal);
         var details = def.Description;
+        Assert.Contains("starsze niż 24 h", details, StringComparison.Ordinal);
+        Assert.Contains("niezależnie od wieku", details, StringComparison.Ordinal); // pobrane aktualizacje i pamięci podręczne bez limitu wieku
         Assert.Contains("20 min", details, StringComparison.Ordinal);
-        // Osobny limit 1200 s skryptu Optymalizacji dostarczania + 1200 s DISM = najgorzej ok. 40 min czekania.
-        Assert.Contains("Optymalizacji dostarczania ma osobny limit 20 min", details, StringComparison.Ordinal);
-        Assert.Contains("ok. 40 min", details, StringComparison.Ordinal);
         Assert.Contains("w tle", details, StringComparison.Ordinal);
-        Assert.Contains("/ResetBase", details, StringComparison.Ordinal);
-        Assert.Contains("odinstalow", details, StringComparison.Ordinal);
+        Assert.Contains("bez /ResetBase", details, StringComparison.Ordinal);
+        Assert.Contains("nadal odinstalujesz", details, StringComparison.Ordinal);
+        var doc = Doc(DiskCleanupId);
+        Assert.Contains("aktualizacja pobierana w tej chwili może pobrać się od nowa", doc, StringComparison.Ordinal);
+        // Osobny limit 1200 s skryptu Optymalizacji dostarczania + 1200 s DISM = najgorzej ok. 40 min czekania.
+        Assert.Contains("Po limicie 20 min polecenie jest przerywane", doc, StringComparison.Ordinal);
+        Assert.Contains("ok. 40 min", doc, StringComparison.Ordinal);
     }
 
     [Fact]
-    public void DiskCleanup_Description_NamesMechanismsWithoutResetBaseOrCleanmgr()
+    public void DiskCleanup_Docs_NameMechanismsWithoutResetBaseOrCleanmgr()
     {
-        var text = Get(DiskCleanupId).Description;
+        var description = Get(DiskCleanupId).Description;
+        Assert.Contains(@"SoftwareDistribution\Download", description, StringComparison.Ordinal);
+        Assert.Contains("DISM /StartComponentCleanup bez /ResetBase", description, StringComparison.Ordinal);
+        var text = Doc(DiskCleanupId);
         Assert.Contains("/Online /Cleanup-Image /StartComponentCleanup", text, StringComparison.Ordinal);
         Assert.Contains("Delete-DeliveryOptimizationCache -Force", text, StringComparison.Ordinal);
         Assert.Contains(@"SoftwareDistribution\Download", text, StringComparison.Ordinal);
         Assert.Contains("thumbcache_*.db", text, StringComparison.Ordinal);
         Assert.Contains("ProfileImagePath", text, StringComparison.Ordinal);
-        Assert.Contains("bez /ResetBase", text, StringComparison.Ordinal);
-        Assert.Contains("cleanmgr", text, StringComparison.Ordinal);
+        Assert.Contains("**bez** `/ResetBase`", text, StringComparison.Ordinal);
+        Assert.Contains("**Bez `cleanmgr`**", text, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -1236,14 +1263,12 @@ public class RepairCatalogTests
         Assert.Empty(def.Registry);
         Assert.Empty(def.Services);
         Assert.Equal(TimeSpan.FromSeconds(2700), def.Timeout);
-        Assert.True(def.Summary.Length <= 160);
-        Assert.True(def.Benefit!.Length <= 220);
-        Assert.DoesNotContain("przyspiesz", def.Benefit, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("szybsz", def.Benefit, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("przyspiesz", AllText(def), StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("szybsz", AllText(def), StringComparison.OrdinalIgnoreCase);
         // Pomiar VM: folder testowy 200 MB zniknął, wolne miejsce +158 MB (Home) i +193 MB (Pro) – nie „całe miejsce”.
         // Spec opisów 2026-10-26: wynik pomiaru tylko w docs/tweaks, w programie bez liczb z VM.
-        Assert.DoesNotContain("całe miejsce", def.Benefit, StringComparison.Ordinal);
-        Assert.DoesNotContain("MB", def.Benefit, StringComparison.Ordinal);
+        Assert.DoesNotContain("całe miejsce", AllText(def), StringComparison.Ordinal);
+        Assert.DoesNotContain("MB", AllText(def), StringComparison.Ordinal);
         var doc = Doc(WindowsOldId);
         Assert.Contains("przygotowany folder 200 MB", doc, StringComparison.Ordinal);
         Assert.Contains("Zwolniono: 158 MB.", doc, StringComparison.Ordinal);
@@ -1255,6 +1280,10 @@ public class RepairCatalogTests
     {
         var def = Get(WindowsOldId);
         var text = string.Join(" ", def.Warnings);
+        // Najcięższa szkoda pierwsza: naprawa usuwa cały folder razem z Users.
+        Assert.Contains("stare dokumenty i zdjęcia", def.Warnings[0], StringComparison.Ordinal);
+        Assert.Contains(@"C:\Windows.old\Users", def.Description, StringComparison.Ordinal);
+        Assert.Contains("personal files are temporarily saved to the Windows.old folder for 10 days", Doc(WindowsOldId), StringComparison.Ordinal);
         Assert.Contains("Po usunięciu nie da się wrócić do poprzedniej wersji Windows", text, StringComparison.Ordinal);
         // Oba pomiary: przebieg handlera na VM (Task 8: cleanmgr kończy się po 7 s) i pomiar Tasku 2 (ok. 11 min).
         // Spec opisów 2026-10-26: pomiary tylko w docs/tweaks, limit i praca w tle w description.
@@ -1266,13 +1295,22 @@ public class RepairCatalogTests
         Assert.Contains("w tle", def.Description, StringComparison.Ordinal);
         // Po potwierdzeniu bez „Zatrzymaj” (nie ma już ścieżki „zatrzymaj przed cleanmgr”).
         Assert.Contains("Po potwierdzeniu nie da się przerwać", text, StringComparison.Ordinal);
-        Assert.DoesNotContain("działa tylko przed", text + " " + def.Description, StringComparison.Ordinal);
+        Assert.DoesNotContain("działa tylko przed", AllText(def), StringComparison.Ordinal);
     }
 
     [Fact]
-    public void WindowsOld_Description_NamesCleanmgrMechanismAndStateFlags()
+    public void WindowsOld_NamesCleanmgrMechanism_StateFlagsInDocs()
     {
-        var text = Get(WindowsOldId).Description;
+        var def = Get(WindowsOldId);
+        Assert.Contains("cleanmgr", def.Description, StringComparison.Ordinal);
+        Assert.Contains("„Previous Installations”", def.Description, StringComparison.Ordinal);
+        Assert.Contains("Windows.old", def.Summary, StringComparison.Ordinal);
+        var note = Assert.Single(def.Notes);
+        Assert.Contains("Oczyszczanie dysku może pracować wiele minut", note, StringComparison.Ordinal);
+        Assert.Contains("własne okno", note, StringComparison.Ordinal);
+        Assert.DoesNotContain("takeown", AllText(def), StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("icacls", AllText(def), StringComparison.OrdinalIgnoreCase);
+        var text = Doc(WindowsOldId);
         Assert.Contains("cleanmgr.exe /sagerun:7351", text, StringComparison.Ordinal);
         Assert.Contains("StateFlags7351", text, StringComparison.Ordinal);
         Assert.Contains(@"VolumeCaches\Previous Installations", text, StringComparison.Ordinal);
@@ -1372,7 +1410,7 @@ public class RepairStoreCatalogTests
 
     private static string Apply() => Assert.IsType<string>(Get().Script!.Apply);
 
-    private static string AllText(TweakDefinition def) => def.Description + " " + string.Join(" ", def.Warnings);
+    private static string AllText(TweakDefinition def) => RepairCatalogTests.AllText(def);
 
     // ---- katalog ----
 
@@ -1405,15 +1443,14 @@ public class RepairStoreCatalogTests
     public void Warnings_CoverNoUndoNoInstallLtscNetworkAndOwnAccountOnly()
     {
         var def = Get();
-        // Spec opisów 2026-10-26: jednolite „Bez cofania – …” w uwagach wszystkich napraw.
-        Assert.Contains(def.Warnings, w => w.StartsWith("Bez cofania", StringComparison.Ordinal));
-        Assert.Contains(def.Warnings, w => w.Contains("nie instaluje", StringComparison.OrdinalIgnoreCase) && w.Contains("Microsoft Store", StringComparison.Ordinal));
-        // Spec opisów 2026-10-26: cytat Microsoftu o LTSC tylko w docs/tweaks (pilnuje go Docs_ExistWithMeasuredFindingsAndSources),
-        // uwagi o sieci i koncie w description.
-        Assert.Contains(def.Warnings, w => w.Contains("LTSC", StringComparison.Ordinal));
+        // Brak cofania niesie kind=action; ostrzeżenie mówi o jedynej szkodzie, reszta to uwagi.
+        Assert.Equal(TweakKind.Action, def.Kind);
+        Assert.Contains("Nieudana próba może zostawić Microsoft Store niezarejestrowany", Assert.Single(def.Warnings), StringComparison.Ordinal);
+        Assert.Contains(def.Notes, n => n.Contains("Nie zainstaluje Microsoft Store", StringComparison.Ordinal) && n.Contains("LTSC", StringComparison.Ordinal));
+        // Cytat Microsoftu o LTSC tylko w docs/tweaks (pilnuje go Docs_ExistWithMeasuredFindingsAndSources).
         Assert.DoesNotContain("might be limited", AllText(def), StringComparison.Ordinal);
-        Assert.Contains("sieci", def.Description, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("uruchomiło DSOptimizer", def.Description, StringComparison.Ordinal);
+        Assert.Contains("internet", def.Description, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(def.Notes, n => n.Contains("na innym koncie administratora naprawa odmówi", StringComparison.Ordinal));
         Assert.DoesNotContain("Przywraca", AllText(def), StringComparison.Ordinal); // obietnica v3.2 „Przywraca Microsoft Store na LTSC”
         Assert.DoesNotContain("wsreset", AllText(def).Replace("wsreset -i", string.Empty), StringComparison.OrdinalIgnoreCase);
     }
@@ -1463,11 +1500,13 @@ public class RepairStoreCatalogTests
     }
 
     [Fact]
-    public void Description_MentionsOnDiskRegistration_AndWarningsCoverIt()
+    public void Texts_MentionOnDiskRegistration_WithoutDownload()
     {
+        // Stan Staged i jego obsługę opisuje docs/tweaks (Docs_CoverStagedRegistration_AndObservation).
         var def = Get();
-        Assert.Contains("Staged", def.Description, StringComparison.Ordinal);
-        Assert.Contains(def.Warnings, w => w.Contains("na dysku", StringComparison.OrdinalIgnoreCase) && w.Contains("nie pobiera", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains("z plików, które są już na dysku", def.Description, StringComparison.Ordinal);
+        Assert.Contains("Niczego nie pobiera", def.Summary, StringComparison.Ordinal);
+        Assert.Contains(def.Notes, n => n.Contains("na dysku", StringComparison.Ordinal));
     }
 
     // ---- skrypt w harnessie ----

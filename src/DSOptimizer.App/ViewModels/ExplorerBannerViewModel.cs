@@ -7,7 +7,7 @@ using DSOptimizer.Core.Gui;
 namespace DSOptimizer.App.ViewModels;
 
 /// <summary>
-/// Baner „Efekt będzie widać po restarcie Eksploratora” (albo po ponownym zalogowaniu) z liczników <see cref="PendingEffects"/>.
+/// Baner „N zmian czeka na restart Eksploratora” (albo na ponowne zalogowanie) z liczników <see cref="PendingEffects"/>.
 /// „Uruchom ponownie Eksplorator” działa od jednego kliknięcia, bo tekst obok mówi, co restart zamknie; nic nie restartuje się samo.
 /// „Ukryj” obowiązuje do następnej zmiany liczników. Stan tylko z tego uruchomienia programu.
 /// </summary>
@@ -33,9 +33,9 @@ public sealed class ExplorerBannerViewModel : ObservableObject
     public bool IsVisible => !_hidden && (_explorerCount > 0 || _signInCount > 0);
 
     /// <summary>Restart Eksploratora ma pierwszeństwo; tekst o logowaniu dopiero, gdy na Eksploratora nic nie czeka.</summary>
-    public string Title => ShowRestart ? GuiText.ExplorerRestartTitle : GuiText.SignInTitle;
+    public string Title => ShowRestart ? GuiText.ExplorerRestartTitle(_explorerCount) : GuiText.SignInTitle;
 
-    public string Text => ShowRestart ? GuiText.ExplorerRestartText(_explorerCount) : GuiText.SignInText(_signInCount);
+    public string Text => ShowRestart ? GuiText.ExplorerRestartText : GuiText.SignInText(_signInCount);
 
     public bool ShowRestart => _explorerCount > 0;
 

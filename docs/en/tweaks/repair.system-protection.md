@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/repair.system-protection.md sha256: 017fb65c65f486b0382bbf81b579ce137e27447947ec7c7b722335109bfc9185 -->
+<!-- source: docs/tweaks/repair.system-protection.md sha256: bd41a724bd853502a078fb946e00e37dedd66d67a8fdf9fcd7852aa707dda62d -->
 
 # repair.system-protection – System Protection
 
@@ -24,8 +24,9 @@ Home and Pro (reading 2026-10-22): `SPP\Clients` without an entry, `vssadmin lis
 
 ## Risks and warnings
 - `risk=safe`.
-- Warnings in the catalog: "Undo turns protection off: no new points are created, and you can't restore the system from existing ones (they stay on the disk)." and "Turning it on doesn't create a point – the first one is created before a change or with "Create a restore point now"."
-- The full text of the first warning: "Turning off System Protection blocks the creation of new restore points and restoring the system from existing ones. Existing points stay on the disk (they take up space) and come back when protection is turned on again; they can be deleted in the 'System Protection' window (Configure → Delete)."
+- Warning in the catalog: "Undo turns protection off. Without it you can't create new restore points or go back to old ones."
+- Note in the catalog: "The first point appears only before the next change, or when you use "Create a restore point now"."
+- The full text of the warning: "Turning off System Protection blocks the creation of new restore points and restoring the system from existing ones. Existing points stay on the disk (they take up space) and come back when protection is turned on again; they can be deleted in the 'System Protection' window (Configure → Delete)."
 - Windows sets the space limit (3% of the C: drive on the measured machine); the program doesn't change it.
 - Turning it on alone doesn't create a point. Turning protection off "with deletion of points" (`vssadmin delete shadows`) is a separate, irreversible operation that isn't here and wasn't measured.
 

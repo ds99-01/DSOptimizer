@@ -4,7 +4,7 @@ namespace DSOptimizer.Core.Gui;
 
 /// <summary>
 /// Lista dozwolonych adresów zewnętrznych: strona repozytorium programu, strona jego wydań i strony wsparcia (dokładnie w tych postaciach, bez przycinania i normalizacji),
-/// adresy strony „Przygotowanie” (<see cref="PrepLinks"/>) oraz strona „Instalatora aplikacji” w Microsoft Store (naprawa winget).
+/// adresy strony „Przygotowanie” (<see cref="PrepLinks"/>), opisy pozycji w repozytorium (<see cref="ItemDocs"/>) oraz strona „Instalatora aplikacji” w Microsoft Store (naprawa winget).
 /// </summary>
 public static class ExternalLinkPolicy
 {
@@ -17,5 +17,6 @@ public static class ExternalLinkPolicy
             || string.Equals(url, ProductInfo.PolishSupportUrl, System.StringComparison.Ordinal)
             || string.Equals(url, ProductInfo.EnglishSupportUrl, System.StringComparison.Ordinal)
             || string.Equals(url, AppInstallerStoreUrl, System.StringComparison.Ordinal)
+            || ItemDocs.IsAllowed(url)
             || PrepLinks.IsAllowed(url);
 }

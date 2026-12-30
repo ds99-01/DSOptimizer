@@ -6,7 +6,7 @@
              xmlns:l="clr-namespace:DSOptimizer.App.Gui"
              xmlns:autostart="clr-namespace:DSOptimizer.Core.Autostart;assembly=DSOptimizer.Core"
              xmlns:gui="clr-namespace:DSOptimizer.Core.Gui;assembly=DSOptimizer.Core">
-  <!-- Strona „Autostart” (wariant A wskaźnika): układ jak „Aplikacje” – nagłówek z „Zaznacz sugerowane” i „Odśwież listę”,
+  <!-- Strona „Autostart” (wariant A wskaźnika): układ jak „Aplikacje” – nagłówek z „Zaznacz sugerowane” i „Odśwież”,
        wyszukiwarka strony, przełącznik grup z licznikami, lista (pole wyboru albo kłódka | nazwa, wydawca · zakres, notatka | żarówka
        sugerowanej | wskaźnik: liczba, pod nią pasek 3 px), linia o kontach pod listą, panel szczegółów i pasek serii „L” z „Włącz (M)”
        i „Wyłącz (N)”. Bez kart, ramek i teł do wyróżniania. Teksty z AutostartText. -->
@@ -113,7 +113,7 @@
         <ColumnDefinition x:Name="DetailColumn" Width="246" />
       </Grid.ColumnDefinitions>
 
-      <!-- Tab: szukaj → „Zaznacz sugerowane” → „Odśwież listę” → grupy → lista (TabIndex lokalnie, jak Aplikacje).
+      <!-- Tab: szukaj → „Zaznacz sugerowane” → „Odśwież” → grupy → lista (TabIndex lokalnie, jak Aplikacje).
            „Zaznacz sugerowane” jest widoczny w każdej grupie: bierze sugerowane ze wszystkich grup. -->
       <DockPanel Margin="0,0,20,0" KeyboardNavigation.TabNavigation="Local">
         <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
@@ -129,7 +129,7 @@
           <Button Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" Style="{StaticResource SecondaryButton}"
                   Content="{l:T 'Zaznacz sugerowane'}" Command="{Binding SelectSuggestedCommand}" KeyboardNavigation.TabIndex="2" />
           <Button Grid.Column="2" Margin="8,0,0,0" VerticalAlignment="Center" Style="{StaticResource SecondaryButton}"
-                  Content="{l:T 'Odśwież listę'}" Tag="Refresh" Command="{Binding RefreshCommand}" KeyboardNavigation.TabIndex="2" />
+                  Content="{l:T 'Odśwież'}" Tag="Refresh" Command="{Binding RefreshCommand}" KeyboardNavigation.TabIndex="2" />
         </Grid>
 
         <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
@@ -265,10 +265,14 @@
               <TextBlock Grid.Row="5" Style="{StaticResource DetailKeyText}" Text="{l:T 'Cofanie'}" />
               <TextBlock Grid.Row="5" Grid.Column="1" Style="{StaticResource DetailValueWrap}" Text="{Binding UndoText}" />
             </Grid>
-            <TextBlock Style="{StaticResource SectionHeaderText}" Margin="0,16,0,4" Text="{l:T 'Szczegóły techniczne'}" />
-            <TextBlock Style="{StaticResource BodyText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding CommandText}"
-                       Visibility="{Binding HasCommand, Converter={StaticResource BoolToVisibility}}" />
-            <TextBlock Style="{StaticResource BodyText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding FileText}" />
+            <Expander Style="{StaticResource TechnicalDetailsExpander}" Margin="0,16,0,0" Header="{l:T 'Szczegóły techniczne'}"
+                      AutomationProperties.Name="{l:T 'Szczegóły techniczne'}" Expanded="OnTechnicalDetailsExpanded">
+              <StackPanel>
+                <TextBlock Style="{StaticResource BodyText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding CommandText}"
+                           Visibility="{Binding HasCommand, Converter={StaticResource BoolToVisibility}}" />
+                <TextBlock Style="{StaticResource BodyText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding FileText}" />
+              </StackPanel>
+            </Expander>
           </StackPanel>
         </ScrollViewer>
       </DockPanel>

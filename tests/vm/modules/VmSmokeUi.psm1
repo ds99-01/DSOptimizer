@@ -9,7 +9,7 @@ Opis działania:
       2. stosuje jedną bezpieczną pozycję jak użytkownik: kategoria „Eksplorator i wygoda” → pole wyboru „Szybsze otwieranie podmenu”
          (ux.menu-delay, safe, bez restartu, bez okna potwierdzenia; z przewinięciem listy, gdy wiersza nie widać) → „Zastosuj (1)”,
          czeka na koniec operacji;
-      3. otwiera „Historia zmian” i czyta nazwy wierszy listy (AutomationName wiersza = „Tytuł, rodzaj wpisu (kategoria), Stan[ – powód], data”; sonda szuka „Tytuł, *, Aktywna, *”);
+      3. otwiera „Historia zmian” i czyta nazwy wierszy listy (AutomationName wiersza = „Tytuł, rodzaj wpisu (kategoria), Stan[ – powód], data”; sonda szuka „Tytuł, *, Zastosowana, *”);
       4. mierzy WM_NCHITTEST na pasku marki (44 DIP) w stanie normalnym i po maksymalizacji: punkt w środku paska, 2 px nad
          jego dolną krawędzią i 2 px pod nią (nad treścią), plus pionowy przekrój od 12 px nad paskiem do 12 px pod nim.
          Oczekiwane w obu stanach: HTCAPTION (2) w pasku, HTCLIENT (1) pod nim. Okno zostaje zmaksymalizowane (zrzut).
@@ -26,7 +26,7 @@ Opis działania:
          program nic nie zaznacza sam, więc ma być 0). Potem klika przycisk „Zaznacz sugerowane” (InvokePattern; brak albo nieaktywny =
          bez kliknięcia) i czyta N końcowe tą samą pętlą stabilności; nic nie stosuje. Host wymaga N przy wejściu = 0 oraz N końcowego
          równego liczbie sugerowanych pozycji NotApplied/Partial z raportów CLI --detect tego przebiegu (PrivacySuggestedApply).
-      8. Na samym końcu wchodzi na „Aplikacje”, czyta N z „Usuń (N)” po zakończonym odczycie listy („Odśwież listę” aktywne, podtytuł
+      8. Na samym końcu wchodzi na „Aplikacje”, czyta N z „Usuń (N)” po zakończonym odczycie listy („Odśwież” tej strony aktywne, podtytuł
          bez „Odczyt listy w toku”), po 3 s stałej wartości (AppsRemoveCountOnEntry, ma być 0). Potem klika „Zaznacz sugerowane”
          (InvokePattern) i czyta N końcowe; niczego nie usuwa. Host wymaga N przy wejściu = 0 oraz N końcowego równego liczbie wierszy
          grupy Suggested z Removability=Removable (AppRow.CanRemove) z CLI --list-apps tego przebiegu uruchomionego jako to samo
@@ -49,6 +49,8 @@ Opis działania:
          Host porównuje liczby z CLI --list-autostart tego przebiegu i wymaga nieaktywnych „Wyłącz (0)” i „Włącz (0)” (AutostartPage).
          Bez klikania „Wyłącz”, „Włącz” i „Zaznacz sugerowane”; drugi zrzut ekranu pokazuje tę stronę.
     Kroki 1-4 bez kliknięć myszą (wzorce UIA i SendMessageTimeout). Dotyka wyłącznie VM; na hoście nic nie zmienia.
+    Przyciski „Odśwież” mają na wszystkich stronach tę samą nazwę, a sonda szuka w całym oknie, więc bierze je po AutomationId (x:Name w XAML), żeby nie trafić w inną stronę:
+    RefreshStateButton (kategorie), AppsRefreshButton, InstallRefreshButton; na „Autostarcie” po nazwie w kontenerze strony. Tak samo ▶ w wierszu (RunIcon).
     Język: nazwy w opisie powyżej są polskie, ale sonda szuka tekstów okna w języku smoke (-Language pl|en). Host składa słownik
     Get-GuiProbeTexts (polski: stałe modułu zgodne z C# i tytuły z JSON katalogu; angielski: wyłącznie tabele tłumaczeń repo przez
     Get-DsoUiText (VmText.psm1), brak = wyjątek, nigdy polski zastępczo; nazwy własne bez tłumaczenia jawnie w $script:UntranslatedTexts) i zapisuje
@@ -67,12 +69,11 @@ $script:RepoRoot = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $P
 $script:ProbeTextsPolish = [ordered]@{
     HistoryPage = 'Historia zmian'                    # HistoryText.PageTitle: pozycja menu i nazwa listy wpisów
     HistoryFilter = 'Filtr'                           # HistoryText.FilterLabel
-    HistoryActive = 'Aktywna'                         # HistoryText.StateText(Active): stan w nazwie wiersza historii
+    HistoryActive = 'Zastosowana'                     # HistoryText.State(Active): stan w nazwie wiersza historii
     ProbeCategory = 'Eksplorator i wygoda'               # GuiText.CategoryName("ux"): kategoria pozycji ux.menu-delay
     ServicePage = 'Naprawy i narzędzia'               # GuiText.ServicePageName: jedna strona dla kategorii repair, tools i panels
     ShowCombo = 'Pokaż'                               # GuiText.ShowLabel: nazwa UIA listy filtra stanu
     PrivacyCategory = 'Prywatność i AI'               # GuiText.CategoryName("privacy")
-    RefreshState = 'Odśwież stan'                     # MainWindow.xaml: przycisk aktywny, gdy aplikacja nie jest zajęta
     ApplyFormat = 'Zastosuj ({0})'                    # MainViewModel.ApplySelectedText
     RiskCombo = 'Ryzyko'                              # MainWindow.xaml: filtr ryzyka
     Minimize = 'Minimalizuj'                          # MainWindow.xaml: przycisk paska marki
@@ -80,7 +81,6 @@ $script:ProbeTextsPolish = [ordered]@{
     Items = 'Pozycje'                                 # MainWindow.xaml: lista pozycji kategorii
     SelectSuggested = 'Zaznacz sugerowane'            # MainWindow.xaml i Views\AppsView.xaml: przycisk zaznaczający sugerowane pozycje
     AppsPage = 'Aplikacje'                            # AppsPageText.PageTitle
-    AppsRefresh = 'Odśwież listę'                     # AppsPageText.RefreshButton
     AppsReading = 'Odczyt listy w toku'               # AppsPageText.Reading
     AppsNotRead = 'Lista nie została jeszcze odczytana' # AppsPageText.NotRead
     RemoveFormat = 'Usuń ({0})'                       # AppsViewModel.RemoveText
@@ -92,7 +92,6 @@ $script:ProbeTextsPolish = [ordered]@{
     PrepCardsStateLabel = 'Karty graficzne'
     PrepGraphicsTitle = 'Grafika'                     # PrepText.GraphicsTitle
     InstallPage = 'Instalacja'                        # InstallText.PageTitle
-    InstallRefresh = 'Odśwież'                        # InstallText.RefreshButton
     InstallFormat = 'Zainstaluj ({0})'                # InstallText.InstallButton
     InstallCategoryList = 'Kategorie'                 # InstallView.xaml
     InstallAppList = 'Aplikacje do instalacji'        # InstallView.xaml
@@ -108,7 +107,7 @@ $script:ProbeTextsPolish = [ordered]@{
     AutostartEnabled = 'Włączone'                     # AutostartText.GroupName(Enabled)
     AutostartDisabled = 'Wyłączone'                   # AutostartText.GroupName(Disabled)
     AutostartMissingFile = 'Bez pliku'                # AutostartText.GroupName(MissingFile)
-    AutostartRefresh = 'Odśwież listę'                # Views\AutostartView.xaml (ten sam tekst co w Aplikacjach)
+    AutostartRefresh = 'Odśwież'                      # Views\AutostartView.xaml (na innych stronach przycisk ma tę samą nazwę, więc tylko w kontenerze strony)
     AutostartReading = 'Odczyt listy w toku'          # AutostartText.Reading
     AutostartNotRead = 'Lista nie została jeszcze odczytana' # AutostartText.NotRead
     AutostartReadFailed = 'Nie udało się odczytać listy autostartu.' # AutostartText.ReadFailed (podtytuł po błędzie odczytu)
@@ -254,7 +253,7 @@ function Get-GuiUiProbeScript {
     return @'
 param([Parameter(Mandatory)][string]$ResultFile, [Parameter(Mandatory)][string]$TextsFile)
 $ErrorActionPreference = 'Stop'
-$RequiredTexts = @('AppsNotRead', 'AppsPage', 'AppsReading', 'AppsRefresh', 'ApplyOne', 'ApplyPattern', 'AutostartGroups', 'AutostartNotRead', 'AutostartPage', 'AutostartReadFailed', 'AutostartReading', 'AutostartRefresh', 'DisablePattern', 'EnablePattern', 'HistoryFilter', 'HistoryOptions', 'HistoryPage', 'InstallAppList', 'InstallCategoryList', 'InstallPage', 'InstallPattern', 'InstallRefresh', 'InstallSourceProbePrefix', 'Items', 'Menu', 'Minimize', 'PanelTitle', 'PrepGraphicsTitle', 'PrepLoading', 'PrepOpenWindowsUpdate', 'PrepPage', 'PrepTitles', 'PrepWindowsUpdateNote', 'PrivacyCategory', 'ProbeCategory', 'RefreshState', 'RemovePattern', 'RiskCombo', 'RiskOptions', 'SelectSuggested', 'ServicePage', 'ShowCombo', 'ShowOptions', 'TweakTitle')
+$RequiredTexts = @('AppsNotRead', 'AppsPage', 'AppsReading', 'ApplyOne', 'ApplyPattern', 'AutostartGroups', 'AutostartNotRead', 'AutostartPage', 'AutostartReadFailed', 'AutostartReading', 'AutostartRefresh', 'DisablePattern', 'EnablePattern', 'HistoryFilter', 'HistoryOptions', 'HistoryPage', 'InstallAppList', 'InstallCategoryList', 'InstallPage', 'InstallPattern', 'InstallSourceProbePrefix', 'Items', 'Menu', 'Minimize', 'PanelTitle', 'PrepGraphicsTitle', 'PrepLoading', 'PrepOpenWindowsUpdate', 'PrepPage', 'PrepTitles', 'PrepWindowsUpdateNote', 'PrivacyCategory', 'ProbeCategory', 'RemovePattern', 'RiskCombo', 'RiskOptions', 'SelectSuggested', 'ServicePage', 'ShowCombo', 'ShowOptions', 'TweakTitle')
 $Out = [ordered]@{
     Ok = $false; Error = $null; Steps = @(); Dpi = $null
     HistoryMenuFound = $false; ApplyInvoked = $false; ApplyBusySeen = $false; ApplySeconds = $null; ApplyError = $null
@@ -340,6 +339,10 @@ public static class DsoUser32 {
         } while ((Get-Date) -lt $Limit)
         return $null
     }
+    function Find-ById($Parent, [string]$Id) {
+        # Element po AutomationId (x:Name w XAML), dla przyciskow, ktorych nazwa powtarza sie na kilku stronach.
+        return $Parent.FindFirst($Scope, (New-Object System.Windows.Automation.PropertyCondition($AE::AutomationIdProperty, $Id)))
+    }
     # Uzywane w krokach 2 i 6, dlatego zdefiniowane przed pierwszym krokiem.
     function Find-ListText($List, [string]$Title, [int]$FirstWait) {
         # Tekst wiersza listy: najpierw zwykle czekanie ($FirstWait s), potem - gdy go nie ma w drzewie UIA (lista wirtualizowana, strona
@@ -391,7 +394,6 @@ public static class DsoUser32 {
 
     # 2. Jedna bezpieczna pozycja (ux.menu-delay): kategoria -> pole wyboru -> "Zastosuj (1)" -> koniec operacji
     try {
-        $RefreshName = [string]$T.RefreshState
         $CategoryItem = Find-Element $Root $T.ProbeCategory $ListItem
         if ($null -eq $CategoryItem) { throw "Brak pozycji menu '$($T.ProbeCategory)'." }
         $CategoryItem.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
@@ -405,7 +407,7 @@ public static class DsoUser32 {
         if ($Toggle.Current.ToggleState -ne [System.Windows.Automation.ToggleState]::On) { $Toggle.Toggle() }
         $Apply = Wait-Element $Root $T.ApplyOne ([System.Windows.Automation.ControlType]::Button) 10
         if ($null -eq $Apply) { throw "Brak przycisku '$($T.ApplyOne)' (pozycja juz zastosowana albo nie trafila do serii)." }
-        $Refresh = Find-Element $Root $RefreshName ([System.Windows.Automation.ControlType]::Button)
+        $Refresh = Find-ById $Root 'RefreshStateButton'
         if ($null -eq $Refresh) { throw 'Brak przycisku odswiezania stanu.' }
         $Started = Get-Date
         $Apply.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
@@ -622,9 +624,9 @@ public static class DsoUser32 {
     # 6. Wiersze listy klikane prawdziwa mysza (model klikniecia z Task 2): tweak - klik w tytul tylko pokazuje wiersz, dwuklik przelacza pole
     #    wyboru (drugi dwuklik wraca); panel - klik w znacznik uruchomienia (trojkat) uruchamia mmc.exe (nowe okno), dwuklik w niego dokladnie raz.
     function Wait-AppIdle([int]$Seconds) {
-        # Po uruchomieniu panelu aplikacja jest zajeta (IsBusy: "Odswiez stan" nieaktywne, ok. 8 s na VM) i ignoruje kolejny klik w znacznik
+        # Po uruchomieniu panelu aplikacja jest zajeta (IsBusy: "Odswiez" nieaktywne, ok. 8 s na VM) i ignoruje kolejny klik w znacznik
         # uruchomienia. Kolejny krok sondy czeka na koniec zajetosci - inaczej dwuklik trafialby w zajeta aplikacje i dawal 0 okien.
-        $Btn = Find-Element $Root $T.RefreshState ([System.Windows.Automation.ControlType]::Button)
+        $Btn = Find-ById $Root 'RefreshStateButton'
         if ($null -eq $Btn) { throw 'Brak przycisku odswiezania stanu.' }
         $T0 = Get-Date
         $Limit = $T0.AddSeconds($Seconds)
@@ -697,11 +699,10 @@ public static class DsoUser32 {
         $Pn = Get-ListRow $T.ServicePage $T.PanelTitle
         [void][DsoUser32]::SetForegroundWindow($Hwnd)
         Start-Sleep -Milliseconds 300
-        $Scale = $Out.Dpi / 96.0
-        # znacznik uruchomienia to kolumna 1 wiersza: 3 (krawedz serii) + 9 (margines) + 32 (pole wyboru) DIP od lewej krawedzi wiersza, szerokosc 22 DIP
-        $RowRect = $Pn.Row.Current.BoundingRectangle
-        $IconX = [int][math]::Round($RowRect.Left + (3 + 9 + 32 + 11) * $Scale)
-        $IconY = [int][math]::Round($RowRect.Top + $RowRect.Height / 2)
+        # znacznik uruchomienia to przycisk w wierszu (AutomationId = x:Name w MainWindow.xaml); klik w jego srodek
+        $Icon = Find-ById $Pn.Row 'RunIcon'
+        if ($null -eq $Icon) { throw "Brak przycisku uruchomienia w wierszu '$($T.PanelTitle)'." }
+        $IconX, $IconY = Get-CenterPoint $Icon
         [DsoUser32]::Click($IconX, $IconY)
         $New = @(Wait-NewMmc $BaseMmc 20)
         $Out.RunIconRuns = ($New.Count -eq 1)
@@ -711,8 +712,7 @@ public static class DsoUser32 {
         Wait-AppIdle 90
         [void][DsoUser32]::SetForegroundWindow($Hwnd)
         Start-Sleep -Milliseconds 300
-        $RowRect = $Pn.Row.Current.BoundingRectangle
-        $IconY = [int][math]::Round($RowRect.Top + $RowRect.Height / 2)
+        $IconX, $IconY = Get-CenterPoint $Icon
         [DsoUser32]::DoubleClick($IconX, $IconY)
         $New = @(Wait-NewMmc $BaseMmc 20)
         $Out.RunIconDoubleClickOnce = ($New.Count -eq 1)
@@ -773,7 +773,7 @@ public static class DsoUser32 {
     }
     catch { $Out.PrivacyError = $_.Exception.Message; Add-Step "prywatnosc: BLAD $($Out.PrivacyError)" }
     # 8. Strona "Aplikacje": wejscie czyta liste, ale niczego nie zaznacza ("Usun (N)" ma N = 0, zapisane jako AppsRemoveCountOnEntry).
-    #    Sonda czeka na zakonczony odczyt listy ("Odswiez liste" aktywne, podtytul bez "Odczyt listy w toku" i "Lista nie zostala jeszcze
+    #    Sonda czeka na zakonczony odczyt listy ("Odswiez" tej strony aktywne, podtytul bez "Odczyt listy w toku" i "Lista nie zostala jeszcze
     #    odczytana") i po 3 s tej samej wartosci (najdluzej 180 s - odczyt AppX idzie przez PowerShell), klika JEDEN przycisk
     #    "Zaznacz sugerowane" (InvokePattern; brak albo nieaktywny = bez klikniecia) i czyta N koncowe. Niczego nie usuwa.
     try {
@@ -781,7 +781,12 @@ public static class DsoUser32 {
         if ($null -eq $AppsNav) { throw "Brak pozycji menu '$($T.AppsPage)'." }
         $AppsNav.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
         Start-Sleep -Milliseconds 1000
-        $AppsRefresh = Wait-Element $Root $T.AppsRefresh ([System.Windows.Automation.ControlType]::Button) 15
+        $AppsRefresh = $null
+        $Limit = (Get-Date).AddSeconds(15)
+        do {
+            $AppsRefresh = Find-ById $Root 'AppsRefreshButton'
+            if ($null -eq $AppsRefresh) { Start-Sleep -Milliseconds 250 }
+        } while ($null -eq $AppsRefresh -and (Get-Date) -lt $Limit)
         if ($null -eq $AppsRefresh) { throw 'Brak przycisku odswiezania listy aplikacji.' }
         $TextType = [System.Windows.Automation.ControlType]::Text
         $ReadingName = [string]$T.AppsReading
@@ -931,7 +936,6 @@ public static class DsoUser32 {
         if ($null -eq $InstallNav) { throw "Brak pozycji menu '$($T.InstallPage)'." }
         $InstallNav.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
         Start-Sleep -Milliseconds 1000
-        $InstallRefreshName = [string]$T.InstallRefresh
         # "Zrodlo: ..." albo "Zrodla: ..." (M6 planu RustDesk) - sonda czyta kazdy podtytul zrodla (wspolny prefiks), dokladny tekst ocenia host.
         $SourcePrefix = [string]$T.InstallSourceProbePrefix
         $InstallPattern = $T.InstallPattern
@@ -946,7 +950,7 @@ public static class DsoUser32 {
         $StableSince = $null
         $Limit = (Get-Date).AddSeconds(180)
         do {
-            $Refresh = Find-Element $Root $InstallRefreshName ([System.Windows.Automation.ControlType]::Button)
+            $Refresh = Find-ById $Root 'InstallRefreshButton'
             $Subtitle = @($Root.FindAll($Scope, $ByInstallText) | ForEach-Object { [string]$_.Current.Name } | Where-Object { $_.StartsWith($SourcePrefix, [System.StringComparison]::Ordinal) }) | Select-Object -First 1
             $Items = @($CategoryList.FindAll($Scope, $ByInstallItem))
             $InstallButton = $null
@@ -995,7 +999,7 @@ public static class DsoUser32 {
     catch { $Out.InstallError = $_.Exception.Message; Add-Step "instalacja: BLAD $($Out.InstallError)" }
     # 12. Strona "Autostart" - na samym koncu (drugi zrzut pokazuje te strone). Nic nie jest zaznaczane, wylaczane ani wlaczane: wejscie
     #     wzorcem SelectionItemPattern na pozycje menu, elementy strony szukane w jej kontenerze (AutomationId = x:Name widoku w MainWindow.xaml;
-    #     brak kontenera = cale okno), czekanie najwyzej 120 s na koniec odczytu ("Odswiez liste" aktywne, bez "Odczyt listy w toku"
+    #     brak kontenera = cale okno), czekanie najwyzej 120 s na koniec odczytu ("Odswiez" aktywne, bez "Odczyt listy w toku"
     #     i "Lista nie zostala jeszcze odczytana", przelacznik grup niepusty, oba przyciski serii; stan staly przez 3 s; blad odczytu konczy
     #     czekanie). Potem nazwy pozycji przelacznika grup ("Wlaczone, N" - AutostartGroupOption.AutomationName) oraz napis i IsEnabled
     #     przyciskow "Wylacz (N)" i "Wlacz (N)". Liczby i stan przyciskow ocenia host (CLI --list-autostart tego przebiegu).

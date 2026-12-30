@@ -1,6 +1,5 @@
 using System;
 using System.ComponentModel;
-using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -29,12 +28,13 @@ public partial class MainWindow
 
     private readonly MainViewModel _viewModel;
     private readonly ILog _log;
+    private readonly ShellActions _shell;
     private readonly ThemeController _theme;
     private readonly LogView _logView;
     private readonly ListFocusKeeper _itemFocus;
     private string? _detailItemId;
 
-    /// <summary>Wiersz, na którym wciśnięto lewy przycisk; reakcja (dwuklik, ▶) następuje tylko, gdy puszczono go na tym samym wierszu.</summary>
+    /// <summary>Wiersz, na którym wciśnięto lewy przycisk; reakcja (dwuklik) następuje tylko, gdy puszczono go na tym samym wierszu.</summary>
     private ListBoxItem? _pressedRow;
     private int _pressedClickCount;
 
@@ -53,17 +53,19 @@ public partial class MainWindow
     {
         _viewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
         _log = log ?? throw new ArgumentNullException(nameof(log));
+        _shell = shell ?? throw new ArgumentNullException(nameof(shell));
         _theme = theme ?? throw new ArgumentNullException(nameof(theme));
         DataContext = viewModel;
         InitializeComponent();
         Title = $"{ProductInfo.Name} {ProductInfo.DisplayVersion}";
         _logView = new LogView(LogBox, viewModel.LogLines, shell, protectedRoot, log, saveCopy);
-        // Fokus klawiatury zostaje na wierszu po Refresh widoku (detekcja, „Odśwież stan” przy filtrze albo wyszukiwaniu)
+        // Fokus klawiatury zostaje na wierszu po Refresh widoku (detekcja, „Odśwież” przy filtrze albo wyszukiwaniu)
         // i wraca na wiersz, gdy „Uruchom” robi się nieaktywne w trakcie operacji.
         _itemFocus = new ListFocusKeeper(ItemList, item => item is ItemViewModel row ? row.Id : null);
         _itemFocus.ReturnFocusFrom(RunButton);
         SizeChanged += OnWindowSizeChanged;
         viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        viewModel.RowRevealRequested += OnRowRevealRequested;
         StateChanged += OnWindowStateChanged;
         Loaded += OnLoaded;
     }
@@ -153,12 +155,11 @@ public partial class MainWindow
 
     /// <summary>
     /// Startowy rozmiar i położenie z obszaru roboczego monitora, na którym leży okno (90%, wyśrodkowane, nigdy Maximized).
-    /// Gdy odczyt monitora zawiedzie, służy <see cref="SystemParameters.WorkArea"/> (monitor główny), a powód trafia do logu.
     /// </summary>
     private void ApplyInitialBounds()
     {
         WindowState = WindowState.Normal;
-        var workArea = TryReadMonitorWorkArea() ?? FallbackWorkArea();
+        var workArea = MonitorWorkArea.Read(this, _log);
         if (workArea.Width <= 0 || workArea.Height <= 0 || double.IsNaN(workArea.Width) || double.IsNaN(workArea.Height))
         {
             _log.Warn("Gui", L.T("Obszar roboczy ma niepoprawny rozmiar – zostają domyślne wymiary okna."));
@@ -214,6 +215,10 @@ public partial class MainWindow
         }
     }
 
+    /// <summary>„Zaznacz sugerowane”: po ułożeniu listy przewija do pierwszej zaznaczonej pozycji; fokus zostaje na przycisku.</summary>
+    private void OnRowRevealRequested(object? sender, ItemViewModel item)
+        => Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() => ItemList.ScrollIntoView(item)));
+
     /// <summary>
     /// Uchwyt dziennika: górna granica podąża za wysokością okna (np. po maksymalizacji). Menu zwija się do ikon albo
     /// rozwija na żywo wg szerokości okna (bez animacji); kolumny treści przelicza potem <see cref="OnContentSizeChanged"/>.
@@ -239,44 +244,6 @@ public partial class MainWindow
             NavColumn.Width = new GridLength(GuiLayout.NavWidth(windowWidth));
             IsNavCompact = GuiLayout.IsNavCompact(windowWidth);
         }
-    }
-
-    /// <summary>Obszar roboczy monitora okna w DIP; null, gdy P/Invoke albo przeliczenie zawiodło (powód w logu).</summary>
-    private LayoutRect? TryReadMonitorWorkArea()
-    {
-        try
-        {
-            var hwnd = new WindowInteropHelper(this).Handle;
-            var monitor = NativeMethods.MonitorFromWindow(hwnd, NativeMethods.MonitorDefaultToNearest);
-            var info = new NativeMethods.MonitorInfo { Size = Marshal.SizeOf<NativeMethods.MonitorInfo>() };
-            if (monitor == IntPtr.Zero || !NativeMethods.GetMonitorInfo(monitor, ref info))
-            {
-                _log.Warn("Gui", L.F("Nie udało się odczytać obszaru roboczego monitora (błąd Win32 {0}) – używam obszaru monitora głównego.", Marshal.GetLastWin32Error()));
-                return null;
-            }
-
-            var target = PresentationSource.FromVisual(this)?.CompositionTarget;
-            if (target is null)
-            {
-                _log.Warn("Gui", L.T("Brak źródła prezentacji do przeliczenia pikseli na DIP – używam obszaru monitora głównego."));
-                return null;
-            }
-
-            var topLeft = target.TransformFromDevice.Transform(new Point(info.Work.Left, info.Work.Top));
-            var bottomRight = target.TransformFromDevice.Transform(new Point(info.Work.Right, info.Work.Bottom));
-            return new LayoutRect(topLeft.X, topLeft.Y, bottomRight.X - topLeft.X, bottomRight.Y - topLeft.Y);
-        }
-        catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or InvalidOperationException or System.ComponentModel.Win32Exception)
-        {
-            _log.Warn("Gui", L.F("Odczyt obszaru roboczego monitora nie powiódł się ({0}) – używam obszaru monitora głównego.", ex.GetType().Name));
-            return null;
-        }
-    }
-
-    private static LayoutRect FallbackWorkArea()
-    {
-        var area = SystemParameters.WorkArea;
-        return new LayoutRect(area.Left, area.Top, area.Width, area.Height);
     }
 
     /// <summary>Kolumna szczegółów: 1/3 szerokości treści w granicach z <see cref="GuiLayout"/>.</summary>
@@ -381,8 +348,8 @@ public partial class MainWindow
 
     /// <summary>
     /// Pojedynczy klik tylko pokazuje pozycję w panelu (robi to <c>IsSynchronizedWithCurrentItem</c> przy zaznaczeniu wiersza).
-    /// Dwuklik wiersza przełącza serię (tweak) albo uruchamia (akcja/panel), klik w ▶ uruchamia akcję – <see cref="GuiRules.RowClick"/>.
-    /// Pole wyboru przełącza się samo. Reakcja przy puszczeniu przycisku na tym samym wierszu, w którym go wciśnięto.
+    /// Dwuklik wiersza przełącza serię (tweak) albo uruchamia (akcja/panel) – <see cref="GuiRules.RowClick"/>. ▶ i pole wyboru reagują same.
+    /// Reakcja przy puszczeniu przycisku na tym samym wierszu, w którym go wciśnięto.
     /// </summary>
     private void OnItemListMouseDown(object sender, MouseButtonEventArgs e)
     {
@@ -395,6 +362,21 @@ public partial class MainWindow
             _firstClickRow = null;
             _firstClickTarget = null;
         }
+
+        if (_pressedRow is not null && ClassifyClickTarget((DependencyObject)e.OriginalSource, _pressedRow) == RowClickTarget.RunIcon)
+        {
+            e.Handled = PressRunIcon(ItemList, _pressedRow, e.ClickCount);
+        }
+    }
+
+    /// <summary>
+    /// Wciśnięcie ▶: przycisk zabiera kliknięcie liście, więc wiersz trzeba wybrać tutaj. Prawda = drugi i dalszy klik serii, który nie może
+    /// dojść do przycisku: pierwszy już uruchomił pozycję, a krótka akcja mogła się skończyć przed drugim.
+    /// </summary>
+    internal static bool PressRunIcon(ListBox list, ListBoxItem row, int clickCount)
+    {
+        list.SelectedItem = row.DataContext;
+        return clickCount > 1;
     }
 
     private void OnItemListMouseUp(object sender, MouseButtonEventArgs e)
@@ -415,6 +397,12 @@ public partial class MainWindow
         {
             _firstClickRow = container;
             _firstClickTarget = target;
+        }
+
+        // Fokus wiersza dopiero przy puszczeniu: przy wciśnięciu lista przewinęłaby ucięty wiersz spod kursora i kliknięcie ▶ by przepadło.
+        if (target == RowClickTarget.RunIcon)
+        {
+            container.Focus();
         }
 
         var firstTarget = ReferenceEquals(_firstClickRow, container) ? _firstClickTarget : null;
@@ -499,13 +487,10 @@ public partial class MainWindow
         DetailScroll.ScrollToTop();
     }
 
-    /// <summary>Margines (DIP) dookoła elementu przewijanego do widoku w panelu: pierścień fokusu <c>BrandFocusVisual</c> wystaje 3 px poza element.</summary>
-    private const double DetailBringIntoViewMargin = 4;
-
     /// <summary>
     /// Fokus klawiatury przewija panel tylko do granic elementu, więc krawędź panelu ucinała pierścień fokusu (3 px na zewnątrz).
     /// Żądanie bez prostokąta (fokus, <see cref="FrameworkElement.BringIntoView()"/>) od elementu w treści panelu zamieniamy na żądanie
-    /// z prostokątem powiększonym o <see cref="DetailBringIntoViewMargin"/>; żądanie z prostokątem przechodzi bez zmian (bez pętli).
+    /// z prostokątem powiększonym o <see cref="ExpanderReveal.Margin"/>; żądanie z prostokątem przechodzi bez zmian (bez pętli).
     /// Przystanki Tab bez zmian.
     /// </summary>
     private void OnDetailContentRequestBringIntoView(object sender, RequestBringIntoViewEventArgs e)
@@ -517,32 +502,30 @@ public partial class MainWindow
         }
 
         e.Handled = true;
-        target.BringIntoView(new Rect(-DetailBringIntoViewMargin, -DetailBringIntoViewMargin,
-            target.ActualWidth + (2 * DetailBringIntoViewMargin), target.ActualHeight + (2 * DetailBringIntoViewMargin)));
+        target.BringIntoView(new Rect(-ExpanderReveal.Margin, -ExpanderReveal.Margin,
+            target.ActualWidth + (2 * ExpanderReveal.Margin), target.ActualHeight + (2 * ExpanderReveal.Margin)));
     }
 
-    /// <summary>
-    /// Rozwinięcie „Szczegółów technicznych” (klik, Enter, Spacja) przy dolnej krawędzi panelu zmieniało tylko strzałkę, a treść zostawała
-    /// pod krawędzią. Po ułożeniu treści panel przewija się minimalnie tak, żeby widać było nagłówek z treścią; gdy całość się nie mieści,
-    /// nagłówek staje u góry panelu (reguła minimalnego przewinięcia ScrollViewera). Zmiana pozycji nadal przewija panel na górę.
-    /// </summary>
-    private void OnTechnicalDetailsExpanded(object sender, RoutedEventArgs e)
+    private void OnTechnicalDetailsExpanded(object sender, RoutedEventArgs e) => ExpanderReveal.OnExpanded(sender, e);
+
+    /// <summary>„Pełny opis” w szczegółach: strona pozycji z <see cref="ItemDocs"/> w przeglądarce; odmowa = ostrzeżenie w dzienniku i adres w schowku.</summary>
+    private async void OnOpenDocsClick(object sender, RoutedEventArgs e)
     {
-        if (sender is not Expander expander || !ReferenceEquals(e.OriginalSource, expander))
+        // ShellActions.OpenUrlAsync nie rzuca; try/catch, by nic nie wyciekło na wątek UI.
+        try
         {
-            return;
-        }
-
-        Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() =>
-        {
-            if (expander.IsExpanded && expander.IsVisible && expander.ActualHeight > 0)
+            if (_viewModel.DetailItem is { } item)
             {
-                expander.BringIntoView(new Rect(0, -DetailBringIntoViewMargin, expander.ActualWidth, expander.ActualHeight + (2 * DetailBringIntoViewMargin)));
+                await _shell.OpenUrlAsync(ItemDocs.Url(item.Id, L.Current)).ConfigureAwait(true);
             }
-        }));
+        }
+        catch (Exception ex)
+        {
+            _log.Fail("Gui", L.T("Nie udało się otworzyć pełnego opisu."), ex);
+        }
     }
 
-    /// <summary>Cel kliknięcia z drzewa wizualnego, od klikniętego elementu w górę do wiersza: przodek CheckBox, znacznik ▶ (element szablonu o nazwie <c>RunIcon</c>) albo reszta wiersza.</summary>
+    /// <summary>Cel kliknięcia z drzewa wizualnego, od klikniętego elementu w górę do wiersza: przodek CheckBox, przycisk ▶ (element szablonu o nazwie <c>RunIcon</c>) albo reszta wiersza.</summary>
     private static RowClickTarget ClassifyClickTarget(DependencyObject source, ListBoxItem container)
     {
         DependencyObject? current = source;

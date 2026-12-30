@@ -246,21 +246,66 @@ public class AppsSessionTests
         Assert.Equal("Ochrona systemu jest wyłączona, więc punkt przywracania nie powstanie.", confirmation.Warnings[0]);
     }
 
-    [Fact]
-    public void ConfirmationFor_SameAccount_StoreNotesNameUserAndImageOnlyForMicrosoft()
+    /// <summary>Zakres usunięcia aplikacji ze Sklepu pada raz, w faktach; pozycja to sama nazwa.</summary>
+    [Theory]
+    [InlineData(true, false, "Dawid", "Dla konta Dawid i z obrazu systemu, żeby nie wracały na nowych kontach")]
+    [InlineData(true, true, "Dawid", "Dla konta Dawid; z obrazu systemu także 1 z 2, żeby nie wracały na nowych kontach")]
+    [InlineData(false, true, "Dawid", "Dla konta Dawid")]
+    [InlineData(true, false, null, "Dla zalogowanego konta i z obrazu systemu, żeby nie wracały na nowych kontach")]
+    [InlineData(true, true, null, "Dla zalogowanego konta; z obrazu systemu także 1 z 2, żeby nie wracały na nowych kontach")]
+    [InlineData(false, true, null, "Dla zalogowanego konta")]
+    public void ConfirmationFor_SameAccount_StoreScopeIsOneFact(bool microsoft, bool other, string? userName, string expected)
     {
         var f = new Fixture();
-        var rows = f.Load(Copilot(), Spotify());
+        f.Names.Names.Clear();
+        if (userName is not null)
+        {
+            f.Names.Names[UserSid] = userName;
+        }
+
+        var rows = f.Load(new[] { microsoft ? Copilot() : null, other ? Spotify() : null }.OfType<InstalledApp>().ToArray());
 
         var confirmation = f.Apps.ConfirmationFor(rows, restorePointSetting: false);
 
-        var copilot = confirmation.Items.Single(item => item.Title == "Copilot");
-        Assert.Equal("Aplikacja ze Sklepu, Microsoft Corporation", copilot.Summary);
-        Assert.Equal(new[] { "Dla konta Dawid i z obrazu systemu, żeby nie wróciła na nowym koncie." }, copilot.Notes);
-        var spotify = confirmation.Items.Single(item => item.Title == "Spotify");
-        Assert.Equal("Aplikacja ze Sklepu, Spotify AB", spotify.Summary);
-        Assert.Equal(new[] { "Dla konta Dawid." }, spotify.Notes);
-        Assert.DoesNotContain(confirmation.Warnings, warning => warning.StartsWith("DSOptimizer działa na koncie", StringComparison.Ordinal));
+        Assert.Equal(expected, Fact(confirmation, "Aplikacje ze Sklepu"));
+        Assert.All(confirmation.Items, item =>
+        {
+            Assert.Equal(string.Empty, item.Summary);
+            Assert.Empty(item.Notes);
+            Assert.False(item.ReadFirst);
+        });
+        Assert.False(confirmation.HasSections);
+        Assert.Equal(new[] { AppsText.IrreversibleWarning }, confirmation.Warnings);
+    }
+
+    /// <summary>Aplikacja Microsoftu spoza listy zostaje w obrazie systemu, więc o niej samej ani w serii okno nie obiecuje obrazu.</summary>
+    [Fact]
+    public void ConfirmationFor_MicrosoftAppOutsideList_IsNotCountedAsRemovedFromImage()
+    {
+        var whiteboard = Store("Microsoft.Whiteboard", "Whiteboard");
+
+        var alone = new Fixture();
+        Assert.Equal("Dla konta Dawid", Fact(alone.Apps.ConfirmationFor(alone.Load(whiteboard), restorePointSetting: false), "Aplikacje ze Sklepu"));
+
+        // Program nie jest aplikacją ze Sklepu, więc nie wchodzi do liczby.
+        var mixed = new Fixture();
+        Assert.Equal(
+            "Dla konta Dawid; z obrazu systemu także 1 z 3, żeby nie wracały na nowych kontach",
+            Fact(mixed.Apps.ConfirmationFor(mixed.Load(Copilot(), whiteboard, Spotify(), McAfee()), restorePointSetting: false), "Aplikacje ze Sklepu"));
+    }
+
+    [Fact]
+    public void ConfirmationFor_StoreAndProgram_ProgramKeepsItsDescription()
+    {
+        var f = new Fixture();
+
+        var confirmation = f.Apps.ConfirmationFor(f.Load(Copilot(), McAfee()), restorePointSetting: false);
+
+        Assert.Equal("Dla konta Dawid i z obrazu systemu, żeby nie wracały na nowych kontach", Fact(confirmation, "Aplikacje ze Sklepu"));
+        var mcafee = confirmation.Items.Single(item => item.Title == "McAfee LiveSafe");
+        Assert.Equal("Program, McAfee, LLC", mcafee.Summary);
+        Assert.Equal(new[] { "Zostaw, jeśli to jedyny antywirus." }, mcafee.Warnings);
+        Assert.Single(mcafee.Notes);
     }
 
     [Fact]
@@ -274,7 +319,8 @@ public class AppsSessionTests
         Assert.Contains(
             "DSOptimizer działa na koncie Administrator, innym niż zalogowane (Dawid): aplikacje ze Sklepu zostaną usunięte dla wszystkich kont na tym komputerze i z obrazu systemu.",
             confirmation.Warnings);
-        Assert.All(confirmation.Items, item => Assert.Equal(new[] { "Dla wszystkich kont na tym komputerze i z obrazu systemu." }, item.Notes));
+        Assert.Equal("Dla wszystkich kont na tym komputerze i z obrazu systemu", Fact(confirmation, "Aplikacje ze Sklepu"));
+        Assert.All(confirmation.Items, item => Assert.Empty(item.Notes));
     }
 
     [Fact]
@@ -286,6 +332,7 @@ public class AppsSessionTests
         var confirmation = f.Apps.ConfirmationFor(rows, restorePointSetting: false);
 
         Assert.DoesNotContain(confirmation.Warnings, warning => warning.StartsWith("DSOptimizer działa na koncie", StringComparison.Ordinal));
+        Assert.DoesNotContain(confirmation.Facts, fact => fact.Name == "Aplikacje ze Sklepu");
     }
 
     [Fact]

@@ -13,8 +13,8 @@ namespace DSOptimizer.Core.Catalog;
 public static class CatalogTranslation
 {
     /// <summary>
-    /// Nowy katalog z tym samym <see cref="LoadedCatalog.Hash"/> i polami <c>Title</c>, <c>Summary</c>, <c>Benefit</c>,
-    /// <c>Description</c>, <c>Warnings</c> w bieżącym języku (<see cref="L.Current"/>); brak tłumaczenia = tekst polski.
+    /// Nowy katalog z tym samym <see cref="LoadedCatalog.Hash"/> i polami <c>Title</c>, <c>Summary</c>,
+    /// <c>Description</c>, <c>Warnings</c>, <c>Notes</c> w bieżącym języku (<see cref="L.Current"/>); brak tłumaczenia = tekst polski.
     /// Po polsku zwraca ten sam katalog bez kopiowania.
     /// </summary>
     public static LoadedCatalog Translate(LoadedCatalog catalog)
@@ -37,8 +37,8 @@ public static class CatalogTranslation
     {
         Title = L.Data(definition.Title),
         Summary = L.Data(definition.Summary),
-        Benefit = definition.Benefit is null ? null : L.Data(definition.Benefit),
         Description = L.Data(definition.Description),
         Warnings = definition.Warnings.Select(L.Data).ToList(),
+        Notes = definition.Notes.Select(L.Data).ToList(),
     };
 }

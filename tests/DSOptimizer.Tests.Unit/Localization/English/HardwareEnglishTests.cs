@@ -466,7 +466,7 @@ public class HardwareEnglishTests
         {
             Assert.Equal("Preparation", PrepText.PageTitle);
             Assert.Equal("What to check after installing Windows. The program doesn't install or change anything here.", PrepText.PageSubtitle);
-            Assert.Equal("Refresh status", PrepText.RefreshButton);
+            Assert.Equal("Refresh", PrepText.RefreshButton);
             Assert.Equal("Loading…", PrepText.Loading);
             Assert.Equal("Couldn't read", PrepText.Failed);
             Assert.Equal("Unknown", PrepText.Unknown);

@@ -354,7 +354,7 @@ public class ChangeHistoryTests
     [Fact]
     public void Texts_Literal()
     {
-        Assert.Equal("Aktywna", HistoryText.State(HistoryState.Active));
+        Assert.Equal("Zastosowana", HistoryText.State(HistoryState.Active));
         Assert.Equal("Czeka na restart", HistoryText.State(HistoryState.PendingReboot));
         Assert.Equal("Cofnięta, czeka na restart", HistoryText.State(HistoryState.UndonePendingReboot));
         Assert.Equal("Cofnięta", HistoryText.State(HistoryState.Undone));

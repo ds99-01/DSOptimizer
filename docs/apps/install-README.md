@@ -35,7 +35,7 @@ z `ChrisTitusTech/winutil`, reguły w `WinUtilSource`.
   z nich). Dozwolone wyłącznie dla pozycji z listy w kodzie (`GitHubSources`): dziś tylko `install.rustdesk` → `rustdesk/rustdesk`
   (porównanie dokładne); każda inna para = błąd pliku. Adres pobrania, plik, skrót i podpis sprawdza `RustDeskSource`, nie JSON.
 - `title`: nazwa w programie, najwyżej 60 znaków.
-- `summary`: jedno zdanie po polsku (co to jest), najwyżej 160 znaków.
+- `summary`: jedno zdanie po polsku (co to jest), najwyżej 160 znaków; przy instalacji na jedno konto dochodzi drugie zdanie (sekcja „Ostrzeżenia” niżej).
 - `category`: jedna z wartości `browsers` (Przeglądarki), `messengers` (Komunikatory), `multimedia` (Multimedia),
   `documents` (Dokumenty), `tools` (Narzędzia), `hardware` (Sprzęt i dyski), `remote-help` (Zdalna pomoc), `games` (Gry),
   `runtimes` (Środowiska uruchomieniowe). Kolejność = kolejność w UI (`InstallCategory`), nazwy wyświetlane z `InstallText.CategoryName`.
@@ -293,8 +293,9 @@ Surowe wyniki poza gitem (`releases.json`, `download.json`, `install.json`, `dif
 
 ### Ostrzeżenia (`warning`) z pomiaru
 
-- **Tylko dla bieżącego konta** (wpis w HKU): Brave, Opera, Discord, Telegram, Signal, SumatraPDF, PowerToys, GIMP, WinSCP. Tekst:
-  „Instaluje się tylko dla bieżącego konta Windows.”
+- **Tylko dla bieżącego konta** (wpis w HKU): Brave, Opera, Discord, Telegram, Signal, SumatraPDF, PowerToys, GIMP, WinSCP. Zdanie
+  „Instaluje się tylko dla bieżącego konta Windows.” jest na końcu opisu (`summary`), nie w `warning`: to informacja, a opis widać
+  przy pozycji i w potwierdzeniu serii.
 - **Dodatkowe składniki:** Firefox → usługa `Mozilla Maintenance Service`, LibreOffice → Microsoft Visual C++ v14
   Redistributable (x64) (zależność winget), Epic Games Launcher → Microsoft GameInput, Adobe Acrobat Reader → pakiet AppX
   `AdobeAcrobatReaderCoreApp` (konto i obraz systemu), PowerToys → 5 pakietów AppX, WinRAR → `WinRAR.ShellExtension`,

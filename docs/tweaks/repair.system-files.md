@@ -6,7 +6,7 @@ Jest w programie jako akcja, ryzyko: bezpieczne (kategoria „Naprawy”, długa
 ## Co zmienia
 Program uruchamia kolejno dwa narzędzia Windows i czyta ich wynik:
 1. Gdy działa już proces `dism`, `sfc` albo `cleanmgr`, odmawia (`Refused`): „Poprzednia operacja serwisowania jeszcze trwa – spróbuj za chwilę.” Nic nie startuje.
-2. Krok 1 z 2 „DISM”: `%SystemRoot%\System32\dism.exe /Online /Cleanup-Image /RestoreHealth`, limit czekania 45 min. Program nigdy nie przerywa narzędzia siłą.
+2. Krok 1 z 2 „DISM”: `%SystemRoot%\System32\dism.exe /Online /Cleanup-Image /RestoreHealth`, limit czekania 45 min. Program nigdy nie przerywa narzędzia siłą, a postęp w oknie bierze z procentów w wyjściu narzędzi.
 3. Werdykt DISM z kodu wyjścia i części pliku `%SystemRoot%\Logs\CBS\CBS.log` z tego przebiegu: kod 0 i `Total Detected Corruption` = 0 → zdrowy; > 0 i wszystko naprawione → naprawiony; mniej naprawionych → błąd; kod 0 bez bloku podsumowania → „zdrowy albo naprawiony”. Kod 3010 → restart. `0x800F081F`, `0x800F0906` → „nie znaleziono plików do naprawy – potrzebny internet (Windows Update) albo nośnik instalacyjny”. `0x800F0907` → „zasady tego komputera nie pozwalają pobrać plików do naprawy z Windows Update. Zapytaj administratora”. Inny kod (także `0x800F0950`) → błąd z kodem i ścieżką `%SystemRoot%\Logs\DISM\dism.log`. Po porażce DISM SFC i tak startuje.
 4. Między krokami „Zatrzymaj” = wynik z samym DISM i linią „SFC pominięty – zatrzymano.” (`NotConfirmed`, a po porażce DISM `Failed`; nigdy `Executed`).
 5. Krok 2 z 2 „SFC”: `%SystemRoot%\System32\sfc.exe /scannow`, limit czekania 45 min. Przed i po SFC program czyta klucz `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending`.
@@ -28,7 +28,7 @@ Magazyn składników zdrowy (`Total Detected Corruption: 0`), SFC bez naruszeń,
 Nie dotyczy: `kind=action` bez detekcji i cofnięcia. Skutek potwierdzają kody wyjścia oraz część `CBS.log` z tego przebiegu (blok podsumowania DISM i znaczniki `[SR]` SFC); bez nich wynik to `NotConfirmed`, nigdy „wykonano”. Naprawy plików systemowych nie da się cofnąć – przywracają stan z magazynu składników.
 
 ## Ryzyka i ostrzeżenia
-- `risk=safe`: DISM i SFC naprawiają wyłącznie z magazynu składników i (DISM) Windows Update; ustawień nie zmieniają.
+- `risk=safe`: DISM i SFC naprawiają wyłącznie z magazynu składników i (DISM) Windows Update; ustawień nie zmieniają. Na zdrowym systemie tylko potwierdzają, że pliki są w porządku.
 - Czas: zwykle 2–3 min na VM, z aktywnym Windows Update DISM ok. 10 min, z realnym uszkodzeniem dłużej (niezmierzone). Limit czekania 45 min na narzędzie; po nim narzędzie pracuje dalej w tle.
 - „Zatrzymaj” działa tylko między krokami.
 - Bez internetu DISM może zgłosić brak plików źródłowych (niezmierzone – zdrowy magazyn nie sięga po źródło).

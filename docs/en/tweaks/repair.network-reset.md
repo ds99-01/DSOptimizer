@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/repair.network-reset.md sha256: 029a9dc6bb66e0227cda903e87d02783c01256889e51cf89af54d3447b37c1ad -->
+<!-- source: docs/tweaks/repair.network-reset.md sha256: 4fe2226908598fb13cdc0c21636fbb7c5039e856b547eae92c1732fac768bdad -->
 
 # repair.network-reset – Reset network settings
 
@@ -33,7 +33,8 @@ Not applicable: `kind=action` has no detection or undo. **There's no verificatio
 
 ## Risks and warnings
 - `risk=caution`: removes the manual IP configuration and changes the network stack; no undo.
-- Warnings in the catalog (also shown in the confirmation window): "Requires a restart; a manually set IP address, mask and gateway will be lost – the adapter will get an address from DHCP (DNS servers stay)." and "No undo – DSOptimizer saves the current IP settings in the log; VPN and network programs may need to be set up again."
+- Warnings in the catalog (also shown in the confirmation window): "A manually set IP address, mask and gateway will be lost. The network adapter will get an address automatically (DHCP)." and "VPN and network programs may need to be set up again." The `requiresReboot` field says that a restart is needed, and no undo follows from `kind=action`.
+- Notes in the catalog: "DSOptimizer saves the current IP settings in the log, so you can enter them again by hand." and "Manually set DNS servers stay."
 - The measurement was made with the adapter disconnected (netsh wrote `DisableDhcpOnConnect=1` with `EnableDHCP=1`); the case "adapter connected, `EnableDHCP=0`" was not measured.
 - The item deliberately doesn't use: `netcfg -d`, `ipconfig /release|/renew`, `netsh winhttp reset proxy`.
 

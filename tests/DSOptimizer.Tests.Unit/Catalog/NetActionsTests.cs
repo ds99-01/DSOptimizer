@@ -29,7 +29,7 @@ public class NetActionsTests
     private static string Doc(string id)
         => File.ReadAllText(Path.Combine(RepoRoot.Combine("docs", "tweaks"), id + ".md"), Encoding.UTF8);
 
-    private static string AllText(TweakDefinition def) => def.Description + " " + string.Join(" ", def.Warnings);
+    private static string AllText(TweakDefinition def) => def.Description + " " + string.Join(" ", def.Warnings.Concat(def.Notes).Prepend(def.Summary));
 
     private static bool Has(string line, string text) => line.IndexOf(text, StringComparison.Ordinal) >= 0;
 
@@ -84,19 +84,19 @@ public class NetActionsTests
     {
         var def = Get(HardenId);
         var text = AllText(def);
-        Assert.Contains("klient", text, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("serwer", text, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Serwera SMB nie zmienia", text, StringComparison.Ordinal);
+        Assert.Contains("Dotyczy tylko klienta SMB", Doc(HardenId), StringComparison.Ordinal);
         // Cytaty Microsoftu przeniesione z programu do dokumentu pozycji (spec opisów 2026-10-26, zasada 3).
         Assert.Contains("Windows disables insecure guest logons by default", Doc(HardenId), StringComparison.Ordinal);
         Assert.Contains("We recommend that you don't enable insecure guest logons.", Doc(HardenId), StringComparison.Ordinal);
-        Assert.Contains("Bez cofania – ", def.Description, StringComparison.Ordinal); // jedno zdanie o cofaniu na końcu opisu, jak w naprawach
-        Assert.Contains("Set-SmbClientConfiguration", text, StringComparison.Ordinal); // ręczne cofnięcie cmdletem MS
-        // Nadpisanie tweaków SMB: nazwane tytułami (nie identyfikatorami), a ostrzeżenie o zdjęciu zabezpieczenia widoczne od razu.
-        Assert.Contains(Get("net.smb-guest-access").Title, text, StringComparison.Ordinal);
-        Assert.Contains(Get("net.smb-signing-client-off").Title, text, StringComparison.Ordinal);
+        // Brak cofania mówią dane (akcja); w szczegółach nazwa polecenia, a w opisie pozycji całe polecenie.
+        Assert.Contains("przywrócisz ręcznie poleceniem Set-SmbClientConfiguration", text, StringComparison.Ordinal);
+        Assert.Contains("Set-SmbClientConfiguration -EnableInsecureGuestLogons $true -RequireSecuritySignature $false -Force", Doc(HardenId), StringComparison.Ordinal);
+        // Zdjęcie zabezpieczenia przez cofnięcie innej pozycji: ostrzeżenie widoczne od razu, nadpisanie jej stanu w opisie pozycji.
+        Assert.Contains("akcja nadpisuje ich stan", Doc(HardenId), StringComparison.Ordinal);
         Assert.Contains(def.Warnings, w => w.Contains("cofnięcie", StringComparison.OrdinalIgnoreCase) && w.Contains("zdejmie", StringComparison.Ordinal));
         Assert.Contains("Home", text, StringComparison.Ordinal);
-        Assert.Contains("STATUS_INVALID_SIGNATURE", text, StringComparison.Ordinal);
+        Assert.Contains("STATUS_INVALID_SIGNATURE", Doc(HardenId), StringComparison.Ordinal);
         Assert.DoesNotContain("zabetonowan", text, StringComparison.OrdinalIgnoreCase); // opis v3.2 nieprawdziwy względem tego, co robi akcja
         Assert.DoesNotContain("NetBIOS", def.Description, StringComparison.Ordinal);
     }
@@ -109,12 +109,13 @@ public class NetActionsTests
         // Cytat Microsoftu przeniesiony do dokumentu pozycji; w programie uwaga po polsku o zaufanej sieci.
         Assert.Contains("networks at home or work, where you know and trust the people and devices on the network", Doc(PrivateId), StringComparison.Ordinal);
         Assert.Contains(def.Warnings, w => w.Contains("zaufanej sieci", StringComparison.Ordinal));
-        Assert.Contains("discoverable", text, StringComparison.Ordinal);
-        Assert.Contains("Private", text, StringComparison.Ordinal);
+        Assert.Contains(def.Warnings, w => w.Contains("osłabia ochronę komputera", StringComparison.Ordinal));
+        Assert.Contains("widzą ten komputer", def.Summary, StringComparison.Ordinal);
+        Assert.Contains("discoverable", Doc(PrivateId), StringComparison.Ordinal);
         Assert.Contains("zapor", text, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("DomainAuthenticated", text, StringComparison.Ordinal);
+        Assert.Contains("domeny", text, StringComparison.Ordinal);
+        Assert.Contains("nigdy `DomainAuthenticated`", Doc(PrivateId), StringComparison.Ordinal);
         Assert.Contains("-NetworkCategory Public", text, StringComparison.Ordinal); // ręczne cofnięcie
-        Assert.Contains("Bez cofania – ", def.Description, StringComparison.Ordinal); // jedno zdanie o cofaniu na końcu opisu, jak w naprawach
         Assert.DoesNotContain("Komputery widoczne", text, StringComparison.OrdinalIgnoreCase);
     }
 

@@ -21,7 +21,7 @@ Odczyt z VM Home i Pro (polski Windows), 2026-10-21: klucz `DataCollection` istn
 
 ## Ryzyka i ostrzeżenia
 - `risk=safe`, `suggested=true`.
-- Ostrzeżenie w katalogu: „W Ustawieniach pojawi się komunikat, że niektórymi ustawieniami zarządza organizacja.” Dowód: stan strony w Ustawieniach, samych powiadomień nie obserwowano.
+- Bez ostrzeżeń w katalogu. Napis o organizacji w programie (`organizationNotice` = `settings`): „W Ustawieniach pojawi się napis, że niektórymi ustawieniami zarządza organizacja.” Dowód: stan strony w Ustawieniach, samych powiadomień nie obserwowano.
 
 ## Test VM
 Windows 11 26H2 (build 26300.9457), Home i Pro: 2026-10-21 (polski Windows) i 2026-11-05 (polski i angielski Windows): **Passed** na każdej wersji.

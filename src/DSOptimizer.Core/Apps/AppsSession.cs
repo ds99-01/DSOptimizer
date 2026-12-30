@@ -78,7 +78,7 @@ public sealed class AppsSession
     }
 
     /// <summary>
-    /// Treść okna „Usuń zaznaczone”: fakty (punkt przywracania wg reguły silnika i stanu ochrony systemu, restart, cofanie),
+    /// Treść okna „Usuń zaznaczone”: fakty (punkt przywracania wg reguły silnika i stanu ochrony systemu, restart, cofanie, zakres aplikacji ze Sklepu),
     /// ostrzeżenia (ochrona systemu, inne konto procesu, brak cofania) i pozycje z trybem usunięcia.
     /// Wiersz chroniony albo zablokowany = <see cref="ArgumentException"/> (do serii trafiają tylko <see cref="AppRemovability.Removable"/>).
     /// </summary>
@@ -105,13 +105,19 @@ public sealed class AppsSession
         facts.Add(new SeriesFact(AppsPageText.RestorePointFact, RestorePointFact(hasProgram, withRestorePoint, warnings)));
         facts.Add(new SeriesFact(AppsPageText.RestartFact, hasProgram ? AppsPageText.RestartByUninstaller : AppsPageText.RestartNotNeeded));
         facts.Add(new SeriesFact(AppsPageText.UndoFact, AppsPageText.Irreversible));
+        if (hasStore)
+        {
+            var store = rows.Where(row => row.App.Kind == AppKind.Store).ToList();
+            facts.Add(new SeriesFact(AppsPageText.StoreFact, AppsPageText.StoreScope(userName, store.Count(IsMicrosoft), store.Count, allUsers)));
+        }
+
         if (allUsers && hasStore)
         {
             warnings.Add(AppsPageText.RunsAsOtherAccount(_names.NameOf(_processSid) ?? _processSid, userName ?? _user.Sid));
         }
 
         warnings.Add(AppsText.IrreversibleWarning);
-        var items = rows.Select(row => Item(row, userName, allUsers)).ToList();
+        var items = rows.Select(Item).ToList();
         return new SeriesConfirmation(
             GuiOperation.RemoveApps,
             AppsPageText.ConfirmTitle,
@@ -248,21 +254,21 @@ public sealed class AppsSession
         }
     }
 
-    private static SeriesItem Item(AppRow row, string? userName, bool allUsers)
+    /// <summary>Aplikacja ze Sklepu to sama nazwa, bo resztę mówi fakt o nich wszystkich; program mówi, jak ruszy jego deinstalator.</summary>
+    private static SeriesItem Item(AppRow row)
     {
         var app = row.App;
-        var note = app.Kind == AppKind.Store
-            ? AppsPageText.StoreRemoval(userName, IsMicrosoft(row), allUsers)
-            : AppsPageText.ProgramRemoval((row.Plan ?? throw new InvalidOperationException(L.F("Program {0} nie ma planu deinstalacji.", app.Id))).Mode);
+        var summary = string.Empty;
+        var notes = Array.Empty<string>();
+        if (app.Kind == AppKind.Program)
+        {
+            var plan = row.Plan ?? throw new InvalidOperationException(L.F("Program {0} nie ma planu deinstalacji.", app.Id));
+            summary = AppsPageText.Summary(app.Kind, PublisherName.Readable(app.Publisher));
+            notes = new[] { AppsPageText.ProgramRemoval(plan.Mode) };
+        }
+
         var warnings = string.IsNullOrWhiteSpace(row.Warning) ? Array.Empty<string>() : new[] { row.Warning! };
-        return new SeriesItem(
-            app.Id,
-            app.Name,
-            RiskLevel.Safe,
-            AppsPageText.Summary(app.Kind, PublisherName.Readable(app.Publisher)),
-            new[] { note },
-            warnings,
-            Array.Empty<SeriesFact>());
+        return new SeriesItem(app.Id, app.Name, RiskLevel.Safe, summary, notes, warnings, Array.Empty<SeriesFact>());
     }
 
     /// <summary>Do serii trafia tylko wiersz z <see cref="AppRow.CanRemove"/> (ta sama reguła co pole wyboru na stronie).</summary>

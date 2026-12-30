@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Runtime.InteropServices;
+using DSOptimizer.Core.Abstractions;
 using DSOptimizer.Core.Catalog;
 using DSOptimizer.Core.Engine;
 using DSOptimizer.Core.Gui;
@@ -44,7 +45,7 @@ public class GuiEnglishTests
         => new(new LoadedCatalog(definitions, "sha256:test"), f.CreateServices());
 
     private static SeriesConfirmation Build(GuiOperation operation, bool isSeries, bool restorePoint, string? userName, params TweakDefinition[] tweaks)
-        => SeriesConfirmationBuilder.Build(operation, tweaks, isSeries, restorePoint, userName, _ => Array.Empty<PlannedChange>(), new ListLog());
+        => SeriesConfirmationBuilder.Build(operation, tweaks, isSeries, restorePoint, true, userName, _ => Array.Empty<PlannedChange>(), new ListLog());
 
     [Fact]
     public void CategoryNames_English()
@@ -313,6 +314,34 @@ public class GuiEnglishTests
     }
 
     [Fact]
+    public void SeriesConfirmation_ProtectionOff_English()
+    {
+        using (L.Use(UiLanguage.English))
+        {
+            SeriesFact Point(bool? protection) => SeriesConfirmationBuilder.Build(
+                GuiOperation.Apply, new[] { TestTweaks.TwoValues("a") }, true, true, protection, null, _ => Array.Empty<PlannedChange>(), new ListLog()).Facts[0];
+
+            Assert.Equal(
+                new SeriesFact("Restore point", "Won't be created – System Protection is turned off")
+                {
+                    Hint = "You can turn it on in \"Repairs and tools\", item \"System Protection\".",
+                },
+                Point(false));
+            Assert.Equal(new SeriesFact("Restore point", "Yes, if possible – couldn't check System Protection"), Point(null));
+
+            var run = new BatchRun(Confirmation(GuiOperation.Apply, true, 1));
+            run.Complete(new GuiOperationReport
+            {
+                TweakId = "seria",
+                Operation = GuiOperation.Apply,
+                Batch = new BatchResult { RestorePoint = new RestorePointResult(RestorePointStatus.ProtectionDisabled, "System Protection is turned off.", 1058) },
+            });
+            Assert.Equal(
+                new[] { "System Protection is turned off. You can turn it on in \"Repairs and tools\", item \"System Protection\"." }, run.Steps[0].Details);
+        }
+    }
+
+    [Fact]
     public void SeriesConfirmation_Facts_English()
     {
         using (L.Use(UiLanguage.English))
@@ -325,9 +354,11 @@ public class GuiEnglishTests
                     new SeriesFact("Restore point", "The program will try to create one before the first change"),
                     new SeriesFact("Restart", "Required for 1 item"),
                     new SeriesFact("Undo", "Not possible for: First"),
+                    new SeriesFact("Scope", "the whole computer only"),
                 },
                 one.Facts);
-            Assert.Equal(new[] { "Takes effect after a restart." }, one.Items[0].Notes);
+            Assert.Empty(one.Items[0].Notes);
+            Assert.Equal(new[] { "Takes effect after a restart." }, Build(GuiOperation.Apply, false, true, null, reboot).Items[0].Notes);
 
             var two = Build(GuiOperation.Apply, true, false, null, reboot, reboot with { Id = "c" });
             Assert.Equal(new SeriesFact("Restart", "Required for 2 items"), two.Facts[1]);
@@ -340,10 +371,32 @@ public class GuiEnglishTests
             var action = Build(GuiOperation.Execute, false, true, null, TestTweaks.Action());
             Assert.Equal(new[] { new SeriesFact("Undo", "Not possible – actions can't be undone") }, action.Facts);
 
-            var user = Build(GuiOperation.Apply, false, true, "jan", TestTweaks.UserMenuDelay());
-            Assert.Equal(new[] { "Applies to account jan." }, user.Items[0].Notes);
-            var current = Build(GuiOperation.Apply, false, true, null, TestTweaks.UserMenuDelay());
-            Assert.Equal(new[] { "Applies to the current account." }, current.Items[0].Notes);
+            string Value(string name, string? userName, params TweakDefinition[] tweaks)
+                => Build(GuiOperation.Apply, true, true, userName, tweaks).Facts.Single(fact => fact.Name == name).Value;
+
+            var machine = TestTweaks.TwoValues("m");
+            var user = TestTweaks.UserMenuDelay();
+            Assert.Equal("1 for account jan, 2 for the whole computer", Value("Scope", "jan", user, machine, machine));
+            Assert.Equal("1 for the current account, 1 for the whole computer", Value("Scope", null, user, machine));
+            Assert.Equal("account jan", Value("Scope", "jan", user));
+            Assert.Equal("the current account", Value("Scope", null, user));
+
+            Assert.Equal(
+                new[] { "Applies to account jan.", "Applies to all accounts on this PC." },
+                Build(GuiOperation.Apply, true, true, "jan", user, machine).Items.Select(item => Assert.Single(item.OwnFacts)));
+            Assert.Equal(new[] { "Applies to the current account." }, Build(GuiOperation.Apply, true, true, null, user, machine).Items[0].OwnFacts);
+
+            var explorer = machine with { EffectAfter = EffectAfter.ExplorerRestart };
+            var signIn = machine with { EffectAfter = EffectAfter.SignIn };
+            Assert.Equal("Not needed; 1 change shows after File Explorer restarts", Value("Restart", null, explorer));
+            Assert.Equal(
+                "Not needed; 2 changes show after File Explorer restarts; 1 change shows after you sign in again", Value("Restart", null, explorer, explorer, signIn));
+            Assert.Equal("Not needed; 5 changes show after you sign in again", Value("Restart", null, signIn, signIn, signIn, signIn, signIn));
+
+            var settings = machine with { OrganizationNotice = OrganizationNotice.Settings };
+            var edge = machine with { OrganizationNotice = OrganizationNotice.Edge };
+            Assert.Equal("a notice about management by your organization will appear (2 changes)", Value("Windows Settings", null, settings, settings, edge));
+            Assert.Equal("treats the changed settings as managed by your organization and won't let you change them (1 change)", Value("Microsoft Edge", null, settings, edge));
         }
     }
 
@@ -354,12 +407,12 @@ public class GuiEnglishTests
         {
             var change = new PlannedChange { Description = @"HKLM\X\A", Current = "0", Target = "1" };
             var apply = SeriesConfirmationBuilder.Build(
-                GuiOperation.Apply, new[] { TestTweaks.TwoValues("a") }, false, true, null, _ => new[] { change }, new ListLog());
+                GuiOperation.Apply, new[] { TestTweaks.TwoValues("a") }, false, true, true, null, _ => new[] { change }, new ListLog());
             Assert.Equal(new[] { new SeriesFact("Where", @"HKLM\X\A"), new SeriesFact("Change", "0 to 1") }, apply.Items[0].Technical);
 
             var log = new ListLog();
             var failed = SeriesConfirmationBuilder.Build(
-                GuiOperation.Apply, new[] { TestTweaks.TwoValues("a") }, false, true, null, _ => throw new InvalidOperationException("boom"), log);
+                GuiOperation.Apply, new[] { TestTweaks.TwoValues("a") }, false, true, true, null, _ => throw new InvalidOperationException("boom"), log);
             Assert.Equal(new[] { new SeriesFact("Details", "unavailable: boom") }, failed.Items[0].Technical);
             Assert.Equal("WARN [Gui] Change preview for a unavailable: boom", Assert.Single(log.Lines));
         }
@@ -416,10 +469,9 @@ public class GuiEnglishTests
     {
         using (L.Use(UiLanguage.English))
         {
-            Assert.Equal("Applied. Waiting for a restart.", GuiText.ItemRowSubtitle("Applied", RebootPendingKind.Applied));
-            Assert.Equal("Undone. Waiting for a restart.", GuiText.ItemRowSubtitle("Applied", RebootPendingKind.Undone));
-            Assert.Equal("Short. Suggested.", GuiText.ItemRowHelp("Short.", true));
-            Assert.Equal("Suggested.", GuiText.ItemRowHelp("", true));
+            Assert.Equal("Applied. Waiting for restart.", GuiText.ItemRowSubtitle("Applied", RebootPendingKind.Applied));
+            Assert.Equal("Undone. Waiting for restart.", GuiText.ItemRowSubtitle("Applied", RebootPendingKind.Undone));
+            Assert.Equal("Turn off Widgets, Not applied, Suggested", GuiText.ItemRowName("Turn off Widgets", "Not applied", suggested: true));
             Assert.Equal("Undo: item \"x.y\" isn't in the catalog – nothing was changed.", GuiText.ItemNotFound(GuiOperation.Undo, "x.y"));
         }
     }
@@ -438,8 +490,6 @@ public class GuiEnglishTests
             Assert.Equal("2 items", GuiText.CategoryCounterDescription(0, 0, 1, 1));
             Assert.Equal("1 app", GuiText.AppsCounterDescription(1));
             Assert.Equal("2 apps", GuiText.AppsCounterDescription(2));
-            Assert.Equal("1 app on the list", GuiText.InstallCounterDescription(1));
-            Assert.Equal("2 apps on the list", GuiText.InstallCounterDescription(2));
             Assert.Equal("1 active change", GuiText.HistoryCounterDescription(1));
             Assert.Equal("2 active changes", GuiText.HistoryCounterDescription(2));
         }
@@ -450,14 +500,15 @@ public class GuiEnglishTests
     {
         using (L.Use(UiLanguage.English))
         {
-            Assert.Equal("Double-click a row or checkbox to add the item to the batch.", GuiText.SelectionBarTitle(0, 0, 0));
+            Assert.Equal("Select what you want to change.", GuiText.SelectionBarTitle(0, 0, 0));
             Assert.Equal("1 item selected", GuiText.SelectionBarTitle(1, 1, 0));
             Assert.Equal("2 items selected: 2 to undo", GuiText.SelectionBarTitle(2, 0, 2));
             Assert.Equal("3 items selected: 2 to apply, 1 to undo", GuiText.SelectionBarTitle(3, 2, 1));
             Assert.Equal(
                 "1 requires a restart. The program will try to create a restore point before applying.",
-                GuiText.SelectionBarDetails(1, true, true));
-            Assert.Equal("2 require a restart. No restore point.", GuiText.SelectionBarDetails(2, true, false));
+                GuiText.SelectionBarDetails(1, true, true, true));
+            Assert.Equal("2 require a restart. No restore point.", GuiText.SelectionBarDetails(2, true, false, true));
+            Assert.Equal("A restore point won't be created – System Protection is turned off.", GuiText.SelectionBarDetails(0, true, true, false));
         }
     }
 
@@ -504,9 +555,9 @@ public class GuiEnglishTests
         {
             Assert.Equal("Address copied: https://x", GuiText.UrlCopied("https://x"));
             Assert.Equal(
-                "Couldn't open the page: Blocked. Address copied: " + Core.ProductInfo.RepositoryUrl,
-                GuiText.OpenUrlFailed("Blocked.", true));
-            Assert.Equal("Couldn't open the page: Blocked. Couldn't copy the address either.", GuiText.OpenUrlFailed("Blocked.", false));
+                "Couldn't open the page: Blocked. Address copied: https://x",
+                GuiText.OpenUrlFailed("Blocked.", "https://x", true));
+            Assert.Equal("Couldn't open the page: Blocked. Couldn't copy the address either.", GuiText.OpenUrlFailed("Blocked.", "https://x", false));
         }
     }
 

@@ -382,8 +382,8 @@
       "en": "Sources: GitHub (RustDesk) · winget (Microsoft) unavailable · {0} · installed: {1}"
     },
     {
-      "pl": "Kliknij dwukrotnie wiersz albo pole wyboru, żeby dodać do instalacji.",
-      "en": "Double-click a row or checkbox to select it for installation."
+      "pl": "Zaznacz to, co chcesz zainstalować.",
+      "en": "Select what you want to install."
     },
     {
       "pl": "Zaznaczono {0} aplikację",

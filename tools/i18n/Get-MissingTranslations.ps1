@@ -17,7 +17,7 @@
     #     potem \' i \\). Tłumaczenia czyta z src\DSOptimizer.Core\Localization\Translations\*.json
     #     ({"language":"en","entries":[{"pl":"…","en":"…"}]}, tabele danych z "data": true tak samo); tekst jest przetłumaczony,
     #     gdy ma wpis z niepustym "en". Teksty danych (L.Data) czyta z src\DSOptimizer.Catalog\catalog\*.json: pozycje tablic
-    #     tweaków – title, summary, benefit, description, każda uwaga z warnings; apps.json – summary, warning (bez title, to nazwy
+    #     tweaków – title, summary, description, każdy tekst z warnings i notes; apps.json – summary, warning (bez title, to nazwy
     #     produktów); apps-bloat.json – entries[].summary, entries[].warning, protected[].reason; autostart-known.json –
     #     entries[].summary (bez source, match i id). Miejsce takiego tekstu:
     #     src/DSOptimizer.Catalog/catalog/<plik>#<id>.<pole>; teksty danych liczą się jako używane. Z pozycji tweaków (bez
@@ -157,7 +157,7 @@ function Get-Items {
 
 function Get-CatalogTexts {
     param([string]$Path, [string]$Relative)
-    # Teksty dla człowieka z plików katalogu (tłumaczone przez L.Data): pozycje tweaków – title, summary, benefit, description, warnings
+    # Teksty dla człowieka z plików katalogu (tłumaczone przez L.Data): pozycje tweaków – title, summary, description, warnings, notes
     # i value wpisów registry[] z "localized": true;
     # apps.json – summary, warning (title to nazwa produktu); apps-bloat.json – entries[].summary/warning, protected[].reason;
     # autostart-known.json – entries[].summary.
@@ -180,7 +180,7 @@ function Get-CatalogTexts {
         foreach ($Entry in @(Get-Items -Object $Json -Name 'entries')) { $Fields.Add(@($Entry, @('summary'))) }
     }
     else {
-        foreach ($Entry in @($Json)) { $Fields.Add(@($Entry, @('title', 'summary', 'benefit', 'description', 'warnings'))) }
+        foreach ($Entry in @($Json)) { $Fields.Add(@($Entry, @('title', 'summary', 'description', 'warnings', 'notes'))) }
     }
     foreach ($Item in $Fields) {
         $Entry = $Item[0]

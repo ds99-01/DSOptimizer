@@ -56,18 +56,31 @@ public class GuiRulesTests
     [Fact]
     public void RequiresConfirmation_Suggested_AlwaysTrueEvenWhenSafe()
     {
-        Assert.True(GuiRules.RequiresConfirmation(TestTweaks.TwoValues() with { Suggested = true }));
-        Assert.False(GuiRules.RequiresConfirmation(TestTweaks.TwoValues() with { Suggested = false }));
+        Assert.True(GuiRules.RequiresConfirmation(TestTweaks.TwoValues() with { Suggested = true }, GuiOperation.Apply));
+        Assert.False(GuiRules.RequiresConfirmation(TestTweaks.TwoValues() with { Suggested = false }, GuiOperation.Apply));
     }
 
     [Fact]
     public void RequiresConfirmation_Table()
     {
-        Assert.True(GuiRules.RequiresConfirmation(TestTweaks.TwoValues() with { Risk = RiskLevel.Caution }));
-        Assert.True(GuiRules.RequiresConfirmation(TestTweaks.TwoValues() with { Risk = RiskLevel.Experimental }));
-        Assert.True(GuiRules.RequiresConfirmation(TestTweaks.Action()));
-        Assert.False(GuiRules.RequiresConfirmation(TestTweaks.TwoValues()));
-        Assert.False(GuiRules.RequiresConfirmation(TestTweaks.Panel()));
+        Assert.True(GuiRules.RequiresConfirmation(TestTweaks.TwoValues() with { Risk = RiskLevel.Caution }, GuiOperation.Apply));
+        Assert.True(GuiRules.RequiresConfirmation(TestTweaks.TwoValues() with { Risk = RiskLevel.Experimental }, GuiOperation.Apply));
+        Assert.True(GuiRules.RequiresConfirmation(TestTweaks.Action(), GuiOperation.Execute));
+        Assert.False(GuiRules.RequiresConfirmation(TestTweaks.TwoValues(), GuiOperation.Apply));
+        Assert.False(GuiRules.RequiresConfirmation(TestTweaks.Panel(), GuiOperation.Execute));
+    }
+
+    /// <summary>Szkoda przy cofaniu: okno pyta także o bezpieczną pozycję, której zastosowanie potwierdzenia nie wymaga.</summary>
+    [Theory]
+    [InlineData(GuiOperation.Apply, false)]
+    [InlineData(GuiOperation.Undo, true)]
+    public void RequiresConfirmation_UndoWarning_AsksOnlyBeforeUndo(GuiOperation operation, bool expected)
+    {
+        var tweak = TestTweaks.TwoValues() with { Warnings = new[] { "Cofnięcie coś wyłącza." }, UndoWarnings = new[] { 1 } };
+
+        Assert.Equal(expected, GuiRules.RequiresConfirmation(tweak, operation));
+        Assert.Equal(expected, GuiRules.SeriesRequiresConfirmation(new[] { tweak }, operation));
+        Assert.False(GuiRules.RequiresConfirmation(tweak with { UndoWarnings = Array.Empty<int>() }, operation));
     }
 
     [Fact]
@@ -76,7 +89,7 @@ public class GuiRulesTests
         Assert.Throws<ArgumentNullException>(() => GuiRules.CanApply(null!, null));
         Assert.Throws<ArgumentNullException>(() => GuiRules.CanUndo(null!, null, null));
         Assert.Throws<ArgumentNullException>(() => GuiRules.CanExecute(null!));
-        Assert.Throws<ArgumentNullException>(() => GuiRules.RequiresConfirmation(null!));
+        Assert.Throws<ArgumentNullException>(() => GuiRules.RequiresConfirmation(null!, GuiOperation.Apply));
     }
 
     [Theory]
@@ -86,7 +99,7 @@ public class GuiRulesTests
     [InlineData(true, RowClickTarget.CheckBox, 2, RowClickAction.None)]
     [InlineData(false, RowClickTarget.Row, 1, RowClickAction.None)]
     [InlineData(false, RowClickTarget.Row, 2, RowClickAction.Run)]
-    [InlineData(false, RowClickTarget.RunIcon, 1, RowClickAction.Run)]
+    [InlineData(false, RowClickTarget.RunIcon, 1, RowClickAction.None)]
     [InlineData(false, RowClickTarget.RunIcon, 2, RowClickAction.None)]
     [InlineData(true, RowClickTarget.RunIcon, 1, RowClickAction.None)]
     [InlineData(true, RowClickTarget.RunIcon, 2, RowClickAction.None)]

@@ -220,7 +220,8 @@ public class RestorePointServiceTests
 
         Assert.Equal(RestorePointStatus.ProtectionDisabled, result.Status);
         Assert.Equal(1058u, result.Code);
-        Assert.Contains("ochrona systemu", result.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal("Ochrona systemu jest wyłączona.", result.Message);
+        Assert.Contains(_log.Lines, e => e.IndexOf("0x80070422", StringComparison.Ordinal) >= 0);
         Assert.Contains(_log.Lines, e => e.IndexOf("WARN", StringComparison.OrdinalIgnoreCase) >= 0);
         Assert.DoesNotContain(_log.Lines, e => e.IndexOf("ERROR", StringComparison.OrdinalIgnoreCase) >= 0);
         Assert.Equal(RegValue.FromDWord(7), _registry.Get(Key, Value));

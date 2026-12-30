@@ -24,7 +24,7 @@ Odczyt z VM Home i Pro (polski Windows), 2026-10-21: `HKLM\SOFTWARE\Policies\Mic
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`, `suggested=true`.
-- Ostrzeżenia w katalogu: „To ograniczenie, a nie wyłączenie – Microsoft nadal otrzymuje dane wymagane.” oraz „W Ustawieniach pojawi się komunikat, że niektórymi ustawieniami zarządza organizacja.”
+- Bez ostrzeżeń w katalogu. Uwaga w katalogu: „To ograniczenie, a nie wyłączenie – Microsoft nadal otrzymuje dane wymagane.” Napis o organizacji w programie (`organizationNotice` = `settings`): „W Ustawieniach pojawi się napis, że niektórymi ustawieniami zarządza organizacja.”
 - Przełącznik opcjonalnych danych w Ustawieniach jest wyszarzony do czasu cofnięcia.
 - Restart nie jest wymagany (`requiresReboot=false`); Eksploratora też nie trzeba restartować.
 

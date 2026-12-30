@@ -191,36 +191,36 @@ public class SecTakeOwnershipTests
     public void Warnings_CoverSystemFilesAclReplacementPercentShiftAndUndoLimits()
     {
         // Spec opisów 2026-10-26: w uwagach (widocznych od razu) pliki systemowe/WindowsApps i brak cofania uprawnień,
-        // reszta ograniczeń w szczegółach technicznych, a wynik z VM tylko w dokumencie pozycji.
+        // to, co może zaskoczyć, w uwagach i szczegółach, a reszta ograniczeń i wynik z VM w dokumencie pozycji.
         var def = Get();
         var warnings = string.Join(" ", def.Warnings);
         Assert.Contains("WindowsApps", warnings, StringComparison.Ordinal);
         Assert.Contains("Shift", def.Summary, StringComparison.Ordinal); // wpis ma Extended: bez Shift go nie widać
         Assert.Contains("nie przywraca", warnings, StringComparison.Ordinal);
+        Assert.Contains("Inne konta, także system, mogą stracić dostęp", warnings, StringComparison.Ordinal); // zmierzone na VM: SYSTEM i Users
 
-        var text = def.Description + " " + warnings;
-        Assert.Contains("Windows Resource Protection", text, StringComparison.Ordinal);
-        Assert.Contains("nie cofa", text, StringComparison.OrdinalIgnoreCase); // undo usuwa tylko menu
-        Assert.Contains("Shift", text, StringComparison.Ordinal);
-        Assert.Contains("zastępuje całą listę ACL", text, StringComparison.Ordinal);
-        Assert.Contains("WindowsApps", text, StringComparison.Ordinal);
+        var text = string.Join(" ", def.Warnings.Concat(def.Notes).Prepend(def.Description));
+        Assert.Contains("Windows Resource Protection; stanu TrustedInstaller nie da się łatwo przywrócić", Doc(), StringComparison.Ordinal);
+        Assert.Contains("inne konta tracą dostęp", text, StringComparison.Ordinal); // takeown /r /d Y podmienia całą listę ACL
+        Assert.Contains("zastępuje całą listę ACL", Doc(), StringComparison.Ordinal);
         Assert.Contains("%", text, StringComparison.Ordinal);
         Assert.Contains(@"C:\Windows", text, StringComparison.Ordinal);
-        Assert.Contains("nie są wykluczone", text, StringComparison.Ordinal); // pliki pod C:\Windows
-        Assert.Contains("inną literę", text, StringComparison.OrdinalIgnoreCase); // Windows na innej literze
+        Assert.Contains("ale pliki w nich tak", text, StringComparison.Ordinal); // wykluczenie C:\Windows działa tylko dla folderów
+        Assert.Contains("Windows na innej literze dysku nie jest wykluczony", Doc(), StringComparison.Ordinal);
         Assert.Contains("długo", text, StringComparison.OrdinalIgnoreCase); // rekurencja
         Assert.Contains("UAC", text, StringComparison.Ordinal);
         Assert.Contains("SYSTEM i Users utracili dostęp", Doc(), StringComparison.Ordinal);
-        Assert.Contains("prawdopodobna przyczyna", text, StringComparison.Ordinal); // mechanizm % to wniosek, nie odczyt
+        Assert.Contains("wniosek, nie odczyt", Doc(), StringComparison.Ordinal); // mechanizm % nie jest odczytany z systemu
     }
 
     [Fact]
     public void Description_NamesTheMenuAndDoesNotPromiseUndoOfPermissions()
     {
         var def = Get();
-        Assert.Contains("Przejmij na własność", def.Description, StringComparison.Ordinal);
+        Assert.Contains("Przejmij na własność", def.Title, StringComparison.Ordinal);
         Assert.Contains("Pokaż więcej opcji", def.Description, StringComparison.Ordinal);
-        Assert.Contains("nie cofa", def.Description, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(def.Warnings, w => w.Contains("Cofnięcie nie przywraca właścicieli ani uprawnień", StringComparison.Ordinal));
+        Assert.Contains("**nie cofa** zmian własności ani uprawnień", Doc(), StringComparison.Ordinal);
         Assert.DoesNotContain("God Mode", def.Description, StringComparison.OrdinalIgnoreCase);
     }
 

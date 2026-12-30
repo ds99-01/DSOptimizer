@@ -20,7 +20,7 @@ Odczyt z VM Home i Pro, 2026-10-21: klucz `AccountNotifications` istnieje, `Enab
 
 ## Ryzyka i ostrzeżenia
 - `risk=safe`, `suggested=true`.
-- Bez ostrzeżeń w katalogu.
+- Bez ostrzeżeń w katalogu. Pozycja nie blokuje przełącznika (zapisuje jego wartość, nie politykę).
 
 ## Test VM
 Windows 11 26H2 (build 26300.9457), Home i Pro: 2026-10-21 (polski Windows) i 2026-11-05 (polski i angielski Windows): **Passed** na każdej wersji.

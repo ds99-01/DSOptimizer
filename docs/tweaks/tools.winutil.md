@@ -1,7 +1,7 @@
 # tools.winutil – Otwórz WinUtil (Chris Titus)
 
 ## Werdykt 26H2
-Jest w programie jako akcja, ryzyko: ostrożnie. Pozycja pobiera oficjalny `winutil.ps1` z najnowszego stabilnego wydania na GitHubie, sprawdza SHA256 i otwiera go w osobnym oknie PowerShell. Niczego więcej nie robi. To cudzy kod z internetu uruchamiany jako admin, którego treści DSOptimizer nie ocenia.
+Jest w programie jako akcja, ryzyko: ostrożnie. Pozycja pobiera oficjalny `winutil.ps1` z najnowszego stabilnego wydania na GitHubie, sprawdza SHA256 i otwiera go w osobnym oknie PowerShell. Niczego więcej nie robi; użytkownik nie musi sam szukać polecenia, które uruchamia WinUtil. To cudzy kod z internetu uruchamiany jako admin, którego treści DSOptimizer nie ocenia.
 
 To **drugi wyjątek** od zasady „program sam niczego nie pobiera” (pierwszy: RustDesk z GitHuba). Zakres: jeden plik (`winutil.ps1`), jedno repo (`ChrisTitusTech/winutil`), jedno źródło (`releases/latest`).
 
@@ -12,7 +12,7 @@ Samo DSOptimizer nic w systemie nie zmienia poza plikiem skryptu w folderze pobr
 3. Sprawdzenie adresu: https, host `github.com`, ścieżka dokładnie `/ChrisTitusTech/winutil/releases/download/<tag>/winutil.ps1`.
 4. Pobranie do `%ProgramData%\DSOptimizer\downloads\<guid>.ps1`: przekierowania tylko na `release-assets.githubusercontent.com`/`objects.githubusercontent.com` przez https, limit 5 MB i 2 min.
 5. SHA256 pliku na dysku, liczony tuż przed startem, musi być równy `digest` z API (różnica = plik usunięty, nic nie startuje).
-6. `powershell.exe -NoExit -NoProfile -ExecutionPolicy RemoteSigned -File "<plik>"` w osobnym oknie, z uprawnieniami administratora odziedziczonymi po DSOptimizerze.
+6. `powershell.exe -NoExit -NoProfile -ExecutionPolicy RemoteSigned -File "<plik>"` w osobnym oknie, z uprawnieniami administratora odziedziczonymi po DSOptimizerze. DSOptimizer nie czeka na zamknięcie tego okna.
 
 Po każdej porażce plik jest usuwany. Po starcie zostaje (PowerShell go czyta) i znika przy kolejnym pobraniu (WinUtil albo RustDesk), gdy ma ponad 24 h; bez kolejnego pobrania plik zostaje. Log programu zapisuje tag, ścieżkę, rozmiar i SHA256.
 
@@ -36,6 +36,7 @@ Nie dotyczy: `kind=action` bez detekcji i cofnięcia. `Executed` oznacza, że pl
 
 ## Ryzyka i ostrzeżenia
 - Ostrzeżenia w katalogu (sens pierwszego: uruchamiasz cudzy kod z internetu jako admin): „Uruchamiasz cudzy kod z internetu jako admin – DSOptimizer nie sprawdza treści skryptu.” oraz „DSOptimizer nie śledzi i nie cofa zmian zrobionych w oknie WinUtil.”
+- Uwaga w katalogu: „Potrzebny internet: za każdym razem pobiera najnowsze wydanie z GitHuba.”
 - DSOptimizer nie sprawdza treści – SHA256 potwierdza tylko zgodność z wydaniem GitHuba, nie bezpieczeństwo kodu; każde nowe wydanie może działać inaczej.
 - Wymaga sieci; bez niej nic się nie otwiera.
 - Bez presetów i bez gałęzi deweloperskiej. Zmiany robione w oknie WinUtil nie są cofane przez DSOptimizer.

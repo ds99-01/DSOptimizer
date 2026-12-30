@@ -10,7 +10,7 @@ Jest w programie jako ustawienie, ryzyko: bezpieczne. Wartość rejestru istniej
 
 ## Źródła
 - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/fsutil-behavior – MS, dostęp 2026-10-17 (updated_at 2026-02-16): `disablelastaccess {1|0}`, parametr aktualizuje `NtfsDisableLastAccessUpdate`, „You must restart your computer for this parameter to take effect”; narzędzia (Backup, Remote Storage) mogą być dotknięte. Dokumentacja opisuje tylko 0 i 1.
-- https://learn.microsoft.com/en-us/archive/blogs/embedded/preventing-last-access-chatter – MS-archiwum (2006), dostęp 2026-10-17.
+- https://learn.microsoft.com/en-us/archive/blogs/embedded/preventing-last-access-chatter – MS-archiwum (2006), dostęp 2026-10-17. Dostęp 2026-12-30: „this attribute is updated in memory and then later the attribute is written, with a delay of up to one hour, to two places on the disk”.
 - https://winaero.com/disable-ntfs-last-access-time-updates-in-windows-10 – wskazówka, dostęp 2026-10-17: tryby 0-3 i `0x8000000N` (poza dokumentacją MS).
 - Odczyt VM 26H2 Home i Pro, 2026-10-18.
 
@@ -28,10 +28,11 @@ Odczyt z VM Home i Pro (build 26300.9457), 2026-10-18 (Home = Pro):
 
 ## Ryzyka i ostrzeżenia
 - `risk=safe` (wartość odwracalna, nie usuwa danych).
-- Ostrzeżenia w katalogu: „Wymaga restartu komputera.” oraz „Programy korzystające z czasu ostatniego dostępu (kopie zapasowe, skrypty porządkujące) dostaną nieaktualne dane.”
+- Ostrzeżenie w katalogu: „Programy, które sprawdzają czas ostatniego dostępu (np. kopie zapasowe, skrypty porządkujące), dostaną nieaktualne dane.”
 - Wg MS parametr może wpływać na Backup i Remote Storage. MS wymaga restartu, a `fsutil` pisze, że nie jest potrzebny; przyjęto wersję MS.
 - Wg wskazówki Winaero w trybie system managed znacznik czasu jest modyfikowany przy starcie systemu, a pojedyncze komentarze mówią, że `0x80000003` wracało do `0x80000002` po restarcie; niepotwierdzone, tryb 3 poza zakresem.
 - Zysku wydajności nie mierzono.
+- Według archiwalnego wpisu Microsoftu (2006, Windows Embedded) czas ostatniego dostępu jest dopisywany na dysk z opóźnieniem do godziny, więc wyłączenie zmniejsza liczbę zapisów. Na 26H2 tego nie mierzono.
 
 ## Test VM
 Windows 11 26H2 (build 26300.9457), Home i Pro: 2026-10-18 (polski Windows) i 2026-11-05 (polski i angielski Windows): **Passed** na każdej wersji.

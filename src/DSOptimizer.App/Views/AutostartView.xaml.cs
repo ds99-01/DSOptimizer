@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using DSOptimizer.App.Gui;
 using DSOptimizer.App.ViewModels;
 using DSOptimizer.Core.Gui;
 
@@ -24,6 +25,8 @@ public partial class AutostartView
         SearchBox.Focus();
         SearchBox.SelectAll();
     }
+
+    private void OnTechnicalDetailsExpanded(object sender, RoutedEventArgs e) => ExpanderReveal.OnExpanded(sender, e);
 
     /// <summary>Panel szczegółów ma szerokość jak na stronie kategorii: 1/3 treści w granicach z <see cref="GuiLayout"/>.</summary>
     private void OnContentSizeChanged(object sender, SizeChangedEventArgs e)

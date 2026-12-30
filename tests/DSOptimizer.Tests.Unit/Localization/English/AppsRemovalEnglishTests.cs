@@ -190,7 +190,7 @@ public class AppsRemovalEnglishTests
             Assert.Equal("Other (computer manufacturer)", AppsPageText.GroupDetail(AppGroup.Other, "producent"));
             Assert.Equal("Other", AppsPageText.GroupDetail(AppGroup.Other, "trial"));
 
-            Assert.Equal("Double-click a row or checkbox to select it for removal.", AppsPageText.SelectionBarTitle(0));
+            Assert.Equal("Select what you want to remove.", AppsPageText.SelectionBarTitle(0));
             Assert.Equal("1 app selected for removal", AppsPageText.SelectionBarTitle(1));
             Assert.Equal("2 apps selected for removal", AppsPageText.SelectionBarTitle(2));
             Assert.Equal("22 apps selected for removal", AppsPageText.SelectionBarTitle(22));
@@ -209,10 +209,9 @@ public class AppsRemovalEnglishTests
         {
             Assert.Equal("Apps", AppsPageText.PageTitle);
             Assert.Equal("Search by name or publisher", AppsPageText.SearchPlaceholder);
-            Assert.Equal("Refresh list", AppsPageText.RefreshButton);
+            Assert.Equal("Refresh", AppsPageText.RefreshButton);
             Assert.Equal("Protected – DSOptimizer doesn't remove it", AppsPageText.ProtectedTooltip);
             Assert.Equal("Selected for removal", AppsPageText.SelectedLine);
-            Assert.Equal("Not selected – double-click the row to select it", AppsPageText.NotSelectedLine);
             Assert.Equal("Technical details", AppsPageText.TechnicalHeader);
             Assert.Equal("No apps in this group.", AppsPageText.EmptyGroup);
             Assert.Equal("No app in this group matches the search.", AppsPageText.EmptySearch);
@@ -317,8 +316,7 @@ public class AppsRemovalEnglishTests
                     "You can reinstall Store apps from Microsoft Store; programs can't be restored from DSOptimizer.",
                 },
                 confirmation.Warnings);
-            Assert.Equal("Store app, Microsoft Corporation", confirmation.Items[0].Summary);
-            Assert.Equal("For account Dawid and from the Windows image, so it doesn't come back on a new account.", Assert.Single(confirmation.Items[0].Notes));
+            Assert.Equal("For account Dawid and from the Windows image, so they don't come back on new accounts", Fact(confirmation, "Store apps"));
             Assert.Equal("Program, McAfee, LLC", confirmation.Items[1].Summary);
         }
     }
@@ -367,7 +365,26 @@ public class AppsRemovalEnglishTests
             Assert.Equal(
                 "DSOptimizer is running on account Administrator, not the signed-in account (Dawid): Store apps will be removed for all accounts on this computer and from the Windows image.",
                 confirmation.Warnings[0]);
-            Assert.Equal("For all accounts on this computer and from the Windows image.", Assert.Single(confirmation.Items[0].Notes));
+            Assert.Equal("For all accounts on this computer and from the Windows image", Fact(confirmation, "Store apps"));
+        }
+    }
+
+    [Fact]
+    public void Confirmation_StoreScope_English()
+    {
+        using (L.Use(UiLanguage.English))
+        {
+            Assert.Equal(
+                "For account Dawid; 2 of 5 also from the Windows image, so they don't come back on new accounts",
+                AppsPageText.StoreScope("Dawid", fromImage: 2, total: 5, allUsers: false));
+            Assert.Equal("For account Dawid", AppsPageText.StoreScope("Dawid", fromImage: 0, total: 2, allUsers: false));
+            Assert.Equal(
+                "For the signed-in account and from the Windows image, so they don't come back on new accounts",
+                AppsPageText.StoreScope(null, fromImage: 2, total: 2, allUsers: false));
+            Assert.Equal(
+                "For the signed-in account; 2 of 5 also from the Windows image, so they don't come back on new accounts",
+                AppsPageText.StoreScope(null, fromImage: 2, total: 5, allUsers: false));
+            Assert.Equal("For the signed-in account", AppsPageText.StoreScope(null, fromImage: 0, total: 2, allUsers: false));
         }
     }
 

@@ -23,6 +23,7 @@ Nie dotyczy: pozycja nie czyta ani nie zapisuje ustawień. Stan systemu po uruch
 Nie dotyczy: `kind=panel` nie ma detekcji ani cofnięcia. `Executed` oznacza tylko, że proces wystartował; program nie sprawdza, czy okno się pokazało.
 
 ## Ryzyka i ostrzeżenia
+- Bez ostrzeżeń w katalogu. Uwaga w katalogu: „Wymaga Eksploratora zalogowanego konta – gdy DSOptimizer działa na innym koncie administratora, kończy się błędem.”
 - `risk=safe`: pozycja niczego nie zmienia w systemie; okno zamykasz sam (DSOptimizer nie czeka na nie i go nie zamyka).
 - Panel startuje przez `%SystemRoot%\explorer.exe` i wymaga uruchomionego Eksploratora tego samego konta w bieżącej sesji. Bez niego (np. aplikacja podniesiona innym kontem administratora niż zalogowany użytkownik) pozycja kończy się błędem i niczego nie uruchamia: podniesiony Eksplorator zostałby osobnym procesem (zmierzone w VM).
 - Okno sprawdzono na polskim i angielskim Windows; przy innych ustawieniach regionalnych tytuł może się różnić.

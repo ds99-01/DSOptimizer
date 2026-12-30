@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/net.smb-harden.md sha256: 10e1224309d5d08d867d7051f8efc1412a3af2eb61e4d0f0542a1dfb5c42af0a -->
+<!-- source: docs/tweaks/net.smb-harden.md sha256: 672372639f23502120bd3728567fb08468c764cdd7a8224d39a568e6fec2b007 -->
 
 # net.smb-harden – Turn off guest logons and require SMB signing
 
@@ -41,7 +41,7 @@ No detection (`kind=action`): there's no status row in the UI, and running it ag
 **Interaction with `net.smb-guest-access` and `net.smb-signing-client-off`** (tweaks with a journal, same registry key): the action overwrites their state. If one of them was applied, undoing it later restores the journal snapshot from before it was applied (the previous value or no value), which removes the hardening. The engine doesn't detect this; the warning in the catalog says so explicitly.
 
 ## Risks and warnings
-- `risk=caution`. Warnings (consistent with the `warnings` field in the catalog): "Old NAS devices and network drives without signing, or that only let guests in, may stop connecting." and "Undoing the guest logon or SMB signing item later removes this protection."
+- `risk=caution`. Warnings in the catalog: "Old NAS devices and network drives without signing, or that only let guests in, may stop connecting." and "Undoing the guest logon or SMB signing item later removes this protection."
 - No undo; the command for manual undo is in "Detection and undo". The action also overwrites the state of SMB items applied earlier.
 - Microsoft: "Windows disables insecure guest logons by default" and "We recommend that you don't enable insecure guest logons." On Home, turning off guest access is a change from the default state.
 - Signing is already True on both editions, but enforcing it can block connections to devices without signing (`STATUS_INVALID_SIGNATURE`, "security policies block unauthenticated guest access").

@@ -12,6 +12,9 @@ public static class GuiNav
 {
     public const string ServicePageId = "service";
 
+    /// <summary>Pozycja „Ochrona systemu”: bez niej punkty przywracania nie powstają, więc jej stan mówi, czego się spodziewać.</summary>
+    public const string SystemProtectionId = "repair.system-protection";
+
     /// <summary>Kategorie scalone w stronę serwisową, w kolejności sekcji.</summary>
     public static IReadOnlyList<string> ServiceSections { get; } = new[] { "repair", "tools", "panels" };
 

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -44,15 +45,10 @@ public sealed class ItemViewModel : ObservableObject
 
     public string Description => Definition.Description;
 
-    /// <summary>Krótki ludzki opis: podpowiedź tytułu wiersza, opis wiersza dla czytnika ekranu i akapit pod sekcją „Co zyskasz” w panelu szczegółów.</summary>
+    /// <summary>Jedyny opis pozycji: pole pod faktami w panelu szczegółów, podpowiedź tytułu wiersza i opis wiersza dla czytnika ekranu.</summary>
     public string Summary => Definition.Summary;
 
-    /// <summary>Sekcja „Co zyskasz” w panelu szczegółów (tylko tweak i akcja; panel jej nie ma).</summary>
-    public string Benefit => Definition.Benefit ?? string.Empty;
-
-    public bool HasBenefit => !string.IsNullOrWhiteSpace(Definition.Benefit);
-
-    /// <summary>Nazwa kategorii pozycji (nagłówek sekcji strony „Naprawy i narzędzia”).</summary>
+    /// <summary>Nazwa kategorii pozycji (nagłówek sekcji akcji i paneli na stronie „Naprawy i narzędzia”).</summary>
     public string CategoryName => GuiText.CategoryName(Definition.Category);
 
     /// <summary>Nazwa grupy tematycznej z katalogu; null, gdy pozycja nie ma grupy albo grupa jest nieznana w jej kategorii.</summary>
@@ -66,7 +62,14 @@ public sealed class ItemViewModel : ObservableObject
     /// <summary>Grupa tematyczna w liście kategorii (ustawia <see cref="CategoryViewModel"/> przy <see cref="CategoryListGrouping.CatalogGroups"/>); inaczej null.</summary>
     public ListGroupViewModel? ListGroup { get; internal set; }
 
+    /// <summary>Tylko realna szkoda (trójkąt w panelu); reszta jest w <see cref="Notes"/>.</summary>
     public IReadOnlyList<string> Warnings => Definition.Warnings;
+
+    /// <summary>Uwagi zwykłym tekstem pod ostrzeżeniami.</summary>
+    public IReadOnlyList<string> Notes => ItemFacts.Notes(Definition);
+
+    /// <summary>Tabela „Szczegółów technicznych”: „Gdzie”, „Zmiana”, „Cofnięcie”, „Identyfikator”.</summary>
+    public IReadOnlyList<SeriesFact> TechnicalFacts => TechnicalDetails.For(Definition);
 
     public RiskLevel Risk => Definition.Risk;
 
@@ -78,6 +81,15 @@ public sealed class ItemViewModel : ObservableObject
     /// <summary>Pozycja z <c>suggested</c> w katalogu: tylko oznaczenie; zaznacza ją dopiero przycisk „Zaznacz sugerowane”; nic nie zaznacza się samo.</summary>
     public bool IsSuggested => Definition.Suggested;
 
+    /// <summary>Sugerowana i obsługiwana w tym systemie: słowo „Sugerowane” z podpowiedzią w wierszu i dopisek w <see cref="AutomationName"/>.</summary>
+    public bool ShowsSuggested => IsSuggested && KnownState != DetectionState.NotSupported;
+
+    /// <summary>Słowa w wierszu przed kreskami ryzyka: „Sugerowane · Ostrożnie”.</summary>
+    public string RowWords => ItemFacts.RowWords(ShowsSuggested, Risk);
+
+    /// <summary><see cref="RowWords"/> w wąskiej liście: przy sugerowanej bez słowa ryzyka, które mówią też kreski obok.</summary>
+    public string RowWordsNarrow => ShowsSuggested ? ItemFacts.RowWords(suggested: true, RiskLevel.Safe) : RowWords;
+
     public bool HasEditions => EditionsText is not null;
 
     /// <summary>Linia „Działa w edycjach: …” w panelu szczegółów; null, gdy pozycja nie ma ograniczenia <c>editions</c>.</summary>
@@ -85,35 +97,71 @@ public sealed class ItemViewModel : ObservableObject
 
     public bool IsTweak => Definition.Kind == TweakKind.Tweak;
 
+    /// <summary>
+    /// Pozycję da się zaznaczyć do serii: tweak, którego ten system nie odrzucił. Bez pola wyboru jest też „Nieobsługiwane w tym systemie”,
+    /// tak jak w Aplikacjach, Autostarcie i Instalacji.
+    /// </summary>
+    public bool CanSelect => IsTweak && KnownState != DetectionState.NotSupported;
+
     public bool IsExecutable => Definition.Kind is TweakKind.Action or TweakKind.Panel;
 
-    /// <summary>Grupa w środkowej liście: tweaki w „Ustawieniach”, akcje i panele w „Akcjach”.</summary>
-    public string SectionName => IsTweak ? SettingsSection : ActionsSection;
+    /// <summary>Sekcja na stronie kategorii bez grup tematycznych: tweaki w „Ustawieniach”, akcje i panele w „Akcjach”.</summary>
+    public ListSection Section => new(IsTweak ? SettingsSection : ActionsSection, SectionNote);
+
+    /// <summary>Sekcja na stronie „Naprawy i narzędzia”: tweaki na górze bez nagłówka, akcje i panele pod nazwą swojej kategorii.</summary>
+    public ListSection ServiceSection => IsTweak ? ListSection.Untitled : new(CategoryName, SectionNote);
+
+    /// <summary>Brak cofania akcji mówi raz nagłówek sekcji, a nie każdy wiersz; panele tylko otwierają okna, więc ich sekcja dopisku nie ma.</summary>
+    private string? SectionNote => Definition.Kind == TweakKind.Action ? GuiText.ActionSectionNote : null;
 
     public DetectionState? State => _state;
 
     /// <summary>
     /// Ostatni stan z detekcji; w trakcie ponownego sprawdzania („Sprawdzanie…”, <see cref="State"/> = null) zostaje
-    /// poprzedni. Na nim liczą się widoczność przy filtrze ryzyka, „Ukryte przez filtr” i licznik w menu – inaczej
-    /// „Odśwież stan” chowałby na chwilę pozycje zastosowane na tym komputerze i przestawiał bieżącą pozycję.
+    /// poprzedni. Na nim liczą się wygląd wiersza i fakty w panelu, widoczność przy filtrze ryzyka, „Ukryte przez filtr” i licznik w menu – inaczej
+    /// „Odśwież” chowałby na chwilę pozycje zastosowane na tym komputerze, przestawiał bieżącą pozycję i zmieniał wysokość wierszy.
     /// </summary>
     public DetectionState? KnownState => _knownState;
 
     public string StateText => _isChecking ? CheckingText : GuiText.StateName(_state);
 
-    /// <summary>Drugi wiersz pozycji na liście.</summary>
+    /// <summary>
+    /// Drugi wiersz pozycji na liście; widoczny tylko przy <see cref="HasRowSubtitle"/>. „Sprawdzanie…” tylko przed pierwszym wynikiem,
+    /// przy ponownym sprawdzaniu zostaje poprzedni podpis.
+    /// </summary>
     public string RowSubtitle
     {
         get
         {
-            if (!IsTweak)
+            if (Definition.Kind == TweakKind.Panel)
             {
-                return Definition.Kind == TweakKind.Panel ? L.T("Otwiera okno systemowe") : L.T("Tej operacji nie można cofnąć");
+                return L.T("Otwiera okno systemowe");
             }
 
-            return _isChecking ? StateText : GuiText.ItemRowSubtitle(StateText, _pendingReboot);
+            if (Definition.Kind == TweakKind.Action)
+            {
+                return _pendingReboot is null ? string.Empty : L.T("Czeka na restart");
+            }
+
+            if (Id == GuiNav.SystemProtectionId && _pendingReboot is null && _knownState == DetectionState.NotApplied)
+            {
+                return L.T("Wyłączona – punkty przywracania nie powstają");
+            }
+
+            return _knownState is null ? StateText : GuiText.ItemRowSubtitle(GuiText.StateName(_knownState), _pendingReboot);
         }
     }
+
+    /// <summary>
+    /// Podpis pod tytułem tylko wtedy, gdy mówi coś ponad domyślne „Niezastosowane”: inny stan, pierwsze sprawdzanie, czekanie na restart,
+    /// wyłączona „Ochrona systemu” i rodzaj panelu. Akcja bez czekania na restart go nie ma.
+    /// </summary>
+    public bool HasRowSubtitle => Definition.Kind switch
+    {
+        TweakKind.Panel => true,
+        TweakKind.Action => _pendingReboot is not null,
+        _ => _pendingReboot is not null || _knownState != DetectionState.NotApplied || Id == GuiNav.SystemProtectionId,
+    };
 
     /// <summary>Co z journala czeka na restart dla tej pozycji (null: nic); ustawia <see cref="MainViewModel"/> po każdym odczycie oczekiwania.</summary>
     public RebootPendingKind? PendingReboot
@@ -124,8 +172,9 @@ public sealed class ItemViewModel : ObservableObject
             if (SetProperty(ref _pendingReboot, value))
             {
                 OnPropertyChanged(nameof(RowSubtitle));
+                OnPropertyChanged(nameof(HasRowSubtitle));
                 OnPropertyChanged(nameof(AutomationName));
-                OnPropertyChanged(nameof(SeriesLineText));
+                OnPropertyChanged(nameof(FactsText));
                 OnPropertyChanged(nameof(SelectHint));
                 if (_isSelected)
                 {
@@ -135,38 +184,50 @@ public sealed class ItemViewModel : ObservableObject
         }
     }
 
-    /// <summary>Nazwa wiersza listy dla czytnika ekranu (kontener wiersza; bez niej czytnik przeczytałby nazwę typu).</summary>
-    public string AutomationName => GuiText.ItemRowName(Title, RowSubtitle);
+    /// <summary>
+    /// Nazwa wiersza listy dla czytnika ekranu (kontener wiersza; bez niej czytnik przeczytałby nazwę typu). Stan jest w niej zawsze, także
+    /// „Niezastosowane”, którego na liście nie widać, i „Sprawdzanie…” przy każdym sprawdzaniu.
+    /// </summary>
+    public string AutomationName => GuiText.ItemRowName(
+        Title,
+        Definition.Kind == TweakKind.Action
+            ? _pendingReboot is null ? L.T("Bez cofania") : $"{L.T("Bez cofania")}, {RowSubtitle}"
+            : _isChecking ? StateText : RowSubtitle,
+        ShowsSuggested);
 
-    /// <summary>Opis wiersza dla czytnika ekranu (<c>AutomationProperties.HelpText</c> kontenera): to samo co podpowiedź tytułu; dla sugerowanej z dopiskiem „Sugerowane.” (żarówka jest tylko wizualna).</summary>
-    public string AutomationHelpText => GuiText.ItemRowHelp(Summary, IsSuggested && State != DetectionState.NotSupported);
+    /// <summary>Opis wiersza dla czytnika ekranu (<c>AutomationProperties.HelpText</c> kontenera): to samo co podpowiedź tytułu.</summary>
+    public string AutomationHelpText => Summary;
 
-    // Panel szczegółów: tabela klucz–wartość.
-    public string DetailStateText => IsTweak ? StateText : GuiText.StateName(null);
+    /// <summary>Nazwa ryzyka z <see cref="GuiText.RiskName"/> wielką literą: początek wiersza faktów pod tytułem panelu.</summary>
+    public string DetailRiskText => GuiText.RiskLabel(Risk);
 
-    /// <summary>Nazwa ryzyka z <see cref="GuiText.RiskName"/>, w tabeli zaczęta wielką literą jak pozostałe wartości.</summary>
-    public string DetailRiskText => L.Culture.TextInfo.ToUpper(RiskName[0]) + RiskName.Substring(1);
+    /// <summary>
+    /// Fakty niedomyślne po ryzyku i kreskach: „ · Zaznaczona · Wymaga restartu”; pusty, gdy ryzyko jest jedynym faktem. Przed kropką stoi
+    /// twarda spacja, żeby zawinięty wiersz nie zaczynał się od kropki.
+    /// </summary>
+    public string FactsText
+    {
+        get
+        {
+            var toUndo = GuiRules.CanUndo(Definition, KnownState, PendingReboot) && !GuiRules.CanApply(Definition, KnownState);
+            var line = ItemFacts.PanelLine(Definition, IsSelected, toUndo, KnownState, PendingReboot);
+            return line.Length == 0 ? string.Empty : (" · " + line).Replace(" · ", "\u00A0· ");
+        }
+    }
 
-    public string DetailRebootText => Definition.RequiresReboot ? L.T("Wymagany") : L.T("Niewymagany");
-
-    public string DetailUndoText => !IsTweak ? L.T("Nie dotyczy") : Definition.Reversible ? L.T("Dostępne") : L.T("Niedostępne");
-
-    /// <summary>Zaznaczenie do serii (dwuklik wiersza tweaka, Spacja albo pole wyboru; krawędź w kolorze akcentu). Przeżywa zmianę kategorii.</summary>
+    /// <summary>Zaznaczenie do serii (dwuklik wiersza tweaka, Spacja albo pole wyboru; krawędź w kolorze akcentu). Przeżywa zmianę kategorii, a znika, gdy pozycji nie da się zaznaczyć (<see cref="CanSelect"/>).</summary>
     public bool IsSelected
     {
         get => _isSelected;
         set
         {
-            if (SetProperty(ref _isSelected, value && IsTweak))
+            if (SetProperty(ref _isSelected, value && CanSelect))
             {
-                OnPropertyChanged(nameof(SeriesLineText));
+                OnPropertyChanged(nameof(FactsText));
                 _owner.RefreshSelection();
             }
         }
     }
-
-    /// <summary>Linia panelu szczegółów: czy tweak jest w serii (<see cref="IsSelected"/>) i do którego przycisku trafi; widoczna tylko dla tweaków.</summary>
-    public string SeriesLineText => GuiText.SeriesLine(IsSelected, CanApplyNow, CanUndoNow);
 
     /// <summary>Podpowiedź pola wyboru: co da zaznaczenie przy bieżącym stanie.</summary>
     public string SelectHint => GuiText.SelectHint(CanApplyNow, CanUndoNow);
@@ -176,6 +237,9 @@ public sealed class ItemViewModel : ObservableObject
     private bool CanUndoNow => IsTweak && GuiRules.CanUndo(Definition, State, PendingReboot);
 
     public IAsyncRelayCommand ExecuteCommand { get; }
+
+    /// <summary>Nazwa ▶ w wierszu dla czytnika ekranu: sam trójkąt nie mówi, co uruchamia.</summary>
+    public string RunButtonName => L.F("Uruchom: {0}", Title);
 
     public void SetChecking()
     {
@@ -194,6 +258,11 @@ public sealed class ItemViewModel : ObservableObject
         _isChecking = false;
         _state = state;
         _knownState = state;
+        if (!CanSelect)
+        {
+            IsSelected = false;
+        }
+
         Changed();
     }
 
@@ -214,11 +283,16 @@ public sealed class ItemViewModel : ObservableObject
     private void Changed()
     {
         OnPropertyChanged(nameof(State));
+        OnPropertyChanged(nameof(KnownState));
         OnPropertyChanged(nameof(StateText));
+        OnPropertyChanged(nameof(CanSelect));
         OnPropertyChanged(nameof(RowSubtitle));
+        OnPropertyChanged(nameof(HasRowSubtitle));
+        OnPropertyChanged(nameof(ShowsSuggested));
+        OnPropertyChanged(nameof(RowWords));
+        OnPropertyChanged(nameof(RowWordsNarrow));
         OnPropertyChanged(nameof(AutomationName));
-        OnPropertyChanged(nameof(DetailStateText));
-        OnPropertyChanged(nameof(SeriesLineText));
+        OnPropertyChanged(nameof(FactsText));
         OnPropertyChanged(nameof(SelectHint));
         RefreshCommands();
         if (_isSelected)
@@ -229,7 +303,7 @@ public sealed class ItemViewModel : ObservableObject
         // „Sprawdzanie…” nie zmienia KnownState, więc widoczność i liczniki zostają do nadejścia prawdziwego stanu.
         if (_state is not null)
         {
-            _owner.OnItemStateChanged();
+            _owner.OnItemStateChanged(this);
         }
     }
 }

@@ -175,6 +175,10 @@ public class PrivacyCatalogTests
     private static string Doc(string id)
         => File.ReadAllText(RepoRoot.Combine("docs", "tweaks", id + ".md"), Encoding.UTF8);
 
+    /// <summary>Wszystkie teksty pozycji poza tytułem, razem z uwagami: zakaz ma widzieć zdanie w każdym polu.</summary>
+    private static string AllText(TweakDefinition def)
+        => string.Join(" ", new[] { def.Summary, def.Description }.Concat(def.Warnings).Concat(def.Notes));
+
     [Fact]
     public void PrivacyEntries_AreExactlyTheExpectedOnes()
     {
@@ -254,13 +258,11 @@ public class PrivacyCatalogTests
 
     [Theory]
     [MemberData(nameof(ExpectedIds))]
-    public void Entry_HasSummaryAndBenefitWithinLimits(string id)
+    public void Entry_HasOneSummaryWithinLimits(string id)
     {
         var def = Get(id);
         Assert.False(string.IsNullOrWhiteSpace(def.Summary));
         Assert.True(def.Summary.Length <= 160, $"{id}: summary ma {def.Summary.Length} znaków");
-        Assert.False(string.IsNullOrWhiteSpace(def.Benefit));
-        Assert.True(def.Benefit!.Length <= CatalogValidator.BenefitMaxLength, $"{id}: benefit ma {def.Benefit.Length} znaków");
         Assert.Empty(CatalogValidator.Validate(new[] { def }));
     }
 
@@ -286,12 +288,12 @@ public class PrivacyCatalogTests
     }
 
     [Fact]
-    public void PrivacyBenefits_PromiseNoSpeedOrResources()
+    public void PrivacyTexts_PromiseNoSpeedOrResources()
     {
         var forbidden = new Regex(@"(?i)szybc|przyspiesz|lżej|lżejsz|\bRAM\b|pamię|wydajn");
         foreach (var def in Privacy())
         {
-            Assert.False(forbidden.IsMatch(def.Benefit ?? string.Empty), $"{def.Id}: benefit obiecuje szybkość lub zasoby");
+            Assert.False(forbidden.IsMatch(string.Join(" ", def.Notes.Prepend(def.Summary))), $"{def.Id}: opis obiecuje szybkość lub zasoby");
         }
     }
 
@@ -303,15 +305,18 @@ public class PrivacyCatalogTests
     }
 
     [Fact]
-    public void Widgets_WarnsAboutExplorerRestartAndPointsToAction()
+    public void Widgets_ButtonNeedsExplorerRestart_WinWStopsRightAway()
     {
         var def = Get("privacy.widgets");
-        var text = string.Join(" ", def.Warnings);
-        // Spec opisów 2026-10-26: akcja wskazana nazwą kategorii, bez identyfikatora w tekście uwagi.
-        Assert.Contains("restarcie Eksploratora w „Naprawach i narzędziach”", text, StringComparison.Ordinal);
-        Assert.Contains("przycisk", text, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("Win+W", def.Description, StringComparison.Ordinal);
-        Assert.Contains("AllowNewsAndInterests", def.Description, StringComparison.Ordinal);
+        // O restarcie Eksploratora mówi pole danych, więc teksty go nie powtarzają.
+        Assert.Equal(EffectAfter.ExplorerRestart, def.EffectAfter);
+        Assert.Empty(def.Warnings);
+        Assert.Contains("przycisk", def.Summary, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Win+W", def.Summary, StringComparison.Ordinal);
+        Assert.Contains("Win+W przestaje działać od razu", def.Description, StringComparison.Ordinal);
+        var doc = Doc(def.Id);
+        Assert.Contains("AllowNewsAndInterests", doc, StringComparison.Ordinal);
+        Assert.Contains("`tools.restart-explorer` albo zaloguj się ponownie", doc, StringComparison.Ordinal);
     }
 
     /// <summary>Pomiar 2026-12-28 (Pro i Home): wyniki z internetu znikają od razu po zapisie, więc uwaga nie każe logować się ponownie.</summary>
@@ -320,10 +325,11 @@ public class PrivacyCatalogTests
     {
         var def = Get("privacy.search-web-results");
         Assert.Null(def.EffectAfter);
-        var text = string.Join(" ", def.Warnings) + " " + def.Summary + " " + def.Benefit + " " + def.Description;
+        var text = AllText(def);
         Assert.DoesNotContain("zalogowaniu", text, StringComparison.Ordinal);
         Assert.DoesNotContain("może nie wystarczyć", text, StringComparison.Ordinal);
-        Assert.Contains("wyróżnienia", Assert.Single(def.Warnings), StringComparison.Ordinal);
+        Assert.Empty(def.Warnings);
+        Assert.Contains("obrazek dnia, quiz i popularne wyszukiwania", Assert.Single(def.Notes), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -338,13 +344,14 @@ public class PrivacyCatalogTests
     }
 
     [Fact]
-    public void SearchWebResults_WorksOutsideEea_AndWarnsAboutHighlights()
+    public void SearchWebResults_WorksOutsideEea_AndNotesHighlights()
     {
         // VM 2026-11-16: IsGlobalWebSearchProviderToggleEnabled działa tylko w EOG; BingSearchEnabled = 0 także w regionie USA.
         var def = Get("privacy.search-web-results");
         Assert.Equal(new[] { "BingSearchEnabled", "IsGlobalWebSearchProviderToggleEnabled" }, def.Registry.Select(e => e.Name));
         Assert.Contains("poza Europejskim Obszarem Gospodarczym", def.Description, StringComparison.Ordinal);
-        Assert.Contains(def.Warnings, w => w.IndexOf("wyróżnienia", StringComparison.Ordinal) >= 0);
+        Assert.Contains(def.Notes, n => n.IndexOf("obrazek dnia, quiz i popularne wyszukiwania", StringComparison.Ordinal) >= 0);
+        Assert.Contains("znikają wyróżnienia (obrazek dnia, quiz, popularne wyszukiwania)", Doc(def.Id), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -381,18 +388,20 @@ public class PrivacyCatalogTests
     }
 
     /// <summary>
-    /// Pomiar 2026-12-28 (Pro i Home): sekcja znika po samym restarcie Eksploratora, więc uwaga nie może temu przeczyć. Zmierzone są
-    /// tylko dwa buildy, więc uwaga nie obiecuje skutku w każdym Windows 11.
+    /// Pomiar 2026-12-28 (Pro i Home): sekcja znika po samym restarcie Eksploratora, co mówi effectAfter, a teksty nie mogą temu przeczyć.
+    /// Zmierzone są tylko dwa buildy, więc uwaga nie obiecuje skutku w każdym Windows 11.
     /// </summary>
     [Fact]
     public void StartRecommendedSection_SaysExplorerRestartIsEnough_ButNotOnEveryWindows()
     {
-        var warnings = string.Join(" ", Get("privacy.start-recommended-section").Warnings);
-        Assert.Contains("po ponownym uruchomieniu Eksploratora", warnings, StringComparison.Ordinal);
-        Assert.Contains("po ponownym zalogowaniu", warnings, StringComparison.Ordinal);
-        Assert.DoesNotContain("może nie wystarczyć", warnings, StringComparison.Ordinal);
-        Assert.Contains("W niektórych wersjach Windows 11 sekcja może zostać.", warnings, StringComparison.Ordinal);
-        Assert.DoesNotContain("zniknie", warnings, StringComparison.Ordinal);
+        var def = Get("privacy.start-recommended-section");
+        Assert.Equal(EffectAfter.ExplorerRestart, def.EffectAfter);
+        Assert.Empty(def.Warnings);
+        Assert.Equal(new[] { "W niektórych wersjach Windows 11 sekcja może zostać." }, def.Notes);
+        var text = AllText(def);
+        Assert.DoesNotContain("może nie wystarczyć", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("zniknie", text, StringComparison.Ordinal);
+        Assert.Contains("po restarcie Eksploratora (`tools.restart-explorer`) albo po ponownym zalogowaniu", Doc(def.Id), StringComparison.Ordinal);
     }
 
     /// <summary>Dwie pozycje menu Start mylono ze sobą: jedna chowa całą sekcję, druga tylko porady i propozycje.</summary>
@@ -410,28 +419,28 @@ public class PrivacyCatalogTests
 
     private static void AssertRelogonAdvice(TweakDefinition def)
     {
-        var warnings = string.Join(" ", def.Warnings);
-        Assert.Contains("po ponownym zalogowaniu", warnings, StringComparison.Ordinal);
+        Assert.Empty(def.Warnings);
+        var note = Assert.Single(def.Notes);
+        Assert.Contains("po ponownym zalogowaniu", note, StringComparison.Ordinal);
         // Spec opisów 2026-10-26: bez dopisku o sprawdzaniu – niepewność zostaje w „może nie wystarczyć”, dowód w docs.
-        Assert.Contains("sam restart Eksploratora może nie wystarczyć", warnings, StringComparison.Ordinal);
-        var all = def.Summary + " " + def.Benefit + " " + def.Description;
+        Assert.Contains("sam restart Eksploratora może nie wystarczyć", note, StringComparison.Ordinal);
+        var all = AllText(def);
         Assert.DoesNotContain("po restarcie Eksploratora", all, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("po ponownym uruchomieniu Eksploratora", all, StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
-    public void StartRecommendedSection_WarnsAboutRecentFilesAndIsNotSuggested()
+    public void StartRecommendedSection_SummaryNamesRecentFilesAndIsNotSuggested()
     {
         var def = Get("privacy.start-recommended-section");
-        var text = def.Description + " " + string.Join(" ", def.Warnings);
-        Assert.Contains("ostatnio otwierane pliki", text, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("ostatnio otwierane pliki", def.Summary, StringComparison.OrdinalIgnoreCase);
         Assert.False(def.Suggested);
     }
 
     [Fact]
-    public void Widgets_BenefitDoesNotMentionAds()
+    public void Widgets_TextsDoNotMentionAds()
     {
-        Assert.DoesNotContain("reklam", Get("privacy.widgets").Benefit!, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("reklam", AllText(Get("privacy.widgets")), StringComparison.OrdinalIgnoreCase);
     }
 
     [Theory]
@@ -484,12 +493,13 @@ public class PrivacyCatalogTests
     }
 
     [Fact]
-    public void LockscreenSpotlight_WarnsAboutLockScreen_DocExplainsDroppedValueAndDesktopItem()
+    public void LockscreenSpotlight_SaysOnlyLockScreenChanges_DocExplainsDroppedValueAndDesktopItem()
     {
         // Pozycja zmienia tylko Spotlight na ekranie blokady (jedna wartość); druga wartość ze źródeł nie dała skutku.
         var def = Get("privacy.lockscreen-spotlight");
         Assert.False(def.Suggested);
-        Assert.Contains("ekranie blokady", string.Join(" ", def.Warnings), StringComparison.Ordinal);
+        Assert.Contains("Ekran blokady", def.Summary, StringComparison.Ordinal);
+        Assert.Contains("Tło pulpitu się nie zmienia", def.Summary, StringComparison.Ordinal);
         Assert.DoesNotContain(def.Registry, e => e.Name == "RotatingLockScreenOverlayEnabled");
         var doc = Doc(def.Id);
         Assert.Contains("RotatingLockScreenOverlayEnabled", doc, StringComparison.Ordinal);
@@ -497,13 +507,14 @@ public class PrivacyCatalogTests
     }
 
     [Fact]
-    public void ToastBackupReminder_IsNotSuggestedAndWarnsThatRemindersStop()
+    public void ToastBackupReminder_IsNotSuggestedAndAdvisesKeepingReminders()
     {
-        // Przypomnienie o kopii zapasowej to coś użytecznego, co przestaje działać: pozycja niesugerowana z uwagą.
+        // Przypomnienie o kopii zapasowej to coś użytecznego, co przestaje działać: pozycja niesugerowana, a ostrzeżenie radzi, kiedy je zostawić.
         var def = Get("privacy.toast-backup-reminder");
         Assert.False(def.Suggested);
-        Assert.Contains("kopii zapasowej", string.Join(" ", def.Warnings), StringComparison.Ordinal);
-        Assert.Contains("OneDrive", def.Description, StringComparison.Ordinal);
+        Assert.Contains("jeśli nie robisz kopii w inny sposób", Assert.Single(def.Warnings), StringComparison.Ordinal);
+        Assert.Contains("OneDrive", def.Summary, StringComparison.Ordinal);
+        Assert.Contains("Miało innego nadawcę (OneDrive)", Doc(def.Id), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -516,6 +527,7 @@ public class PrivacyCatalogTests
         Assert.Contains("suggested=false", Doc(def.Id), StringComparison.Ordinal);
         Assert.Contains("Pokaż najczęściej używane aplikacje", string.Join(" ", def.Warnings), StringComparison.Ordinal);
         Assert.Contains("Show most used apps", Doc(def.Id), StringComparison.Ordinal);
+        Assert.Contains("Let Windows improve Start and search results by tracking app launches", Doc(def.Id), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -535,7 +547,9 @@ public class PrivacyCatalogTests
         Assert.False(def.Suggested);
         Assert.Contains("dowód odwrotny", doc, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("NotApplied", doc, StringComparison.Ordinal);
-        Assert.Contains("już wyłączony", def.Description, StringComparison.Ordinal);
+        Assert.Contains("zwykle już wyłączony", Assert.Single(def.Notes), StringComparison.Ordinal);
+        // Programowi wolno powiedzieć o dyktowaniu tylko tyle, że go nie sprawdzono.
+        Assert.Contains("Nie sprawdzono, czy przestaje działać dyktowanie (Win+H).", def.Description, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -556,18 +570,16 @@ public class PrivacyCatalogTests
     [InlineData("privacy.edge-newtab-content")]
     [InlineData("privacy.edge-diagnostic-data")]
     [InlineData("privacy.edge-copilot")]
-    public void EdgeItems_ManagedWarning_NotSuggested_DocCitesPolicyPages(string id)
+    public void EdgeItems_OrganizationNotice_NotSuggested_DocCitesPolicyPages(string id)
     {
-        // Polityki Edge: przeglądarka pokazuje ustawienia jako zarządzane przez organizację, więc pozycja jest niesugerowana z uwagą,
-        // a dokument cytuje stronę Microsoftu każdej polityki i stan z edge://policy.
+        // Polityki Edge: przeglądarka traktuje ustawienia jako narzucone przez organizację, więc pozycja jest niesugerowana i mówi o tym
+        // (organizationNotice), a dokument cytuje stronę Microsoftu każdej polityki i stan z edge://policy.
         var def = Get(id);
         Assert.False(def.Suggested);
-        var warnings = string.Join(" ", def.Warnings);
-        Assert.Contains("Edge", warnings, StringComparison.Ordinal);
-        Assert.Contains("organizacj", warnings, StringComparison.Ordinal);
-        // Klucz Edge jest wspólny: cofnięcie zostawia wartości innych pozycji Edge (i wtedy sam klucz).
-        Assert.Contains("wartości innych pozycji Edge w tym kluczu zostają", def.Description, StringComparison.Ordinal);
         var doc = Doc(id);
+        Assert.Equal(OrganizationNotice.Edge, def.OrganizationNotice);
+        // Klucz Edge jest wspólny: cofnięcie zostawia wartości innych pozycji Edge (i wtedy sam klucz).
+        Assert.Contains("undo zostawia klucz i te wartości", doc, StringComparison.Ordinal);
         Assert.Contains("edge://policy", doc, StringComparison.Ordinal);
         foreach (var entry in def.Registry)
         {
@@ -576,15 +588,51 @@ public class PrivacyCatalogTests
         }
     }
 
+    /// <summary>
+    /// Według Microsoftu główne polityki trzech pozycji nie obejmują profilu z kontem Microsoft, a test był tylko na profilu lokalnym,
+    /// więc program mówi, że zmiana może tam nie zadziałać. Polityki danych diagnostycznych taki profil obejmują.
+    /// </summary>
+    [Theory]
+    [InlineData("privacy.edge-copilot", true)]
+    [InlineData("privacy.edge-shopping-recommendations", true)]
+    [InlineData("privacy.edge-newtab-content", true)]
+    [InlineData("privacy.edge-diagnostic-data", false)]
+    public void EdgeItems_MicrosoftAccountProfile_IsNotedAndDocumented(string id, bool noted)
+    {
+        const string Note = "W Edge zalogowanym kontem Microsoft zmiana może nie zadziałać; tego nie sprawdzono.";
+        var def = Get(id);
+        Assert.Equal(noted, def.Notes.Contains(Note));
+        if (!noted)
+        {
+            return;
+        }
+
+        var lines = Doc(id).Split('\n');
+        Assert.All(def.Registry, entry => Assert.Contains(
+            lines,
+            line => line.Contains("- `" + entry.Name + "`: https://learn.microsoft.com/")
+                && line.Contains("Applies to a profile that is signed in with a Microsoft account: ")));
+        Assert.Contains(lines, line => line.StartsWith("- Nie sprawdzono:", StringComparison.Ordinal) && line.Contains("profilu Edge zalogowanego kontem Microsoft"));
+    }
+
+    [Fact]
+    public void EdgeCopilot_NotesHistorySearch_DocQuotesMicrosoft()
+    {
+        // Tytuł mówi tylko o przycisku, więc skutek dla wyszukiwania w historii jest uwagą, a nie szczegółem technicznym.
+        var def = Get("privacy.edge-copilot");
+        Assert.Contains("Według Microsoftu wyszukiwanie w historii Edge przestaje rozumieć synonimy i literówki.", def.Notes);
+        Assert.Contains("users can search using synonyms, natural language phrases, and minor spelling errors", Doc(def.Id), StringComparison.Ordinal);
+    }
+
     [Fact]
     public void EdgeDiagnosticData_WarnsThatRequiredDataIsOffAndNotRecommended()
     {
-        // DiagnosticData = 0 wyłącza też wymagane dane diagnostyczne Edge, czego Microsoft nie zaleca: uwaga i opis mówią to wprost.
+        // DiagnosticData = 0 wyłącza też wymagane dane diagnostyczne Edge, czego Microsoft nie zaleca: ostrzeżenie i dokument mówią to wprost.
         var def = Get("privacy.edge-diagnostic-data");
         var warnings = string.Join(" ", def.Warnings);
         Assert.Contains("wymagane", warnings, StringComparison.Ordinal);
         Assert.Contains("Microsoft nie zaleca", warnings, StringComparison.Ordinal);
-        Assert.Contains("wymagane", def.Description, StringComparison.Ordinal);
+        Assert.Contains("wyłącza także wymagane dane diagnostyczne Edge", Doc(def.Id), StringComparison.Ordinal);
         Assert.Contains("Not recommended", Doc(def.Id), StringComparison.Ordinal);
     }
 
@@ -604,10 +652,11 @@ public class PrivacyCatalogTests
     }
 
     [Fact]
-    public void NotepadAi_DocConfirmsNotepadStarts()
+    public void NotepadAi_SaysWhenChangeShows_DocConfirmsNotepadStarts()
     {
         // Wartość wyłącza funkcje AI Notatnika: docs potwierdzają, że Notatnik po zmianie startuje, i wskazują źródło (dokument MS albo test).
         var doc = Doc("privacy.notepad-ai");
+        Assert.Equal("Zmianę widać po ponownym uruchomieniu Notatnika.", Get("privacy.notepad-ai").Description);
         Assert.Contains("po zmianie Notatnik się uruchamia", doc, StringComparison.Ordinal);
         Assert.True(
             doc.Contains("https://learn.microsoft.com/en-us/windows/client-management/manage-notepad")
@@ -637,14 +686,15 @@ public class PrivacyCatalogTests
     {
         var def = Get("privacy.diagnostic-data-required");
         Assert.Contains("ogranicz dane diagnostyczne do wymaganych", def.Title, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("ogranicz dane diagnostyczne do wymaganych", def.Description, StringComparison.OrdinalIgnoreCase);
-        foreach (var text in new[] { def.Title, def.Summary, def.Benefit!, def.Description, Doc(def.Id) })
+        Assert.Contains("tylko wymagane dane diagnostyczne", def.Summary, StringComparison.Ordinal);
+        Assert.Contains("Microsoft nadal otrzymuje dane wymagane", Assert.Single(def.Notes), StringComparison.Ordinal);
+        foreach (var text in new[] { def.Title, AllText(def), Doc(def.Id) })
         {
             Assert.DoesNotContain("wyłącz telemetri", text, StringComparison.OrdinalIgnoreCase);
         }
 
-        // Spec opisów 2026-10-26 (przegląd T3): komunikat „zarządza organizacja” to uwaga, nie zysk.
-        Assert.Contains("zarządza organizacja", string.Join(" ", def.Warnings), StringComparison.Ordinal);
+        // Komunikat „zarządza organizacja” niesie pole danych.
+        Assert.Equal(OrganizationNotice.Settings, def.OrganizationNotice);
         var doc = Doc(def.Id);
         Assert.Contains("AllowTelemetry=0", doc, StringComparison.Ordinal);
         Assert.Contains("Enterprise", doc, StringComparison.Ordinal);
@@ -674,8 +724,12 @@ public class PrivacyCatalogTests
         Assert.Null(def.Script);
         var warnings = string.Join(" ", def.Warnings);
         Assert.Contains("Windows Update", warnings, StringComparison.Ordinal);
+        Assert.Contains("Microsoft nie opisuje wyłączania tej usługi", warnings, StringComparison.Ordinal);
+        Assert.Contains(def.Notes, n => n.IndexOf("cofnij zmianę", StringComparison.Ordinal) >= 0);
+        Assert.Contains("Nie gwarantuje, że Windows przestanie wysyłać dane diagnostyczne.", def.Notes);
         // Spec opisów 2026-10-26: wynik obserwacji Windows Update tylko w dokumentacji, nie w programie.
         var doc = Doc(def.Id);
+        Assert.Contains("important information about update failures isn't sent", doc, StringComparison.Ordinal);
         Assert.Contains("ResultCode=2", doc, StringComparison.Ordinal);
         Assert.Contains("4 aktualizacje", doc, StringComparison.Ordinal);
         Assert.Contains("brak dokumentacji MS", doc, StringComparison.OrdinalIgnoreCase);

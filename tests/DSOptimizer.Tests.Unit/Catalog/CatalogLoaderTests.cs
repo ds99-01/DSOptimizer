@@ -1,5 +1,6 @@
 using System;
 using DSOptimizer.Core.Catalog;
+using DSOptimizer.Core.Localization;
 using DSOptimizer.Core.Model;
 using Xunit;
 
@@ -16,7 +17,6 @@ public class CatalogLoaderTests
             "kind": "tweak",
             "title": "Szybsze podmenu",
             "summary": "Krótki opis.",
-            "benefit": "Menu otwiera się od razu.",
             "description": "Opis",
             "risk": "safe",
             "scope": "user",
@@ -60,11 +60,22 @@ public class CatalogLoaderTests
     }
 
     [Fact]
-    public void Parse_Benefit_Read()
+    public void Load_RemovedBenefitField_SaysToUseSummary()
     {
-        Assert.Equal("Menu otwiera się od razu.", Assert.Single(LoadOne(FullTweak).Definitions).Benefit);
-        Assert.Null(Assert.Single(LoadOne(Minimal).Definitions).Benefit);
-        Assert.Throws<CatalogLoadException>(() => LoadOne(Minimal.Replace("\"summary\": \"s\"", "\"summary\": \"s\", \"benefit\": 5")));
+        // Także pusta wartość i null: stary katalog z --catalog ma dostać wskazówkę, a nie samo „nieznane pole”.
+        foreach (var value in new[] { "\"Zysk.\"", "\" \"", "null", "5" })
+        {
+            var json = Minimal.Replace("\"summary\"", "\n\"benefit\": " + value + ", \"summary\"");
+
+            var polish = Assert.Throws<CatalogLoadException>(() => LoadOne(json));
+            Assert.Equal("core.json (linia 2): pole 'benefit' usunięto – cały opis pozycji wpisz w 'summary'", polish.Message);
+
+            using (L.Use(UiLanguage.English))
+            {
+                var english = Assert.Throws<CatalogLoadException>(() => LoadOne(json));
+                Assert.Equal("core.json (line 2): the 'benefit' field was removed – put the whole item description in 'summary'", english.Message);
+            }
+        }
     }
 
     [Fact]
@@ -93,7 +104,6 @@ public class CatalogLoaderTests
         Assert.Equal(TweakKind.Tweak, tweak.Kind);
         Assert.Equal("Szybsze podmenu", tweak.Title);
         Assert.Equal("Krótki opis.", tweak.Summary);
-        Assert.Equal("Menu otwiera się od razu.", tweak.Benefit);
         Assert.Equal("Opis", tweak.Description);
         Assert.Equal(RiskLevel.Safe, tweak.Risk);
         Assert.Equal(TweakScope.User, tweak.Scope);
@@ -345,5 +355,49 @@ public class CatalogLoaderTests
         var ex = Assert.Throws<CatalogLoadException>(() => LoadOne(Minimal.Replace("\"kind\"", "\n\"effectAfter\": \"reboot\", \"kind\"")));
         Assert.Contains("core.json (linia 2)", ex.Message, StringComparison.Ordinal);
         Assert.Contains("reboot", ex.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Load_Notes_AreParsed()
+    {
+        Assert.Equal(new[] { "Pierwsza.", "Druga." }, Assert.Single(LoadOne(Minimal.Replace("\"kind\"", "\"notes\": [\"Pierwsza.\", \"Druga.\"], \"kind\"")).Definitions).Notes);
+        Assert.Empty(Assert.Single(LoadOne(Minimal).Definitions).Notes);
+        Assert.Throws<CatalogLoadException>(() => LoadOne(Minimal.Replace("\"kind\"", "\"notes\": \"tekst\", \"kind\"")));
+    }
+
+    [Fact]
+    public void Load_UndoWarnings_AreParsed()
+    {
+        const string Warnings = "\"warnings\": [\"Pierwsze.\", \"Drugie.\"], ";
+        Assert.Equal(new[] { 2 }, Assert.Single(LoadOne(Minimal.Replace("\"kind\"", Warnings + "\"undoWarnings\": [2], \"kind\"")).Definitions).UndoWarnings);
+        Assert.Empty(Assert.Single(LoadOne(Minimal).Definitions).UndoWarnings);
+    }
+
+    [Theory]
+    [InlineData("1")]
+    [InlineData("[\"1\"]")]
+    [InlineData("[1.5]")]
+    [InlineData("[99999999999]")]
+    public void Load_UndoWarningsNotIntegers_ReportsLine(string value)
+    {
+        var ex = Assert.Throws<CatalogLoadException>(() => LoadOne(Minimal.Replace("\"kind\"", "\n\"undoWarnings\": " + value + ", \"kind\"")));
+        Assert.Contains("core.json (linia 2): pole 'undoWarnings' musi być tablicą liczb całkowitych", ex.Message, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("settings", OrganizationNotice.Settings)]
+    [InlineData("edge", OrganizationNotice.Edge)]
+    public void Load_OrganizationNotice_IsParsed(string text, OrganizationNotice expected)
+    {
+        Assert.Equal(expected, Assert.Single(LoadOne(Minimal.Replace("\"kind\"", $"\"organizationNotice\": \"{text}\", \"kind\"")).Definitions).OrganizationNotice);
+        Assert.Null(Assert.Single(LoadOne(Minimal).Definitions).OrganizationNotice);
+    }
+
+    [Fact]
+    public void Load_OrganizationNoticeUnknownValue_ReportsLine()
+    {
+        var ex = Assert.Throws<CatalogLoadException>(() => LoadOne(Minimal.Replace("\"kind\"", "\n\"organizationNotice\": \"chrome\", \"kind\"")));
+        Assert.Contains("core.json (linia 2)", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("chrome", ex.Message, StringComparison.Ordinal);
     }
 }

@@ -10,7 +10,7 @@ public static class PrepText
 
     public static string PageSubtitle => L.T("Co sprawdzić po instalacji Windows. Program niczego tu nie instaluje ani nie zmienia.");
 
-    public static string RefreshButton => L.T("Odśwież stan");
+    public static string RefreshButton => L.T("Odśwież");
 
     // ---------- stany odczytu ----------
 

@@ -75,13 +75,19 @@ public class PerfVbsHvciTests
     public void VbsHvci_WarningsComeFromMicrosoftSources_NoUnsourcedClaims()
     {
         var def = Get();
-        var text = def.Description + " " + string.Join(" ", def.Warnings);
-        Assert.Contains("jądra", text, StringComparison.OrdinalIgnoreCase);
+        var text = string.Join(" ", def.Warnings.Concat(def.Notes).Prepend(def.Summary).Prepend(def.Description));
+        // Koszt stoi wprost w pierwszym ostrzeżeniu, które widać także w oknie potwierdzenia.
+        Assert.StartsWith("Słabsza ochrona jądra", def.Warnings[0], StringComparison.Ordinal);
+        Assert.Contains("Zabezpieczenia Windows pokażą ostrzeżenie", def.Warnings[0], StringComparison.Ordinal);
         Assert.Contains("czystych instalacjach", text, StringComparison.Ordinal);
         // Termin rozszerzenia (doniesienia prasowe, nie Microsoft) tylko w dokumencie – zasada 3 spec opisów 2026-10-26.
         Assert.DoesNotContain("października 2026", text, StringComparison.Ordinal);
         Assert.Contains("od października 2026", File.ReadAllText(Path.Combine(RepoRoot.Combine("docs", "tweaks"), "perf.vbs-hvci.md"), Encoding.UTF8), StringComparison.Ordinal);
-        Assert.Contains("Windows Security", text, StringComparison.Ordinal);
+        // Podstawa ostrzeżenia: cytaty Microsoftu w opisie pozycji.
+        var doc = File.ReadAllText(Path.Combine(RepoRoot.Combine("docs", "tweaks"), "perf.vbs-hvci.md"), Encoding.UTF8);
+        Assert.Contains("This feature helps prevent attacks that attempt to modify kernel-mode code for things like drivers.", doc, StringComparison.Ordinal);
+        Assert.Contains("HVCI also enforces the Microsoft vulnerable-driver blocklist", doc, StringComparison.Ordinal);
+        Assert.Contains("Zysk wydajności niepotwierdzony", def.Summary, StringComparison.Ordinal);
         Assert.Contains("UEFI", text, StringComparison.Ordinal);
         Assert.Contains("Secure Boot", text, StringComparison.Ordinal);
         Assert.Contains("restart", text, StringComparison.OrdinalIgnoreCase);
@@ -290,7 +296,8 @@ public class PerfVbsHvciTests
     public void Warnings_StateThatUndoWorksOnlyAfterApplyByThisTool()
     {
         var text = string.Join(" ", Get().Warnings);
-        Assert.Contains("tylko po zmianie wykonanej w DSOptimizerze", text, StringComparison.Ordinal);
+        Assert.Contains("Cofniesz tylko zmianę zrobioną w DSOptimizerze", text, StringComparison.Ordinal);
+        Assert.Contains("w Zabezpieczeniach Windows", text, StringComparison.Ordinal); // droga powrotu, gdy DSOptimizer nie ma czego cofnąć
     }
 
     // ---- silnik na fake'ach ----

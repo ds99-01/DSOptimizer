@@ -4,6 +4,7 @@
 Jest w programie jako ustawienie, ryzyko: bezpieczne. Przełącznik identyfikatora reklamowego zmienia się dwiema wartościami; test na VM 26H2 (Home i Pro) potwierdził stan przełącznika (zapis `1`/`1` włącza go, `0`/`0` wyłącza). dowód: stan przełącznika w Ustawieniach, treści nie obserwowano.
 
 ## Co zmienia
+- Identyfikator reklamowy to oznaczenie, którego aplikacje mogą używać do dopasowywania reklam.
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo` (w silniku `HKU\<SID zalogowanego>`), wartość `Enabled`, **DWord**, `0`.
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\CPSS\Store\AdvertisingInfo`, wartość `Value`, **DWord**, `0`; `scope=user`.
 - Pozycja zapisuje tylko te dwie wartości i **nie usuwa** wartości `Id` (REG_SZ) z `AdvertisingInfo\Id`, którą przełącznik w Ustawieniach przy wyłączaniu dodatkowo usuwa. W osobnym pomiarze na VM zapis też ją usuwał, więc samych wartości 0/0 w nim nie sprawdzano; sprawdził je test opisany w „Test VM”.

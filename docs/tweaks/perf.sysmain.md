@@ -27,7 +27,7 @@ Odczyt z VM Home i Pro (build 26300.9457), 2026-10-18 (Home = Pro):
 
 ## Ryzyka i ostrzeżenia
 - `risk=experimental`.
-- Ostrzeżenie w katalogu: „Microsoft nie podaje skutków wyłączenia tej usługi, a korzyść nie jest udokumentowana.”
+- Ostrzeżenie w katalogu: „Według Microsoftu ta usługa poprawia wydajność systemu. Microsoft nie podaje skutków jej wyłączenia.”
 - Tabela usług MS mówi „No guidance”, a korzyść nie jest zmierzona. Działające usługi zależne mogą zablokować zatrzymanie; wtedy zmiana jest wycofywana.
 - Opis z poprzedniej wersji obiecywał poprawę na NVMe i mniejsze zużycie CPU. Żadnego z tych twierdzeń nie potwierdza źródło MS, więc nie wchodzą do katalogu.
 

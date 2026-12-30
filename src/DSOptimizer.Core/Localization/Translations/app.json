@@ -122,18 +122,6 @@
       "en": "Show all"
     },
     {
-      "pl": "Co zyskasz",
-      "en": "What you gain"
-    },
-    {
-      "pl": "Co zmienia",
-      "en": "What it changes"
-    },
-    {
-      "pl": "Restart po zmianie",
-      "en": "Restart after change"
-    },
-    {
       "pl": "Identyfikator",
       "en": "ID"
     },
@@ -194,28 +182,8 @@
       "en": "Opens a system window"
     },
     {
-      "pl": "Tej operacji nie można cofnąć",
-      "en": "This operation can't be undone"
-    },
-    {
-      "pl": "Wymagany",
-      "en": "Required"
-    },
-    {
-      "pl": "Niewymagany",
-      "en": "Not required"
-    },
-    {
-      "pl": "Nie dotyczy",
-      "en": "Not applicable"
-    },
-    {
-      "pl": "Dostępne",
-      "en": "Available"
-    },
-    {
-      "pl": "Niedostępne",
-      "en": "Not available"
+      "pl": "Wyłączona – punkty przywracania nie powstają",
+      "en": "Off – restore points aren't created"
     },
     {
       "pl": "Sprawdzanie stanu…",
@@ -266,8 +234,8 @@
       "en": "Stopping…"
     },
     {
-      "pl": "Zatrzymanie kończy bieżący krok i nie zaczyna następnych.",
-      "en": "Stopping finishes the current step and doesn't start the next ones."
+      "pl": "Kończy bieżący krok i nie zaczyna następnych. Zrobione zmiany zostają.",
+      "en": "Finishes the current step, then stops. Changes already made stay."
     },
     {
       "pl": "Ukryj szczegóły techniczne",
@@ -364,6 +332,10 @@
     {
       "pl": "{0}, użytkownik {1}",
       "en": "{0}, user {1}"
+    },
+    {
+      "pl": "Uruchom: {0}",
+      "en": "Run: {0}"
     },
     {
       "pl": "Pliki logu (*.log)|*.log",

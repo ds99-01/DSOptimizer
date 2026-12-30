@@ -126,7 +126,7 @@
     </DataTemplate>
   </UserControl.Resources>
 
-  <!-- Tytuł + podtytuł (jak Ustawienia) i „Odśwież stan” (jak Specyfikacja); kroki przewijane -->
+  <!-- Tytuł + podtytuł (jak Ustawienia) i „Odśwież” (jak Specyfikacja); kroki przewijane -->
   <DockPanel>
     <Grid DockPanel.Dock="Top" Margin="0,0,0,18">
       <Grid.ColumnDefinitions>

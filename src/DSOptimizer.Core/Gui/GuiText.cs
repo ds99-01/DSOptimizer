@@ -41,7 +41,7 @@ public static class GuiText
         _ => group,
     };
 
-    /// <summary>Podpowiedź przy żarówce na pozycji sugerowanej (wariant C, wybór autora 2026-10-21).</summary>
+    /// <summary>Podpowiedź przy oznaczeniu pozycji sugerowanej: słowo „Sugerowane” w wierszu ustawień, żarówka w Autostarcie.</summary>
     public static string SuggestedTooltip => L.T("Sugerowane. Program sam tego nie zaznacza: użyj przycisku „Zaznacz sugerowane” albo zaznacz pozycję ręcznie.");
 
     /// <summary>Wiersz „Działa w edycjach: …” dla pozycji z polem editions.</summary>
@@ -67,6 +67,13 @@ public static class GuiText
         RiskLevel.Experimental => L.T("eksperymentalne"),
         _ => throw new ArgumentOutOfRangeException(nameof(risk), risk, null),
     };
+
+    /// <summary>Nazwa ryzyka wielką literą („Ostrożnie”): samodzielne słowo w panelu, w wierszu listy i w oknie potwierdzenia.</summary>
+    public static string RiskLabel(RiskLevel risk)
+    {
+        var name = RiskName(risk);
+        return char.ToUpper(name[0], L.Culture) + name.Substring(1);
+    }
 
     /// <summary>Podpowiedź i nazwa dla czytnika ekranu wskaźnika ryzyka (trzy kreski): „Ryzyko: bezpieczne”.</summary>
     public static string RiskToolTip(RiskLevel risk) => L.F("Ryzyko: {0}", RiskName(risk));
@@ -141,17 +148,14 @@ public static class GuiText
     /// </summary>
     public static string ItemRowSubtitle(string stateText, RebootPendingKind? pending) => pending switch
     {
-        RebootPendingKind.Applied => L.F("{0}. Czeka na ponowne uruchomienie.", stateText),
-        RebootPendingKind.Undone => L.T("Cofnięta. Czeka na ponowne uruchomienie."),
+        RebootPendingKind.Applied => L.F("{0}. Czeka na restart.", stateText),
+        RebootPendingKind.Undone => L.T("Cofnięta. Czeka na restart."),
         _ => stateText,
     };
 
-    /// <summary>Nazwa wiersza listy pozycji dla czytnika ekranu: tytuł i drugi wiersz (stan albo rodzaj akcji).</summary>
-    public static string ItemRowName(string title, string subtitle) => $"{title}, {subtitle}";
-
-    /// <summary>Opis wiersza dla czytnika ekranu: podsumowanie, a dla pozycji sugerowanej dopisek „Sugerowane.” (nazwa wiersza bez zmian).</summary>
-    public static string ItemRowHelp(string summary, bool suggested)
-        => !suggested ? summary : summary.Length == 0 ? L.T("Sugerowane.") : L.F("{0} Sugerowane.", summary);
+    /// <summary>Nazwa wiersza listy pozycji dla czytnika ekranu: tytuł, stan albo rodzaj akcji, a przy sugerowanej „Sugerowana”.</summary>
+    public static string ItemRowName(string title, string state, bool suggested)
+        => suggested ? $"{title}, {state}, {L.T("Sugerowana")}" : $"{title}, {state}";
 
     /// <summary>Linia dziennika, gdy operacja dostała id spoza wczytanego katalogu (np. „Cofnij” z historii).</summary>
     public static string ItemNotFound(GuiOperation operation, string id)
@@ -227,10 +231,6 @@ public static class GuiText
     /// <summary>Opis licznika pozycji „Autostart” w menu (czytnik ekranu, podpowiedź).</summary>
     public static string AutostartCounterDescription(int count) => L.P("{0} pozycja autostartu", "{0} pozycje autostartu", "{0} pozycji autostartu", count);
 
-    /// <summary>Opis licznika strony „Instalacja” w menu (pozycje listy apps.json): „35 aplikacji na liście”.</summary>
-    public static string InstallCounterDescription(int count)
-        => L.P("{0} aplikacja na liście", "{0} aplikacje na liście", "{0} aplikacji na liście", count);
-
     /// <summary>Opis licznika strony „Historia zmian” w menu (aktywne zmiany): „3 aktywne zmiany”.</summary>
     public static string HistoryCounterDescription(int count) => L.P("{0} aktywna zmiana", "{0} aktywne zmiany", "{0} aktywnych zmian", count);
 
@@ -273,7 +273,7 @@ public static class GuiText
 
         if (selected == 0)
         {
-            return L.T("Kliknij dwukrotnie wiersz albo pole wyboru, żeby dodać do zmiany.");
+            return L.T("Zaznacz to, co chcesz zmienić.");
         }
 
         var title = L.P("Zaznaczono {0} pozycję", "Zaznaczono {0} pozycje", "Zaznaczono {0} pozycji", selected);
@@ -287,13 +287,20 @@ public static class GuiText
             : L.F("{0}: {1} do zastosowania, {2} do cofnięcia", title, toApply, toUndo);
     }
 
-    /// <summary>Podpowiedź paska na stronie „Naprawy i narzędzia” przy 0 zaznaczonych: tam dwuklik uruchamia pozycję, nie dodaje jej do zmiany.</summary>
-    public static string ServiceSelectionHint => L.T("Dwuklik albo „Uruchom” uruchamia pozycję.");
+    /// <summary>Podpowiedź paska na stronie „Naprawy i narzędzia” przy 0 zaznaczonych: naprawę się uruchamia, a nie dodaje do zmiany.</summary>
+    public static string ServiceSelectionHint => L.T("Naprawę uruchamia przycisk w wierszu albo „Uruchom” w panelu.");
 
-    public static string ServiceSelectionHintDetails => L.T("Ochronę systemu dodaje się do zmiany polem wyboru albo dwuklikiem.");
+    /// <summary>Dopisek w nagłówku sekcji z akcjami, raz zamiast w każdym wierszu.</summary>
+    public static string ActionSectionNote => L.T("uruchamiane od razu po potwierdzeniu, bez cofania");
 
-    /// <summary>Druga linia paska: restarty i punkt przywracania (ten dotyczy tylko „Zastosuj”, więc wymaga <paramref name="hasApplicable"/>).</summary>
-    public static string SelectionBarDetails(int rebootCount, bool hasApplicable, bool restorePoint)
+    /// <summary>Jak włączyć ochronę systemu, gdy bez niej nie ma punktu przywracania (okno potwierdzenia i wynik serii).</summary>
+    public static string TurnOnProtectionHint => L.T("Włączysz ją w „Naprawach i narzędziach”, pozycja „Ochrona systemu”.");
+
+    /// <summary>
+    /// Druga linia paska: restarty i punkt przywracania (ten dotyczy tylko „Zastosuj”, więc wymaga <paramref name="hasApplicable"/>).
+    /// <paramref name="protectionEnabled"/> = ochrona systemu włączona; null = nie wiadomo, program i tak spróbuje.
+    /// </summary>
+    public static string SelectionBarDetails(int rebootCount, bool hasApplicable, bool restorePoint, bool? protectionEnabled)
     {
         if (rebootCount < 0)
         {
@@ -311,9 +318,12 @@ public static class GuiText
 
         if (hasApplicable)
         {
-            parts.Add(restorePoint
-                ? L.T("Przed zastosowaniem program spróbuje utworzyć punkt przywracania.")
-                : L.T("Bez punktu przywracania."));
+            parts.Add((restorePoint, protectionEnabled) switch
+            {
+                (false, _) => L.T("Bez punktu przywracania."),
+                (true, false) => L.T("Punkt przywracania nie powstanie – ochrona systemu jest wyłączona."),
+                _ => L.T("Przed zastosowaniem program spróbuje utworzyć punkt przywracania."),
+            });
         }
 
         return string.Join(" ", parts);
@@ -324,23 +334,6 @@ public static class GuiText
         => createsRestorePoint
             ? L.T("Przed zmianami zostanie utworzony punkt przywracania, jeśli ochrona systemu jest włączona.")
             : L.T("Punkt przywracania nie zostanie utworzony (wyłączony w Ustawieniach).");
-
-    /// <summary>Linia panelu szczegółów: czy tweak jest w serii i do którego przycisku trafi (stan już zastosowany → „Cofnij”).</summary>
-    public static string SeriesLine(bool inSeries, bool canApply, bool canUndo)
-    {
-        if (!inSeries)
-        {
-            return L.T("Nie w serii – kliknij dwukrotnie wiersz, żeby dodać");
-        }
-
-        return (canApply, canUndo) switch
-        {
-            (true, false) => L.T("W serii – trafi do „Zastosuj”"),
-            (false, true) => L.T("W serii – już zastosowana, trafi do „Cofnij”"),
-            (true, true) => L.T("W serii – możesz ją zastosować albo cofnąć"),
-            _ => L.T("W serii – teraz nie da się jej zastosować ani cofnąć"),
-        };
-    }
 
     /// <summary>Podpowiedź pola wyboru tweaka: co da zaznaczenie przy bieżącym stanie.</summary>
     public static string SelectHint(bool canApply, bool canUndo) => (canApply, canUndo) switch
@@ -383,16 +376,21 @@ public static class GuiText
     public static string UrlCopied(string url)
         => L.F("Skopiowano adres: {0}", url ?? throw new ArgumentNullException(nameof(url)));
 
-    /// <summary>Linia ostrzeżenia po odmowie otwarcia strony repozytorium: powód i wynik kopiowania adresu do schowka.</summary>
-    public static string OpenUrlFailed(string reason, bool copied)
+    /// <summary>Linia ostrzeżenia po odmowie otwarcia strony: powód i wynik kopiowania do schowka adresu, który miał się otworzyć.</summary>
+    public static string OpenUrlFailed(string reason, string url, bool copied)
     {
         if (reason is null)
         {
             throw new ArgumentNullException(nameof(reason));
         }
 
+        if (url is null)
+        {
+            throw new ArgumentNullException(nameof(url));
+        }
+
         return copied
-            ? L.F("Nie udało się otworzyć strony: {0} Skopiowano adres: {1}", reason, ProductInfo.RepositoryUrl)
+            ? L.F("Nie udało się otworzyć strony: {0} Skopiowano adres: {1}", reason, url)
             : L.F("Nie udało się otworzyć strony: {0} Nie udało się też skopiować adresu.", reason);
     }
 
@@ -432,12 +430,18 @@ public static class GuiText
     public static string RebootBannerText(int count)
         => L.P("{0} zmiana zadziała dopiero po ponownym uruchomieniu komputera.", "{0} zmiany zadziałają dopiero po ponownym uruchomieniu komputera.", "{0} zmian zadziała dopiero po ponownym uruchomieniu komputera.", count);
 
-    /// <summary>Wynik serii i baner: skutek zmian widać dopiero po restarcie Eksploratora.</summary>
-    public static string ExplorerRestartTitle => L.T("Efekt będzie widać po restarcie Eksploratora.");
+    /// <summary>Kiedy widać skutek jednej pozycji: linia dziennika po zmianie i uwaga w oknie potwierdzenia.</summary>
+    public static string EffectNote(EffectAfter effect)
+        => effect == EffectAfter.ExplorerRestart
+            ? L.T("Efekt będzie widać po ponownym uruchomieniu Eksploratora.")
+            : L.T("Zmiana zadziała po ponownym zalogowaniu.");
 
-    /// <summary>Ile zmian czeka na restart Eksploratora i co ten restart przerwie (kliknięcie przycisku obok jest zgodą, bez drugiego pytania).</summary>
-    public static string ExplorerRestartText(int count)
-        => L.P("{0} zmiana czeka na restart Eksploratora. Restart zamknie otwarte okna folderów i przerwie trwające w nich kopiowanie.", "{0} zmiany czekają na restart Eksploratora. Restart zamknie otwarte okna folderów i przerwie trwające w nich kopiowanie.", "{0} zmian czeka na restart Eksploratora. Restart zamknie otwarte okna folderów i przerwie trwające w nich kopiowanie.", count);
+    /// <summary>Wynik serii i baner: ile zmian widać dopiero po restarcie Eksploratora.</summary>
+    public static string ExplorerRestartTitle(int count)
+        => L.P("{0} zmiana czeka na restart Eksploratora.", "{0} zmiany czekają na restart Eksploratora.", "{0} zmian czeka na restart Eksploratora.", count);
+
+    /// <summary>Co restart Eksploratora przerwie. Stoi zawsze obok przycisku: jego kliknięcie jest zgodą, bez drugiego pytania.</summary>
+    public static string ExplorerRestartText => L.T("Restart zamknie otwarte okna folderów i przerwie kopiowanie.");
 
     public static string ExplorerRestartButton => L.T("Uruchom ponownie Eksplorator");
 

@@ -39,6 +39,7 @@ Brak detekcji (`kind=action`). **Brak cofnięcia** (brak journala): odszyfrowani
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`. Dosłownie z MS: „Calling the Decrypt method leaves data unprotected.”; po zakończeniu odszyfrowywania wszystkie protektory klucza na woluminie są usuwane.
+- Ostrzeżenia w katalogu: „Odszyfrowany dysk nie chroni danych po kradzieży komputera.” oraz „DSOptimizer tego nie cofnie. Szyfrowanie włączysz ponownie w Ustawieniach Windows.” Uwagi w katalogu: „Odszyfrowywanie działa w tle, także po restarcie komputera, i może potrwać.” oraz „Windows może zaszyfrować dysk ponownie, np. gdy wymaga tego firma lub szkoła.”
 - Brak cofnięcia; akcja nie czeka na koniec (postęp: kolejne uruchomienie albo Ustawienia).
 - Klucze automatycznego odblokowania innych dysków (0x80310029): `Failed`, akcja ich nie usuwa. Ręcznie: `Clear-BitLockerAutoUnlock`, jeśli to świadoma decyzja.
 - Bez `sec.bitlocker-prevent-auto` szyfrowanie urządzenia może ruszyć ponownie (niezmierzone; MS tego nie opisuje). Polityka firmowa lub szkolna może wymagać szyfrowania albo zaszyfrować dysk ponownie.

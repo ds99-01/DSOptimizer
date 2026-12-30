@@ -74,8 +74,8 @@
       "en": "Create a restore point before changes"
     },
     {
-      "pl": "Przed pierwszą zmianą każdego „Zastosuj” (pojedynczego i w serii) program próbuje utworzyć punkt przywracania Windows. Gdy się nie uda, na przykład przy wyłączonej ochronie systemu, zmiany i tak zostaną wprowadzone, a dziennik pokaże ostrzeżenie. Nie dotyczy „Cofnij” ani akcji.",
-      "en": "Before the first change of every \"Apply\" (single or in a batch), the program tries to create a Windows restore point. If that fails, for example when System Protection is off, the changes are still made and the log shows a warning. This doesn't apply to \"Undo\" or to actions."
+      "pl": "Program próbuje utworzyć punkt przywracania przed zmianami. Gdy się nie uda, zmiany i tak zostaną wprowadzone, a dziennik pokaże ostrzeżenie.",
+      "en": "The program tries to create a restore point before changes. If that fails, the changes are still made and the log shows a warning."
     },
     {
       "pl": "Wygląd i język",
@@ -98,8 +98,8 @@
       "en": "Dark"
     },
     {
-      "pl": "Systemowy zmienia się razem z motywem Windows. Pasek marki i menu zostają grafitowe.",
-      "en": "\"System\" follows the Windows theme. The brand bar and the menu stay graphite."
+      "pl": "Systemowy zmienia się razem z motywem Windows.",
+      "en": "\"System\" follows the Windows theme."
     },
     {
       "pl": "Autor",
@@ -188,6 +188,10 @@
     {
       "pl": "Wesprzyj projekt",
       "en": "Support the project"
+    },
+    {
+      "pl": "Nie udało się otworzyć pełnego opisu.",
+      "en": "Couldn't open the full description."
     },
     {
       "pl": "Nie udało się otworzyć strony wsparcia.",

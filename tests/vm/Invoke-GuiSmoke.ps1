@@ -22,7 +22,7 @@ Opis działania:
     (z oknem głównym), brak zdarzeń .NET Runtime / Application Error / WER od startu, brak linii ERROR w
     %ProgramData%\DSOptimizer\logs\*.log. Sonda UI (UI Automation w sesji 'dso', bez myszy): pozycja menu „Historia zmian” otwiera
     stronę (HistoryMenu); po zastosowaniu „Szybsze otwieranie podmenu” (ux.menu-delay, safe, „Zastosuj (1)” bez potwierdzenia) wiersz
-    historii ma stan „Aktywna” (HistoryEntryActive); w stanie normalnym i po maksymalizacji okna WM_NCHITTEST daje HTCAPTION w środku paska marki i 2 px nad
+    historii ma stan „Zastosowana” (HistoryEntryActive); w stanie normalnym i po maksymalizacji okna WM_NCHITTEST daje HTCAPTION w środku paska marki i 2 px nad
     jego dolną krawędzią, a HTCLIENT 2 px pod nim (CaptionHitTest); prawdziwa mysz rozwija filtry „Ryzyko”, „Pokaż” i „Filtr” i zmienia ich wartość
     (FilterRiskOpened/Selected, FilterShowOpened/Selected, FilterHistoryOpened/Selected); klik w tytuł wiersza tweaka tylko go wybiera, dwuklik przełącza pole wyboru i drugi wraca,
     klik i dwuklik w znacznik uruchomienia panelu „Zarządzanie komputerem” otwierają dokładnie jedno okno mmc.exe (RowClickPreview, RowDoubleClickToggles,

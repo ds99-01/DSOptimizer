@@ -129,11 +129,13 @@ public class PanelsCatalogTests
     }
 
     [Fact]
-    public void DevicesPrinters_UsesShellNamespaceOfDevicesAndPrintersAndWarnsAboutShellGuard()
+    public void DevicesPrinters_UsesShellNamespaceOfDevicesAndPrintersAndNotesShellGuard()
     {
         var def = Get("panels.devices-printers");
         Assert.Equal("Urządzenia i drukarki", def.Title);
-        Assert.Contains(def.Warnings, w => w.Contains("Eksploratora", StringComparison.Ordinal));
+        // Pozycja niczego nie zmienia, więc wymóg Eksploratora jest uwagą, a nie ostrzeżeniem o szkodzie.
+        Assert.Empty(def.Warnings);
+        Assert.Contains("Wymaga Eksploratora zalogowanego konta", Assert.Single(def.Notes), StringComparison.Ordinal);
     }
 
     [Fact]

@@ -76,15 +76,14 @@ public class BuiltInCatalogTests
     }
 
     [Fact]
-    public void Definitions_TweakAndAction_HaveBenefit()
+    public void Definitions_HaveOneDescription()
     {
-        var definitions = CatalogLoader.Load(BuiltInCatalog.Sources).Definitions;
-        var withBenefit = definitions.Where(d => d.Kind != TweakKind.Panel).ToList();
+        Assert.All(CatalogLoader.Load(BuiltInCatalog.Sources).Definitions, d => Assert.False(string.IsNullOrWhiteSpace(d.Summary), $"{d.Id}: brak opisu"));
 
-        Assert.Equal(66, withBenefit.Count);
-        Assert.All(withBenefit, d => Assert.False(string.IsNullOrWhiteSpace(d.Benefit), $"{d.Id}: brak benefit"));
-        Assert.All(withBenefit, d => Assert.True(d.Benefit!.Length <= CatalogValidator.BenefitMaxLength, $"{d.Id}: benefit ma {d.Benefit.Length} znaków"));
-        Assert.All(definitions.Where(d => d.Kind == TweakKind.Panel), d => Assert.Null(d.Benefit));
+        // Pole benefit nie wraca do żadnego pliku katalogu, także testowego dla VM.
+        var sources = BuiltInCatalog.Sources.Select(source => source.Json)
+            .Append(File.ReadAllText(RepoRoot.Combine("tests", "vm", "catalog", "vm-test-catalog.json")));
+        Assert.All(sources, json => Assert.DoesNotContain("\"benefit\"", json, StringComparison.Ordinal));
     }
 
     [Fact]

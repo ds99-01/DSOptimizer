@@ -22,8 +22,9 @@ Home i Pro (odczyt 2026-10-22): `SPP\Clients` bez wpisu, `vssadmin list shadowst
 
 ## Ryzyka i ostrzeżenia
 - `risk=safe`.
-- Ostrzeżenia w katalogu: „Cofnięcie wyłącza ochronę: nowe punkty nie powstaną, a z istniejących nie przywrócisz systemu (zostają na dysku).” oraz „Samo włączenie nie tworzy punktu – pierwszy powstanie przed zmianą albo po „Utwórz punkt przywracania teraz”.”
-- Pełna treść pierwszego ostrzeżenia: „Wyłączenie ochrony systemu blokuje tworzenie nowych punktów przywracania i przywracanie systemu z istniejących. Istniejące punkty zostają na dysku (zajmują miejsce) i wrócą po ponownym włączeniu ochrony; usunąć je można w oknie »Ochrona systemu« (Konfiguruj → Usuń).”
+- Ostrzeżenie w katalogu: „Cofnięcie wyłącza ochronę. Bez niej nie utworzysz nowych punktów przywracania ani nie wrócisz do starych.”
+- Uwaga w katalogu: „Pierwszy punkt powstanie dopiero przed następną zmianą albo po „Utwórz punkt przywracania teraz”.”
+- Pełna treść ostrzeżenia: „Wyłączenie ochrony systemu blokuje tworzenie nowych punktów przywracania i przywracanie systemu z istniejących. Istniejące punkty zostają na dysku (zajmują miejsce) i wrócą po ponownym włączeniu ochrony; usunąć je można w oknie »Ochrona systemu« (Konfiguruj → Usuń).”
 - Limit miejsca ustawia Windows (3% dysku C: na zmierzonej maszynie); program go nie zmienia.
 - Samo włączenie nie tworzy punktu. Wyłączenie ochrony „z kasowaniem punktów” (`vssadmin delete shadows`) to osobna, nieodwracalna operacja, której tu nie ma i której nie mierzono.
 

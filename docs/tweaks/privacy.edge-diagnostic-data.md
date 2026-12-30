@@ -30,7 +30,7 @@ Odczyt z VM Home i Pro (angielski Windows), 2026-11-07: klucz `HKLM\SOFTWARE\Pol
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`, `suggested=false`: `DiagnosticData` = 0 wyłącza także wymagane dane diagnostyczne Edge („'Off' turns off required and optional diagnostic data collection”), a Microsoft tego nie zaleca („Off (Not recommended)”). Wartość `0` zostaje, bo tak zapisują ją źródła i z nią test dał skutek.
-- Ostrzeżenia w katalogu: „Wyłącza też wymagane dane diagnostyczne Edge, czego Microsoft nie zaleca.” oraz „Edge pokaże przy ustawieniach danych diagnostycznych i opinii informację, że zarządza nimi organizacja, i nie pozwoli ich zmienić.”
+- Ostrzeżenie w katalogu: „Wyłącza także dane wymagane, czego Microsoft nie zaleca.” Napis o organizacji w programie (`organizationNotice` = `edge`): „Edge traktuje te ustawienia jako narzucone przez organizację i nie pozwala ich zmienić.”
 - Brzmienia ustawień Edge i informacji o organizacji po polsku nie odczytano, dlatego teksty programu po polsku opisują je bez cytatu; po angielsku: „Required diagnostic data”, „Send optional diagnostic data to improve Microsoft products”, „Feedback”, „This setting is managed by your organization”.
 
 ## Test VM

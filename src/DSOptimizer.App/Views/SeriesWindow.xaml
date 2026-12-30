@@ -42,16 +42,29 @@
       </Grid>
     </DataTemplate>
 
-    <!-- Wiersz „nazwa – wartość”: kolumna nazw wspólna dla całej tabeli (SharedSizeGroup) -->
+    <!-- Wiersz „nazwa – wartość”: kolumna nazw wspólna dla całej tabeli (SharedSizeGroup), pod wartością opcjonalny szary wiersz (Hint).
+         Etykieta 13 px o 1 px niżej = wspólna linia pisma z wartością 14 px. -->
     <DataTemplate x:Key="FactTemplate" DataType="{x:Type gui:SeriesFact}">
-      <Grid>
+      <Grid Margin="0,0,0,5">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto" SharedSizeGroup="FactName" />
           <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <TextBlock Style="{StaticResource DetailKeyText}" Text="{Binding Name}" />
-        <TextBlock Grid.Column="1" Style="{StaticResource DetailValueText}" TextWrapping="Wrap" TextTrimming="None" Margin="0,0,0,5"
-                   Text="{Binding Value}" />
+        <TextBlock Style="{StaticResource DetailKeyText}" Margin="0,1,16,0" Text="{Binding Name}" />
+        <StackPanel Grid.Column="1">
+          <TextBlock Style="{StaticResource DetailValueText}" TextWrapping="Wrap" TextTrimming="None" Text="{Binding Value}" />
+          <TextBlock Text="{Binding Hint}">
+            <TextBlock.Style>
+              <Style TargetType="TextBlock" BasedOn="{StaticResource WrappedSubText}">
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding Hint}" Value="{x:Null}">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </TextBlock.Style>
+          </TextBlock>
+        </StackPanel>
       </Grid>
     </DataTemplate>
     <DataTemplate x:Key="TechnicalTemplate" DataType="{x:Type gui:SeriesFact}">
@@ -66,7 +79,144 @@
       </Grid>
     </DataTemplate>
 
-    <!-- Pozycja potwierdzenia: miernik ryzyka (bez niego przy usuwaniu aplikacji), tytuł, opis, uwagi, ostrzeżenia,
+    <!-- Akapit, którego może nie być: pusty nie zajmuje miejsca -->
+    <Style x:Key="OptionalBodyText" TargetType="TextBlock" BasedOn="{StaticResource BodyText}">
+      <Style.Triggers>
+        <Trigger Property="Text" Value="">
+          <Setter Property="Visibility" Value="Collapsed" />
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <!-- Szewron wiersza w sekcjach potwierdzenia: E76C zwinięte, E70D rozwinięte (jak TechnicalDetailsExpander). Cel 24×22, glif 4 px od krawędzi.
+         Osobny przycisk, a nie cały wiersz, żeby czytnik ekranu czytał ostrzeżenia jako tekst; mysz rozwija klikiem w cały wiersz. -->
+    <Style x:Key="RowChevronButton" TargetType="views:ExpandButton">
+      <Setter Property="Width" Value="24" />
+      <Setter Property="Height" Value="22" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FocusVisualStyle" Value="{StaticResource BrandFocusVisual}" />
+      <Setter Property="Command" Value="{Binding ToggleCommand}" />
+      <Setter Property="IsExpanded" Value="{Binding IsExpanded}" />
+      <Setter Property="AutomationProperties.Name" Value="{Binding ToggleName}" />
+      <Setter Property="AutomationProperties.HelpText" Value="{Binding ToggleHelp}" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="views:ExpandButton">
+            <Border Background="Transparent">
+              <TextBlock x:Name="Glyph" FontFamily="{StaticResource CaptionIconFont}" FontSize="10" Margin="0,0,4,0" HorizontalAlignment="Right"
+                         VerticalAlignment="Center" Text="&#xE76C;" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsExpanded" Value="True">
+                <Setter TargetName="Glyph" Property="Text" Value="&#xE70D;" />
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Glyph" Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Rozwinięcie pozycji w obu sekcjach: opis i uwagi, których nie widać wyżej, konto, organizacja i restart tej pozycji, „Gdzie / Zmiana” z podglądu -->
+    <DataTemplate x:Key="ItemDetailsTemplate" DataType="{x:Type vm:SeriesItemViewModel}">
+      <StackPanel Margin="0,2,0,8">
+        <TextBlock Style="{StaticResource OptionalBodyText}" Margin="0,0,0,3" Text="{Binding HiddenSummary}" />
+        <ItemsControl ItemsSource="{Binding HiddenNotes}" Focusable="False">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <TextBlock Style="{StaticResource BodyText}" Margin="0,0,0,3" Text="{Binding}" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ItemsControl ItemsSource="{Binding Technical}" ItemTemplate="{StaticResource TechnicalTemplate}" Focusable="False"
+                      Grid.IsSharedSizeScope="True" Margin="0,3,0,0" />
+      </StackPanel>
+    </DataTemplate>
+
+    <!-- Sekcja „Przeczytaj przed…”: kreski, tytuł · ryzyko słowem, ostrzeżenia z trójkątem, a gdy ich nie ma, uwagi zwykłym tekstem;
+         przy zastosowaniu pozycja bez ostrzeżeń i uwag pokazuje opis -->
+    <DataTemplate x:Key="ReadFirstTemplate" DataType="{x:Type vm:SeriesItemViewModel}">
+      <Grid Margin="0,8,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="30" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid x:Name="ItemRow" Grid.ColumnSpan="2" Background="Transparent" Cursor="Hand">
+          <Grid.InputBindings>
+            <MouseBinding MouseAction="LeftClick" Command="{Binding ToggleCommand}" />
+          </Grid.InputBindings>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="30" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <ContentPresenter Content="{Binding Risk}" ContentTemplate="{StaticResource RiskMeterTemplate}" VerticalAlignment="Top" Margin="0,4,0,0" />
+          <StackPanel Grid.Column="1">
+            <DockPanel>
+              <!-- 20 = wysokość linii tytułu, żeby przycisk nie podnosił wiersza -->
+              <views:ExpandButton DockPanel.Dock="Right" Height="20" Style="{StaticResource RowChevronButton}" />
+              <WrapPanel>
+                <TextBlock Style="{StaticResource ItemTitleText}" FontWeight="SemiBold" Text="{Binding Title}" />
+                <TextBlock Style="{StaticResource SubText}" Margin="6,2,0,0" Text="{Binding RiskText, StringFormat='· {0}'}" />
+              </WrapPanel>
+            </DockPanel>
+            <ItemsControl ItemsSource="{Binding Warnings}" ItemTemplate="{StaticResource SeriesWarningTemplate}" Focusable="False" />
+            <ItemsControl ItemsSource="{Binding VisibleNotes}" Focusable="False">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <TextBlock Style="{StaticResource BodyText}" Margin="0,3,0,0" Text="{Binding}" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Style="{StaticResource OptionalBodyText}" Margin="0,3,0,0" Text="{Binding VisibleSummary}" />
+          </StackPanel>
+        </Grid>
+        <ContentPresenter Grid.Row="1" Grid.Column="1" Margin="0,4,0,0" Content="{Binding}" ContentTemplate="{StaticResource ItemDetailsTemplate}"
+                          Visibility="{Binding IsExpanded, Converter={StaticResource BoolToVisibility}}" />
+      </Grid>
+    </DataTemplate>
+
+    <!-- Sekcja „Pozostałe”: sam tytuł; bezpieczne, odwracalne i bez ostrzeżeń, więc resztę mówi rozwinięcie -->
+    <DataTemplate x:Key="OtherItemTemplate" DataType="{x:Type vm:SeriesItemViewModel}">
+      <StackPanel>
+        <DockPanel x:Name="ItemRow" MinHeight="22" Background="Transparent" Cursor="Hand">
+          <DockPanel.InputBindings>
+            <MouseBinding MouseAction="LeftClick" Command="{Binding ToggleCommand}" />
+          </DockPanel.InputBindings>
+          <views:ExpandButton DockPanel.Dock="Right" Style="{StaticResource RowChevronButton}" />
+          <TextBlock Style="{StaticResource BodyText}" VerticalAlignment="Center" Text="{Binding Title}" />
+        </DockPanel>
+        <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource ItemDetailsTemplate}"
+                          Visibility="{Binding IsExpanded, Converter={StaticResource BoolToVisibility}}" />
+      </StackPanel>
+    </DataTemplate>
+
+    <!-- Nagłówek sekcji; pusta sekcja (null) go nie ma, „Pozostałe” bez „Przeczytaj…” też nie -->
+    <Style x:Key="ItemSectionHeader" TargetType="TextBlock" BasedOn="{StaticResource SectionHeaderText}">
+      <Style.Triggers>
+        <Trigger Property="Text" Value="">
+          <Setter Property="Visibility" Value="Collapsed" />
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <!-- Lista sekcji: nazwę ma dla czytnika ekranu; pusta znika, żeby nie zostawić grupy bez nazwy -->
+    <Style x:Key="ItemSectionList" TargetType="views:SectionList">
+      <Setter Property="Focusable" Value="False" />
+      <Style.Triggers>
+        <Trigger Property="HasItems" Value="False">
+          <Setter Property="Visibility" Value="Collapsed" />
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <!-- Pozycja potwierdzenia poza serią ustawień: miernik ryzyka (bez niego przy usuwaniu aplikacji), tytuł, opis, uwagi, ostrzeżenia,
          rozwijane szczegóły techniczne -->
     <DataTemplate x:Key="SeriesItemTemplate" DataType="{x:Type vm:SeriesItemViewModel}">
       <Grid Margin="0,12,0,0">
@@ -78,7 +228,7 @@
                           VerticalAlignment="Top" Margin="0,4,0,0" Visibility="{Binding ShowRisk, Converter={StaticResource BoolToVisibility}}" />
         <StackPanel Grid.Column="1">
           <TextBlock Style="{StaticResource ItemTitleText}" FontWeight="SemiBold" Text="{Binding Title}" />
-          <TextBlock Style="{StaticResource BodyText}" Margin="0,2,0,0" Text="{Binding Summary}" />
+          <TextBlock Style="{StaticResource OptionalBodyText}" Margin="0,2,0,0" Text="{Binding Summary}" />
           <ItemsControl ItemsSource="{Binding Notes}" Focusable="False">
             <ItemsControl.ItemTemplate>
               <DataTemplate>
@@ -267,7 +417,7 @@
         <DockPanel Visibility="{Binding ShowStopFooter, Converter={StaticResource BoolToVisibility}}">
           <Button DockPanel.Dock="Right" Content="{Binding StopButtonText}" Style="{StaticResource SecondaryButton}" Margin="12,0,0,0"
                   Command="{Binding StopCommand}" />
-          <TextBlock Style="{StaticResource SubText}" VerticalAlignment="Center" Text="{Binding StopNoteText}" />
+          <TextBlock Style="{StaticResource WrappedSubText}" VerticalAlignment="Center" Text="{Binding StopNoteText}" />
         </DockPanel>
         <!-- Pytanie o kontynuację bez punktu przywracania (seria usuwania): domyślne „Nie” (IsDefault + fokus z kodu okna) -->
         <DockPanel Visibility="{Binding IsAsking, Converter={StaticResource BoolToVisibility}}">
@@ -297,7 +447,7 @@
             <views:BrandIcon Kind="Info" Size="16" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                              Margin="0,1,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" />
             <StackPanel Grid.Column="1">
-              <TextBlock Style="{StaticResource BodyText}" FontWeight="SemiBold" Text="{x:Static gui:GuiText.ExplorerRestartTitle}" />
+              <TextBlock Style="{StaticResource BodyText}" FontWeight="SemiBold" Text="{Binding ExplorerTitle}" />
               <TextBlock Style="{StaticResource BodyText}" Margin="0,2,0,0" Text="{Binding ExplorerText}" />
             </StackPanel>
           </Grid>
@@ -342,7 +492,28 @@
                         Margin="0,0,0,2" Visibility="{Binding HasConfirmWarnings, Converter={StaticResource BoolToVisibility}}" />
           <Rectangle Height="1" Fill="{DynamicResource DividerStrokeColorDefaultBrush}" Margin="0,8,0,0"
                      Visibility="{Binding HasItems, Converter={StaticResource BoolToVisibility}}" />
-          <ItemsControl ItemsSource="{Binding Items}" ItemTemplate="{StaticResource SeriesItemTemplate}" Focusable="False" />
+          <ItemsControl ItemsSource="{Binding Items}" ItemTemplate="{StaticResource SeriesItemTemplate}" Focusable="False"
+                        Visibility="{Binding ShowsItemList, Converter={StaticResource BoolToVisibility}}" />
+          <!-- Seria ustawień: najpierw to, co trzeba przeczytać, potem same tytuły -->
+          <StackPanel Visibility="{Binding ShowsSections, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Style="{StaticResource ItemSectionHeader}" Margin="0,12,0,0" Text="{Binding ReadFirstTitle}" />
+            <views:SectionList x:Name="ReadFirstList" Style="{StaticResource ItemSectionList}" ItemsSource="{Binding ReadFirstItems}"
+                               ItemTemplate="{StaticResource ReadFirstTemplate}" AutomationProperties.Name="{Binding ReadFirstTitle}" />
+            <TextBlock Style="{StaticResource ItemSectionHeader}" Margin="0,14,0,2" Text="{Binding OthersTitle}" />
+            <views:SectionList x:Name="OtherList" ItemsSource="{Binding OtherItems}" ItemTemplate="{StaticResource OtherItemTemplate}"
+                               AutomationProperties.Name="{Binding OthersName}">
+              <views:SectionList.Style>
+                <Style TargetType="views:SectionList" BasedOn="{StaticResource ItemSectionList}">
+                  <Style.Triggers>
+                    <!-- Bez nagłówka lista zaczyna się od razu pod linią faktów -->
+                    <DataTrigger Binding="{Binding OthersTitle}" Value="{x:Null}">
+                      <Setter Property="Margin" Value="0,10,0,0" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </views:SectionList.Style>
+            </views:SectionList>
+          </StackPanel>
         </StackPanel>
 
         <!-- Postęp i wynik: kroki, w wyniku ostrzeżenia serii i blok restartu komputera albo ponownego logowania -->

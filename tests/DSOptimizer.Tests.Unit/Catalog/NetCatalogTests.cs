@@ -106,23 +106,32 @@ public class NetCatalogTests
         var disable = Get("net.ipv6-disable");
         foreach (var def in new[] { prefer, disable })
         {
-            Assert.NotEmpty(def.Warnings);
-            var text = def.Description + " " + string.Join(" ", def.Warnings);
-            Assert.Contains("restarc", text, StringComparison.OrdinalIgnoreCase);
+            var text = string.Join(" ", def.Warnings.Concat(def.Notes).Prepend(def.Summary).Prepend(def.Description));
+            Assert.Contains("Zysk niepotwierdzony", def.Summary, StringComparison.Ordinal);
+            Assert.True(def.RequiresReboot); // o restarcie mówi pole, a o cofnięciu po restarcie opis pozycji
+            Assert.Contains("Zmiana i jej cofnięcie działają po restarcie", Doc(def.Id), StringComparison.Ordinal);
             Assert.DoesNotContain("przyspiesz", text, StringComparison.OrdinalIgnoreCase);
             Assert.DoesNotContain("DNS", text, StringComparison.Ordinal);
             Assert.DoesNotContain("%", text, StringComparison.Ordinal);
         }
 
-        // Uwagi (widoczne od razu): odradzenie przez Microsoft i usługa, która przestaje działać.
+        // Bez trójkąta zostaje tylko pozycja, którą Microsoft zaleca; skutku w ruchu nie sprawdzono i program mówi to wprost.
+        Assert.Empty(prefer.Warnings);
+        Assert.Contains("nie sprawdzono", prefer.Summary, StringComparison.Ordinal);
+        Assert.Contains("Microsoft zaleca to ustawienie zamiast wyłączania IPv6", prefer.Description, StringComparison.Ordinal);
+
+        // Ostrzeżenie: odradzenie przez Microsoft i usługa, która przestaje działać.
         var disableText = string.Join(" ", disable.Warnings);
         Assert.Contains("nie zaleca", disableText, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("Routing and Remote Access", disableText, StringComparison.Ordinal);
-        // Szczegóły techniczne (spec opisów 2026-10-26): ::1, 0xFFFFFFFF i zalecana alternatywa nazwana tytułem, nie identyfikatorem.
+        // Zalecana alternatywa nazwana tytułem, nie identyfikatorem; ::1 w szczegółach, 0xFFFFFFFF w opisie pozycji.
         Assert.Contains("::1", disable.Description, StringComparison.Ordinal);
-        Assert.Contains("0xFFFFFFFF", disable.Description, StringComparison.Ordinal);
-        Assert.Contains("Prefer IPv4", disable.Description, StringComparison.Ordinal);
+        Assert.Contains("Wartość `0xFFFFFFFF` nie jest używana", Doc(disable.Id), StringComparison.Ordinal);
+        Assert.Contains("MS zaleca Prefer IPv4 zamiast wyłączania", Doc(disable.Id), StringComparison.Ordinal);
+        Assert.Contains(prefer.Title, disable.Summary, StringComparison.Ordinal);
+        // Konflikt obu pozycji: każda mówi, którą trzeba najpierw cofnąć.
         Assert.Contains(prefer.Title, disable.Description, StringComparison.Ordinal);
+        Assert.Contains(disable.Title, prefer.Description, StringComparison.Ordinal);
     }
 
     [Fact]

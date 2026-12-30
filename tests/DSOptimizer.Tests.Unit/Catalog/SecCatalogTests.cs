@@ -60,28 +60,34 @@ public class SecCatalogTests
     public void PreventAuto_Warnings_StateLicenceRecallTheftAndPolicy_DetailsStateLimits()
     {
         // Spec opisów 2026-10-26: cytaty Microsoftu tylko w dokumencie (PreventAuto_Doc_HasQuotesVmReadAndUndoWithoutJournal),
-        // w uwagach ich sens po polsku, a ograniczenia pozycji w szczegółach technicznych.
+        // w ostrzeżeniach ich sens po polsku, w uwagach ograniczenia blokady, a przypadki brzegowe w opisie pozycji.
         var def = Get(PreventId);
         var warnings = string.Join(" ", def.Warnings);
         Assert.Contains("naruszeniem licencji", warnings, StringComparison.Ordinal);
         Assert.Contains("Recall", warnings, StringComparison.Ordinal);
         Assert.Contains("kradzieży", warnings, StringComparison.Ordinal);
-        Assert.Contains("polityka", warnings, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("producentów urządzeń (OEM)", def.Description, StringComparison.Ordinal);
-        Assert.Contains("nie odszyfrowuje dysku", def.Description, StringComparison.Ordinal);
+        Assert.Contains("zgubieniu", warnings, StringComparison.Ordinal);
+        Assert.Contains("producentów komputerów", warnings, StringComparison.Ordinal);
+        Assert.Contains(def.Notes, n => n.Contains("Firma lub szkoła może wymagać szyfrowania", StringComparison.Ordinal));
+        Assert.Contains("własne szyfrowanie", def.Description, StringComparison.Ordinal); // wyjątek, przy którym Microsoft nie mówi o naruszeniu licencji
+        Assert.Contains("Dysk już zaszyfrowany zostaje bez zmian", def.Summary, StringComparison.Ordinal);
+        Assert.Contains("nie odszyfrowuje dysku", Doc(PreventId), StringComparison.Ordinal);
         Assert.Contains(Get("sec.bitlocker-decrypt-c").Title, def.Description, StringComparison.Ordinal);
-        Assert.Contains("skutek na już działającym systemie nie jest opisany", def.Description, StringComparison.Ordinal);
-        Assert.Contains("Jeśli wartość 1 ustawił wcześniej np. producent, cofnięcie bez zapisu sprzed zmiany też ją usuwa", def.Description, StringComparison.Ordinal);
+        Assert.Contains(def.Notes, n => n.Contains("nie opisuje, czy blokada działa w systemie, którego już używasz", StringComparison.Ordinal));
+        Assert.Contains("skutek na działającym systemie nie jest opisany", Doc(PreventId), StringComparison.Ordinal);
+        Assert.Contains("usuwa wartość (fallback `original` = `<RemoveEntry>`), także tę ustawioną poza narzędziem", Doc(PreventId), StringComparison.Ordinal);
     }
 
     [Fact]
-    public void PreventAuto_Description_PromisesOnlyTheRegistryValue()
+    public void PreventAuto_Texts_PromiseOnlyWhatMicrosoftDescribes()
     {
         var def = Get(PreventId);
-        Assert.Contains("PreventDeviceEncryption", def.Description, StringComparison.Ordinal);
-        Assert.Contains("Cofnięcie przywraca poprzednią wartość, a jeśli jej nie było – usuwa ją.", def.Description, StringComparison.Ordinal);
-        Assert.DoesNotContain("odszyfruj", def.Description, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("%", def.Description, StringComparison.Ordinal);
+        Assert.StartsWith("Według opisu Microsoftu", def.Summary, StringComparison.Ordinal); // skutku blokady nikt nie sprawdził
+        Assert.Contains("**Nietestowane na VM:** skutek wartości", Doc(PreventId), StringComparison.Ordinal);
+        Assert.Contains("jeśli wartości nie było, jest usuwana", Doc(PreventId), StringComparison.Ordinal);
+        var text = string.Join(" ", def.Warnings.Concat(def.Notes).Prepend(def.Summary).Prepend(def.Description));
+        Assert.DoesNotContain("odszyfruj", text, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("%", text, StringComparison.Ordinal);
     }
 
     [Fact]

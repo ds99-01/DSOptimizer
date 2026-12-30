@@ -14,8 +14,8 @@ internal static class TweakParser
 {
     private static readonly HashSet<string> TweakFields = new(StringComparer.Ordinal)
     {
-        "id", "aliases", "category", "group", "kind", "title", "summary", "benefit", "description", "risk", "scope", "requiresReboot", "effectAfter", "suggested", "editions",
-        "minBuild", "maxBuild", "timeoutSeconds", "reversible", "warnings", "conflicts", "registry", "services", "script", "launch", "handler",
+        "id", "aliases", "category", "group", "kind", "title", "summary", "description", "risk", "scope", "requiresReboot", "effectAfter", "suggested", "editions",
+        "minBuild", "maxBuild", "timeoutSeconds", "reversible", "warnings", "undoWarnings", "notes", "organizationNotice", "conflicts", "registry", "services", "script", "launch", "handler",
     };
 
     private static readonly HashSet<string> RegistryFields = new(StringComparer.Ordinal)
@@ -40,6 +40,12 @@ internal static class TweakParser
 
     public static TweakDefinition Parse(JObject obj, string source)
     {
+        // Pole starszych katalogów (własny katalog z --catalog): sam błąd „nieznane pole” nie mówi, co zrobić z tekstem.
+        if (obj.Property("benefit", StringComparison.Ordinal) is { } removed)
+        {
+            throw Error(removed, source, L.T("pole 'benefit' usunięto – cały opis pozycji wpisz w 'summary'"));
+        }
+
         CheckFields(obj, TweakFields, source);
         return new TweakDefinition
         {
@@ -50,7 +56,6 @@ internal static class TweakParser
             Kind = RequiredEnum<TweakKind>(obj, "kind", source),
             Title = RequiredString(obj, "title", source),
             Summary = OptionalString(obj, "summary", source) ?? string.Empty,
-            Benefit = OptionalString(obj, "benefit", source),
             Description = OptionalString(obj, "description", source) ?? string.Empty,
             Risk = RequiredEnum<RiskLevel>(obj, "risk", source),
             Scope = RequiredEnum<TweakScope>(obj, "scope", source),
@@ -63,6 +68,9 @@ internal static class TweakParser
             Timeout = ParseTimeout(obj, source),
             Reversible = OptionalBool(obj, "reversible", source) ?? true,
             Warnings = StringList(obj, "warnings", source),
+            UndoWarnings = IntList(obj, "undoWarnings", source),
+            Notes = StringList(obj, "notes", source),
+            OrganizationNotice = OptionalEnum<OrganizationNotice>(obj, "organizationNotice", source),
             Conflicts = StringList(obj, "conflicts", source),
             Registry = ObjectList(obj, "registry", source).Select(item => ParseRegistry(item, source)).ToList(),
             Services = ObjectList(obj, "services", source).Select(item => ParseService(item, source)).ToList(),
@@ -231,13 +239,33 @@ internal static class TweakParser
             return null;
         }
 
-        if (token.Type == JTokenType.Integer
-            && int.TryParse(token.ToString(Formatting.None), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var value))
+        return TryInt(token, out var value) ? value : throw Error(token, source, L.F("pole '{0}' musi być liczbą całkowitą", name));
+    }
+
+    private static bool TryInt(JToken token, out int value)
+    {
+        value = 0;
+        return token.Type == JTokenType.Integer
+            && int.TryParse(token.ToString(Formatting.None), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out value);
+    }
+
+    private static IReadOnlyList<int> IntList(JObject obj, string name, string source)
+    {
+        var token = Field(obj, name);
+        if (token is null)
         {
-            return value;
+            return Array.Empty<int>();
         }
 
-        throw Error(token, source, L.F("pole '{0}' musi być liczbą całkowitą", name));
+        var numbers = new List<int>();
+        foreach (var item in token as JArray ?? throw NotIntegers())
+        {
+            numbers.Add(TryInt(item, out var number) ? number : throw NotIntegers());
+        }
+
+        return numbers;
+
+        CatalogLoadException NotIntegers() => Error(token, source, L.F("pole '{0}' musi być tablicą liczb całkowitych", name));
     }
 
     private static TimeSpan? ParseTimeout(JObject obj, string source)

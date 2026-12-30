@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.spotlight.md sha256: a666edddc39050d233fe23722b4dd1bd3de1804f85766fe50286fe9dc5dc79e4 -->
+<!-- source: docs/tweaks/privacy.spotlight.md sha256: 3b0aa070e1961e4feab7df917db93ad0234b59d1c350e98635d22d954b09ce8e -->
 
 # privacy.spotlight – Turn off Windows spotlight (pictures of the day)
 
@@ -7,6 +7,7 @@ In the program as a setting, risk: caution, with a warning. It is not one of the
 
 ## What it changes
 - `HKCU\Software\Policies\Microsoft\Windows\CloudContent` (in the engine `HKU\<SID of the signed-in user>`), value `DisableWindowsSpotlightFeatures`, **DWord**, set to `1`; `scope=user`.
+- Windows spotlight is the daily pictures from Microsoft on the desktop, with captions and links to Bing.
 - The effect is visible right away, without restarting File Explorer and without signing in again.
 
 ## Sources
@@ -23,7 +24,7 @@ Reading from the VMs, 2026-10-21: neither the user's `...\Policies\Microsoft\Win
 
 ## Risks and warnings
 - `risk=caution` (undo doesn't restore the whole effect), `suggested=false`.
-- Warning in the catalog: "Undo doesn't bring back the pictures of the day: choose them again in Settings > Personalization > Background."
+- Warning in the catalog: "Undo doesn't bring back the pictures of the day. Choose them again in Settings > Personalization > Background."
 - The effect on the lock screen on Home and Pro wasn't checked; Microsoft's description also covers the lock screen but lists only Enterprise and Education.
 - Choosing "Windows spotlight" again after undo wasn't checked: Windows on the VM isn't activated, and that blocks personalization.
 

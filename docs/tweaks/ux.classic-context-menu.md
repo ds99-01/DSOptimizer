@@ -13,6 +13,7 @@ Jest w programie jako ustawienie, ryzyko: ostrożnie. Test na VM 26H2 (Home i Pr
 - Test na VM 26H2 Home i Pro, 2026-10-21 (build 26300.9457): zapis i cofnięcie przez API rejestru (.NET `RegistryKey`), obserwacja okna menu.
 - Test na VM 26H2 z nowszym menu Windows 11, 2026-12-28 (Pro, build 26300.10251): porównanie pierwszego klucza, drugiego i obu razem (sekcja „Obserwacja skutku”).
 - Drugi klucz: kod WinUtil, `functions/private/Set-WinUtilClassicContextMenu.ps1`, od 2026-11-18 (https://github.com/ChrisTitusTech/winutil/pull/5253, dostęp 2026-12-27). Przejęty jest sam identyfikator klucza, nie kod.
+- https://blogs.windows.com/windowsdeveloper/2021/07/19/extending-the-context-menu-and-share-dialog-in-windows-11/ – Microsoft, 2021-07-19, dostęp 2026-10-20: „Show more options” otwiera menu z Windows 10. Wpis nie opisuje trwałego przywrócenia tego menu.
 
 ## Wartości domyślne na świeżym 26H2
 Odczyt z VM Home i Pro, 2026-10-21: `HKU\<SID>\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}` **brak klucza**, `...\InprocServer32` **brak klucza** (Home i Pro identycznie).
@@ -25,7 +26,7 @@ Odczyt z 2026-12-27/28: `...\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}` **bra
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`, `suggested=false`.
-- Ostrzeżenie w katalogu: „Menu zmieni się po ponownym zalogowaniu (albo po restarcie Eksploratora w „Naprawach i narzędziach”).”
+- Bez ostrzeżeń w katalogu. Uwaga w katalogu: „Microsoft nie opisuje tego ustawienia; test potwierdził je na pulpicie i na plikach.” Że menu zmienia się dopiero po restarcie Eksploratora, mówi pole `effectAfter` = `explorerRestart`.
 - DSOptimizer sam Eksploratora nie restartuje (robi to pozycja `tools.restart-explorer`). Wpisy w HKCU przesłaniają rejestrację menu Windows 11 dla tego konta, a cofnięcie przywraca stan sprzed zmiany.
 
 ## Test VM

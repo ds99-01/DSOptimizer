@@ -21,11 +21,11 @@ Odczyt z VM Home i Pro (build 26300.9457), 2026-10-18 (Home = Pro):
 
 ## Detekcja i undo
 - Detekcja: tylko rejestr; wartość DWORD 1 -> `Applied`, każda inna lub brak -> `NotApplied`. Realny stan jądra nie jest dostępny przez żadne udokumentowane API, więc `Applied` oznacza „wartość ustawiona wg MS”, a nie „zmierzony efekt”. Apply zwraca `Applied` z flagą wymaganego restartu (`requiresReboot`); `PendingReboot` tylko wtedy, gdy detekcja po zapisie nie potwierdzi wartości.
-- Undo: przywraca wartość ze snapshotu z journala. Jeśli na jakimś obrazie wartości nie było, undo ją usuwa (`<RemoveEntry>` ze snapshotu), a nie zapisuje 0. Fallback `original` = 0 (potwierdzony odczytem VM).
+- Undo: przywraca wartość ze snapshotu z journala. Jeśli na jakimś obrazie wartości nie było, undo ją usuwa (`<RemoveEntry>` ze snapshotu), a nie zapisuje 0. Fallback `original` = 0 (potwierdzony odczytem VM). Cofnięcie też działa dopiero po restarcie.
 
 ## Ryzyka i ostrzeżenia
 - `risk=experimental`.
-- Ostrzeżenia w katalogu: „Wymaga restartu komputera.” oraz „Część pamięci RAM zostaje zajęta na stałe.”
+- Ostrzeżenie w katalogu: „Część pamięci RAM zostaje zajęta na stałe.”
 - Źródła MS są tylko archiwalne (2003/2007) i mówią o zysku jedynie na maszynach z dużą ilością pamięci i zależnie od aplikacji. Brak dowodu korzyści na 26H2.
 - Opis z poprzedniej wersji („drastycznie przyspiesza syscalle”) i próg „32 GB RAM” nie mają źródła MS, więc nie wchodzą do katalogu.
 

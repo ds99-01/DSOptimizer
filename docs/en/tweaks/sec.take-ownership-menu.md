@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/sec.take-ownership-menu.md sha256: f57c360c06c311bb830227bf61ec2345d816a80365b2e99449e5f63770260747 -->
+<!-- source: docs/tweaks/sec.take-ownership-menu.md sha256: 1d68ca918ba16f4f42b3904c71c5e177b2a0504de6c5fd624d3c8405396fbf33 -->
 
 # sec.take-ownership-menu – Add "Take ownership" to the context menu
 
@@ -59,7 +59,7 @@ Read from the Home and Pro VMs (2026-10-18): none of the keys `...\shell\DSOptim
 - The aliases `sec_take_ownership` and `sec_take_ownership_remove` point to the same item; "remove" in the previous version = undo of this item.
 
 ## Risks and warnings
-- `risk=caution`. Warnings in the catalog: "Removes the file's protection: administrators get full access. On system files and in WindowsApps it can break updates and apps." and "Undo only removes the menu entry; it doesn't restore changed file owners and permissions."
+- `risk=caution`. Warnings in the catalog: "Using the entry removes the file's protection. On system files and in WindowsApps it can break updates and apps." and "Other accounts, including the system, can lose access to the files. Undo doesn't restore owners or permissions." Note in the catalog: "Used on a folder, it covers everything inside and takes a long time if the folder is large."
 - Risk details:
   - Changing the ownership of system files can break updates and Windows Resource Protection; the TrustedInstaller state can't be restored easily.
   - Undo removes only the menu and **doesn't undo** ownership or permission changes.

@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/repair.windows-old.md sha256: b74b12f0c1f5d5563cd89fcb7d120b184e6dfcc03aad82f9270c3e48679257ec -->
+<!-- source: docs/tweaks/repair.windows-old.md sha256: 2f7c787132cd47317caed258fec3197d1dd74c53b2baa4bcfd62b3dc977d35fa -->
 
 # repair.windows-old – Remove the previous Windows installation
 
@@ -22,6 +22,7 @@ In the program as an action, risk: caution ("Repairs" category, a long repair wi
 - `cleanmgr` (`/sageset:n`, `/sagerun:n`, n = 0–9999): https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cleanmgr (MS Learn, as cited in the measurement of 2026-10-22).
 - `StateFlagsNNNN` under `VolumeCaches\<handler>` (0 = not selected, 2 = selected): https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/automating-disk-cleanup-tool (MS Learn, as cited in the measurement).
 - Windows.old and no way back after deletion ("this can't be undone (you won't be able to go back to your previous version of Windows)"; the system itself deletes the previous version 10 days after the update): https://support.microsoft.com/en-us/windows/delete-your-previous-version-of-windows-f8b26680-e083-c710-b757-7567d69dbb74 (Microsoft Support, accessed 2026-10-23).
+- Personal files in Windows.old after an upgrade with the "Nothing" option ("If the Nothing option is selected in the Choose what to keep window when upgrading Windows, personal files aren't migrated to the new installation of Windows. However, the personal files are temporarily saved to the Windows.old folder for 10 days."; "Example folders that usually contain user files are Documents, Pictures, and Desktop."): https://support.microsoft.com/en-us/windows/deployment/install-upgrade/retrieve-files-from-the-windows-old-folder-after-a-windows-upgrade (Microsoft Support, accessed 2026-12-30). The page doesn't say anything about an upgrade that keeps files. Resetting the computer doesn't create Windows.old, and after 10 days Windows itself deletes most of the folder's content.
 
 ## Defaults on a fresh 26H2
 `C:\Windows.old` doesn't exist (the item gives `NotSupported`). `VolumeCaches`: 31 handlers, including `Previous Installations`, no `StateFlags*` value at all – reading 2026-10-22 (Home and Pro).
@@ -30,7 +31,10 @@ In the program as an action, risk: caution ("Repairs" category, a long repair wi
 Not applicable: `kind=action` without detection and undo. The effect is confirmed by whether the folder exists after cleanmgr finishes, and by the free space before/after. A deleted previous installation can't be restored.
 
 ## Risks and warnings
+- Windows.old may contain old documents and pictures (after an upgrade that didn't keep files). The item deletes the whole folder together with `Users`, without asking about files, and they can't be restored afterwards.
 - `risk=caution`: after deletion you can't go back to the previous version of Windows (Microsoft Support).
+- Warnings in the catalog: "Windows.old may contain your old documents and pictures. Copy them out before removal, or they'll be lost." and "After removal, you can't go back to the previous version of Windows. Can't be stopped once confirmed."
+- Note in the catalog: "Disk Cleanup may work for many minutes and show its own window on the desktop."
 - Time: the folder disappears within a few seconds; Disk Cleanup finished after 7 s (program tests) or after about 11 min (separate measurement in the user session); with a real, large Windows.old – not measured. Wait limit 45 min, after it cleanmgr keeps working in the background.
 - Once confirmed, it can't be stopped: "Stop" is inactive during the whole run.
 - The `StateFlags7351` setting exists only for the duration of the run and concerns a single handler; someone else's value with this number = refusal without changes.
@@ -40,7 +44,7 @@ Not applicable: `kind=action` without detection and undo. The effect is confirme
 Windows 11 26H2 (build 26300.9457), Home and Pro, no network: 2026-10-23 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version.
 - `repair-windows-old-absent` (a fresh VM without `Windows.old`): `NotSupported`, code 1, "nothing to remove"; no `StateFlags7351` value was created, and cleanmgr wasn't running.
 - `repair-windows-old` (a prepared ordinary `C:\Windows.old` folder with test files, program on the signed-in user's account): `Executed`; details in "Observed effect".
-- **Not checked:** a real `Windows.old` after a feature update, and whether the cleanmgr window appears in the user session.
+- **Not checked:** a real `Windows.old` after a feature update, whether the cleanmgr window appears in the user session, and whether Disk Cleanup also removes Windows.old from other drives (according to Microsoft, `/sagerun` runs against all drives: "All drives on the computer are enumerated and the selected profile runs against each drive.", the `cleanmgr` page in "Sources", accessed 2026-12-30).
 
 ## Observed effect
 Method: a separate measurement of cleanmgr: a prepared 200 MB folder, `StateFlags7351` only under `Previous Installations`, `cleanmgr /sagerun:7351`, a reading every 5 s (folder, free space, processes), after the run a reading of all `VolumeCaches`.

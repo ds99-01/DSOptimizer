@@ -224,7 +224,7 @@ public sealed class AppsViewModel : ObservableObject
     public IRelayCommand<AppGroupOption> SelectGroupCommand { get; }
 
     /// <summary>
-    /// Świeży odczyt listy (wejście na stronę, F5, „Odśwież listę”, po serii). Wynik starszego odczytu jest pomijany.
+    /// Świeży odczyt listy (wejście na stronę, F5, „Odśwież”, po serii). Wynik starszego odczytu jest pomijany.
     /// Zaznaczenie i wiersz panelu wracają po Id. Ostrzeżenia odczytu trafiają do dziennika (każdy tekst raz na sesję).
     /// Nigdy nie rzuca: błąd = jedna linia Error, poprzednia lista zostaje.
     /// </summary>

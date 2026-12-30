@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.advertising-id.md sha256: 473749deb15a90314bdf587b3b7fc542c46568d8ed168c3b2815c9a3da9cd53b -->
+<!-- source: docs/tweaks/privacy.advertising-id.md sha256: 28b941e196f077322c1f30501862ce1454f2b1ab9248223db0b64973cb453023 -->
 
 # privacy.advertising-id – Turn off the advertising ID
 
@@ -6,6 +6,7 @@
 In the program as a setting, risk: safe. The advertising ID toggle is changed with two values; a test on a 26H2 VM (Home and Pro) confirmed the toggle state (writing `1`/`1` turns it on, `0`/`0` turns it off). Evidence: toggle state in Settings; the content itself wasn't observed.
 
 ## What it changes
+- The advertising ID is an identifier that apps can use to personalize ads.
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo` (in the engine `HKU\<SID of the signed-in user>`), value `Enabled`, **DWord**, `0`.
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\CPSS\Store\AdvertisingInfo`, value `Value`, **DWord**, `0`; `scope=user`.
 - The item writes only these two values and **doesn't delete** the `Id` value (REG_SZ) from `AdvertisingInfo\Id`, which the toggle in Settings additionally deletes when turned off. In a separate VM measurement the write deleted it too, so the 0/0 values alone weren't checked in it; the test described in "VM test" checked them.

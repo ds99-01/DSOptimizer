@@ -66,7 +66,8 @@ public class ExplorerRestartTests
     {
         var vm = Finished(offer: true, Item("a.b"), Item("a.c"), Item("a.d", effect: null));
 
-        Assert.Equal(GuiText.ExplorerRestartText(2), vm.ExplorerText);
+        Assert.Equal(GuiText.ExplorerRestartTitle(2), vm.ExplorerTitle);
+        Assert.Equal(GuiText.ExplorerRestartText, vm.ExplorerText);
         Assert.True(vm.HasExplorer);
         Assert.False(vm.HasResultNotes);
         Assert.True(vm.ShowExplorerRestartButton);
@@ -83,6 +84,7 @@ public class ExplorerRestartTests
         Assert.True(vm.ShowRestartButton);
         Assert.False(vm.ShowExplorerRestartButton);
         Assert.False(vm.HasExplorer);
+        Assert.Null(vm.ExplorerTitle);
         vm.RestartExplorerCommand.Execute(null);
         Assert.False(vm.ExplorerRestartRequested);
     }
@@ -148,7 +150,7 @@ public class ExplorerRestartTests
             Assert.InRange(row.DesiredSize.Width, 100, 560);
 
             Layout(footer, 560);
-            var warning = Descendants(footer).OfType<TextBlock>().Where(block => block.IsVisible || block.ActualHeight > 0).SingleOrDefault(block => block.Text == GuiText.ExplorerRestartText(15));
+            var warning = Descendants(footer).OfType<TextBlock>().Where(block => block.IsVisible || block.ActualHeight > 0).SingleOrDefault(block => block.Text == GuiText.ExplorerRestartText);
             if (!withExplorer)
             {
                 Assert.Null(warning);
@@ -158,11 +160,12 @@ public class ExplorerRestartTests
             Assert.NotNull(warning);
             Assert.Equal(TextTrimming.None, warning!.TextTrimming);
             Assert.Null(LayoutInformation.GetLayoutClip(warning));
-            Assert.True(warning.ActualHeight > 20, "Ostrzeżenie ma się zawijać do drugiej linii, nie ucinać.");
+            Assert.True(warning.ActualHeight > 0);
+            Assert.Single(Descendants(footer).OfType<TextBlock>(), block => block.Text == GuiText.ExplorerRestartTitle(15));
             var restart = buttons.Single(button => (string)button.Content == GuiText.ExplorerRestartButton);
             Assert.True(warning.TranslatePoint(new Point(0, warning.ActualHeight), footer).Y <= restart.TranslatePoint(default, footer).Y);
             Assert.True(restart.TranslatePoint(new Point(restart.ActualWidth, restart.ActualHeight), footer).Y <= footer.DesiredSize.Height);
-            Assert.Equal(GuiText.ExplorerRestartText(15), AutomationProperties.GetHelpText(restart));
+            Assert.Equal(GuiText.ExplorerRestartText, AutomationProperties.GetHelpText(restart));
         });
     }
 
@@ -190,7 +193,7 @@ public class ExplorerRestartTests
             var banner = LoadPart("MainWindow.xaml", "ExplorerBanner", new { ExplorerBanner = harness.Banner });
 
             var restart = Descendants(banner).OfType<Button>().Single(button => (string)button.Content == GuiText.ExplorerRestartButton);
-            Assert.Equal(GuiText.ExplorerRestartText(1), AutomationProperties.GetHelpText(restart));
+            Assert.Equal(GuiText.ExplorerRestartText, AutomationProperties.GetHelpText(restart));
         });
 
     private static void Layout(FrameworkElement element, double width)
@@ -297,8 +300,8 @@ public class ExplorerRestartTests
 
         Assert.True(harness.Banner.IsVisible);
         Assert.True(harness.Banner.ShowRestart);
-        Assert.Equal(GuiText.ExplorerRestartTitle, harness.Banner.Title);
-        Assert.Equal(GuiText.ExplorerRestartText(1), harness.Banner.Text);
+        Assert.Equal(GuiText.ExplorerRestartTitle(1), harness.Banner.Title);
+        Assert.Equal(GuiText.ExplorerRestartText, harness.Banner.Text);
 
         harness.Banner.RestartCommand.Execute(null);
         Assert.Equal(1, harness.Restarts);
@@ -330,7 +333,7 @@ public class ExplorerRestartTests
 
         harness.Report(GuiOperation.Apply, Item("a.c"));
         Assert.True(harness.Banner.IsVisible);
-        Assert.Equal(GuiText.ExplorerRestartText(2), harness.Banner.Text);
+        Assert.Equal(GuiText.ExplorerRestartTitle(2), harness.Banner.Title);
     }
 
     [Fact]

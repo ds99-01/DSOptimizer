@@ -64,7 +64,7 @@ public class DocsInternalNotesTests
     }.Select(p => new Regex(p, RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)).ToArray();
 
     private static readonly Regex CaveatPattern = new(
-        @"nie ?(sprawdz|testowan|potwierdz|zmierz|mierz|przećwicz)|not (checked|tested|confirmed|measured|verified|exercised)|(wasn't|weren't|isn't|aren't|hasn't|haven't) (been )?(checked|tested|confirmed|measured|verified)|unverified|untested|do potwierdzenia|to be confirmed|nie ?wykonan|not done|niepotwierdz",
+        @"\bnie ?(sprawdz|testowan|potwierdz|zmierz|mierz|przećwicz)|not (checked|tested|confirmed|measured|verified|exercised)|(wasn't|weren't|isn't|aren't|hasn't|haven't) (been )?(checked|tested|confirmed|measured|verified)|unverified|untested|do potwierdzenia|to be confirmed|\bnie ?wykonan|not done|\bniepotwierdz",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     /// <summary>Wzorce wewnętrznych notatek znalezione w linii (adresy https:// są pomijane); pusta lista = linia czysta.</summary>
@@ -166,7 +166,17 @@ public class DocsInternalNotesTests
     [Theory]
     [InlineData("**Smoke: do potwierdzenia przez autora**. Nie wykonany.")]
     [InlineData("to be confirmed")]
+    [InlineData("Skutek niesprawdzony, a zysku nie zmierzono.")]
+    [InlineData("Restart: niepotwierdzone.")]
     public void CaveatPattern_CountsConfirmationAndNotDone(string line) => Assert.Matches(CaveatPattern, line);
+
+    /// <summary>Słowo zakończone na „nie” przed „wykonano” albo „sprawdzono” nie jest zastrzeżeniem.</summary>
+    [Theory]
+    [InlineData("po zmianie wykonanej w programie")]
+    [InlineData("(istnienie sprawdzone przez API)")]
+    [InlineData("pomiar w czystym stanie potwierdził okno")]
+    [InlineData("tylko w oknie potwierdzenia")]
+    public void CaveatPattern_IgnoresWordsEndingWithNie(string line) => Assert.DoesNotMatch(CaveatPattern, line);
 
     [Theory]
     [InlineData("docs/tweaks/panels.")]

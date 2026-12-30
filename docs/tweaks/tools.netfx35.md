@@ -58,7 +58,7 @@ Nie dotyczy: `kind=action` bez detekcji i cofnięcia. Skutek potwierdza ponowny 
 
 ## Ryzyka i ostrzeżenia
 - `risk=safe`: włącza składnik Windows, którego pliki pobiera sam Windows; innych ustawień nie zmienia.
-- Ostrzeżenia w katalogu: „Wymaga internetu: Windows pobiera składnik z Windows Update. Trwa zwykle kilka minut, czasem kilkanaście.” i „Bez cofania w programie – składnik wyłączysz w oknie „Funkcje systemu Windows”.”
+- Bez ostrzeżeń w katalogu; brak cofania wynika z `kind=action`. Uwagi w katalogu: „Potrzebny internet. Zwykle trwa kilka minut, czasem dłużej; nie da się przerwać.” oraz „Składnik wyłączysz ręcznie w oknie „Funkcje systemu Windows”.”
 - Po limicie czasu DISM pracuje dalej w tle, a kolejna długa naprawa dostaje `Refused`.
 - Niezmierzone: kod 3010 i stany `Enable Pending` / `Disable Pending`, `0x800F0954` na komputerze z WSUS, `0x800F080C` na Windows bez tego składnika oraz `0x800F081F`, `0x800F0906` i `0x800F0907`.
 

@@ -32,7 +32,7 @@ public class SecDecryptActionTests
 
     private static string Apply() => Assert.IsType<string>(Get().Script!.Apply);
 
-    private static string AllText(TweakDefinition def) => def.Description + " " + string.Join(" ", def.Warnings);
+    private static string AllText(TweakDefinition def) => def.Description + " " + string.Join(" ", def.Warnings.Concat(def.Notes).Prepend(def.Summary));
 
     private static bool Has(string line, string text) => line.IndexOf(text, StringComparison.Ordinal) >= 0;
 
@@ -66,27 +66,27 @@ public class SecDecryptActionTests
         var text = AllText(def);
         // Spec opisów 2026-10-26: cytat Microsoftu tylko w dokumencie, w uwagach jego sens po polsku.
         Assert.Contains("Calling the Decrypt method leaves data unprotected.", Doc(), StringComparison.Ordinal);
-        Assert.Contains(def.Warnings, w => w.Contains("nie są chronione", StringComparison.Ordinal) && w.Contains("kradzieży", StringComparison.Ordinal));
+        Assert.Contains(def.Warnings, w => w.Contains("nie chroni danych", StringComparison.Ordinal) && w.Contains("kradzieży", StringComparison.Ordinal));
         // Brak cofania zmienia decyzję: uwaga widoczna od razu, z drogą powrotu (Ustawienia).
-        Assert.Contains(def.Warnings, w => w.Contains("cofnąć", StringComparison.Ordinal) && w.Contains("Ustawieniach", StringComparison.Ordinal));
-        Assert.EndsWith("Bez cofania – ponowne zaszyfrowanie dysku to osobna decyzja w Ustawieniach Windows.", def.Description, StringComparison.Ordinal); // zdanie o cofaniu na końcu opisu, jak w naprawach
-        Assert.Contains("Ustawieniach", text, StringComparison.Ordinal); // ponowne szyfrowanie to osobna decyzja w Ustawieniach
-        Assert.Contains(CatalogLoader.Load(BuiltInCatalog.Sources).Definitions.Single(d => d.Id == "sec.bitlocker-prevent-auto").Title, text, StringComparison.Ordinal); // nazwa pozycji, nie identyfikator
-        // Ponowne szyfrowanie bez blokady: w programie tylko „może zaszyfrować”, niepewność (niezmierzone) w dokumencie – zasada 3 spec opisów.
-        Assert.Contains("może zaszyfrować dysk ponownie", def.Description, StringComparison.Ordinal);
+        Assert.Contains(def.Warnings, w => w.Contains("tego nie cofnie", StringComparison.Ordinal) && w.Contains("Ustawieniach", StringComparison.Ordinal));
+        Assert.Contains("ponowne szyfrowanie to osobna decyzja użytkownika w Ustawieniach Windows", Doc(), StringComparison.Ordinal);
+        // Ponowne szyfrowanie: w programie tylko „może zaszyfrować”, bez obietnicy, że blokada temu zapobiega; blokada i niepewność (niezmierzone) w dokumencie.
+        Assert.Contains(def.Notes, n => n.Contains("może zaszyfrować dysk ponownie", StringComparison.Ordinal) && n.Contains("firma lub szkoła", StringComparison.Ordinal));
+        Assert.Contains(CatalogLoader.Load(BuiltInCatalog.Sources).Definitions.Single(d => d.Id == "sec.bitlocker-prevent-auto").Title, def.Description, StringComparison.Ordinal); // nazwa pozycji, nie identyfikator
+        Assert.Contains("Bez `sec.bitlocker-prevent-auto` szyfrowanie urządzenia może ruszyć ponownie", Doc(), StringComparison.Ordinal);
         Assert.Contains("niezmierzone; MS tego nie opisuje", Doc(), StringComparison.Ordinal);
-        Assert.Contains("polityk", text, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Polityka firmowa lub szkolna może wymagać szyfrowania", Doc(), StringComparison.Ordinal);
         Assert.Contains("Clear-BitLockerAutoUnlock", text, StringComparison.Ordinal); // klucze automatycznego odblokowania: akcja ich nie usuwa
     }
 
     [Fact]
-    public void Description_SaysDecryptReturnsImmediately_AndPromisesNoCompletion()
+    public void Texts_SayDecryptionRunsInBackground_AndPromiseNoCompletion()
     {
-        var description = Get().Description;
-        Assert.Contains("Win32_EncryptableVolume", description, StringComparison.Ordinal);
-        Assert.Contains("ConversionStatus", description, StringComparison.Ordinal);
-        Assert.Contains("w tle", description, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("bezpiecznie", description, StringComparison.OrdinalIgnoreCase);
+        var def = Get();
+        Assert.Contains(def.Notes, n => n.Contains("w tle, także po restarcie", StringComparison.Ordinal));
+        Assert.Contains("Postęp", def.Description, StringComparison.Ordinal);
+        Assert.Contains("`Decrypt` wraca od razu, a Windows odszyfrowuje w tle (także po restarcie), więc akcja **nie czeka** na koniec", Doc(), StringComparison.Ordinal);
+        Assert.DoesNotContain("bezpiecznie", AllText(def), StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]

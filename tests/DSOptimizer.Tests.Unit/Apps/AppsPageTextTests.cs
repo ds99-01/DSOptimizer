@@ -8,15 +8,13 @@ namespace DSOptimizer.Tests.Unit.Apps;
 public class AppsPageTextTests
 {
     [Theory]
-    [InlineData(0, "Kliknij dwukrotnie wiersz albo pole wyboru, żeby dodać do usunięcia.")]
+    [InlineData(0, "Zaznacz to, co chcesz usunąć.")]
     [InlineData(1, "Zaznaczono 1 aplikację do usunięcia")]
     [InlineData(3, "Zaznaczono 3 aplikacje do usunięcia")]
     [InlineData(6, "Zaznaczono 6 aplikacji do usunięcia")]
     [InlineData(22, "Zaznaczono 22 aplikacje do usunięcia")]
     public void SelectionBarTitle_CountsApps(int selected, string expected)
         => Assert.Equal(expected, AppsPageText.SelectionBarTitle(selected));
-
-    [Fact] public void AppsPageText_NotSelectedLine_IsOneWord() => Assert.StartsWith("Niezaznaczona", AppsPageText.NotSelectedLine, StringComparison.Ordinal);
 
     [Fact]
     public void SelectionBarTitle_Negative_Throws()

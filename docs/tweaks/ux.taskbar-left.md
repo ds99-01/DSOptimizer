@@ -23,7 +23,7 @@ Odczyt 2026-12-30 na koncie użytym do pomiaru i na nowym koncie ok. 2 minuty po
 
 ## Ryzyka i ostrzeżenia
 - `risk=safe`, `suggested=false`.
-- Ostrzeżeń w katalogu nie ma.
+- Ostrzeżeń w katalogu nie ma. Uwaga w katalogu: „Przycisk widżetów przechodzi na prawą stronę paska.”
 - Nie sprawdzono, czy na koncie Microsoft synchronizacja albo przywrócenie kopii zapasowej Windows przenosi to ustawienie z innego komputera.
 - Nie sprawdzono paska przy bocznej krawędzi ekranu, kilku monitorów ani Windows 11 24H2 i 25H2.
 

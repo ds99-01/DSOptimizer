@@ -15,7 +15,7 @@ namespace DSOptimizer.App.ViewModels;
 
 /// <summary>
 /// Strona „Autostart” (wariant A: liczba, pod nią pasek). Cienka warstwa nad <see cref="AutostartSession"/>: odczyt przy każdym wejściu,
-/// F5, „Odśwież listę” i po serii (starszy odczyt odrzucany), nazwa konta poza wątkiem UI, własne zaznaczenie i pasek serii
+/// F5, „Odśwież” i po serii (starszy odczyt odrzucany), nazwa konta poza wątkiem UI, własne zaznaczenie i pasek serii
 /// „Wyłącz (N)”/„Włącz (M)”, który zawsze idzie przez okno serii (<c>MainViewModel</c>). Nic nie zaznacza się samo: sugerowane zaznacza
 /// dopiero „Zaznacz sugerowane” (<see cref="SuggestedPick.Autostart"/>) – ze wszystkich grup, w granicach wyszukiwania.
 /// </summary>
@@ -226,7 +226,7 @@ public sealed class AutostartViewModel : ObservableObject
     public IRelayCommand<AutostartGroupOption> SelectGroupCommand { get; }
 
     /// <summary>
-    /// Świeży odczyt listy (wejście na stronę, F5, „Odśwież listę”, po serii). Wynik starszego odczytu jest pomijany. Zaznaczenie i wiersz
+    /// Świeży odczyt listy (wejście na stronę, F5, „Odśwież”, po serii). Wynik starszego odczytu jest pomijany. Zaznaczenie i wiersz
     /// panelu wracają po Id. Ostrzeżenia odczytu trafiają do dziennika (każdy tekst raz na sesję). Błąd odczytu = podtytuł z błędem,
     /// poprzednia lista zostaje. Nigdy nie rzuca.
     /// </summary>

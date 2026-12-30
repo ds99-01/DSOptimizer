@@ -21,7 +21,8 @@ Odczyt z VM Home i Pro (polski Windows), 2026-10-21: `DiagTrack` typ startu **Au
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`, `suggested=true`.
-- Ostrzeżenia w katalogu: „Microsoft nie opisuje wyłączania tej usługi, a dane o błędach Windows Update mogą przestać być wysyłane. Przy kłopotach cofnij zmianę.” oraz „Nie gwarantuje, że Windows przestanie wysyłać dane diagnostyczne.”
+- Ostrzeżenie w katalogu: „Dane o błędach Windows Update mogą przestać być wysyłane. Microsoft nie opisuje wyłączania tej usługi.” Uwagi w katalogu: „Przy kłopotach z aktualizacjami cofnij zmianę.” oraz „Nie gwarantuje, że Windows przestanie wysyłać dane diagnostyczne.”
+- Podstawa ostrzeżenia o Windows Update: „Configure Windows diagnostic data in your organization”, https://learn.microsoft.com/en-us/windows/privacy/configure-windows-diagnostic-data-in-your-organization (dostęp 2026-12-30): „Because no Windows Update information is collected when diagnostic data is off, important information about update failures isn't sent.” To zdanie dotyczy wyłączonych danych diagnostycznych, a nie samej usługi `DiagTrack`, dlatego program mówi tylko „mogą”.
 - Na VM (Home i Pro) wyszukiwanie Windows Update po restarcie z wyłączoną usługą działało (szczegóły w „Obserwacja skutku”). To jedna obserwacja, nie gwarancja.
 - Znane ograniczenie programu: usługę zatrzymuje tylko wtedy, gdy jest `Running`; usługa jeszcze startująca w chwili apply może działać do restartu. Typ startu to `Disabled` w obu przypadkach.
 - Restart komputera nie jest wymagany (skutek od razu, trwały po restarcie).

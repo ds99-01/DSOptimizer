@@ -6,7 +6,7 @@ Jest w programie jako ustawienie, ryzyko: eksperymentalne, z ostrzeżeniami opar
 ## Co zmienia
 - `HKLM\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters`, wartość `DisabledComponents`, **DWord**: brak -> `0xFF` (255). `scope=machine`, zapis przez API rejestru w C#, bez skryptu.
 - Wartość `0xFFFFFFFF` nie jest używana: MS pisze, że opóźnia start systemu o pięć sekund, a poprawna wartość to 0xFF.
-- Zmiana działa po restarcie (MS), więc `requiresReboot=true`.
+- Zmiana i jej cofnięcie działają po restarcie (MS), więc `requiresReboot=true`.
 - Ta sama wartość rejestru jest zapisywana przez `net.ipv6-prefer-ipv4` (0x20); pozycje są oznaczone jako wzajemnie konfliktowe (pole `conflicts`, wymuszane przez silnik przy Apply).
 
 ## Źródła
@@ -25,7 +25,7 @@ Odczyt z VM Home i Pro (build 26300.9457), 2026-10-18 (Home = Pro):
 
 ## Ryzyka i ostrzeżenia
 - `risk=experimental`.
-- Ostrzeżenia w katalogu: „Microsoft nie zaleca wyłączania IPv6: część funkcji Windows może przestać działać, np. usługa Routing and Remote Access.” oraz „Wymaga restartu komputera.”
+- Ostrzeżenie w katalogu: „Microsoft nie zaleca wyłączania IPv6: część funkcji Windows może przestać działać, np. Routing and Remote Access.”
 - MS zaleca Prefer IPv4 zamiast wyłączania. Usługa Routing and Remote Access przestaje działać przy wartościach innych niż 0 i 32; `::1` nadal odpowiada, a pole wyboru IPv6 karty się nie zmienia.
 - Konflikt z `net.ipv6-prefer-ipv4`: opis w „Detekcja i undo”.
 - Bez obietnic wydajności.

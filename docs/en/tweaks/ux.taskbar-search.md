@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/ux.taskbar-search.md sha256: 81e00d2f55231ee98f447fdc0f99684dd5d54a148b034655c960c7b1d9d90625 -->
+<!-- source: docs/tweaks/ux.taskbar-search.md sha256: 6ea3776f1f6d0121375f2a1a7c313790676562656ee0c0f505ccb12182110c77 -->
 
 # ux.taskbar-search – Hide search on the taskbar
 
@@ -8,6 +8,7 @@ In the program as a setting, risk: safe. On Windows 11 26H2 (Home and Pro) one r
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Search`, value `SearchboxTaskbarMode`, **DWord**, set to `0` (`0` hides it, `1` icon, `2` box, `3` icon with a label); `scope=user`, which means the signed-in user's setting.
 - The program doesn't write `SearchboxTaskbarModeCache` or the `ConfigureSearchOnTaskbarMode` policy.
+- Without the search box there's more room for programs on the taskbar.
 
 ## Sources
 - No Microsoft documentation found for this value; the proof is the test (section "Observed effect").

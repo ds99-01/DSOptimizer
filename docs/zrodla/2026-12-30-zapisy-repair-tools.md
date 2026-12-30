@@ -113,7 +113,7 @@ Ostatnia linia stdout: „Polecenia zakończone powodzeniem. Skutek po restarcie
 Nie dotyczy: `kind=action` nie ma detekcji ani cofnięcia (nie ma journala). **Odczytu zwrotnego skutku przed restartem nie ma:** do restartu karta nadal ma stary adres, a reset katalogu Winsock i stosu IP działa dopiero po restarcie. Wynik mówi to wprost („Skutek po restarcie komputera”), a silnik przenosi `requiresReboot` do wyniku `Executed` (baner „Wymagany restart”). Konfigurację IP sprzed resetu zapisuje stdout, więc dało się ją odtworzyć ręcznie.
 
 ### Ryzyka i ostrzeżenia
-- Ostrzeżenia w katalogu (pokazywane też w oknie potwierdzenia; treść oparta na pomiarze): „Wymaga restartu; ręcznie ustawiony adres IP, maska i brama znikną – karta pobierze adres z DHCP (DNS zostają).” oraz „Bez cofania – obecne ustawienia IP DSOptimizer zapisze w logu; VPN i programy sieciowe mogą wymagać ponownej konfiguracji.”
+- Ostrzeżenia w katalogu (pokazywane też w oknie potwierdzenia; treść oparta na pomiarze): „Ręcznie ustawiony adres IP, maska i brama znikną. Karta sieciowa pobierze adres automatycznie (DHCP).” oraz „VPN i programy sieciowe mogą wymagać ustawienia od nowa.” Uwagi w katalogu: „Obecne ustawienia IP DSOptimizer zapisuje w logu, więc możesz je potem wpisać ręcznie.” oraz „Ręcznie ustawione serwery DNS zostają.”
 - Zastrzeżenie pomiaru: karta była rozłączona (netsh zapisał `DisableDhcpOnConnect=1` przy `EnableDHCP=1`); przypadek „karta podłączona, `EnableDHCP=0`” nie został zmierzony.
 - Zabronione w tej pozycji (Global Constraints): `netcfg -d`, `ipconfig /release|/renew`, `netsh winhttp reset proxy`.
 

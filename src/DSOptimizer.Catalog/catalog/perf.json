@@ -5,13 +5,12 @@
     "category": "perf",
     "kind": "tweak",
     "title": "Wyłącz usługę SysMain (Superfetch)",
-    "summary": "Zatrzymuje usługę SysMain i nie pozwala jej startować z systemem.",
-    "benefit": "Windows przestaje wczytywać do pamięci na zapas programy, których często używasz.",
-    "description": "Ustawia typ startu usługi SysMain na Wyłączony i ją zatrzymuje. Jeśli działają usługi od niej zależne albo zatrzymanie nie zmieści się w limicie czasu, zmiana typu startu jest wycofywana. Microsoft opisuje tę usługę tylko w dokumentacji Windows Server, bez zaleceń co do wyłączania. Cofnięcie przywraca poprzedni typ startu i uruchamia usługę, jeśli działała.",
+    "summary": "Usługa SysMain przestaje działać w tle i nie startuje razem z Windows. Zysk niepotwierdzony – Microsoft żadnego nie podaje.",
+    "description": "Opis usługi pochodzi z dokumentacji Windows Server; zaleceń co do wyłączania Microsoft nie podaje. Gdy usługi nie da się zatrzymać, DSOptimizer przywraca poprzedni typ startu.",
     "risk": "experimental",
     "scope": "machine",
     "warnings": [
-      "Microsoft nie podaje skutków wyłączenia tej usługi, a korzyść nie jest udokumentowana."
+      "Według Microsoftu ta usługa poprawia wydajność systemu. Microsoft nie podaje skutków jej wyłączenia."
     ],
     "services": [
       { "name": "SysMain", "startType": "Disabled", "stop": true, "original": "Automatic" }
@@ -23,14 +22,12 @@
     "category": "perf",
     "kind": "tweak",
     "title": "Trzymaj kod jądra i sterowników w pamięci",
-    "summary": "Kod systemu i sterowników zostaje zawsze w pamięci RAM, zamiast być odkładany na dysk.",
-    "benefit": "Kod systemu i sterowników nie jest odkładany na dysk, więc nie trzeba go z niego doczytywać. Nie ma dowodu, że na Windows 11 daje to odczuwalną różnicę.",
-    "description": "Ustawia DisablePagingExecutive = 1 w HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management: kod systemowy i sterowniki nie są stronicowane na dysk, tylko zostają w pamięci fizycznej. Domyślnie wartość wynosi 0. Microsoft opisuje to ustawienie tylko w archiwalnej dokumentacji (Windows Server 2003 i blog z 2007 roku): zysk na komputerach z dużą ilością pamięci, zależny od aplikacji. Cofnięcie przywraca poprzednią wartość – ona także zadziała dopiero po restarcie.",
+    "summary": "Kod systemu i sterowników zostaje w RAM, zamiast trafiać na dysk. Zysk niepotwierdzony – brak dowodu na różnicę w Windows 11.",
+    "description": "Microsoft opisuje to ustawienie tylko w archiwalnych tekstach (Windows Server 2003 i blog z 2007 roku). Nie pisze, czy działa w Windows 10 i 11. Cofnięcie też zadziała dopiero po restarcie komputera.",
     "risk": "experimental",
     "scope": "machine",
     "requiresReboot": true,
     "warnings": [
-      "Wymaga restartu komputera.",
       "Część pamięci RAM zostaje zajęta na stałe."
     ],
     "registry": [
@@ -43,15 +40,14 @@
     "category": "perf",
     "kind": "tweak",
     "title": "Wyłącz integralność pamięci (HVCI)",
-    "summary": "Wyłącza integralność pamięci w izolacji rdzenia, czyli ochronę jądra przed złośliwymi sterownikami.",
-    "benefit": "Microsoft nie podaje, ile wydajności daje wyłączenie. Pewny skutek to słabsza ochrona jądra przed złośliwymi sterownikami i ostrzeżenie w Zabezpieczeniach Windows.",
-    "description": "Ustawia Enabled = 0 w HKLM\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity – to wartość, którą Microsoft podaje jako „wyłączone”. Osłabia ochronę jądra systemu przed złośliwym kodem; nie wyłącza VBS jako całości ani Credential Guard. Windows Security (Zabezpieczenia Windows) pokaże ostrzeżenie, że integralność pamięci jest wyłączona. Microsoft włącza ją domyślnie na czystych instalacjach Windows 11 na zgodnym sprzęcie i zapowiada rozszerzenie na kolejne urządzenia. Przy blokadzie UEFI (Locked = 1) pozycja odmawia zmiany – wyłączenie wymaga wtedy wyłączenia Secure Boot w UEFI. Stan pozycji łączy wartość w rejestrze z odczytem Win32_DeviceGuard: zmiana jest zastosowana dopiero wtedy, gdy integralność pamięci naprawdę nie działa, czyli po restarcie. Cofnięcie przywraca poprzednią wartość albo usuwa ją razem z kluczem utworzonym przez zmianę.",
+    "summary": "W Zabezpieczeniach Windows (Izolacja rdzenia) integralność pamięci jest wyłączona. Zysk wydajności niepotwierdzony – Microsoft go nie podaje.",
+    "description": "Do restartu komputera ochrona nadal działa. Microsoft włącza ją domyślnie na czystych instalacjach Windows 11 na zgodnym sprzęcie. Credential Guard zostaje bez zmian. Gdy ochronę zablokowano w UEFI, DSOptimizer odmawia zmiany; wyłączenie wymagałoby wtedy wyłączenia Secure Boot.",
     "risk": "experimental",
     "scope": "machine",
     "requiresReboot": true,
     "warnings": [
-      "Wymaga restartu komputera; do tego czasu integralność pamięci nadal działa.",
-      "Cofnąć można tylko po zmianie wykonanej w DSOptimizerze – inaczej włącz ochronę ręcznie w Zabezpieczeniach Windows."
+      "Słabsza ochrona jądra systemu przed złośliwymi sterownikami. Zabezpieczenia Windows pokażą ostrzeżenie.",
+      "Cofniesz tylko zmianę zrobioną w DSOptimizerze. W innym wypadku włącz ochronę ręcznie w Zabezpieczeniach Windows."
     ],
     "registry": [
       { "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity", "name": "Enabled", "type": "DWord", "value": 0, "original": "<RemoveEntry>" }

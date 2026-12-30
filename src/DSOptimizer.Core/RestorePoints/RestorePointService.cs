@@ -26,7 +26,7 @@ public sealed class RestorePointService : IRestorePointService
     private const int ServiceDisabledHResult = unchecked((int)0x80070422);
     private const uint ServiceDisabledCode = 1058;
     private const string Component = "RestorePoint";
-    private static string ProtectionDisabledMessage => L.T("Ochrona systemu jest wyłączona (HRESULT 0x80070422, błąd 1058).");
+    private static string ProtectionDisabledMessage => L.T("Ochrona systemu jest wyłączona.");
 
     private readonly IRegistry _registry;
     private readonly IRestorePointApi _api;
@@ -80,7 +80,7 @@ public sealed class RestorePointService : IRestorePointService
         }
         catch (Exception ex) when (ex.HResult == ServiceDisabledHResult)
         {
-            // Ostrzeżenie = dokładnie komunikat wyniku: okno rozpoznaje je w raporcie operacji i nie dubluje; szczegóły tylko w pliku.
+            // Ostrzeżenie = dokładnie komunikat wyniku: okno rozpoznaje je w raporcie operacji i nie dubluje; kod błędu i szczegóły tylko w pliku.
             _log.Warn(Component, ProtectionDisabledMessage);
             _log.Info(Component, L.F("Szczegóły błędu 0x80070422: {0}", Describe(ex)));
             return new RestorePointResult(RestorePointStatus.ProtectionDisabled, ProtectionDisabledMessage, ServiceDisabledCode);

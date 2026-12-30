@@ -20,6 +20,7 @@ Jest w programie jako akcja, ryzyko: ostrożnie (kategoria „Naprawy”, długa
 - `cleanmgr` (`/sageset:n`, `/sagerun:n`, n = 0–9999): https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cleanmgr (MS Learn, za pomiarem z 2026-10-22).
 - `StateFlagsNNNN` pod `VolumeCaches\<program obsługi>` (0 = niezaznaczone, 2 = zaznaczone): https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/automating-disk-cleanup-tool (MS Learn, za pomiarem).
 - Windows.old i brak powrotu po usunięciu („this can't be undone (you won't be able to go back to your previous version of Windows)”; system sam usuwa poprzednią wersję 10 dni po aktualizacji): https://support.microsoft.com/en-us/windows/delete-your-previous-version-of-windows-f8b26680-e083-c710-b757-7567d69dbb74 (Microsoft Support, dostęp 2026-10-23).
+- Pliki osobiste w Windows.old po uaktualnieniu z opcją „Nic” („If the Nothing option is selected in the Choose what to keep window when upgrading Windows, personal files aren't migrated to the new installation of Windows. However, the personal files are temporarily saved to the Windows.old folder for 10 days.”; „Example folders that usually contain user files are Documents, Pictures, and Desktop.”): https://support.microsoft.com/en-us/windows/deployment/install-upgrade/retrieve-files-from-the-windows-old-folder-after-a-windows-upgrade (Microsoft Support, dostęp 2026-12-30). O uaktualnieniu z zachowaniem plików strona nie mówi. Resetowanie komputera nie tworzy Windows.old, a po 10 dniach Windows sam usuwa większość zawartości folderu.
 
 ## Wartości domyślne na świeżym 26H2
 `C:\Windows.old` nie istnieje (pozycja daje `NotSupported`). `VolumeCaches`: 31 programów obsługi, w tym `Previous Installations`, żadnej wartości `StateFlags*` – odczyt 2026-10-22 (Home i Pro).
@@ -28,7 +29,10 @@ Jest w programie jako akcja, ryzyko: ostrożnie (kategoria „Naprawy”, długa
 Nie dotyczy: `kind=action` bez detekcji i cofnięcia. Skutek potwierdza istnienie folderu po zakończeniu cleanmgr i wolne miejsce przed/po. Usuniętej poprzedniej instalacji nie da się przywrócić.
 
 ## Ryzyka i ostrzeżenia
+- Windows.old może zawierać stare dokumenty i zdjęcia (po uaktualnieniu bez zachowania plików). Pozycja usuwa cały folder razem z `Users`, bez pytania o pliki, i nie da się ich potem przywrócić.
 - `risk=caution`: po usunięciu nie da się wrócić do poprzedniej wersji Windows (Microsoft Support).
+- Ostrzeżenia w katalogu: „Windows.old może zawierać twoje stare dokumenty i zdjęcia. Skopiuj je przed usunięciem, bo potem przepadną.” oraz „Po usunięciu nie da się wrócić do poprzedniej wersji Windows. Po potwierdzeniu nie da się przerwać.”
+- Uwaga w katalogu: „Oczyszczanie dysku może pracować wiele minut i pokazać na pulpicie własne okno.”
 - Czas: folder znika w kilka sekund; Oczyszczanie dysku kończyło pracę po 7 s (testy programu) albo po ok. 11 min (osobny pomiar w sesji użytkownika); przy prawdziwym, dużym Windows.old – niezmierzone. Limit czekania 45 min, po nim cleanmgr pracuje dalej w tle.
 - Po potwierdzeniu nie da się przerwać: „Zatrzymaj” jest nieaktywne przez cały przebieg.
 - Ustawienie `StateFlags7351` istnieje tylko na czas przebiegu i dotyczy jednego programu obsługi; cudza wartość z tym numerem = odmowa bez zmian.
@@ -38,7 +42,7 @@ Nie dotyczy: `kind=action` bez detekcji i cofnięcia. Skutek potwierdza istnieni
 Windows 11 26H2 (build 26300.9457), Home i Pro, bez sieci: 2026-10-23 (polski Windows) i 2026-11-05 (polski i angielski Windows): **Passed** na każdej wersji.
 - `repair-windows-old-absent` (świeża VM bez `Windows.old`): `NotSupported`, kod 1, „nie ma czego usuwać”; nie powstała wartość `StateFlags7351`, a cleanmgr nie działał.
 - `repair-windows-old` (przygotowany zwykły folder `C:\Windows.old` z plikami testowymi, program na koncie zalogowanego użytkownika): `Executed`; szczegóły w „Obserwacji skutku”.
-- **Nie sprawdzono:** prawdziwego `Windows.old` po aktualizacji funkcji oraz tego, czy w sesji użytkownika pojawia się okno cleanmgr.
+- **Nie sprawdzono:** prawdziwego `Windows.old` po aktualizacji funkcji, tego, czy w sesji użytkownika pojawia się okno cleanmgr, oraz czy Oczyszczanie dysku usuwa przy tym Windows.old z innych dysków (według Microsoftu `/sagerun` działa na wszystkich dyskach: „All drives on the computer are enumerated and the selected profile runs against each drive.”, strona `cleanmgr` w „Źródłach”, dostęp 2026-12-30).
 
 ## Obserwacja skutku
 Metoda: osobny pomiar cleanmgr: przygotowany folder 200 MB, `StateFlags7351` tylko pod `Previous Installations`, `cleanmgr /sagerun:7351`, odczyt co 5 s (folder, wolne miejsce, procesy), po przebiegu odczyt wszystkich `VolumeCaches`.

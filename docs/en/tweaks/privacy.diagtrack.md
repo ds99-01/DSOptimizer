@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.diagtrack.md sha256: 208cbdb1104f11d7bdf1c5a34243508ec7d6aa866db714d446bff660f5a80635 -->
+<!-- source: docs/tweaks/privacy.diagtrack.md sha256: 7ea520cf352ac36bfb2816d9245fdb8670de79c573804cff4c97a320aa427ea3 -->
 
 # privacy.diagtrack – Turn off the DiagTrack telemetry service
 
@@ -23,7 +23,8 @@ Reading from Home and Pro VMs (Polish Windows), 2026-10-21: `DiagTrack` startup 
 
 ## Risks and warnings
 - `risk=caution`, `suggested=true`.
-- Warnings in the catalog: "Microsoft doesn't document turning this off, and Windows Update failure data may stop being sent. If you have trouble with updates, undo." and "It doesn't guarantee that Windows stops sending diagnostic data."
+- Warning in the catalog: "Windows Update failure data may stop being sent. Microsoft doesn't document turning this service off." Notes in the catalog: "If you have trouble with updates, undo the change." and "It doesn't guarantee that Windows stops sending diagnostic data."
+- Basis of the Windows Update warning: "Configure Windows diagnostic data in your organization", https://learn.microsoft.com/en-us/windows/privacy/configure-windows-diagnostic-data-in-your-organization (accessed 2026-12-30): "Because no Windows Update information is collected when diagnostic data is off, important information about update failures isn't sent." This sentence is about diagnostic data being off, not about the `DiagTrack` service itself, so the program says only "may".
 - On the VM (Home and Pro) a Windows Update search after a restart with the service disabled worked (details in "Observed effect"). This is one observation, not a guarantee.
 - Known limitation of the program: it stops the service only when it is `Running`; a service that is still starting at the moment of apply may run until the restart. The startup type is `Disabled` in both cases.
 - A computer restart isn't required (effect right away, persistent after a restart).

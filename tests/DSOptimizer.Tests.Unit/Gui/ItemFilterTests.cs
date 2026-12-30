@@ -48,6 +48,24 @@ public class ItemFilterTests
         => Assert.Equal(expected, ItemFilter.MatchesQuery(Item(), query));
 
     [Theory]
+    [InlineData("poczekaj", true)]
+    [InlineData("SOFTWARE\\Policies", true)]
+    [InlineData("AllowTelemetry", true)]
+    [InlineData("disk.hibernate", true)]
+    [InlineData("DiagTrack", false)]
+    [InlineData("sprzed zmiany", false)]
+    public void MatchesQuery_SearchesNotesAndTechnicalDetails(string query, bool expected)
+    {
+        var item = Item() with
+        {
+            Notes = new[] { "Poczekaj chwilę." },
+            Description = string.Empty,
+            Registry = new[] { new RegistryEntry { Path = @"HKLM\SOFTWARE\Policies\X", Name = "AllowTelemetry", Value = RegValue.FromDWord(1) } },
+        };
+        Assert.Equal(expected, ItemFilter.MatchesQuery(item, query));
+    }
+
+    [Theory]
     [InlineData("wylacz dysku", true)]
     [InlineData("wylacz siec", false)]
     public void MatchesQuery_AllWordsMustMatch(string query, bool expected)

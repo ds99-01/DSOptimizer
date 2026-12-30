@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/perf.sysmain.md sha256: b39ad0e17109f3b4368a74718c2f19f0d4fe302a523d234f8dcf4369811e34fa -->
+<!-- source: docs/tweaks/perf.sysmain.md sha256: 04ce0a67ba8a86e987e99882a2647ce4b74ee34a70be557cc85e3c6772423353 -->
 
 # perf.sysmain – Turn off the SysMain service (Superfetch)
 
@@ -29,7 +29,7 @@ Reading from the Home and Pro VMs (build 26300.9457), 2026-10-18 (Home = Pro):
 
 ## Risks and warnings
 - `risk=experimental`.
-- Warning in the catalog: "Microsoft doesn't describe the effects of turning off this service, and the benefit isn't documented."
+- Warning in the catalog: "According to Microsoft, this service improves system performance. Microsoft doesn't describe the effects of turning it off."
 - The MS services table says "No guidance", and the benefit isn't measured. Running dependent services can block the stop; then the change is rolled back.
 - The previous version's description promised an improvement on NVMe and lower CPU usage. None of these claims is confirmed by an MS source, so they don't go into the catalog.
 

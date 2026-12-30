@@ -99,8 +99,8 @@ public sealed class AppRowViewModel : ObservableObject
 
     public bool HasSummary => !string.IsNullOrWhiteSpace(Row.Summary);
 
-    /// <summary>„Zaznaczona do usunięcia” albo zachęta; null, gdy wiersza nie da się zaznaczyć (powód jest w „Usuwanie”).</summary>
-    public string? SelectionLineText => !IsSelectable ? null : IsSelected ? AppsPageText.SelectedLine : AppsPageText.NotSelectedLine;
+    /// <summary>„Zaznaczona do usunięcia”; null = niezaznaczona, bez linii.</summary>
+    public string? SelectionLineText => IsSelected ? AppsPageText.SelectedLine : null;
 
     public string GroupText => AppsPageText.GroupDetail(Row.Group, Row.BloatGroup);
 

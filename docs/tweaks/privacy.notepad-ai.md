@@ -24,7 +24,7 @@ Odczyt z VM Home i Pro (angielski Windows), 2026-11-07: klucz `HKLM\SOFTWARE\Pol
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`, `suggested=false`: z Notatnika znika przycisk „Writing tools” / „Narzędzia do pisania” (narzędzia AI).
-- Ostrzeżenie w katalogu: „Funkcje AI Notatnika (przycisk „Narzędzia do pisania”) będą niedostępne, aż cofniesz tę pozycję.”
+- Bez ostrzeżeń w katalogu; że znika przycisk „Narzędzia do pisania”, mówi opis pozycji.
 - Według Microsoftu wartość działa w Notatniku od wersji 11.2503.16.0; w teście był Notatnik 11.2605.34.0.
 
 ## Test VM

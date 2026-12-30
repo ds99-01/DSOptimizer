@@ -143,12 +143,13 @@ internal static class Program
 
         // Od tego miejsca wszystko, co liczy teksty przy tworzeniu (nazwy kategorii w GuiSession, sesje stron „Aplikacje”
         // i „Instalacja” z komunikatami listy), powstaje już w ostatecznym języku.
-        var session = new GuiSession(CatalogTranslation.Translate(catalog.Catalog), composition.Services) { CreateRestorePoint = settings.Settings.CreateRestorePoint };
+        var protection = new SystemProtectionReader();
+        var session = new GuiSession(CatalogTranslation.Translate(catalog.Catalog), composition.Services, protection) { CreateRestorePoint = settings.Settings.CreateRestorePoint };
         var accountNames = new CachedAccountNames(new WindowsAccountNames());
         AppsSession apps;
         try
         {
-            apps = CreateApps(composition, session, accountNames);
+            apps = CreateApps(composition, session, protection, accountNames);
         }
         catch (AppsCatalogException ex)
         {
@@ -274,7 +275,7 @@ internal static class Program
     /// CreateProcessW z pełnej ścieżki) i silnik serii z punktem przywracania, journalem i weryfikacją. Zakres AppX wg SID procesu
     /// i zalogowanego. Konstruktory niczego nie uruchamiają; lista śmieci i chronionych z zasobu Catalog.
     /// </summary>
-    private static AppsSession CreateApps(AppComposition composition, GuiSession session, IAccountNames accountNames)
+    private static AppsSession CreateApps(AppComposition composition, GuiSession session, ISystemProtectionReader protection, IAccountNames accountNames)
     {
         var services = composition.Services;
         var processSid = WindowsIdentity.GetCurrent().User?.Value ?? services.User.Sid;
@@ -286,7 +287,7 @@ internal static class Program
             reader,
             engine,
             AppsBloatCatalog.Load(BuiltInCatalog.AppsBloatSource.Json),
-            new SystemProtectionReader(),
+            protection,
             accountNames,
             services.User,
             processSid,

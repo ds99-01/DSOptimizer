@@ -197,7 +197,7 @@ public class ShowFilterTests
             Assert.True(vm.IsSelectedView);
             Assert.True(vm.UsesResultsView);
             Assert.False(vm.IsSearching);
-            Assert.True(vm.IsListGrouped);
+            Assert.False(vm.ShowsGroupHeader);
             Assert.Equal(new[] { "privacy.widgets", "ux.menu-delay" }, Rows(vm.SearchResultsView).Select(item => item.Id));
             Assert.Equal(
                 new[] { Item(vm, "privacy.widgets").ResultsHeader, Item(vm, "ux.menu-delay").ResultsHeader },
@@ -456,12 +456,11 @@ public class ShowFilterTests
     }
 
     /// <summary>
-    /// Pierwszy nagłówek listy (SectionHeaderTemplate) zwija się tylko poza wynikami i poza stroną „Naprawy i narzędzia”: tam lista ma grupy z kategorii
-    /// (<see cref="CategoryListGrouping.Categories"/>, tylko przy <see cref="CategoryViewModel.IsService"/>), których stały wiersz nie niesie, więc nagłówek
-    /// „Naprawy” nigdy nie znika.
+    /// Pierwszy nagłówek listy (SectionHeaderTemplate) zwija się tylko wtedy, gdy ten sam nagłówek pokazuje stały wiersz nad listą
+    /// (<see cref="MainViewModel.ShowsGroupHeader"/>): grupy tematyczne poza wynikami. „Ustawienia” i „Naprawy” nigdy nie znikają.
     /// </summary>
     [Fact]
-    public void SectionHeader_CollapsesOnlyOutsideResultsAndServicePage()
+    public void SectionHeader_CollapsesOnlyUnderStickyGroupHeader()
     {
         var window = XDocument.Load(Path.Combine(RepositoryRoot(), "src", "DSOptimizer.App", "MainWindow.xaml"));
         XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
@@ -475,19 +474,51 @@ public class ShowFilterTests
             new (string?, string?)[]
             {
                 ("{Binding (ItemsControl.AlternationIndex)", "0"),
-                ("{Binding DataContext.IsSelectSuggestedVisible", "True"),
-                ("{Binding DataContext.UsesResultsView", "False"),
-                ("{Binding DataContext.SelectedCategory.IsService", "False"),
+                ("{Binding DataContext.ShowsGroupHeader", "True"),
             },
             conditions.Select(c => (c.Path, c.Value)));
         Assert.Equal("Collapsed", (string?)trigger.Descendants().Single(e => e.Name.LocalName == "Setter").Attribute("Value"));
+
+        // Sekcja bez tytułu („Ochrona systemu” nad „Naprawami”) nie ma ani nagłówka, ani linii.
+        var untitled = template.Descendants().Single(e => e.Name.LocalName == "DataTrigger" && (string?)e.Attribute("Value") == "{x:Static vm:ListSection.Untitled}");
+        Assert.Equal("{Binding Name}", (string?)untitled.Attribute("Binding"));
+        Assert.Equal("HeaderRoot", (string?)untitled.Elements().Single().Attribute("TargetName"));
+        Assert.Equal("Collapsed", (string?)untitled.Elements().Single().Attribute("Value"));
+
+        // Stały wiersz czyta grupę z góry listy, a lista ją śledzi.
+        var list = window.Descendants().Single(e => (string?)e.Attribute(x + "Name") == "ItemList");
+        Assert.Equal("True", (string?)list.Attributes().Single(a => a.Name.LocalName == "StickyGroup.IsTracked"));
+        var header = window.Descendants().Single(e => (string?)e.Attribute("Content") == "{Binding (l:StickyGroup.Current), ElementName=ItemList}");
+        var visibility = header.Parent!.Descendants().Where(e => e.Name.LocalName is "Setter" or "DataTrigger").ToList();
+        Assert.StartsWith("{Binding ShowsGroupHeader", (string?)visibility[0].Attribute("Value"));
+        // Pusta lista (filtr schował wszystko) nie ma grupy na górze, więc znika też linia nagłówka.
+        Assert.Equal("{Binding (l:StickyGroup.Current), ElementName=ItemList}", (string?)visibility[1].Attribute("Binding"));
+        Assert.Equal("{x:Null}", (string?)visibility[1].Attribute("Value"));
+        Assert.Equal("Collapsed", (string?)visibility[2].Attribute("Value"));
 
         MainViewModelTests.RunOnSta(() =>
         {
             using var temp = new TempDirectory();
             var vm = MainViewModelTests.Create(temp);
             Assert.All(vm.Categories, category => Assert.Equal(category.IsService, category.Grouping == CategoryListGrouping.Categories));
+            Assert.All(vm.Categories, category =>
+            {
+                vm.SelectedPage = category;
+                Assert.Equal(category.Grouping == CategoryListGrouping.CatalogGroups, vm.ShowsGroupHeader);
+            });
         });
+    }
+
+    /// <summary>Pole wyboru wiersza znika, gdy pozycji nie da się zaznaczyć; kolumna ma stałą szerokość, więc tytuły stoją równo.</summary>
+    [Fact]
+    public void ItemRow_CheckBoxFollowsCanSelect()
+    {
+        var window = XDocument.Load(Path.Combine(RepositoryRoot(), "src", "DSOptimizer.App", "MainWindow.xaml"));
+        XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+        var box = window.Descendants().Single(e => (string?)e.Attribute(x + "Name") == "SelectBox");
+
+        Assert.StartsWith("{Binding CanSelect,", (string?)box.Attribute("Visibility"));
+        Assert.Equal("32", (string?)box.Parent!.Descendants().First(e => e.Name.LocalName == "ColumnDefinition").Attribute("Width"));
     }
 
     /// <summary>Przy wyszukiwarce węższej niż <see cref="GuiLayout.SearchMinWidth"/> obok list obie listy schodzą do drugiego wiersza pod nią.</summary>

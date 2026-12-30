@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/sec.bitlocker-prevent-auto.md sha256: 3e4e19c935809d18896384b472b8744e444a4042e0fd9e562eb5394758ab8631 -->
+<!-- source: docs/tweaks/sec.bitlocker-prevent-auto.md sha256: 7cefc1f3282a252613371a90678abadca59219efd0449a59079adce3ad6df25b -->
 
 # sec.bitlocker-prevent-auto – Block automatic drive encryption (BitLocker)
 
@@ -34,7 +34,7 @@ Read from the Home and Pro VMs (build 26300.9457, 2026-10-18; both the same):
 
 ## Risks and warnings
 - `risk=caution`.
-- Warnings in the catalog: "An unencrypted drive doesn't protect data if the computer is stolen or lost; a company or school policy may require encryption." and "Microsoft's guide for device makers calls disabling encryption outside their case a license violation and advises against it with Recall."
+- Warnings in the catalog: "An unencrypted drive doesn't protect data if the computer is stolen or lost." and "Microsoft's guide for computer manufacturers calls this a Windows license violation and advises against it on devices with Recall." Notes in the catalog: "Microsoft doesn't describe whether the block works on a system you already use." and "Your company or school may require encryption."
 - The full MS quotes are in the "Sources" section: the license outside the OEM scenario, and not recommended with the Recall feature.
 - The item doesn't decrypt the drive (that's what `sec.bitlocker-decrypt-c` is for). MS describes the value as a block on automatic encryption at the first start (OOBE), and the effect on a running system isn't described.
 - No promises of protection or performance.

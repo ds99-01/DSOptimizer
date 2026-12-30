@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/net.smb-signing-client-off.md sha256: f870580a378ca51446c2eeb5243241bc5cd79f93ff43a2c927aa40fe7391efa5 -->
+<!-- source: docs/tweaks/net.smb-signing-client-off.md sha256: 098d50ea97065c15517d8ad03d7aafe9f22d846fab72cca00168e65f1ee1f744 -->
 
 # net.smb-signing-client-off – Don't require SMB signing on the client
 
@@ -12,7 +12,7 @@ In the program as a setting, risk: caution, in a limited form. MS describes sign
 - The state is made up of the registry and the cmdlet reading, as in `net.smb-guest-access`; a mismatch gives `Partial`. The behavior under an actual policy (for example Group Policy) hasn't been checked, on a VM either: it wasn't checked whether `Get-SmbClientConfiguration` takes the policy into account; if it doesn't, the item may show a match despite the policy.
 
 ## Sources
-- https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing – MS Learn, accessed 2026-10-18 (ms.date 2025-08-13): turning it off through the policy "Microsoft network client: Digitally sign communications (always)" = Disabled or `Set-SmbClientConfiguration -RequireSecuritySignature $false`; verification with `Get-SmbClientConfiguration | FL RequireSecuritySignature` (True/False); "Caution: We don't recommend disabling SMB signing as a workaround for third-party servers. We also don't recommend trying to sign with guest accounts."; "Requiring SMB signing also disables guest access to shares." The page also says that Windows 11 24H2 Home doesn't require signing, which **wasn't confirmed on the VM** (see below).
+- https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing – MS Learn, accessed 2026-10-18 (ms.date 2025-08-13): turning it off through the policy "Microsoft network client: Digitally sign communications (always)" = Disabled or `Set-SmbClientConfiguration -RequireSecuritySignature $false`; verification with `Get-SmbClientConfiguration | FL RequireSecuritySignature` (True/False); "Caution: We don't recommend disabling SMB signing as a workaround for third-party servers. We also don't recommend trying to sign with guest accounts."; "Requiring SMB signing also disables guest access to shares." The page also says that Windows 11 24H2 Home doesn't require signing, which **wasn't confirmed on the VM** (see below). Accessed 2026-12-30, what signing is for: "SMB signing ensures data integrity by verifying that data isn't tampered with during transmission. Additionally, SMB signing provides authentication by verifying the identity of the server and client, which helps prevent adversary-in-the-middle attacks."
 - https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security-hardening – MS Learn, accessed 2026-10-18: since Windows 11 24H2 all outgoing and incoming SMB connections must be signed by default (no distinction between editions).
 - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/microsoft-network-client-digitally-sign-communications-always – MS (archive), accessed 2026-10-18: the `RequireSecuritySignature` value as the policy's equivalent, change without a restart; the page doesn't give the key path.
 - https://learn.microsoft.com/en-us/powershell/module/smbshare/set-smbclientconfiguration?view=windowsserver2025-ps – MS Learn, accessed 2026-10-18: the `-RequireSecuritySignature` parameter.
@@ -37,6 +37,7 @@ Undo: journal snapshot (the previous value or none; none comes back as none, the
 
 ## Risks and warnings
 - `risk=caution`. Word for word from MS: "We don't recommend disabling SMB signing as a workaround for third-party servers. We also don't recommend trying to sign with guest accounts." and "Requiring SMB signing also disables guest access to shares."
+- Warning in the catalog: "Microsoft advises against this: someone on the network can impersonate the server or change the data being sent."
 - The item changes only the requirement on the client side; the SMB server and whether the server signs connections stay unchanged. The item alone doesn't turn on guest access (that's what `net.smb-guest-access` is for).
 - The effect on the local network isn't measured.
 

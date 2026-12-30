@@ -39,7 +39,7 @@ public sealed class SeriesWindowViewModel : ObservableObject
 
     public static string StoppingText => L.T("Zatrzymywanie…");
 
-    public static string StopNote => L.T("Zatrzymanie kończy bieżący krok i nie zaczyna następnych.");
+    public static string StopNote => L.T("Kończy bieżący krok i nie zaczyna następnych. Zrobione zmiany zostają.");
 
     private readonly SeriesConfirmation? _confirmation;
     private readonly Func<IProgress<BatchStepEvent>, BatchStop, Task<GuiOperationReport>>? _run;
@@ -80,6 +80,13 @@ public sealed class SeriesWindowViewModel : ObservableObject
     {
         _confirmation = confirmation;
         ConfirmWarnings = confirmation.Warnings;
+        ShowsSections = confirmation.HasSections;
+        if (ShowsSections)
+        {
+            ReadFirstItems = Items.Where(item => item.ReadFirst).ToList();
+            OtherItems = Items.Where(item => !item.ReadFirst).ToList();
+        }
+
         _run = run;
         _copyResult = copyResult;
         _confirmRestart = confirmRestart;
@@ -251,6 +258,29 @@ public sealed class SeriesWindowViewModel : ObservableObject
 
     public bool HasItems => Items.Count > 0;
 
+    /// <summary>Seria ustawień: <see cref="ReadFirstItems"/> i <see cref="OtherItems"/> zamiast jednej listy <see cref="Items"/>.</summary>
+    public bool ShowsSections { get; }
+
+    public bool ShowsItemList => HasItems && !ShowsSections;
+
+    /// <summary>Pozycje ryzykowne, z ostrzeżeniem albo bez cofania (<see cref="SeriesItem.ReadFirst"/>); puste poza serią ustawień.</summary>
+    public IReadOnlyList<SeriesItemViewModel> ReadFirstItems { get; } = Array.Empty<SeriesItemViewModel>();
+
+    public IReadOnlyList<SeriesItemViewModel> OtherItems { get; } = Array.Empty<SeriesItemViewModel>();
+
+    /// <summary>Nagłówek sekcji; null = pusta sekcja, bez nagłówka.</summary>
+    public string? ReadFirstTitle => ReadFirstItems.Count == 0
+        ? null
+        : _confirmation?.Operation == GuiOperation.Undo
+            ? L.F("Przeczytaj przed cofnięciem ({0})", ReadFirstItems.Count)
+            : L.F("Przeczytaj przed zastosowaniem ({0})", ReadFirstItems.Count);
+
+    /// <summary>Nagłówek „Pozostałe”; null także bez „Przeczytaj…”, bo nie ma do czego się odnosić, a liczba stoi w tytule okna.</summary>
+    public string? OthersTitle => OtherItems.Count == 0 || ReadFirstItems.Count == 0 ? null : L.F("Pozostałe ({0})", OtherItems.Count);
+
+    /// <summary>Nazwa listy pozostałych dla czytnika ekranu: nagłówek, a bez niego tytuł okna („Cofnij zaznaczone, 13 pozycji”).</summary>
+    public string OthersName => OthersTitle ?? ConfirmTitle + ", " + ConfirmSubtitle;
+
     /// <summary>Ostrzeżenia całej serii pod faktami (np. brak cofania usunięcia, inne konto procesu).</summary>
     public IReadOnlyList<string> ConfirmWarnings { get; } = Array.Empty<string>();
 
@@ -333,7 +363,10 @@ public sealed class SeriesWindowViewModel : ObservableObject
 
     public bool HasReboot => RebootText is not null;
 
-    /// <summary>Blok „Efekt będzie widać po restarcie Eksploratora” w stałej stopce wyniku; null przy restarcie komputera, bo ten go obejmuje.</summary>
+    /// <summary>Tytuł bloku „N zmian czeka na restart Eksploratora” w stałej stopce wyniku; null przy restarcie komputera, bo ten go obejmuje.</summary>
+    public string? ExplorerTitle => IsResult ? _batch?.ExplorerTitle : null;
+
+    /// <summary>Co restart Eksploratora przerwie: ostrzeżenie obok przycisku.</summary>
     public string? ExplorerText => IsResult ? _batch?.ExplorerText : null;
 
     public bool HasExplorer => ExplorerText is not null;
@@ -662,6 +695,7 @@ public sealed class SeriesWindowViewModel : ObservableObject
         OnPropertyChanged(nameof(HasWarnings));
         OnPropertyChanged(nameof(RebootText));
         OnPropertyChanged(nameof(HasReboot));
+        OnPropertyChanged(nameof(ExplorerTitle));
         OnPropertyChanged(nameof(ExplorerText));
         OnPropertyChanged(nameof(HasExplorer));
         OnPropertyChanged(nameof(SignInText));
@@ -693,6 +727,11 @@ public sealed class SeriesItemViewModel : ObservableObject
         Notes = item.Notes;
         Warnings = item.Warnings;
         Technical = item.Technical;
+        ReadFirst = item.ReadFirst;
+        VisibleNotes = item.ReadFirst && item.Warnings.Count == 0 ? item.Notes : Array.Empty<string>();
+        HiddenNotes = (VisibleNotes.Count == 0 ? item.Notes : Array.Empty<string>()).Concat(item.OwnFacts).ToList();
+        VisibleSummary = item.DescriptionFirst ? item.Summary : string.Empty;
+        HiddenSummary = item.DescriptionFirst ? string.Empty : item.Summary;
         RiskColumnWidth = new GridLength(showRisk ? 30 : 0);
         ShowRisk = showRisk;
         ToggleCommand = new RelayCommand(() => IsExpanded = !IsExpanded);
@@ -716,6 +755,34 @@ public sealed class SeriesItemViewModel : ObservableObject
     public IReadOnlyList<SeriesFact> Technical { get; }
 
     public bool HasTechnical => Technical.Count > 0;
+
+    /// <summary>Pozycja sekcji „Przeczytaj przed…”; inaczej „Pozostałe”.</summary>
+    public bool ReadFirst { get; }
+
+    /// <summary>Ryzyko słowem za tytułem w sekcji „Przeczytaj przed…”.</summary>
+    public string RiskText => GuiText.RiskLabel(Risk);
+
+    /// <summary>Uwagi widoczne od razu: tylko w „Przeczytaj przed…” i tylko, gdy pozycja nie ma ostrzeżeń.</summary>
+    public IReadOnlyList<string> VisibleNotes { get; }
+
+    /// <summary>Rozwinięcie: uwagi, których nie widać od razu, i zdania o pozycji, które fakty serii tylko liczą (<see cref="SeriesItem.OwnFacts"/>).</summary>
+    public IReadOnlyList<string> HiddenNotes { get; }
+
+    /// <summary>Opis widoczny od razu (<see cref="SeriesItem.DescriptionFirst"/>); inaczej pusty, a opis stoi w <see cref="HiddenSummary"/>.</summary>
+    public string VisibleSummary { get; }
+
+    public string HiddenSummary { get; }
+
+    /// <summary>
+    /// Opis szewronu dla czytnika ekranu: ryzyko i wszystko, co widać przy tytule. Kto idzie samym Tabem, inaczej minąłby ostrzeżenia.
+    /// Ryzykowna pozycja w „Pozostałych” zdarza się tylko przy cofaniu: jej ryzyko mówi o zastosowaniu i okno go nie pokazuje.
+    /// </summary>
+    public string ToggleHelp
+        => string.Join(" ", new[] { ReadFirst || Risk == RiskLevel.Safe ? GuiText.RiskToolTip(Risk) + "." : string.Empty }
+            .Concat(Warnings).Concat(VisibleNotes).Append(VisibleSummary).Where(text => text.Length > 0));
+
+    /// <summary>Nazwa szewronu dla czytnika ekranu.</summary>
+    public string ToggleName => L.F("Szczegóły techniczne: {0}", Title);
 
     public bool IsExpanded
     {

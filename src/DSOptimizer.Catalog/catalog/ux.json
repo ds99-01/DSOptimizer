@@ -4,13 +4,14 @@
     "category": "ux",
     "kind": "tweak",
     "title": "Pokazuj rozszerzenia nazw plików",
-    "summary": "W Eksploratorze i na pulpicie przy nazwie pliku widać też rozszerzenie, np. raport.pdf zamiast raport.",
-    "benefit": "Od razu widać, jakiego typu jest plik. Łatwiej rozpoznać program udający dokument, np. faktura.pdf.exe.",
-    "description": "HideFileExt = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced, dla zalogowanego użytkownika (1 ukrywa rozszerzenia). Nowe okna folderów pokazują zmianę od razu, a pulpit i otwarte okna po naciśnięciu F5. Cofnięcie przywraca poprzedni stan: usuwa wartość, jeśli wcześniej jej nie było.",
+    "summary": "W Eksploratorze i na pulpicie przy nazwach plików widać końcówkę, np. raport.pdf zamiast raport.",
+    "description": "Pomaga rozpoznać program udający dokument, np. faktura.pdf.exe.",
     "risk": "safe",
     "scope": "user",
     "warnings": [
-      "Przy zmianie nazwy zostaw końcówkę po kropce; bez niej Windows nie wie, którym programem otworzyć plik.",
+      "Przy zmianie nazwy zostaw końcówkę po kropce; bez niej Windows nie wie, którym programem otworzyć plik."
+    ],
+    "notes": [
       "Pulpit i otwarte okna folderów pokażą zmianę po naciśnięciu F5."
     ],
     "registry": [
@@ -22,13 +23,14 @@
     "category": "ux",
     "kind": "tweak",
     "title": "Pokazuj ukryte pliki i foldery",
-    "summary": "Eksplorator pokazuje ukryte pliki i foldery z przyciemnioną ikoną. Ustawienie chronionych plików systemowych się nie zmienia.",
-    "benefit": "Otworzysz foldery, które Windows domyślnie ukrywa, np. AppData i ProgramData, bez wpisywania ścieżki.",
-    "description": "Hidden = 1 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced, dla zalogowanego użytkownika (2 nie pokazuje ukrytych plików). Wartość ShowSuperHidden, od której zależą chronione pliki systemowe, zostaje bez zmian. Nowe okna folderów pokazują zmianę od razu, a pulpit i otwarte okna po naciśnięciu F5. Cofnięcie przywraca poprzedni stan: usuwa wartość, jeśli wcześniej jej nie było.",
+    "summary": "W Eksploratorze i na pulpicie widać ukryte pliki i foldery, z przyciemnioną ikoną. Ustawienie chronionych plików systemowych się nie zmienia.",
+    "description": "Zobaczysz wtedy m.in. foldery AppData i ProgramData.",
     "risk": "safe",
     "scope": "user",
     "warnings": [
-      "Programy trzymają tam swoje ustawienia. Nie usuwaj ani nie przenoś plików, których nie znasz.",
+      "Nie usuwaj ani nie przenoś ukrytych plików i folderów, których nie znasz. Programy trzymają tam ustawienia."
+    ],
+    "notes": [
       "Pulpit i otwarte okna folderów pokażą zmianę po naciśnięciu F5."
     ],
     "registry": [
@@ -40,9 +42,8 @@
     "category": "ux",
     "kind": "tweak",
     "title": "Otwieraj Eksplorator na „Ten komputer”",
-    "summary": "Nowe okno Eksploratora zaczyna od „Ten komputer” zamiast od „Widok główny”.",
-    "benefit": "Po otwarciu Eksploratora od razu widzisz dyski i ile zostało na nich miejsca.",
-    "description": "LaunchTo = 1 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced, dla zalogowanego użytkownika. Zmianę widać w następnym otwartym oknie, bez ponownego uruchamiania Eksploratora. Cofnięcie przywraca poprzedni stan: usuwa wartość, jeśli wcześniej jej nie było.",
+    "summary": "Nowe okno Eksploratora od razu pokazuje dyski i wolne miejsce na nich, a nie „Widok główny”.",
+    "description": "Tak samo otwierają się nowe karty.",
     "risk": "safe",
     "scope": "user",
     "registry": [
@@ -55,10 +56,12 @@
     "kind": "tweak",
     "title": "Wyrównaj ikony na pasku zadań do lewej",
     "summary": "Przycisk Start i ikony programów przechodzą ze środka paska zadań na lewą stronę. Sam pasek się nie przesuwa.",
-    "benefit": "Przycisk Start jest zawsze w tym samym miejscu i nie przesuwa się, gdy otwierasz kolejne programy.",
-    "description": "TaskbarAl = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced, dla zalogowanego użytkownika (1 wyrównuje do środka). Zmianę widać od razu, bez ponownego uruchamiania Eksploratora. Przycisk widżetów przechodzi wtedy na prawą stronę paska. Cofnięcie przywraca poprzedni stan: usuwa wartość, jeśli wcześniej jej nie było.",
+    "description": "Przycisk Start nie przesuwa się już, gdy otwierasz kolejne programy.",
     "risk": "safe",
     "scope": "user",
+    "notes": [
+      "Przycisk widżetów przechodzi na prawą stronę paska."
+    ],
     "registry": [
       { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "TaskbarAl", "type": "DWord", "value": 0, "original": "<RemoveEntry>" }
     ]
@@ -68,9 +71,7 @@
     "category": "ux",
     "kind": "tweak",
     "title": "Ukryj przycisk „Widok zadań” na pasku zadań",
-    "summary": "Z paska zadań znika przycisk „Widok zadań”. Sam widok zadań działa dalej.",
-    "benefit": "Na pasku jest jedna ikona mniej, a widok zadań nadal otworzysz skrótem Win+Tab.",
-    "description": "ShowTaskViewButton = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced, dla zalogowanego użytkownika (1 pokazuje przycisk). Zmianę widać od razu, bez ponownego uruchamiania Eksploratora. Cofnięcie przywraca poprzedni stan: usuwa wartość, jeśli wcześniej jej nie było.",
+    "summary": "Z paska zadań znika przycisk „Widok zadań”. Sam widok nadal otworzysz skrótem Win+Tab.",
     "risk": "safe",
     "scope": "user",
     "registry": [
@@ -82,9 +83,7 @@
     "category": "ux",
     "kind": "tweak",
     "title": "Ukryj wyszukiwanie na pasku zadań",
-    "summary": "Z paska zadań znika pole albo ikona wyszukiwania. Samo wyszukiwanie działa dalej.",
-    "benefit": "Na pasku jest więcej miejsca na programy, a szukać nadal możesz w menu Start i skrótem Win+S.",
-    "description": "SearchboxTaskbarMode = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search, dla zalogowanego użytkownika (1 – ikona, 2 – pole, 3 – ikona z napisem). Zmianę widać od razu, bez ponownego uruchamiania Eksploratora. Cofnięcie przywraca poprzedni stan: usuwa wartość, jeśli wcześniej jej nie było.",
+    "summary": "Z paska zadań znika pole albo ikona wyszukiwania. Szukać nadal możesz w menu Start i skrótem Win+S.",
     "risk": "safe",
     "scope": "user",
     "registry": [
@@ -96,15 +95,13 @@
     "category": "ux",
     "kind": "tweak",
     "title": "Dodaj „Zakończ zadanie” do menu na pasku zadań",
-    "summary": "Dodaje pozycję „Zakończ zadanie” do menu przycisku programu na pasku zadań.",
-    "benefit": "Zawieszony program zamkniesz prawym klikiem na pasku zadań, bez otwierania Menedżera zadań.",
-    "description": "Włącza przełącznik „Zakończ zadanie” (System > Zaawansowane): TaskbarEndTask = 1 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings, dla zalogowanego użytkownika. DSOptimizer sam nie restartuje Eksploratora. Cofnięcie usuwa wartość i klucz utworzony przez zmianę; po restarcie Eksploratora pozycja znika z menu.",
+    "summary": "Na pasku zadań zamkniesz program z menu prawego przycisku myszy, bez otwierania Menedżera zadań.",
+    "description": "Włącza przełącznik „Zakończ zadanie” w Ustawieniach (System > Zaawansowane).",
     "risk": "safe",
     "scope": "user",
     "effectAfter": "explorerRestart",
     "warnings": [
-      "Pozycja pojawi się po ponownym zalogowaniu (albo po restarcie Eksploratora w „Naprawach i narzędziach”).",
-      "„Zakończ zadanie” kończy proces programu; niezapisane dane w tym programie mogą przepaść."
+      "Niezapisane dane w programie zamkniętym przez „Zakończ zadanie” mogą przepaść."
     ],
     "registry": [
       { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings", "name": "TaskbarEndTask", "type": "DWord", "value": 1, "original": "<RemoveEntry>" }
@@ -115,14 +112,13 @@
     "category": "ux",
     "kind": "tweak",
     "title": "Przywróć klasyczne menu prawego przycisku myszy",
-    "summary": "Prawy przycisk myszy w Eksploratorze i na pulpicie otwiera klasyczne menu Win32 zamiast menu z Windows 11.",
-    "benefit": "Prawy klik na pulpicie znowu otwiera klasyczne menu, takie jak w starszych wersjach Windows.",
-    "description": "Tworzy dwa klucze: HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32 i HKCU\\Software\\Classes\\CLSID\\{51668040-5e31-4023-bbe3-149163bd80f1}\\InprocServer32, oba z pustą wartością domyślną (REG_SZ), dla zalogowanego użytkownika. Wpisy przesłaniają dla tego konta rejestrację menu Windows 11: pierwszy w starszej wersji tego menu, drugi w nowszej. Po zmianie prawy klik otwiera okno menu Win32 (klasa #32768). DSOptimizer sam nie restartuje Eksploratora. Cofnięcie usuwa oba klucze razem z podkluczami InprocServer32, a po restarcie Eksploratora wraca menu Windows 11.",
+    "summary": "W Eksploratorze i na pulpicie prawy przycisk myszy otwiera menu takie jak w starszych wersjach Windows.",
+    "description": "Zapisuje dwa klucze: jeden działa w starszym menu Windows 11, drugi w nowszym. Nie sprawdzono prawego kliknięcia na folderze i na pustym miejscu w folderze ani nowszego menu w Windows Home.",
     "risk": "caution",
     "scope": "user",
     "effectAfter": "explorerRestart",
-    "warnings": [
-      "Menu zmieni się po ponownym zalogowaniu (albo po restarcie Eksploratora w „Naprawach i narzędziach”)."
+    "notes": [
+      "Microsoft nie opisuje tego ustawienia; test potwierdził je na pulpicie i na plikach."
     ],
     "registry": [
       { "path": "HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32", "name": "", "type": "String", "value": "", "original": "<RemoveEntry>" },
@@ -135,14 +131,13 @@
     "category": "ux",
     "kind": "tweak",
     "title": "Szybsze otwieranie podmenu",
-    "summary": "Skraca opóźnienie rozwijania podmenu z 0,4 s do 0,01 s.",
-    "benefit": "Podmenu powinny rozwijać się niemal od razu po najechaniu kursorem – część programów może to ustawienie ignorować.",
-    "description": "MenuShowDelay w HKCU\\Control Panel\\Desktop: z 400 ms (domyślnie) na 10 ms, dla zalogowanego użytkownika. Cofnięcie przywraca poprzednią wartość.",
+    "summary": "Podmenu rozwijają się niemal od razu po najechaniu myszą, a nie po 0,4 sekundy.",
+    "description": "Ustawia opóźnienie na 10 milisekund (domyślnie 400).",
     "risk": "safe",
     "scope": "user",
     "effectAfter": "signIn",
-    "warnings": [
-      "Podmenu przyspieszą po ponownym zalogowaniu; restart Eksploratora nie wystarczy."
+    "notes": [
+      "Część programów może to ustawienie ignorować."
     ],
     "registry": [
       { "path": "HKCU\\Control Panel\\Desktop", "name": "MenuShowDelay", "type": "String", "value": "10", "original": "400" }
@@ -154,13 +149,12 @@
     "category": "ux",
     "kind": "tweak",
     "title": "Zablokuj nagrywanie i transmisję gier na całym komputerze",
-    "summary": "Ustawia politykę blokującą nagrywanie i transmisję gier w Windows dla wszystkich kont.",
-    "benefit": "Ma wyłączać wbudowane w Windows nagrywanie i transmisję gier dla wszystkich kont.",
-    "description": "Polityka AllowGameDVR = 0 w HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR (Windows Game Recording and Broadcasting), dla wszystkich użytkowników. Nie usuwa paska gier (Game Bar). Cofnięcie przywraca poprzednią wartość, a jeśli jej nie było – usuwa ją i utworzony klucz GameDVR.",
+    "summary": "Wbudowane w Windows nagrywanie i transmisja gier mają przestać działać na wszystkich kontach, ale skutku nie potwierdzono. Pasek gier zostaje.",
+    "description": "Według Microsoftu blokada działa tylko w Windows 10, w edycjach Pro i wyższych.",
     "risk": "caution",
     "scope": "machine",
-    "warnings": [
-      "Microsoft opisuje tę politykę dla Windows 10 Pro i wyższych; na Windows 11 i edycji Home może nie działać.",
+    "notes": [
+      "W Windows 11 i w edycji Home blokada może nie działać.",
       "W Ustawieniach może pojawić się komunikat, że niektórymi ustawieniami zarządza organizacja."
     ],
     "registry": [

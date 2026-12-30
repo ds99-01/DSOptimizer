@@ -64,7 +64,7 @@ Odczyt z VM DSO-26H2-Home i DSO-26H2-Pro (build 26300.9457), 2026-10-18 (Home = 
 - Poza uwagami w programie (w szczegółach technicznych albo tylko tutaj): MS: parametr może wpływać na Backup i Remote Storage; rozbieżność restartu między MS a `fsutil` (zdecydowano wg MS: wymagany restart).
 - Wg hintu Winaero w trybie system managed znacznik czasu jest modyfikowany przy starcie systemu, a pojedyncze komentarze mówią, że `0x80000003` wracało do `0x80000002` po restarcie; niepotwierdzone, tryb 3 poza zakresem.
 - Nie testowano na VM: skutek na `LastAccessTime` plików.
-- Zysku wydajności nie mierzono (opis w programie od 2026-10-26 mówi tylko o mniejszej liczbie drobnych zapisów).
+- Zysku wydajności nie mierzono (opis w programie od 2026-10-26 do wersji 4.0.9 mówił tylko o mniejszej liczbie drobnych zapisów; obecny mówi wprost: „Zysk niepotwierdzony – szybkości dysku nie sprawdzono.”).
 
 ### Test VM
 Przebieg VM z 2026-11-05 (build 26300.9457) na Windows 11 26H2 po angielsku i po polsku: `DSO-EN-Home` i `DSO-PL-Home` (Core), `DSO-EN-Pro` i `DSO-PL-Pro` (Professional), na każdej **Passed**: przypadki `disk-ntfs-last-access-mode3`, `disk-ntfs-last-access`. Na każdej VM pełny przebieg: 861 zaliczonych, 0 błędów, 25 pominiętych. Niżej wcześniejsze przebiegi na polskim Windows.

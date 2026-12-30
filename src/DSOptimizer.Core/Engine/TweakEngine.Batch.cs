@@ -13,6 +13,12 @@ public sealed partial class TweakEngine
     /// <summary>Message wyniku Skipped dla pozycji pominiętej po „Zatrzymaj”.</summary>
     public static string StoppedMessage => L.T("Pominięte – zatrzymano.");
 
+    /// <summary>
+    /// Ostrzeżenie serii o braku punktu przywracania z powodem; jedyne miejsce tego tekstu, bo okno wyniku po nim rozpoznaje powód
+    /// pokazany już przy kroku punktu.
+    /// </summary>
+    public static string RestorePointFailedText(string? message) => L.F("Punkt przywracania nie powstał: {0}", message);
+
     /// <summary>Seria: restore point wg polityki, potem każdy tweak atomowo; błąd jednego nie zatrzymuje reszty.</summary>
     public BatchResult ApplyBatch(
         IReadOnlyList<TweakDefinition> tweaks,
@@ -44,7 +50,7 @@ public sealed partial class TweakEngine
             ReportStep(steps, new BatchStepEvent(0, count, BatchStepKind.RestorePoint, null, BatchStepPhase.Finished, _s.Clock.UtcNow, RestorePoint: restorePoint));
             if (restorePoint.Status != RestorePointStatus.Created)
             {
-                var text = L.F("Punkt przywracania nie powstał: {0}", restorePoint.Message);
+                var text = RestorePointFailedText(restorePoint.Message);
                 _s.Log.Warn(Component, text);
                 if (options.RestorePointPolicy == RestorePointPolicy.Required)
                 {

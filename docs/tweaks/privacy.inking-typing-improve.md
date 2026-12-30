@@ -31,7 +31,7 @@ Odczyt z VM Home i Pro (angielski Windows), 2026-11-07 (przed jakimkolwiek klikn
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`, `suggested=false`: pozycja nie jest sugerowana, bo wyłączenie może wyczyścić słownik niestandardowy (a jego powrotu po cofnięciu nie sprawdzono). Według opisu Windows pod przełącznikiem wyłączenie czyści słownik niestandardowy, a sugestie przestają być spersonalizowane. Opis po angielsku: „Get better suggestions by creating a custom dictionary using your typing and handwriting info. If you turn off this setting, your dictionary will be cleared and your suggestions won’t be personalized.”; po polsku: „Uzyskaj lepsze sugestie, tworząc słownik niestandardowy przy użyciu informacji o pisaniu i piśmie ręcznym. Jeśli wyłączysz to ustawienie, słownik zostanie wyczyszczony, a Twoje sugestie nie będą spersonalizowane.”.
-- Ostrzeżenie w katalogu: „Według opisu Windows wyłączenie czyści słownik niestandardowy pisania i pisma odręcznego; cofnięcie może go nie przywrócić.”
+- Ostrzeżenie w katalogu: „Według Windows słownik niestandardowy zostanie wyczyszczony. Cofnięcie może go nie przywrócić.”
 - Nie sprawdzono, czy słownik faktycznie znika i czy cofnięcie go przywraca (na VM słownik był pusty). Pozycja nie zapisuje `UserDictKey` ani `UserDictName`, które przełącznik Windows zmienia przy wyłączaniu, więc nie sprawdzono też, czy sam zapis czterech wartości pozycji czyści słownik.
 
 ## Test VM

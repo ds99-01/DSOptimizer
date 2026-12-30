@@ -83,16 +83,16 @@
       "en": "Devices and Printers"
     },
     {
+      "pl": "Wymaga Eksploratora zalogowanego konta – gdy DSOptimizer działa na innym koncie administratora, kończy się błędem.",
+      "en": "Needs File Explorer running for the signed-in account – if DSOptimizer runs under another administrator account, the item fails."
+    },
+    {
       "pl": "Otwiera okno Urządzenia i drukarki z podłączonymi drukarkami i innymi urządzeniami.",
       "en": "Opens the Devices and Printers window with connected printers and other devices."
     },
     {
       "pl": "Otwiera panel systemowy Windows: okno „Urządzenia i drukarki” w Eksploratorze plików (polecenie: explorer.exe shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}). Przed startem sprawdza, czy w bieżącej sesji działa Eksplorator tego samego konta; bez niego kończy się błędem i niczego nie uruchamia, bo podniesiony Eksplorator zostałby osobnym procesem z uprawnieniami administratora. DSOptimizer nie cofa zmian zrobionych w tym oknie.",
       "en": "Opens a Windows system panel: the \"Devices and Printers\" window in File Explorer (command: explorer.exe shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}). Before starting, it checks that File Explorer for the same account is running in the current session; without it, the item fails and starts nothing, because an elevated File Explorer would run as a separate process with administrator rights. DSOptimizer doesn't undo changes made in this window."
-    },
-    {
-      "pl": "Wymaga Eksploratora zalogowanego konta – gdy DSOptimizer działa na innym koncie administratora, pozycja kończy się błędem.",
-      "en": "Needs File Explorer running for the signed-in account – if DSOptimizer runs under another administrator account, the item fails."
     },
     {
       "pl": "Programy i funkcje",

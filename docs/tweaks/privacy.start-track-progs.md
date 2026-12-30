@@ -14,6 +14,7 @@ Jest w programie jako ustawienie, ryzyko: ostrożnie. Przełącznik „Popraw wy
 - Win11Debloat: https://github.com/Raphire/Win11Debloat (gałąź master), plik `Regfiles/Disable_Telemetry.reg`, linie 25–27; dostęp 2026-11-06.
 - WinUtil: https://github.com/ChrisTitusTech/winutil (gałąź main), plik `config/tweaks.json`, linia 543; dostęp 2026-11-06.
 - privacy.sexy: https://github.com/undergroundwires/privacy.sexy (gałąź master), plik `src/application/collections/windows.yaml`, linia 7792; dostęp 2026-11-06.
+- Microsoft Support, „General privacy settings in Windows”, Windows 11: https://support.microsoft.com/en-us/windows/privacy/general-privacy-settings-in-windows (dostęp 2026-12-30): „Let Windows improve Start and search results by tracking app launches”, „Windows can personalize your Start menu based on the apps that you launch.” Strona opisuje przełącznik, a nie wartość rejestru.
 - Brak dokumentacji MS dla tej wartości, dowód: test na VM (obserwacja niżej).
 
 ## Wartości domyślne na świeżym 26H2
@@ -26,7 +27,7 @@ Odczyt z VM Home i Pro (angielski Windows), 2026-11-07: klucz `Explorer\Advanced
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`, `suggested=false`: pozycja nie jest sugerowana, bo wyłącza funkcję „Pokaż najczęściej używane aplikacje”. Po zapisie pole „Pokaż najczęściej używane aplikacje” jest nieaktywne (Home i Pro), czyli lista najczęściej używanych aplikacji w Start przestaje być dostępna; po cofnięciu pole znowu jest aktywne.
-- Ostrzeżenie w katalogu: „Pole „Pokaż najczęściej używane aplikacje” w ustawieniach menu Start będzie nieaktywne – tej listy nie da się wtedy włączyć.”
+- Ostrzeżenie w katalogu: „W ustawieniach menu Start nie da się już włączyć pola „Pokaż najczęściej używane aplikacje”.”
 
 ## Test VM
 Windows 11 26H2 (build 26300.9457), 2026-11-08: **Passed** na angielskim Home, angielskim Pro i polskim Pro (zastosowanie i cofnięcie).

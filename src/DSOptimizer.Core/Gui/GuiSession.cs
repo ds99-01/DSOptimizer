@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using DSOptimizer.Core.Abstractions;
 using DSOptimizer.Core.Catalog;
 using DSOptimizer.Core.Engine;
@@ -29,6 +30,7 @@ public sealed class GuiSession
 
     private readonly TweakEngine _engine;
     private readonly EngineServices _services;
+    private readonly ISystemProtectionReader? _protection;
     private readonly Dictionary<string, TweakDefinition> _byId = new(StringComparer.Ordinal);
     private readonly object _gate = new();
     private readonly List<TweakDefinition> _tweaks;
@@ -37,7 +39,10 @@ public sealed class GuiSession
     // Zagnieżdżenie pracy pod blokadą (detekcja, operacje); zmieniane tylko pod _gate. 0 przy zajętej blokadzie = krótki odczyt journala.
     private volatile int _workDepth;
 
-    public GuiSession(LoadedCatalog catalog, EngineServices services)
+    /// <param name="catalog">Pozycje okna.</param>
+    /// <param name="services">Usługi silnika.</param>
+    /// <param name="protection">Odczyt ochrony systemu do zapowiedzi punktu przywracania w oknie potwierdzenia; null = stan nieznany.</param>
+    public GuiSession(LoadedCatalog catalog, EngineServices services, ISystemProtectionReader? protection = null)
     {
         if (catalog is null)
         {
@@ -45,6 +50,7 @@ public sealed class GuiSession
         }
 
         _services = services ?? throw new ArgumentNullException(nameof(services));
+        _protection = protection;
         _engine = new TweakEngine(services, catalog.Hash);
         foreach (var definition in catalog.Definitions)
         {
@@ -63,6 +69,9 @@ public sealed class GuiSession
         get => _createRestorePoint;
         set => _createRestorePoint = value;
     }
+
+    /// <summary>Najdłuższe czekanie okna potwierdzenia na odczyt ochrony systemu (WMI potrafi zawisnąć); potem stan jest nieznany.</summary>
+    internal TimeSpan ProtectionReadLimit { get; init; } = TimeSpan.FromSeconds(5);
 
     public DetectionState Detect(string id, CancellationToken ct = default)
     {
@@ -197,7 +206,7 @@ public sealed class GuiSession
         var tweak = Find(id);
         EnsureOperationMatches(tweak, operation);
 
-        if (GuiRules.RequiresConfirmation(tweak) && !confirmed)
+        if (GuiRules.RequiresConfirmation(tweak, operation) && !confirmed)
         {
             return Refusal(tweak, operation, L.T("Operacja wymaga potwierdzenia – nic nie zmieniono."));
         }
@@ -230,7 +239,7 @@ public sealed class GuiSession
             throw new ArgumentException($"Pozycja {tweak.Id} nie ma okna postępu (długiej naprawy).", nameof(id));
         }
 
-        if (GuiRules.RequiresConfirmation(tweak) && !confirmed)
+        if (GuiRules.RequiresConfirmation(tweak, GuiOperation.Execute) && !confirmed)
         {
             return Refusal(tweak, GuiOperation.Execute, L.T("Operacja wymaga potwierdzenia – nic nie zmieniono."));
         }
@@ -252,13 +261,13 @@ public sealed class GuiSession
 
     /// <summary>
     /// Model okna potwierdzenia serii Apply/Undo z podglądem zmian; null, gdy okno niepotrzebne (jedna bezpieczna pozycja).
-    /// Wołane poza wątkiem UI (Preview czyta rejestr i usługi); bez blokady sesji.
+    /// Wołane poza wątkiem UI (Preview czyta rejestr i usługi, przy Apply także stan ochrony systemu); bez blokady sesji.
     /// </summary>
     public SeriesConfirmation? ConfirmationForSeries(IReadOnlyList<string> ids, GuiOperation operation, string? userName)
     {
         var tweaks = ResolveBatch(ids, operation);
-        return GuiRules.SeriesRequiresConfirmation(tweaks)
-            ? SeriesConfirmationBuilder.Build(operation, tweaks, true, _createRestorePoint, userName, item => _engine.Preview(item), _services.Log)
+        return GuiRules.SeriesRequiresConfirmation(tweaks, operation)
+            ? BuildConfirmation(operation, tweaks, true, userName)
             : null;
     }
 
@@ -269,9 +278,39 @@ public sealed class GuiSession
     {
         var tweak = Find(id);
         EnsureOperationMatches(tweak, operation);
-        return GuiRules.RequiresConfirmation(tweak)
-            ? SeriesConfirmationBuilder.Build(operation, new[] { tweak }, false, _createRestorePoint, userName, item => _engine.Preview(item), _services.Log)
+        return GuiRules.RequiresConfirmation(tweak, operation)
+            ? BuildConfirmation(operation, new[] { tweak }, false, userName)
             : null;
+    }
+
+    private SeriesConfirmation BuildConfirmation(GuiOperation operation, IReadOnlyList<TweakDefinition> tweaks, bool isSeries, string? userName)
+    {
+        var restorePoint = _createRestorePoint;
+        var protection = operation == GuiOperation.Apply && restorePoint ? ReadProtection() : null;
+        return SeriesConfirmationBuilder.Build(operation, tweaks, isSeries, restorePoint, protection, userName, item => _engine.Preview(item), _services.Log);
+    }
+
+    /// <summary>
+    /// Stan ochrony systemu do zapowiedzi w oknie; wyjątek, brak czytnika i odczyt dłuższy niż <see cref="ProtectionReadLimit"/> = null
+    /// („nie udało się sprawdzić”), a seria i tak spróbuje utworzyć punkt.
+    /// </summary>
+    private bool? ReadProtection()
+    {
+        if (_protection is not { } protection)
+        {
+            return null;
+        }
+
+        try
+        {
+            // Własny wątek: zawieszonego WMI nie da się przerwać, więc po limicie zostaje porzucony, a okno się otwiera.
+            var read = Task.Factory.StartNew(protection.IsEnabled, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+            return read.Wait(ProtectionReadLimit) ? read.Result : null;
+        }
+        catch (Exception)
+        {
+            return null;
+        }
     }
 
     /// <summary>
@@ -287,7 +326,7 @@ public sealed class GuiSession
         CancellationToken ct = default)
     {
         var tweaks = ResolveBatch(ids, operation);
-        if (GuiRules.SeriesRequiresConfirmation(tweaks) && !confirmed)
+        if (GuiRules.SeriesRequiresConfirmation(tweaks, operation) && !confirmed)
         {
             return BatchRefusal(operation, L.T("Operacja wymaga potwierdzenia – nic nie zmieniono."));
         }
@@ -613,11 +652,7 @@ public sealed class GuiSession
 
         if (result.EffectAfter is { } effect)
         {
-            lines.Add(Line(
-                GuiLogLevel.Info,
-                effect == EffectAfter.ExplorerRestart
-                    ? L.T("Efekt będzie widać po ponownym uruchomieniu Eksploratora.")
-                    : L.T("Zmiana zadziała po ponownym zalogowaniu.")));
+            lines.Add(Line(GuiLogLevel.Info, GuiText.EffectNote(effect)));
         }
     }
 

@@ -44,6 +44,28 @@ public class DiskCatalogTests
         Assert.Equal(new[] { "disk.hibernation", "disk.ntfs-8dot3", "disk.ntfs-last-access", "disk.reserved-storage" }, ids);
     }
 
+    private static string Doc(string id)
+        => File.ReadAllText(Path.Combine(RepoRoot.Combine("docs", "tweaks"), id + ".md"), Encoding.UTF8);
+
+    /// <summary>Zysku ani rozmiaru nikt nie zmierzył, więc program ich nie obiecuje.</summary>
+    [Fact]
+    public void DiskTexts_PromiseNoUnmeasuredGain()
+    {
+        foreach (var id in new[] { "disk.ntfs-last-access", "disk.ntfs-8dot3" })
+        {
+            Assert.Contains("Zysk niepotwierdzony", Get(id).Summary, StringComparison.Ordinal);
+            Assert.Contains("Zysku wydajności nie mierzono", Doc(id), StringComparison.Ordinal);
+        }
+
+        // Mniej zapisów na dysk wynika tylko z archiwalnego wpisu Microsoftu, więc mówi o tym opis pozycji, z zastrzeżeniem.
+        Assert.Contains("wyłączenie zmniejsza liczbę zapisów. Na 26H2 tego nie mierzono", Doc("disk.ntfs-last-access"), StringComparison.Ordinal);
+
+        var reserved = Get("disk.reserved-storage");
+        Assert.DoesNotContain("GB", reserved.Summary + reserved.Description, StringComparison.Ordinal);
+        Assert.Contains("Rozmiaru rezerwy nie sprawdzono", reserved.Description, StringComparison.Ordinal);
+        Assert.Contains("nie zmierzony rozmiar rezerwy", Doc(reserved.Id), StringComparison.Ordinal);
+    }
+
     [Theory]
     [InlineData("io_hiber", "disk.hibernation")]
     [InlineData("io_ntfs", "disk.ntfs-8dot3")]
@@ -84,8 +106,10 @@ public class DiskCatalogTests
         Assert.Equal(RegValue.FromDWord(2), entry.Original);
         var warnings = string.Join(" ", def.Warnings);
         Assert.Contains("instalator", warnings, StringComparison.OrdinalIgnoreCase);
-        // Spec opisów 2026-10-26 (przegląd T3): „tylko nowe nazwy” to uwaga techniczna – w szczegółach, nie w uwagach.
-        Assert.Contains("nowych", def.Description, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("kopie zapasowe", warnings, StringComparison.Ordinal);
+        // Tylko nowe nazwy: mówi to pierwszy tekst, a o istniejących plikach szczegóły.
+        Assert.StartsWith("Nowe pliki", def.Summary, StringComparison.Ordinal);
+        Assert.Contains("istniejących plików zostają", def.Description, StringComparison.Ordinal);
         Assert.Null(def.Script);
     }
 
@@ -105,6 +129,9 @@ public class DiskCatalogTests
         var warnings = string.Join(" ", def.Warnings);
         Assert.Contains("laptop", warnings, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("Szybkie uruchamianie", warnings, StringComparison.Ordinal);
+        Assert.Contains("niezapisanych danych", def.Warnings[0], StringComparison.Ordinal); // najgroźniejszy fakt pierwszy
+        Assert.Contains("poprzedniego typu i rozmiaru pliku DSOptimizer nie zapisuje", def.Description, StringComparison.Ordinal); // czy wracają same, nie sprawdzono
+        Assert.Contains("nie sprawdzono", def.Description, StringComparison.Ordinal); // powód ryzyka „eksperymentalne”
     }
 
     [Fact]

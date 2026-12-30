@@ -39,10 +39,10 @@ Reguły (w tej kolejności):
 
 ## Ryzyka i ostrzeżenia
 - `risk=experimental` (decyzja projektowa): niesprawdzone na sprzęcie z obsługą hibernacji.
-- Ostrzeżenia w katalogu: „Znika hibernacja i Szybkie uruchamianie, a na laptopie rozładowanie baterii w uśpieniu grozi utratą niezapisanych danych.”
+- Ostrzeżenia w katalogu: „Bez hibernacji brak zasilania w uśpieniu (np. rozładowana bateria laptopa) grozi utratą niezapisanych danych.” oraz „Przestają działać Szybkie uruchamianie i hybrydowy stan uśpienia.”
 - Podstawa (dokumentacja MS, **nie wynik testu na VM**): Szybkie uruchamianie korzysta z pliku hibernacji (zdanie „powercfg /h off wyłącza Fast Startup” dosłownie nie występuje w źródłach MS); bez hibernacji nie działa hybrydowy stan uśpienia (ostrzeżenie MS o utracie danych przy zaniku zasilania).
 - `HiberbootEnabled` = 1 na VM mimo „Fast Startup: Hibernation is not available”: ta wartość nie dowodzi, że Szybkie uruchamianie działa.
-- Undo włącza hibernację domyślnymi ustawieniami `powercfg /h on`, nie odtwarza `/type` ani `/size` sprzed zmiany.
+- Undo włącza hibernację domyślnymi ustawieniami `powercfg /h on`; `/type` i `/size` sprzed zmiany program nie zapisuje ani nie ustawia.
 - Restart: MS nie podaje wymogu; `requiresReboot` = false, niepotwierdzone.
 
 ## Test VM

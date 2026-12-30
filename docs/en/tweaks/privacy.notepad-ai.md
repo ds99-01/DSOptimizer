@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.notepad-ai.md sha256: 961be15e00820477c9b0a3e8117b869a84a728fc6c653ffa51000f2e55aebe63 -->
+<!-- source: docs/tweaks/privacy.notepad-ai.md sha256: 152967a8113195b44705433b1a00de05ab1388e3ccf7fc277b3d99098b30a5c1 -->
 
 # privacy.notepad-ai – Turn off AI features in Notepad
 
@@ -26,7 +26,7 @@ Reading from Home and Pro VMs (English Windows), 2026-11-07: the `HKLM\SOFTWARE\
 
 ## Risks and warnings
 - `risk=caution`, `suggested=false`: the "Writing tools" / "Narzędzia do pisania" button (AI tools) disappears from Notepad.
-- Warning in the catalog: "Notepad's AI features (the "Writing tools" button) won't be available until you undo this item."
+- No warnings in the catalog; the item's summary says that the "Writing tools" button disappears.
 - According to Microsoft the value works in Notepad from version 11.2503.16.0; the test used Notepad 11.2605.34.0.
 
 ## VM test

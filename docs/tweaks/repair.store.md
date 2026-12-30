@@ -35,7 +35,7 @@ Skrypt nigdy nie woła `wsreset.exe` ani `Remove-AppxPackage`.
 Pakiet `Microsoft.WindowsStore` 22506.1400.2.0, `Status` = `Ok`, `Installed` dla konta użytkownika, `InstallLocation` = `C:\Program Files\WindowsApps\Microsoft.WindowsStore_22506.1400.2.0_x64__8wekyb3d8bbwe` na VM 26H2 Home i Pro (odczyt `Get-AppxPackage -AllUsers` z 2026-10-19). Konto `Administrator` nie miało Store do czasu rejestracji z jego sesji.
 
 ## Detekcja i undo
-Nie dotyczy: `kind=action` nie ma detekcji ani cofnięcia. Rejestracja pakietu nie ma operacji odwrotnej, dlatego `risk=caution` i ostrzeżenie „Brak cofnięcia”. Dowodem skutku jest odczyt zwrotny w skrypcie (pakiet dla konta w stanie `Installed`, `Status` = `Ok`); kod wyjścia 0 bez niego nie jest możliwy.
+Nie dotyczy: `kind=action` nie ma detekcji ani cofnięcia. Rejestracja pakietu nie ma operacji odwrotnej, dlatego `risk=caution`, a ostrzeżenie w katalogu mówi o skutku nieudanej próby. Dowodem skutku jest odczyt zwrotny w skrypcie (pakiet dla konta w stanie `Installed`, `Status` = `Ok`); kod wyjścia 0 bez niego nie jest możliwy.
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`: zmienia rejestrację pakietu systemowego; nieudana próba może zostawić Microsoft Store niezarejestrowany dla konta; brak cofnięcia.

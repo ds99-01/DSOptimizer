@@ -7,504 +7,380 @@
       "en": "Turn off Widgets"
     },
     {
-      "pl": "Win+W przestaje otwierać Widżety, a przycisk znika z paska zadań.",
-      "en": "Win+W no longer opens Widgets, and the button disappears from the taskbar."
+      "pl": "Z paska zadań znika przycisk otwierający tablicę z pogodą i wiadomościami. Skrót Win+W też jej nie otworzy.",
+      "en": "The button that opens the news and weather board disappears from the taskbar. Win+W no longer opens it either."
     },
     {
-      "pl": "Z paska zadań znika tablica z wiadomościami i pogodą – nic nie wyskakuje po najechaniu myszą.",
-      "en": "The news and weather board disappears from the taskbar – nothing pops up when you hover over it."
-    },
-    {
-      "pl": "Polityka AllowNewsAndInterests = 0 w HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh, dla wszystkich kont. Win+W przestaje otwierać tablicę od razu, a przełącznik „Widżety” w Ustawieniach (Personalizacja > Pasek zadań) jest wyszarzony, dopóki nie cofniesz zmiany. DSOptimizer sam nie restartuje Eksploratora. Cofnięcie usuwa wartość, a także klucz Dsh, jeśli powstał przy zmianie.",
-      "en": "Policy AllowNewsAndInterests = 0 in HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh, for all accounts. Win+W stops opening the board right away, and the \"Widgets\" toggle in Settings (Personalization > Taskbar) is grayed out until you undo the change. DSOptimizer doesn't restart File Explorer by itself. Undo removes the value, and also the Dsh key if the change created it."
-    },
-    {
-      "pl": "Przycisk zniknie po ponownym zalogowaniu (albo po restarcie Eksploratora w „Naprawach i narzędziach”).",
-      "en": "The button disappears after you sign in again (or after you restart File Explorer in \"Repairs and tools\")."
+      "pl": "Win+W przestaje działać od razu. Przełącznik „Widżety” w Ustawieniach (Personalizacja > Pasek zadań) jest potem wyszarzony.",
+      "en": "Win+W stops working right away. The \"Widgets\" toggle in Settings (Personalization > Taskbar) is then grayed out."
     },
     {
       "pl": "Wyłącz wyniki z internetu w wyszukiwaniu Windows",
       "en": "Turn off web results in Windows search"
     },
     {
-      "pl": "Wyszukiwanie w menu Start i na pasku zadań przestaje pokazywać podpowiedzi i wyniki z internetu.",
-      "en": "Search in the Start menu and on the taskbar stops showing web suggestions and results."
+      "pl": "Wyszukiwanie na pasku zadań i w menu Start pokazuje tylko to, co masz na komputerze, bez podpowiedzi Bing.",
+      "en": "Search on the taskbar and in the Start menu shows only what's on your computer, without Bing suggestions."
     },
     {
-      "pl": "Szukasz programu albo pliku i widzisz tylko to, co jest na komputerze – bez podpowiedzi Bing.",
-      "en": "When you search for a program or a file, you see only what's on the computer – no Bing suggestions."
+      "pl": "Z ekranu wyszukiwania znikają też obrazek dnia, quiz i popularne wyszukiwania.",
+      "en": "The picture of the day, the quiz and trending searches also disappear from the search screen."
     },
     {
-      "pl": "Dwie wartości dla zalogowanego użytkownika. BingSearchEnabled = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search wyłącza wyniki Bing, także poza Europejskim Obszarem Gospodarczym. IsGlobalWebSearchProviderToggleEnabled = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings wyłącza przełącznik „Zezwalaj aplikacjom wyszukiwania na wyświetlanie wyników” (Prywatność > Wyszukaj), który Windows pokazuje w tym obszarze. Pola wyszukiwania w Eksploratorze plików pozycja nie zmienia. DSOptimizer sam nie restartuje Eksploratora. Cofnięcie przywraca poprzednie wartości.",
-      "en": "Two values for the signed-in user. BingSearchEnabled = 0 in HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search turns off Bing results, also outside the European Economic Area. IsGlobalWebSearchProviderToggleEnabled = 0 in HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings turns off the \"Let search apps show results\" toggle (Privacy & security > Search), which Windows shows in that area. The item doesn't change the search box in File Explorer. DSOptimizer doesn't restart File Explorer by itself. Undo restores the previous values."
+      "pl": "Działa także poza Europejskim Obszarem Gospodarczym. W tym obszarze wyłącza też przełącznik „Zezwalaj aplikacjom wyszukiwania na wyświetlanie wyników” (Prywatność > Wyszukaj), czyli wszystkich dostawców wyników z sieci. Wyszukiwania w Eksploratorze plików nie zmienia.",
+      "en": "Also works outside the European Economic Area. Inside it, the item also turns off the \"Let search apps show results\" toggle (Privacy & security > Search), so no provider shows web results. Search in File Explorer doesn't change."
     },
     {
       "pl": "Zmiana zadziała po ponownym zalogowaniu; sam restart Eksploratora może nie wystarczyć.",
       "en": "The change takes effect after you sign in again; restarting File Explorer alone may not be enough."
     },
     {
-      "pl": "Z ekranu wyszukiwania znikają też wyróżnienia: obrazek dnia, quiz i popularne wyszukiwania.",
-      "en": "Search highlights also disappear from the search screen: the picture of the day, the quiz and trending searches."
-    },
-    {
       "pl": "Wyłącz rekomendacje i oferty w Ustawieniach",
       "en": "Turn off recommendations and offers in Settings"
-    },
-    {
-      "pl": "Wyłącza przełącznik „Rekomendacje i oferty w ustawieniach” w sekcji Prywatność.",
-      "en": "Turns off the \"Recommendations and offers in Settings\" toggle in Privacy & security."
     },
     {
       "pl": "Aplikacja Ustawienia przestaje podsuwać propozycje i oferty Microsoftu.",
       "en": "The Settings app stops showing suggestions and offers from Microsoft."
     },
     {
-      "pl": "Trzy wartości ustawione na 0: SubscribedContent-338393Enabled, SubscribedContent-353694Enabled i SubscribedContent-353696Enabled w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager, dla zalogowanego użytkownika. To te same wartości, które zapisuje przełącznik w Ustawieniach; przełącznik nie jest blokowany. Cofnięcie przywraca poprzednie wartości.",
-      "en": "Three values set to 0: SubscribedContent-338393Enabled, SubscribedContent-353694Enabled and SubscribedContent-353696Enabled in HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager, for the signed-in user. These are the same values that the toggle in Settings writes; the toggle isn't locked. Undo restores the previous values."
+      "pl": "Wyłącza przełącznik „Rekomendacje i oferty w ustawieniach” (sekcja Prywatność).",
+      "en": "Turns off the \"Recommendations and offers in Settings\" toggle (Privacy & security)."
     },
     {
       "pl": "Wyłącz porady i sugestie Windows",
       "en": "Turn off Windows tips and suggestions"
     },
     {
-      "pl": "Odznacza pole „Uzyskaj porady i sugestie podczas korzystania z systemu Windows” w ustawieniach powiadomień.",
-      "en": "Clears the \"Get tips and suggestions when using Windows\" checkbox in the notification settings."
-    },
-    {
       "pl": "Windows przestaje wyświetlać porady i podpowiedzi podczas pracy.",
       "en": "Windows stops showing tips and hints while you work."
     },
     {
-      "pl": "SubscribedContent-338389Enabled = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager, dla zalogowanego użytkownika. Pole jest w System > Powiadomienia > Ustawienia dodatkowe; po zmianie jest odznaczone tak samo jak po ręcznym odznaczeniu i nadal można je zmieniać ręcznie. Cofnięcie przywraca poprzednią wartość.",
-      "en": "SubscribedContent-338389Enabled = 0 in HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager, for the signed-in user. The checkbox is in System > Notifications > Additional settings; after the change it is cleared just as if you had cleared it by hand, and you can still change it by hand. Undo restores the previous value."
+      "pl": "Odznacza pole „Uzyskaj porady i sugestie podczas korzystania z systemu Windows” (System > Powiadomienia > Ustawienia dodatkowe).",
+      "en": "Clears the \"Get tips and suggestions when using Windows\" checkbox (System > Notifications > Additional settings)."
     },
     {
       "pl": "Wyłącz powiadomienia o koncie w Ustawieniach",
       "en": "Turn off account notifications in Settings"
     },
     {
-      "pl": "Wyłącza przełącznik „Pokaż powiadomienia w ustawieniach”, czyli komunikaty o koncie w aplikacji Ustawienia.",
-      "en": "Turns off the \"Show notifications in Settings\" toggle, which controls account messages in the Settings app."
+      "pl": "Aplikacja Ustawienia przestaje pokazywać komunikaty o twoim koncie.",
+      "en": "The Settings app stops showing messages about your account."
     },
     {
-      "pl": "Ustawienia przestają pokazywać komunikaty o koncie.",
-      "en": "Settings stops showing account messages."
-    },
-    {
-      "pl": "EnableAccountNotifications = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\SystemSettings\\AccountNotifications, dla zalogowanego użytkownika. Przełącznik pokazuje potem stan „wyłączone” tak samo jak po ręcznym wyłączeniu i nie jest blokowany. Cofnięcie przywraca poprzedni stan.",
-      "en": "EnableAccountNotifications = 0 in HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\SystemSettings\\AccountNotifications, for the signed-in user. The toggle then shows \"Off\", just as after turning it off by hand, and it isn't locked. Undo restores the previous state."
+      "pl": "Wyłącza przełącznik „Pokaż powiadomienia w ustawieniach”.",
+      "en": "Turns off the \"Show notifications in Settings\" toggle."
     },
     {
       "pl": "Wyłącz porady i propozycje aplikacji w menu Start",
       "en": "Turn off tips and app suggestions in the Start menu"
     },
     {
-      "pl": "Wyłącza w menu Start porady i propozycje nowych aplikacji. Sekcja „Proponowane” („Ostatnie”) z ostatnimi plikami zostaje.",
-      "en": "Turns off tips and new app suggestions in the Start menu. The \"Recommended\" (\"Recent\") section with recent files stays."
+      "pl": "Menu Start przestaje podsuwać porady i nowe aplikacje. Sekcja „Proponowane” („Ostatnie”) z ostatnimi plikami zostaje.",
+      "en": "The Start menu stops suggesting tips and new apps. The \"Recommended\" (\"Recent\") section with recent files stays."
     },
     {
-      "pl": "Menu Start przestaje podsuwać porady i nowe aplikacje. Sekcję z ostatnimi plikami ukrywa osobna pozycja obok.",
-      "en": "The Start menu stops suggesting tips and new apps. A separate item next to this one hides the section with recent files."
-    },
-    {
-      "pl": "Start_IrisRecommendations = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced, dla zalogowanego użytkownika (Personalizacja > Start). Ustawienia pokazują nowy stan od razu. DSOptimizer sam nie restartuje Eksploratora. Cofnięcie przywraca poprzedni stan przełącznika.",
-      "en": "Start_IrisRecommendations = 0 in HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced, for the signed-in user (Personalization > Start). Settings shows the new state right away. DSOptimizer doesn't restart File Explorer by itself. Undo restores the previous state of the toggle."
+      "pl": "Wyłącza przełącznik porad i propozycji aplikacji w Ustawieniach (Personalizacja > Start).",
+      "en": "Turns off the \"Show tips and app recommendations\" toggle in Settings (Personalization > Start)."
     },
     {
       "pl": "Ukryj całą sekcję „Proponowane” („Ostatnie”) w menu Start",
       "en": "Hide the whole \"Recommended\" (\"Recent\") section in Start"
     },
     {
-      "pl": "Chowa z menu Start całą sekcję „Proponowane” (w nowszym menu „Ostatnie”): polecane i nowe aplikacje, ostatnie pliki i strony.",
-      "en": "Hides the whole \"Recommended\" section (\"Recent\" in the newer menu) from Start: suggested and new apps, recent files and websites."
+      "pl": "Menu Start jest krótsze: znikają polecane i nowe aplikacje, ostatnio otwierane pliki i ostatnie strony internetowe.",
+      "en": "The Start menu is shorter: suggested and new apps, recently opened files and recent websites disappear."
     },
     {
-      "pl": "Menu Start jest krótsze: znika sekcja z polecanymi treściami i ostatnio otwieranymi plikami.",
-      "en": "The Start menu is shorter: the section with recommended content and recently opened files disappears."
+      "pl": "W niektórych wersjach Windows 11 sekcja może zostać.",
+      "en": "In some Windows 11 versions the section may stay."
     },
     {
-      "pl": "Polityka HideRecommendedSection = 1 w HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer, dla zalogowanego użytkownika. Sekcja znika po restarcie Eksploratora, po ponownym zalogowaniu albo po restarcie komputera; w niektórych wersjach Windows 11 może zostać. Pozycja nie jest sugerowana, bo ukrywa też ostatnio otwierane pliki. Cofnięcie usuwa wartość, a także klucz Explorer, jeśli powstał przy zmianie.",
-      "en": "Policy HideRecommendedSection = 1 in HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer, for the signed-in user. The section disappears after File Explorer restarts, after you sign in again or after the computer restarts; in some Windows 11 versions it may stay. The item isn't suggested, because it also hides recently opened files. Undo removes the value, and also the Explorer key if the change created it."
-    },
-    {
-      "pl": "Razem z sekcją znikają z menu Start ostatnio otwierane pliki.",
-      "en": "Recently opened files disappear from the Start menu together with the section."
-    },
-    {
-      "pl": "Zmiana zadziała po ponownym uruchomieniu Eksploratora albo po ponownym zalogowaniu. W niektórych wersjach Windows 11 sekcja może zostać.",
-      "en": "The change works after File Explorer restarts or after you sign in again. In some Windows 11 versions the section may stay."
+      "pl": "W nowszym menu Start sekcja „Proponowane” nazywa się „Ostatnie”.",
+      "en": "In the newer Start menu the \"Recommended\" section is called \"Recent\"."
     },
     {
       "pl": "Wyłącz identyfikator reklamowy",
       "en": "Turn off the advertising ID"
     },
     {
-      "pl": "Wyłącza identyfikator reklamowy, którego aplikacje mogą używać do dopasowywania reklam.",
-      "en": "Turns off the advertising ID that apps can use to personalize ads."
+      "pl": "Reklamy w aplikacjach przestają być dopasowywane do ciebie na podstawie tego identyfikatora.",
+      "en": "Ads in apps are no longer tailored to you based on this ID."
     },
     {
-      "pl": "Reklamy w aplikacjach przestają być dopasowywane na podstawie tego identyfikatora.",
-      "en": "Ads in apps are no longer personalized based on this ID."
-    },
-    {
-      "pl": "Enabled = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo oraz Value = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\CPSS\\Store\\AdvertisingInfo, dla zalogowanego użytkownika. Przełącznik w Ustawieniach przy wyłączaniu dodatkowo usuwa sam identyfikator (wartość Id) – ta pozycja go nie usuwa, a stan przełącznika jest taki sam jak po ręcznym wyłączeniu. Jeśli przy pierwszej konfiguracji Windows wybrano „nie”, identyfikator bywa już wyłączony i nic się nie zmienia. Cofnięcie przywraca poprzednie wartości.",
-      "en": "Enabled = 0 in HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo and Value = 0 in HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\CPSS\\Store\\AdvertisingInfo, for the signed-in user. When you turn the toggle in Settings off, it also deletes the ID itself (the Id value) – this item doesn't delete it, and the toggle state is the same as after turning it off by hand. If \"no\" was chosen during the first Windows setup, the ID is often already off and nothing changes. Undo restores the previous values."
+      "pl": "Identyfikator bywa już wyłączony, jeśli przy konfiguracji Windows wybrano „nie”. DSOptimizer nie kasuje samego identyfikatora; robi to przełącznik w Ustawieniach, gdy wyłączysz go ręcznie.",
+      "en": "The ID may already be off if \"no\" was chosen during Windows setup. DSOptimizer doesn't delete the ID itself; the toggle in Settings does that when you turn it off by hand."
     },
     {
       "pl": "Wyłącz spersonalizowane oferty",
       "en": "Turn off personalized offers"
     },
     {
-      "pl": "Wyłącza przełącznik „Spersonalizowane oferty”, przez który Microsoft może dobierać porady i oferty do tego, jak używasz komputera.",
-      "en": "Turns off the \"Personalized offers\" toggle, which lets Microsoft tailor tips and offers to how you use the computer."
+      "pl": "Microsoft przestaje dobierać porady i oferty do tego, jak używasz komputera.",
+      "en": "Microsoft stops tailoring tips and offers to how you use the computer."
     },
     {
-      "pl": "Microsoft nie dobiera porad i ofert do tego, jak używasz komputera. Na nowej instalacji przełącznik jest zwykle już wyłączony – pozycja zapisuje ten wybór wprost.",
-      "en": "Microsoft doesn't tailor tips and offers to how you use the computer. On a new installation the toggle is usually already off – this item saves that choice explicitly."
+      "pl": "Na nowej instalacji Windows przełącznik tych ofert jest zwykle już wyłączony.",
+      "en": "On a new Windows installation the toggle for these offers is usually already off."
     },
     {
-      "pl": "PersonalizedOffersEnabled = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy, dla zalogowanego użytkownika. Brak tej wartości też oznacza wyłączony przełącznik, ale DSOptimizer uznaje pozycję za zastosowaną dopiero po zapisaniu 0. Cofnięcie przywraca poprzedni stan.",
-      "en": "PersonalizedOffersEnabled = 0 in HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy, for the signed-in user. A missing value also means the toggle is off, but DSOptimizer treats the item as applied only after 0 is written. Undo restores the previous state."
+      "pl": "Wyłącza przełącznik „Spersonalizowane oferty” w Ustawieniach. Gdy jest już wyłączony, ale Windows nie zapisał tego wyboru, pozycja jest pokazana jako niezastosowana.",
+      "en": "Turns off the \"Personalized offers\" toggle in Settings. If it's already off but Windows hasn't saved that choice, the item shows as not applied."
     },
     {
       "pl": "Wyłącz Windows Spotlight (zdjęcia dnia)",
       "en": "Turn off Windows spotlight (pictures of the day)"
     },
     {
-      "pl": "Wyłącza Windows Spotlight, czyli codzienne zdjęcia od Microsoftu na pulpicie z podpisami i linkami do Binga.",
-      "en": "Turns off Windows spotlight, the daily pictures from Microsoft on the desktop with captions and links to Bing."
+      "pl": "Zamiast codziennego zdjęcia od Microsoftu pulpit ma zwykłe tło. Znika też ikona „Dowiedz się więcej o tym zdjęciu”.",
+      "en": "The desktop gets a regular background instead of a daily picture from Microsoft. The \"Learn about this picture\" icon also disappears."
     },
     {
-      "pl": "Pulpit dostaje zwykłe tło zamiast codziennego zdjęcia od Microsoftu i znika ikona „Dowiedz się więcej o tym zdjęciu”.",
-      "en": "The desktop gets a regular background instead of a daily picture from Microsoft, and the \"Learn about this picture\" icon disappears."
+      "pl": "Cofnięcie nie przywraca zdjęć dnia. Wybierz je potem ponownie w Ustawieniach: Personalizacja > Tło.",
+      "en": "Undo doesn't bring back the pictures of the day. Choose them again in Settings > Personalization > Background."
     },
     {
-      "pl": "Polityka DisableWindowsSpotlightFeatures = 1 w HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent, dla zalogowanego użytkownika. Tło pulpitu przełącza się z „W centrum uwagi Windows” na „Obraz” od razu, bez restartu. Opis Microsoftu obejmuje też ekran blokady, ale wymienia tylko Enterprise i Education; na Home i Pro ekranu blokady nie sprawdzono. Pozycja nie jest sugerowana. Cofnięcie usuwa politykę i klucz CloudContent, ale tło zostaje „Obraz”.",
-      "en": "Policy DisableWindowsSpotlightFeatures = 1 in HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent, for the signed-in user. The desktop background switches from \"Windows spotlight\" to \"Picture\" right away, without a restart. Microsoft's description says this also covers the lock screen but lists only Enterprise and Education; on Home and Pro the lock screen wasn't checked. The item isn't suggested. Undo removes the policy and the CloudContent key, but the background stays \"Picture\"."
-    },
-    {
-      "pl": "Cofnięcie nie przywraca zdjęć dnia: wybierz je ponownie w Ustawienia > Personalizacja > Tło.",
-      "en": "Undo doesn't bring back the pictures of the day: choose them again in Settings > Personalization > Background."
+      "pl": "Tło zmienia się od razu z „W centrum uwagi Windows” na „Obraz”. Opis Microsoftu obejmuje też ekran blokady, ale wymienia tylko Enterprise i Education; na Home i Pro ekranu blokady nie sprawdzono.",
+      "en": "The background changes right away from \"Windows spotlight\" to \"Picture\". Microsoft's description says this also covers the lock screen but lists only Enterprise and Education; on Home and Pro the lock screen wasn't checked."
     },
     {
       "pl": "Ogranicz dane diagnostyczne do wymaganych",
       "en": "Limit diagnostic data to required data"
     },
     {
-      "pl": "Polityka ogranicza dane diagnostyczne wysyłane do Microsoftu do wymaganych i blokuje przełącznik danych opcjonalnych.",
-      "en": "A policy limits the diagnostic data sent to Microsoft to required data and locks the optional diagnostic data toggle."
-    },
-    {
-      "pl": "Opcjonalnych danych diagnostycznych nie da się włączyć – do Microsoftu trafiają tylko wymagane.",
-      "en": "Optional diagnostic data can't be turned on – Microsoft gets only required data."
-    },
-    {
-      "pl": "Polityka AllowTelemetry = 1 w HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection, dla wszystkich kont: ogranicz dane diagnostyczne do wymaganych. Nie wyłącza wysyłania danych diagnostycznych. Wartość 0 działa tylko w edycjach Enterprise i Education, dlatego pozycja jej nie używa. Przełącznik opcjonalnych danych (Prywatność i zabezpieczenia > Diagnostyka i opinie) jest wyszarzony, dopóki nie cofniesz zmiany. Cofnięcie usuwa tylko wartość; klucz DataCollection istniał wcześniej i zostaje.",
-      "en": "Policy AllowTelemetry = 1 in HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection, for all accounts: limit diagnostic data to required data. It doesn't turn off sending diagnostic data. Value 0 works only in the Enterprise and Education editions, so the item doesn't use it. The optional data toggle (Privacy & security > Diagnostics & feedback) is grayed out until you undo the change. Undo removes only the value; the DataCollection key existed before and stays."
+      "pl": "Windows wysyła do Microsoftu tylko wymagane dane diagnostyczne. Opcjonalnych nie da się włączyć w Ustawieniach.",
+      "en": "Windows sends only required diagnostic data to Microsoft. Optional data can't be turned on in Settings."
     },
     {
       "pl": "To ograniczenie, a nie wyłączenie – Microsoft nadal otrzymuje dane wymagane.",
       "en": "This is a limit, not a shutoff – Microsoft still receives required data."
     },
     {
-      "pl": "W Ustawieniach pojawi się komunikat, że niektórymi ustawieniami zarządza organizacja.",
-      "en": "Settings will show a message that some settings are managed by your organization."
+      "pl": "Przełącznik opcjonalnych danych (Prywatność i zabezpieczenia > Diagnostyka i opinie) jest potem wyszarzony.",
+      "en": "The optional data toggle (Privacy & security > Diagnostics & feedback) is then grayed out."
     },
     {
       "pl": "Wyłącz powiadomienia o opiniach",
       "en": "Turn off feedback notifications"
     },
     {
-      "pl": "Wyłącza powiadomienia z prośbą o opinię i chowa listę „Częstotliwość opinii” w Ustawieniach.",
-      "en": "Turns off notifications that ask for feedback and hides the \"Feedback frequency\" list in Settings."
+      "pl": "Windows przestaje wyświetlać powiadomienia z prośbą o opinię.",
+      "en": "Windows stops showing notifications that ask for your feedback."
     },
     {
-      "pl": "Nie wyskakują już powiadomienia z prośbą o opinię o Windows.",
-      "en": "Notifications asking for your feedback on Windows no longer pop up."
-    },
-    {
-      "pl": "Polityka DoNotShowFeedbackNotifications = 1 w HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection, dla wszystkich kont. Na stronie Diagnostyka i opinie znika lista „Częstotliwość opinii”. Cofnięcie usuwa tylko wartość; klucz DataCollection istniał wcześniej i zostaje.",
-      "en": "Policy DoNotShowFeedbackNotifications = 1 in HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection, for all accounts. The \"Feedback frequency\" list disappears from the Diagnostics & feedback page. Undo removes only the value; the DataCollection key existed before and stays."
+      "pl": "Z Ustawień (Prywatność i zabezpieczenia > Diagnostyka i opinie) znika też lista „Częstotliwość opinii”.",
+      "en": "The \"Feedback frequency\" list also disappears from Settings (Privacy & security > Diagnostics & feedback)."
     },
     {
       "pl": "Wyłącz usługę telemetrii DiagTrack",
       "en": "Turn off the DiagTrack telemetry service"
     },
     {
-      "pl": "Zatrzymuje usługę „Środowiska i telemetria połączonego użytkownika” (DiagTrack) i nie pozwala jej startować.",
-      "en": "Stops the \"Connected User Experiences and Telemetry\" service (DiagTrack) and doesn't let it start."
+      "pl": "W tle przestaje działać usługa Windows, która zbiera dane diagnostyczne. Nie wraca po ponownym uruchomieniu komputera.",
+      "en": "The Windows service that collects diagnostic data stops running in the background. It doesn't come back after a computer restart."
     },
     {
-      "pl": "Usługa zbierająca dane telemetrii przestaje działać w tle i nie wraca po restarcie komputera.",
-      "en": "The service that collects telemetry data stops running in the background and doesn't come back after a computer restart."
+      "pl": "Dane o błędach Windows Update mogą przestać być wysyłane. Microsoft nie opisuje wyłączania tej usługi.",
+      "en": "Windows Update failure data may stop being sent. Microsoft doesn't document turning this service off."
     },
     {
-      "pl": "Usługa DiagTrack (Connected User Experiences and Telemetry): typ startu Wyłączony i zatrzymanie. Stan pozycji zależy od typu startu, a nie od tego, czy usługa akurat działa. Polityki danych diagnostycznych nie zmienia – to osobna pozycja „Ogranicz dane diagnostyczne do wymaganych”. Cofnięcie przywraca poprzedni typ startu i uruchamia usługę, jeśli działała.",
-      "en": "DiagTrack service (Connected User Experiences and Telemetry): startup type Disabled, and the service is stopped. The item's state depends on the startup type, not on whether the service is running at the moment. It doesn't change the diagnostic data policy – that's a separate item, \"Limit diagnostic data to required data\". Undo restores the previous startup type and starts the service if it was running."
-    },
-    {
-      "pl": "Microsoft nie opisuje wyłączania tej usługi, a dane o błędach Windows Update mogą przestać być wysyłane. Przy kłopotach cofnij zmianę.",
-      "en": "Microsoft doesn't document turning this off, and Windows Update failure data may stop being sent. If you have trouble with updates, undo."
+      "pl": "Przy kłopotach z aktualizacjami cofnij zmianę.",
+      "en": "If you have trouble with updates, undo the change."
     },
     {
       "pl": "Nie gwarantuje, że Windows przestanie wysyłać dane diagnostyczne.",
       "en": "It doesn't guarantee that Windows stops sending diagnostic data."
     },
     {
+      "pl": "Pełna nazwa usługi: „Środowiska i telemetria połączonego użytkownika” (DiagTrack). Opcjonalne dane diagnostyczne blokuje osobna pozycja „Ogranicz dane diagnostyczne do wymaganych”.",
+      "en": "The service's full name is \"Connected User Experiences and Telemetry\" (DiagTrack). A separate item, \"Limit diagnostic data to required data\", blocks optional diagnostic data."
+    },
+    {
       "pl": "Wyłącz powiadomienia dostawcy synchronizacji",
       "en": "Turn off sync provider notifications"
     },
     {
-      "pl": "Odznacza pole „Pokaż powiadomienia dostawcy synchronizacji” w Opcjach Eksploratora plików.",
-      "en": "Clears the \"Show sync provider notifications\" checkbox in File Explorer Options."
+      "pl": "Eksplorator plików przestaje pokazywać w swoim oknie powiadomienia programów do synchronizacji plików, np. OneDrive.",
+      "en": "File Explorer no longer shows notifications from file sync apps, such as OneDrive, in its window."
     },
     {
-      "pl": "Eksplorator plików przestaje pokazywać powiadomienia dostawcy synchronizacji.",
-      "en": "File Explorer stops showing sync provider notifications."
-    },
-    {
-      "pl": "ShowSyncProviderNotifications = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced, dla zalogowanego użytkownika. Pole „Pokaż powiadomienia dostawcy synchronizacji” w Opcjach Eksploratora plików jest potem odznaczone, bez restartu Eksploratora. Cofnięcie przywraca poprzedni stan pola.",
-      "en": "ShowSyncProviderNotifications = 0 in HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced, for the signed-in user. The \"Show sync provider notifications\" checkbox in File Explorer Options is then cleared, without restarting File Explorer. Undo restores the previous state of the checkbox."
+      "pl": "Odznacza pole „Pokaż powiadomienia dostawcy synchronizacji” w Opcjach Eksploratora plików (zakładka Widok).",
+      "en": "Clears the \"Show sync provider notifications\" checkbox in File Explorer Options (View tab)."
     },
     {
       "pl": "Wyłącz Windows Spotlight na ekranie blokady",
       "en": "Turn off Windows spotlight on the lock screen"
     },
     {
-      "pl": "Przełącza ekran blokady z Windows Spotlight na zwykły obraz.",
-      "en": "Switches the lock screen from Windows spotlight to a regular picture."
+      "pl": "Ekran blokady pokazuje zwykły obraz zamiast zdjęć dnia od Microsoftu. Tło pulpitu się nie zmienia.",
+      "en": "The lock screen shows a regular picture instead of Microsoft's pictures of the day. The desktop background doesn't change."
     },
     {
-      "pl": "W ustawieniach ekranu blokady zamiast Windows Spotlight jest wybrany zwykły obraz.",
-      "en": "In the lock screen settings, a regular picture is selected instead of Windows spotlight."
-    },
-    {
-      "pl": "SubscribedContent-338387Enabled = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager, dla zalogowanego użytkownika. Lista „Personalizuj ekran blokady” w Ustawieniach przechodzi od razu z „W centrum uwagi Windows” na zwykły obraz. Cofnięcie przywraca poprzedni stan; gdy wartości wcześniej nie było, lista wraca do „W centrum uwagi Windows”.",
-      "en": "SubscribedContent-338387Enabled = 0 in HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager, for the signed-in user. The \"Personalize your lock screen\" list in Settings switches right away from \"Windows spotlight\" to \"Picture\". Undo restores the previous state; if the value didn't exist before, the list goes back to \"Windows spotlight\"."
-    },
-    {
-      "pl": "Wyłącza Spotlight na ekranie blokady – zamiast zdjęć dnia będzie zwykły obraz.",
-      "en": "Turns off Windows spotlight on the lock screen – instead of pictures of the day, you get a regular picture."
+      "pl": "Lista „Personalizuj ekran blokady” w Ustawieniach przechodzi od razu z „W centrum uwagi Windows” na zwykły obraz.",
+      "en": "The \"Personalize your lock screen\" list in Settings switches right away from \"Windows spotlight\" to \"Picture\"."
     },
     {
       "pl": "Wyłącz powiadomienia o koncie w menu Start",
       "en": "Turn off account notifications in the Start menu"
     },
     {
-      "pl": "Wyłącza przełącznik „Pokaż powiadomienia związane z kontem” w ustawieniach menu Start.",
-      "en": "Turns off the \"Show account-related notifications\" toggle in the Start menu settings."
+      "pl": "Menu Start przestaje pokazywać komunikaty o twoim koncie.",
+      "en": "The Start menu stops showing messages about your account."
     },
     {
-      "pl": "Menu Start przestaje pokazywać powiadomienia związane z kontem.",
-      "en": "The Start menu stops showing account-related notifications."
-    },
-    {
-      "pl": "Start_AccountNotifications = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced, dla zalogowanego użytkownika (Personalizacja > Start). To ta sama wartość, którą zapisuje przełącznik w Ustawieniach (wyłączony 0, włączony 1); Ustawienia pokazują nowy stan od razu, bez restartu Eksploratora. Cofnięcie przywraca poprzedni stan przełącznika.",
-      "en": "Start_AccountNotifications = 0 in HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced, for the signed-in user (Personalization > Start). This is the same value that the toggle in Settings writes (off 0, on 1); Settings shows the new state right away, without restarting File Explorer. Undo restores the previous state of the toggle."
+      "pl": "Wyłącza przełącznik „Pokaż powiadomienia związane z kontem” w Ustawieniach (Personalizacja > Start).",
+      "en": "Turns off the \"Show account-related notifications\" toggle in Settings (Personalization > Start)."
     },
     {
       "pl": "Wyłącz systemowe powiadomienia z sugestiami",
       "en": "Turn off system suggestion notifications"
     },
     {
-      "pl": "Wyłącza systemowego nadawcę powiadomień z sugestiami; w ustawieniach powiadomień widać go potem jako wyłączonego.",
-      "en": "Turns off the system sender of suggestion notifications; the notification settings then show it as off."
+      "pl": "Windows przestaje wyświetlać jeden rodzaj powiadomień: systemowe sugestie. Inne powiadomienia zostają.",
+      "en": "Windows stops showing one kind of notification: system suggestions. Other notifications stay."
     },
     {
-      "pl": "Windows przestaje wyświetlać powiadomienia z sugestiami od tego systemowego nadawcy.",
-      "en": "Windows stops showing suggestion notifications from this system sender."
-    },
-    {
-      "pl": "Enabled = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings\\Windows.SystemToast.Suggested, dla zalogowanego użytkownika. Na liście nadawców w System > Powiadomienia pojawia się wtedy ten nadawca z wyłączonym przełącznikiem; bez tej wartości nie ma go na liście. Działa od razu, bez restartu. Cofnięcie przywraca poprzedni stan; gdy wartości nie było, usuwa ją razem z kluczem Windows.SystemToast.Suggested, jeśli powstał przy zmianie.",
-      "en": "Enabled = 0 in HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings\\Windows.SystemToast.Suggested, for the signed-in user. The \"Suggested\" sender then appears in the sender list in System > Notifications with its toggle off; without this value it isn't in the list. It takes effect right away, without a restart. Undo restores the previous state; if the value didn't exist, it removes it together with the Windows.SystemToast.Suggested key if the change created that key."
+      "pl": "Na liście w System > Powiadomienia pojawia się nadawca tych sugestii z wyłączonym przełącznikiem. Przed zmianą zwykle go tam nie ma.",
+      "en": "The \"Suggested\" sender appears in the list in System > Notifications with its toggle off. Before the change it usually isn't there."
     },
     {
       "pl": "Wyłącz systemowe przypomnienia o kopii zapasowej",
       "en": "Turn off system backup reminders"
     },
     {
-      "pl": "Wyłącza systemowego nadawcę powiadomień z przypomnieniami o kopii zapasowej; w ustawieniach powiadomień widać go potem jako wyłączonego.",
-      "en": "Turns off the system sender of backup reminder notifications; the notification settings then show it as off."
+      "pl": "Windows przestaje przypominać o kopii zapasowej. Powiadomienia OneDrive zostają.",
+      "en": "Windows stops reminding you to back up. OneDrive notifications stay."
     },
     {
-      "pl": "Windows przestaje wyświetlać przypomnienia o kopii zapasowej od tego systemowego nadawcy.",
-      "en": "Windows stops showing backup reminders from this system sender."
+      "pl": "Zostaw przypomnienia o kopii zapasowej, jeśli nie robisz kopii w inny sposób.",
+      "en": "Keep backup reminders on if you don't back up in another way."
     },
     {
-      "pl": "Enabled = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings\\Windows.SystemToast.BackupReminder, dla zalogowanego użytkownika. Na liście nadawców w System > Powiadomienia pojawia się wtedy ten nadawca z wyłączonym przełącznikiem; bez tej wartości nie ma go na liście. Działa od razu, bez restartu. Powiadomienie OneDrive o kopii zapasowej ma innego nadawcę. Pozycja nie jest sugerowana, bo wyłącza przypomnienia o kopii. Cofnięcie przywraca poprzedni stan; gdy wartości nie było, usuwa ją razem z kluczem Windows.SystemToast.BackupReminder, jeśli powstał przy zmianie.",
-      "en": "Enabled = 0 in HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings\\Windows.SystemToast.BackupReminder, for the signed-in user. The \"Backup settings\" sender then appears in the sender list in System > Notifications with its toggle off; without this value it isn't in the list. It takes effect right away, without a restart. The OneDrive backup notification has a different sender. The item isn't suggested, because it turns off backup reminders. Undo restores the previous state; if the value didn't exist, it removes it together with the Windows.SystemToast.BackupReminder key if the change created that key."
-    },
-    {
-      "pl": "Przypomnienia o kopii zapasowej przestaną się pojawiać – zostaw je, jeśli nie robisz kopii w inny sposób.",
-      "en": "Backup reminders will stop appearing – keep them if you don't back up in another way."
+      "pl": "Na liście w System > Powiadomienia pojawia się nadawca tych przypomnień z wyłączonym przełącznikiem. Przed zmianą zwykle go tam nie ma.",
+      "en": "The \"Backup settings\" sender appears in the list in System > Notifications with its toggle off. Before the change it usually isn't there."
     },
     {
       "pl": "Wyłącz zakupy i rekomendacje w Edge",
       "en": "Turn off shopping and recommendations in Edge"
     },
     {
-      "pl": "Wyłącza w Edge funkcje zakupowe, takie jak porównywanie cen i kupony, oraz rekomendacje i powiadomienia od przeglądarki.",
-      "en": "Turns off Edge shopping features, such as price comparison and coupons, and the browser's own recommendations and notifications."
-    },
-    {
       "pl": "Edge nie szuka już sam kuponów ani porównań cen na stronach sklepów i nie podsuwa własnych rekomendacji ani powiadomień.",
       "en": "Edge no longer looks for coupons or price comparisons on store pages by itself and doesn't push its own recommendations or notifications."
     },
     {
-      "pl": "Trzy polityki Edge ustawione na 0 w HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge, dla wszystkich kont: EdgeShoppingAssistantEnabled (funkcje zakupowe), ShowRecommendationsEnabled (rekomendacje i powiadomienia Edge) i SpotlightExperiencesAndRecommendationsEnabled (treści i rekomendacje Spotlight w Edge). Ustawienie zakupów w ustawieniach Edge jest potem wyłączone i zablokowane, z informacją, że zarządza nim organizacja. Dla dwóch pozostałych polityk osobnego skutku nie zaobserwowano; ich działanie opisuje Microsoft. Zmianę widać w Edge uruchomionym po niej; otwarte okno Edge może jej nie pokazać do ponownego uruchomienia przeglądarki. Pozycja nie jest sugerowana ze względu na tę informację o organizacji w Edge. Cofnięcie usuwa wartości, a także klucz Edge, jeśli powstał przy zmianie; wartości innych pozycji Edge w tym kluczu zostają.",
-      "en": "Three Edge policies set to 0 in HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge, for all accounts: EdgeShoppingAssistantEnabled (shopping features), ShowRecommendationsEnabled (Edge recommendations and notifications) and SpotlightExperiencesAndRecommendationsEnabled (spotlight experiences and recommendations in Edge). The \"Save time and money with Shopping in Microsoft Edge\" setting in Edge settings is then off and locked, with \"This setting is managed by your organization.\" next to it. No separate effect was observed for the other two policies; Microsoft describes what they do. The change shows in Edge started after it; an open Edge window may not show it until the browser restarts. The item isn't suggested because of this organization notice in Edge. Undo removes the values, and also the Edge key if the change created it; values of other Edge items in this key stay."
+      "pl": "W Edge zalogowanym kontem Microsoft zmiana może nie zadziałać; tego nie sprawdzono.",
+      "en": "If Edge is signed in with a Microsoft account, the change may not work; this wasn't checked."
     },
     {
-      "pl": "Edge pokaże przy ustawieniu zakupów informację, że zarządza nim organizacja, i nie pozwoli go zmienić do czasu cofnięcia.",
-      "en": "Edge will show the shopping setting as managed by your organization and won't let you change it until you undo this."
+      "pl": "Zmianę widać po ponownym uruchomieniu Edge. W teście ustawienie zakupów było potem wyłączone i zablokowane. Samych kuponów i porównań cen na stronach sklepów nie sprawdzono, a o rekomendacjach i powiadomieniach wiadomo tylko z opisu Microsoftu.",
+      "en": "The change shows after Edge restarts. In a test, the shopping setting was then off and locked. Coupons and price comparisons on store pages weren't checked, and for recommendations and notifications there's only Microsoft's description."
     },
     {
       "pl": "Ukryj treści MSN i domyślne kafelki na nowej karcie Edge",
       "en": "Hide MSN content and default tiles on the Edge new tab page"
     },
     {
-      "pl": "Nowa karta w Edge przestaje pokazywać kanał MSN z artykułami i reklamami oraz domyślnie podsunięte kafelki witryn.",
-      "en": "The Edge new tab page stops showing the MSN feed with articles and ads and the default site tiles."
+      "pl": "Z nowej karty Edge znikają artykuły, reklamy i podsunięte kafelki sklepów i serwisów. Zostaje kafelek Microsoft 365.",
+      "en": "Articles, ads and the default tiles for stores and services disappear from the Edge new tab page. The Microsoft 365 tile stays."
     },
     {
-      "pl": "Po otwarciu nowej karty w Edge nie widać już artykułów i reklam produktów z MSN ani podsuniętych kafelków sklepów i serwisów.",
-      "en": "When you open a new tab in Edge, you no longer see MSN articles and product ads or default tiles for stores and services."
-    },
-    {
-      "pl": "Dwie polityki Edge w HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge, dla wszystkich kont: NewTabPageContentEnabled ustawiona na 0 (bez treści Microsoftu na nowej karcie) i NewTabPageHideDefaultTopSites ustawiona na 1 (bez domyślnych kafelków witryn). Każda z nich osobno dała widoczny skutek: z nowej karty znika kanał MSN z artykułami i reklamami, a z domyślnych kafelków zostaje tylko Microsoft 365. Zmianę widać w Edge uruchomionym po niej. Edge traktuje te ustawienia jako obowiązkowe polityki urządzenia, czyli zarządzane przez organizację, dlatego pozycja nie jest sugerowana. Cofnięcie usuwa obie wartości, a także klucz Edge, jeśli powstał przy zmianie; wartości innych pozycji Edge w tym kluczu zostają.",
-      "en": "Two Edge policies in HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge, for all accounts: NewTabPageContentEnabled set to 0 (no Microsoft content on the new tab page) and NewTabPageHideDefaultTopSites set to 1 (no default top site tiles). Each of them showed a visible effect on its own: the MSN feed with articles and ads disappears from the new tab page, and of the default tiles only Microsoft 365 remains. The change shows in Edge started after it. Edge treats these settings as mandatory device policies, that is, managed by your organization, so the item isn't suggested. Undo removes both values, and also the Edge key if the change created it; values of other Edge items in this key stay."
-    },
-    {
-      "pl": "Edge będzie traktować te ustawienia nowej karty jako narzucone przez organizację, aż cofniesz tę pozycję.",
-      "en": "Edge will treat these new tab settings as managed by your organization until you undo this item."
+      "pl": "Zmianę widać po ponownym uruchomieniu Edge. Nie sprawdzono, co dzieje się z kafelkami dodanymi przez ciebie.",
+      "en": "The change shows after Edge restarts. What happens to tiles you added yourself wasn't checked."
     },
     {
       "pl": "Wyłącz poprawianie wyników Start i wyszukiwania",
       "en": "Turn off improving Start and search results"
     },
     {
-      "pl": "Wyłącza przełącznik „Popraw wyniki uruchamiania i wyszukiwania” w ustawieniach prywatności.",
-      "en": "Turns off the \"Improve Start and search results\" toggle in the privacy settings."
+      "pl": "Menu Start i wyszukiwanie przestają dopasowywać wyniki do tego, jakich aplikacji używasz.",
+      "en": "The Start menu and search stop tailoring results to the apps you use."
     },
     {
-      "pl": "Windows przestaje dopasowywać wyniki w menu Start i w wyszukiwaniu do tego, jakich aplikacji używasz.",
-      "en": "Windows stops tailoring results in the Start menu and in search to the apps you use."
+      "pl": "W ustawieniach menu Start nie da się już włączyć pola „Pokaż najczęściej używane aplikacje”.",
+      "en": "In the Start menu settings, \"Show most used apps\" can no longer be turned on."
     },
     {
-      "pl": "Start_TrackProgs = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced, dla zalogowanego użytkownika. To ta sama wartość, którą zapisuje przełącznik „Popraw wyniki uruchamiania i wyszukiwania” w Ustawieniach (wyłączony 0, włączony 1); Ustawienia pokazują nowy stan od razu, bez restartu. Pole „Pokaż najczęściej używane aplikacje” w Personalizacja > Start jest potem nieaktywne. Cofnięcie przywraca poprzedni stan przełącznika.",
-      "en": "Start_TrackProgs = 0 in HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced, for the signed-in user. This is the same value that the \"Improve Start and search results\" toggle in Settings writes (off 0, on 1); Settings shows the new state right away, without a restart. The \"Show most used apps\" setting in Personalization > Start is then inactive. Undo restores the previous state of the toggle."
-    },
-    {
-      "pl": "Pole „Pokaż najczęściej używane aplikacje” w ustawieniach menu Start będzie nieaktywne – tej listy nie da się wtedy włączyć.",
-      "en": "The \"Show most used apps\" setting in the Start menu settings will be inactive – you won't be able to turn that list on."
+      "pl": "Wyłącza przełącznik „Popraw wyniki uruchamiania i wyszukiwania” w Ustawieniach (sekcja Prywatność).",
+      "en": "Turns off the \"Improve Start and search results\" toggle in Settings (Privacy & security)."
     },
     {
       "pl": "Wyłącz rozpoznawanie mowy online",
       "en": "Turn off online speech recognition"
     },
     {
-      "pl": "Wyłącza rozpoznawanie mowy online, czyli używanie głosu w aplikacjach korzystających z technologii rozpoznawania mowy online firmy Microsoft.",
-      "en": "Turns off online speech recognition, that is, using your voice for apps using Microsoft's online speech recognition technology."
+      "pl": "W aplikacjach przestaje działać rozpoznawanie mowy przez internet, które zapewnia Microsoft.",
+      "en": "Speech recognition that Microsoft provides over the internet stops working in apps."
     },
     {
-      "pl": "Rozpoznawanie mowy online zostaje wyłączone, także jeśli ktoś wcześniej je włączył. Na nowym Windows jest już wyłączone.",
-      "en": "Online speech recognition is turned off, even if someone turned it on earlier. On a new Windows installation it's already off."
+      "pl": "Według Windows nie użyjesz wtedy aplikacji, które korzystają z rozpoznawania mowy online firmy Microsoft.",
+      "en": "According to Windows, you then can't use apps that rely on Microsoft's online speech recognition."
     },
     {
-      "pl": "HasAccepted = 0 w HKCU\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy, dla zalogowanego użytkownika. To ta sama wartość, którą zapisuje przełącznik rozpoznawania mowy online w Ustawieniach (wyłączony 0, włączony 1); Ustawienia pokazują nowy stan od razu, bez restartu. Na nowym Windows przełącznik jest już wyłączony, a tej wartości i jej klucza nie ma, więc DSOptimizer pokazuje pozycję jako niezastosowaną, a zastosowanie niczego nie zmienia na ekranie. Pozycja ma sens, gdy rozpoznawanie mowy online zostało wcześniej włączone; nie jest sugerowana. Cofnięcie przywraca poprzedni stan; gdy wartości nie było, usuwa ją razem z kluczami Settings i OnlineSpeechPrivacy, jeśli powstały przy zmianie.",
-      "en": "HasAccepted = 0 in HKCU\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy, for the signed-in user. This is the same value that the \"Online speech recognition\" toggle in Settings writes (off 0, on 1); Settings shows the new state right away, without a restart. On a new Windows installation the toggle is already off, and this value and its key don't exist, so DSOptimizer shows the item as not applied, and applying it changes nothing on screen. The item makes sense when online speech recognition was turned on earlier; it isn't suggested. Undo restores the previous state; when the value didn't exist, it removes it together with the Settings and OnlineSpeechPrivacy keys if the change created them."
+      "pl": "Na nowej instalacji Windows przełącznik rozpoznawania mowy online jest zwykle już wyłączony.",
+      "en": "On a new Windows installation the online speech recognition toggle is usually already off."
     },
     {
-      "pl": "Nie będzie można korzystać z aplikacji używających rozpoznawania mowy online firmy Microsoft (tak opisuje to Windows przy przełączniku).",
-      "en": "You won't be able to use apps that use Microsoft's online speech recognition technology (as Windows describes it next to the toggle)."
+      "pl": "Wyłącza przełącznik rozpoznawania mowy online w Ustawieniach. Gdy jest już wyłączony, ale Windows nie zapisał tego wyboru, pozycja jest pokazana jako niezastosowana. Nie sprawdzono, czy przestaje działać dyktowanie (Win+H).",
+      "en": "Turns off the \"Online speech recognition\" toggle in Settings. If it's already off but Windows hasn't saved that choice, the item shows as not applied. Whether dictation (Win+H) stops working wasn't checked."
     },
     {
       "pl": "Wyłącz słownik niestandardowy pisania i pisma odręcznego",
       "en": "Turn off the custom inking and typing dictionary"
     },
     {
-      "pl": "Wyłącza przełącznik „Niestandardowe pisanie odręczne i słownik pisania” w ustawieniach prywatności.",
-      "en": "Turns off the \"Custom inking and typing dictionary\" toggle in the privacy settings."
+      "pl": "Windows przestaje tworzyć słownik z tego, co piszesz na klawiaturze i odręcznie, i dopasowywać do ciebie sugestie przy pisaniu.",
+      "en": "Windows stops building a dictionary from what you type and write, and typing suggestions are no longer personalized."
     },
     {
-      "pl": "Windows przestaje tworzyć słownik niestandardowy z informacji o tym, co piszesz na klawiaturze i odręcznie.",
-      "en": "Windows stops creating a custom dictionary from your typing and handwriting info."
+      "pl": "Według Windows słownik niestandardowy zostanie wyczyszczony. Cofnięcie może go nie przywrócić.",
+      "en": "According to Windows, the custom typing and handwriting dictionary will be cleared. Undo may not bring it back."
     },
     {
-      "pl": "Cztery wartości, które zapisuje przełącznik „Niestandardowe pisanie odręczne i słownik pisania” w Ustawieniach, dla zalogowanego użytkownika: RestrictImplicitInkCollection = 1 i RestrictImplicitTextCollection = 1 w HKCU\\Software\\Microsoft\\InputPersonalization, HarvestContacts = 0 w HKCU\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore oraz AcceptedPrivacyPolicy = 0 w HKCU\\Software\\Microsoft\\Personalization\\Settings. Przełącznik jest potem wyłączony tak samo jak po ręcznym wyłączeniu; Ustawienia pokazują nowy stan od razu, bez restartu. Inne wartości, które przełącznik zapisuje przy okazji (m.in. ustawienia edytorów IME), zostają bez zmian. Cofnięcie przywraca poprzednie wartości.",
-      "en": "Four values that the \"Custom inking and typing dictionary\" toggle in Settings writes, for the signed-in user: RestrictImplicitInkCollection = 1 and RestrictImplicitTextCollection = 1 in HKCU\\Software\\Microsoft\\InputPersonalization, HarvestContacts = 0 in HKCU\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore and AcceptedPrivacyPolicy = 0 in HKCU\\Software\\Microsoft\\Personalization\\Settings. The toggle is then off, the same as after turning it off by hand; Settings shows the new state right away, without a restart. Other values that the toggle writes along the way (including IME settings) stay unchanged. Undo restores the previous values."
-    },
-    {
-      "pl": "Według opisu Windows wyłączenie czyści słownik niestandardowy pisania i pisma odręcznego; cofnięcie może go nie przywrócić.",
-      "en": "According to Windows, turning this off clears the custom typing and handwriting dictionary; undo may not bring it back."
+      "pl": "Wyłącza przełącznik „Niestandardowe pisanie odręczne i słownik pisania” w Ustawieniach (sekcja Prywatność). Nie sprawdzono, czy słownik naprawdę znika.",
+      "en": "Turns off the \"Custom inking and typing dictionary\" toggle in Settings (Privacy & security). Whether the dictionary really disappears wasn't checked."
     },
     {
       "pl": "Wyłącz dane diagnostyczne i opinie w Edge",
       "en": "Turn off diagnostic data and feedback in Edge"
     },
     {
-      "pl": "Wyłącza w Edge zbieranie danych diagnostycznych, także wymaganych, oraz możliwość wysyłania opinii o przeglądarce.",
-      "en": "Turns off Edge diagnostic data collection, including required data, and the option to send feedback about the browser."
+      "pl": "Edge nie zbiera danych diagnostycznych dla Microsoftu i nie pozwala wysyłać opinii.",
+      "en": "Edge doesn't collect diagnostic data for Microsoft and doesn't let you send feedback."
     },
     {
-      "pl": "Edge nie zbiera danych diagnostycznych dla Microsoftu, ani opcjonalnych, ani wymaganych, i nie pozwala wysyłać opinii o przeglądarce.",
-      "en": "Edge doesn't collect diagnostic data for Microsoft, neither optional nor required, and doesn't let you send feedback about the browser."
+      "pl": "Wyłącza także dane wymagane, czego Microsoft nie zaleca.",
+      "en": "It also turns off required data, which Microsoft doesn't recommend."
     },
     {
-      "pl": "Trzy polityki Edge ustawione na 0 w HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge, dla wszystkich kont: DiagnosticData (dane diagnostyczne; 0 wyłącza także dane wymagane, czego Microsoft nie zaleca), PersonalizationReportingEnabled (wysyłanie do Microsoftu historii i innych danych przeglądania na potrzeby personalizacji reklam, wyszukiwania i wiadomości) i UserFeedbackAllowed (wysyłanie opinii z Edge). Ustawienia danych diagnostycznych i opinii w ustawieniach Edge są potem wyłączone i zablokowane, z informacją, że zarządza nimi organizacja. Dla PersonalizationReportingEnabled osobnego skutku nie zaobserwowano; jej działanie opisuje Microsoft. Zmianę widać w Edge uruchomionym po niej; otwarte okno Edge może jej nie pokazać do ponownego uruchomienia przeglądarki. Pozycja nie jest sugerowana. Cofnięcie usuwa wartości, a także klucz Edge, jeśli powstał przy zmianie; wartości innych pozycji Edge w tym kluczu zostają.",
-      "en": "Three Edge policies set to 0 in HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge, for all accounts: DiagnosticData (diagnostic data; 0 also turns off required data, which Microsoft doesn't recommend), PersonalizationReportingEnabled (sending browsing history and other browsing data to Microsoft to personalize ads, search and news) and UserFeedbackAllowed (sending feedback from Edge). The \"Required diagnostic data\" and \"Feedback\" settings in Edge settings are then off and locked, with \"This setting is managed by your organization\" next to them. No separate effect was observed for PersonalizationReportingEnabled; Microsoft describes what it does. The change shows in Edge started after it; an open Edge window may not show it until the browser restarts. The item isn't suggested. Undo removes the values, and also the Edge key if the change created it; values of other Edge items in this key stay."
-    },
-    {
-      "pl": "Wyłącza też wymagane dane diagnostyczne Edge, czego Microsoft nie zaleca.",
-      "en": "It also turns off Edge's required diagnostic data, which Microsoft doesn't recommend."
-    },
-    {
-      "pl": "Edge pokaże przy ustawieniach danych diagnostycznych i opinii informację, że zarządza nimi organizacja, i nie pozwoli ich zmienić.",
-      "en": "Edge will show the diagnostic data and feedback settings as managed by your organization and won't let you change them."
+      "pl": "Zmianę widać po ponownym uruchomieniu Edge. Według Microsoftu Edge nie wysyła też wtedy historii i innych danych przeglądania do personalizacji reklam, wyszukiwania i wiadomości.",
+      "en": "The change shows after Edge restarts. According to Microsoft, Edge then also doesn't send browsing history and other browsing data to personalize ads, search and news."
     },
     {
       "pl": "Ukryj przycisk Copilota w Edge",
       "en": "Hide the Copilot button in Edge"
     },
     {
-      "pl": "Ustawia polityki Edge dotyczące Copilota i funkcji AI przeglądarki; z paska narzędzi Edge znika przycisk „Czat”.",
-      "en": "Sets Edge policies for Copilot and the browser's AI features; the \"Chat\" button disappears from the Edge toolbar."
+      "pl": "Z paska narzędzi Edge znika przycisk „Czat”, który otwiera Copilota. Pasek boczny zostaje.",
+      "en": "The \"Chat\" button that opens Copilot disappears from the Edge toolbar. The sidebar stays."
     },
     {
-      "pl": "Na pasku narzędzi Edge nie ma już przycisku „Czat”, czyli stale widocznego wejścia do Copilota przy każdej otwartej stronie.",
-      "en": "The Edge toolbar no longer has the \"Chat\" button, the always-visible way into Copilot on every open page."
+      "pl": "Według Microsoftu wyszukiwanie w historii Edge przestaje rozumieć synonimy i literówki.",
+      "en": "According to Microsoft, Edge history search then no longer understands synonyms or typos."
     },
     {
-      "pl": "Sześć polityk Edge ustawionych na 0 w HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge, dla wszystkich kont: Microsoft365CopilotChatIconEnabled (według Microsoftu po wyłączeniu Copilot nie pojawia się na pasku narzędzi), CopilotPageContext, EdgeEntraCopilotPageContext, NewTabPageBingChatEnabled, EdgeHistoryAISearchEnabled (wyszukiwanie w historii tylko dosłowne) i ComposeInlineEnabled. Z paska narzędzi Edge znika potem przycisk „Czat” (Copilot); skutek dotyczy całego zestawu, polityk nie sprawdzano pojedynczo. Według Microsoftu część z nich działa tylko w profilach Edge zalogowanych kontem Microsoft Entra. Pozycja nie wyłącza paska bocznego Edge. Zmianę widać w Edge uruchomionym po niej. Edge traktuje te ustawienia jako obowiązkowe polityki urządzenia, czyli zarządzane przez organizację, dlatego pozycja nie jest sugerowana. Cofnięcie usuwa wartości, a także klucz Edge, jeśli powstał przy zmianie; wartości innych pozycji Edge w tym kluczu zostają.",
-      "en": "Six Edge policies set to 0 in HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge, for all accounts: Microsoft365CopilotChatIconEnabled (according to Microsoft, when it's disabled Copilot doesn't appear in the toolbar), CopilotPageContext, EdgeEntraCopilotPageContext, NewTabPageBingChatEnabled, EdgeHistoryAISearchEnabled (history search by exact match only) and ComposeInlineEnabled. The \"Chat\" (Copilot) button then disappears from the Edge toolbar; the effect applies to the whole set, the policies weren't checked one by one. According to Microsoft, some of them work only in Edge profiles signed in with a Microsoft Entra account. The item doesn't turn off the Edge sidebar. The change shows in Edge started after it. Edge treats these settings as mandatory device policies, that is, managed by your organization, so the item isn't suggested. Undo removes the values, and also the Edge key if the change created it; values of other Edge items in this key stay."
-    },
-    {
-      "pl": "Przycisku „Czat” (Copilot) nie będzie na pasku narzędzi Edge, aż cofniesz tę pozycję.",
-      "en": "The \"Chat\" (Copilot) button won't be on the Edge toolbar until you undo this item."
-    },
-    {
-      "pl": "Edge będzie traktować te ustawienia Copilota jako narzucone przez organizację, aż cofniesz tę pozycję.",
-      "en": "Edge will treat these Copilot settings as managed by your organization until you undo this item."
+      "pl": "Zmianę widać po ponownym uruchomieniu Edge. Według Microsoftu część zmian dotyczy wyłącznie kont Microsoft Entra.",
+      "en": "The change shows after Edge restarts. According to Microsoft, some of the changes apply only to Microsoft Entra accounts."
     },
     {
       "pl": "Wyłącz funkcje AI w Notatniku",
       "en": "Turn off AI features in Notepad"
     },
     {
-      "pl": "Wyłącza funkcje AI w Notatniku; z Notatnika znika przycisk „Narzędzia do pisania”.",
-      "en": "Turns off AI features in Notepad; the \"Writing tools\" button disappears from Notepad."
+      "pl": "Z Notatnika znika przycisk „Narzędzia do pisania” z funkcjami AI.",
+      "en": "The \"Writing tools\" button with AI features disappears from Notepad."
     },
     {
-      "pl": "W Notatniku nie ma już przycisku „Narzędzia do pisania” z funkcjami AI; według Microsoftu ta wartość wyłącza funkcje AI Notatnika.",
-      "en": "Notepad no longer has the \"Writing tools\" button with AI features; according to Microsoft, this value turns off Notepad's AI features."
-    },
-    {
-      "pl": "DisableAIFeatures ustawiona na 1 w HKLM\\SOFTWARE\\Policies\\WindowsNotepad, dla wszystkich kont. To wartość, którą Microsoft opisuje do wyłączania funkcji AI w Notatniku. W Notatniku uruchomionym po zmianie nie ma przycisku „Narzędzia do pisania”, a sam Notatnik uruchamia się i działa. Cofnięcie przywraca poprzedni stan; gdy wartości wcześniej nie było, usuwa ją, a także klucz WindowsNotepad, jeśli powstał przy zmianie.",
-      "en": "DisableAIFeatures set to 1 in HKLM\\SOFTWARE\\Policies\\WindowsNotepad, for all accounts. Microsoft describes this value for turning off AI features in Notepad. In Notepad started after the change there's no \"Writing tools\" button, and Notepad itself starts and works. Undo restores the previous state; if the value wasn't there before, it removes it, and also the WindowsNotepad key if the change created it."
-    },
-    {
-      "pl": "Funkcje AI Notatnika (przycisk „Narzędzia do pisania”) będą niedostępne, aż cofniesz tę pozycję.",
-      "en": "Notepad's AI features (the \"Writing tools\" button) won't be available until you undo this item."
+      "pl": "Zmianę widać po ponownym uruchomieniu Notatnika.",
+      "en": "The change shows after Notepad restarts."
     }
   ]
 }

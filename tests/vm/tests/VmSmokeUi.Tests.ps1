@@ -30,7 +30,7 @@
     function script:New-UiProbe([hashtable]$Override) {
         $Probe = [ordered]@{
             Ok = $true; Error = $null; HistoryMenuFound = $true; HistoryPageOpened = $true; ApplyError = $null; HistoryError = $null
-            EntryNames = @('Szybsze otwieranie podmenu, Eksplorator i wygoda, Aktywna, 20.10.2026 21:00'); HitTestError = $null
+            EntryNames = @('Szybsze otwieranie podmenu, Eksplorator i wygoda, Zastosowana, 20.10.2026 21:00'); HitTestError = $null
             FilterRiskOpened = $true; FilterRiskSelected = $true; FilterShowOpened = $true; FilterShowSelected = $true; FilterHistoryOpened = $true; FilterHistorySelected = $true; FilterError = $null
             RowClickPreview = $true; RowDoubleClickToggles = $true; RunIconRuns = $true; RunIconDoubleClickOnce = $true; RowError = $null
             PrivacyButtonFound = $true; PrivacyApplyCountOnEntry = 0; PrivacyApplyCount = 2; PrivacyApplyText = 'Zastosuj (2)'; PrivacyError = $null
@@ -116,6 +116,21 @@ Describe 'VmSmokeUi (plik i skrypt sondy)' {
         $Text | Should -Match ([regex]::Escape('Get-ListRow $T.ServicePage $T.PanelTitle'))
         $Text | Should -Match ([regex]::Escape('$Out.RunIconDoubleClickOnce = ($New.Count -eq 1)'))
         $Text | Should -Match ([regex]::Escape('$Out.RunIconRuns = ($New.Count -eq 1)'))
+    }
+    It 'przyciski o powtarzalnej nazwie szukane po AutomationId: <Id> to dokładnie jeden przycisk w <File>, użyty w sondzie <Uses> raz(y)' -ForEach @(
+        @{ Id = 'RefreshStateButton'; File = 'MainWindow.xaml'; Parent = '$Root'; Uses = 2 }
+        @{ Id = 'AppsRefreshButton'; File = 'Views\AppsView.xaml'; Parent = '$Root'; Uses = 1 }
+        @{ Id = 'InstallRefreshButton'; File = 'Views\InstallView.xaml'; Parent = '$Root'; Uses = 1 }
+        @{ Id = 'RunIcon'; File = 'MainWindow.xaml'; Parent = '$Pn.Row'; Uses = 1 }
+    ) {
+        $App = Join-Path $PSScriptRoot '..\..\..\src\DSOptimizer.App'
+        $Files = @(Get-ChildItem -LiteralPath $App -Filter '*.xaml' -File -Recurse | Where-Object { $_.FullName -notmatch '\\(bin|obj)\\' })
+        $Hits = @($Files | Where-Object { [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::UTF8) -match ('x:Name="' + $Id + '"') })
+        $Hits.Count | Should -Be 1
+        $Hits[0].FullName.EndsWith($File) | Should -BeTrue
+        $Xaml = [System.IO.File]::ReadAllText($Hits[0].FullName, [System.Text.Encoding]::UTF8)
+        ([regex]::Matches($Xaml, '<Button x:Name="' + $Id + '"')).Count | Should -Be 1
+        ([regex]::Matches((Get-GuiUiProbeScript), [regex]::Escape("Find-ById $Parent '$Id'"))).Count | Should -Be $Uses
     }
     It 'dwuklik w znacznik uruchomienia czeka, aż aplikacja skończy być zajęta po pierwszym uruchomieniu panelu (IsBusy ignoruje kolejny klik)' {
         $Text = Get-GuiUiProbeScript
@@ -384,8 +399,8 @@ Describe 'Sonda: „Aplikacje” i „Usuń (N)” (krok 8)' {
         $script:Step8 | Should -Match ([regex]::Escape('$RemovePattern = $T.RemovePattern'))
         foreach ($Field in 'AppsListRead', 'AppsButtonFound', 'AppsRemoveCount', 'AppsRemoveText', 'AppsError') { $script:ProbeText | Should -Match $Field }
     }
-    It 'czeka na koniec odczytu listy („Odśwież listę” aktywne, bez „Odczyt listy w toku”/„jeszcze nie odczytana”) i na stałą wartość' {
-        $script:Step8 | Should -Match ([regex]::Escape('$T.AppsRefresh'))
+    It 'czeka na koniec odczytu listy („Odśwież” aktywne, bez „Odczyt listy w toku”/„jeszcze nie odczytana”) i na stałą wartość' {
+        $script:Step8 | Should -Match ([regex]::Escape("Find-ById `$Root 'AppsRefreshButton'"))
         $script:Step8 | Should -Match ([regex]::Escape('$T.AppsReading'))
         $script:Step8 | Should -Match ([regex]::Escape('$T.AppsNotRead'))
         $script:Step8 | Should -Match 'IsEnabled'
@@ -1021,7 +1036,7 @@ Describe 'Sonda: „Autostart” (krok 12)' {
         $script:Step12 | Should -Match ([regex]::Escape("`$AE::AutomationIdProperty, 'AutostartPage'"))
         $script:Step12 | Should -Match 'AutostartPageScoped'
     }
-    It 'czeka najwyżej 120 s na koniec odczytu („Odśwież listę” aktywne, bez „Odczyt listy w toku” i „jeszcze nie odczytana”) i na stały stan przez 3 s' {
+    It 'czeka najwyżej 120 s na koniec odczytu („Odśwież” aktywne, bez „Odczyt listy w toku” i „jeszcze nie odczytana”) i na stały stan przez 3 s' {
         $script:Step12 | Should -Match ([regex]::Escape('AddSeconds(120)'))
         foreach ($Name in 'AutostartRefresh', 'AutostartReading', 'AutostartNotRead', 'AutostartReadFailed') { $script:Step12 | Should -Match ([regex]::Escape("`$T.$Name")) }
         $script:Step12 | Should -Match ([regex]::Escape('IsEnabled'))
@@ -1182,7 +1197,7 @@ Describe 'Get-GuiUiCheck (agregacja sondy UI)' {
         $Checks = Get-GuiUiCheck -Texts $script:PlTexts -Probe (New-UiProbe @{}) -PrivacyExpected $script:PrivacyOk -AppsExpected $script:AppsOk -RepairTitles $script:RepairOk -InstallExpected $script:InstallOk -AutostartExpected $script:AutostartOk
         @($Checks.Name) | Should -Be @('HistoryMenu', 'HistoryEntryActive', 'CaptionHitTest', 'FilterRiskOpened', 'FilterRiskSelected', 'FilterShowOpened', 'FilterShowSelected', 'FilterHistoryOpened', 'FilterHistorySelected', 'RowClickPreview', 'RowDoubleClickToggles', 'RunIconRuns', 'RunIconDoubleClickOnce', 'PrivacySuggestedApply', 'AppsSuggestedRemove', 'PrepPage', 'RepairPage', 'InstallPage', 'AutostartPage')
         @($Checks | Where-Object { -not $_.Passed }).Count | Should -Be 0
-        (Get-Check $Checks 'HistoryEntryActive').Detail | Should -Be 'wiersz: Szybsze otwieranie podmenu, Eksplorator i wygoda, Aktywna, 20.10.2026 21:00'
+        (Get-Check $Checks 'HistoryEntryActive').Detail | Should -Be 'wiersz: Szybsze otwieranie podmenu, Eksplorator i wygoda, Zastosowana, 20.10.2026 21:00'
         (Get-Check $Checks 'CaptionHitTest').Detail | Should -BeLike '*przekrój x=8: 42..43: 2; 44..44: 1*'
     }
     It 'brak sondy ($null): wszystkie dziewiętnaście niezaliczone' {
@@ -1194,9 +1209,9 @@ Describe 'Get-GuiUiCheck (agregacja sondy UI)' {
         @{ Nazwa = 'HistoryMenu'; Powod = 'nie ma pozycji menu'; Override = @{ HistoryMenuFound = $false } }
         @{ Nazwa = 'HistoryMenu'; Powod = 'strona się nie otworzyła (brak listy albo filtra)'; Override = @{ HistoryPageOpened = $false } }
         @{ Nazwa = 'HistoryEntryActive'; Powod = 'wiersz ma inny stan'; Override = @{ EntryNames = @('Szybsze otwieranie podmenu, Eksplorator i wygoda, Cofnięta, 20.10.2026 21:00') } }
-        @{ Nazwa = 'HistoryEntryActive'; Powod = 'aktywny jest inny wpis'; Override = @{ EntryNames = @('Inna pozycja, Eksplorator i wygoda, Aktywna, 20.10.2026 21:00') } }
+        @{ Nazwa = 'HistoryEntryActive'; Powod = 'aktywny jest inny wpis'; Override = @{ EntryNames = @('Inna pozycja, Eksplorator i wygoda, Zastosowana, 20.10.2026 21:00') } }
         @{ Nazwa = 'HistoryEntryActive'; Powod = 'lista jest pusta'; Override = @{ EntryNames = @() } }
-        @{ Nazwa = 'HistoryEntryActive'; Powod = 'nazwa ma stary kształt bez rodzaju wpisu'; Override = @{ EntryNames = @('Szybsze otwieranie podmenu, Aktywna, 20.10.2026 21:00') } }
+        @{ Nazwa = 'HistoryEntryActive'; Powod = 'nazwa ma stary kształt bez rodzaju wpisu'; Override = @{ EntryNames = @('Szybsze otwieranie podmenu, Zastosowana, 20.10.2026 21:00') } }
         @{ Nazwa = 'CaptionHitTest'; Powod = 'brak pomiaru'; Override = @{ HitTest = @(); HitTestError = 'UIA' } }
     ) {
         (Get-Check (Get-GuiUiCheck -Texts $script:PlTexts -Probe (New-UiProbe $Override)) $Nazwa).Passed | Should -BeFalse
@@ -1408,7 +1423,6 @@ Describe 'Get-GuiProbeTexts (słownik tekstów sondy)' {
         @{ Key = 'ServicePage'; File = 'src\DSOptimizer.Core\Gui\GuiText.cs' }
         @{ Key = 'ShowCombo'; File = 'src\DSOptimizer.Core\Gui\GuiText.cs' }
         @{ Key = 'PrivacyCategory'; File = 'src\DSOptimizer.Core\Gui\GuiText.cs' }
-        @{ Key = 'RefreshState'; File = 'src\DSOptimizer.App\MainWindow.xaml' }
         @{ Key = 'ApplyFormat'; File = 'src\DSOptimizer.App\ViewModels\MainViewModel.cs' }
         @{ Key = 'RiskCombo'; File = 'src\DSOptimizer.App\MainWindow.xaml' }
         @{ Key = 'Minimize'; File = 'src\DSOptimizer.App\MainWindow.xaml' }
@@ -1417,7 +1431,6 @@ Describe 'Get-GuiProbeTexts (słownik tekstów sondy)' {
         @{ Key = 'SelectSuggested'; File = 'src\DSOptimizer.App\MainWindow.xaml' }
         @{ Key = 'SelectSuggested'; File = 'src\DSOptimizer.App\Views\AppsView.xaml' }
         @{ Key = 'AppsPage'; File = 'src\DSOptimizer.Core\Apps\AppsPageText.cs' }
-        @{ Key = 'AppsRefresh'; File = 'src\DSOptimizer.Core\Apps\AppsPageText.cs' }
         @{ Key = 'AppsReading'; File = 'src\DSOptimizer.Core\Apps\AppsPageText.cs' }
         @{ Key = 'AppsNotRead'; File = 'src\DSOptimizer.Core\Apps\AppsPageText.cs' }
         @{ Key = 'RemoveFormat'; File = 'src\DSOptimizer.App\ViewModels\AppsViewModel.cs' }
@@ -1428,7 +1441,6 @@ Describe 'Get-GuiProbeTexts (słownik tekstów sondy)' {
         @{ Key = 'PrepCardsStateLabel'; File = 'src\DSOptimizer.Core\Prep\PrepText.cs' }
         @{ Key = 'PrepGraphicsTitle'; File = 'src\DSOptimizer.Core\Prep\PrepText.cs' }
         @{ Key = 'InstallPage'; File = 'src\DSOptimizer.Core\Install\InstallText.cs' }
-        @{ Key = 'InstallRefresh'; File = 'src\DSOptimizer.Core\Install\InstallText.cs' }
         @{ Key = 'InstallFormat'; File = 'src\DSOptimizer.Core\Install\InstallText.cs' }
         @{ Key = 'InstallCategoryList'; File = 'src\DSOptimizer.App\Views\InstallView.xaml' }
         @{ Key = 'InstallAppList'; File = 'src\DSOptimizer.App\Views\InstallView.xaml' }

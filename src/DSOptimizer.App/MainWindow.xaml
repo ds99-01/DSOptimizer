@@ -23,6 +23,7 @@
   </Window.InputBindings>
   <Window.Resources>
     <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    <views:WidthBelowConverter x:Key="WidthBelow" />
 
     <!-- Specyfikacja w lewej kolumnie: sama nazwa, bez licznika; w zwiniętym menu sama ikona wyśrodkowana w 56 px (18 + 20 + 18) z nazwą w podpowiedzi -->
     <DataTemplate DataType="{x:Type vm:SpecificationViewModel}">
@@ -229,7 +230,7 @@
       </DataTemplate.Triggers>
     </DataTemplate>
 
-    <!-- Instalacja (tuż pod Autostartem): jak kategoria, ikona strzałki nad tacą, licznik = pozycje listy (pusty przed pierwszym odczytem) -->
+    <!-- Instalacja (tuż pod Autostartem): jak Przygotowanie, ikona strzałki nad tacą, bez licznika -->
     <DataTemplate DataType="{x:Type vm:InstallViewModel}">
       <Grid x:Name="Root" Background="Transparent" ToolTipService.IsEnabled="False">
         <Grid.ToolTip>
@@ -238,19 +239,11 @@
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto" />
           <ColumnDefinition Width="*" />
-          <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <views:BrandIcon x:Name="Icon" Margin="16,0,12,0" Size="20" Kind="{Binding IconKind}" Foreground="{StaticResource SideForegroundBrush}"
                          VerticalAlignment="Center" />
         <TextBlock x:Name="PageName" Grid.Column="1" Margin="0,0,8,0" VerticalAlignment="Center" FontSize="14" FontWeight="Normal"
                    Foreground="{StaticResource SideForegroundBrush}" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
-        <TextBlock x:Name="Counter" Grid.Column="2" Margin="0,0,16,0" VerticalAlignment="Center" FontSize="13" FontWeight="Normal"
-                   Foreground="{StaticResource SideCountBrush}" Text="{Binding CounterText}"
-                   AutomationProperties.Name="{Binding CounterDescription}">
-          <TextBlock.ToolTip>
-            <ToolTip Style="{StaticResource BrandToolTip}" Content="{Binding CounterDescription}" />
-          </TextBlock.ToolTip>
-        </TextBlock>
       </Grid>
       <DataTemplate.Triggers>
         <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
@@ -259,7 +252,6 @@
         <DataTrigger Binding="{Binding IsNavCompact, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
           <Setter TargetName="Icon" Property="Margin" Value="18,0,18,0" />
           <Setter TargetName="PageName" Property="Visibility" Value="Collapsed" />
-          <Setter TargetName="Counter" Property="Visibility" Value="Collapsed" />
           <Setter TargetName="Root" Property="ToolTipService.IsEnabled" Value="True" />
         </DataTrigger>
       </DataTemplate.Triggers>
@@ -301,8 +293,8 @@
       </DataTemplate.Triggers>
     </DataTemplate>
 
-    <!-- Wiersz pozycji: pole wyboru (tylko tweak) | „uruchom” ▶ (tylko akcja i panel; u tweaka kolumna znika) | nazwa i podpis (opis w podpowiedzi;
-         przy stanie Zastosowane znak ✓ przed tekstem stanu – ten sam co „✓ Zainstalowana” w Instalacji) | wskaźnik ryzyka (S4, 2026-10-26) -->
+    <!-- Wiersz pozycji: pole wyboru (tylko tweak obsługiwany w tym systemie; kolumna ma stałą szerokość) | „uruchom” ▶ (tylko akcja i panel; u tweaka kolumna znika) | nazwa (opis w podpowiedzi),
+         a pod nią podpis tylko wtedy, gdy stan nie jest domyślny (HasRowSubtitle; przy Zastosowane znak ✓ jak „✓ Zainstalowana” w Instalacji) | słowa „Sugerowane · Ostrożnie” | wskaźnik ryzyka -->
     <DataTemplate x:Key="ItemRowTemplate" DataType="{x:Type vm:ItemViewModel}">
       <Border x:Name="SeriesEdge" BorderThickness="3,0,0,0" BorderBrush="Transparent">
       <Grid Margin="9,10,0,10">
@@ -316,47 +308,46 @@
         <CheckBox x:Name="SelectBox" Style="{StaticResource BrandCheckBox}" IsChecked="{Binding IsSelected, Mode=TwoWay}"
                   AutomationProperties.Name="{Binding Title}" AutomationProperties.HelpText="{Binding SelectHint}"
                   ToolTipService.InitialShowDelay="600"
-                  Visibility="{Binding IsTweak, Converter={StaticResource BoolToVisibility}}">
+                  Visibility="{Binding CanSelect, Converter={StaticResource BoolToVisibility}}">
           <CheckBox.ToolTip>
             <ToolTip Style="{StaticResource BrandToolTip}" Content="{Binding SelectHint}" />
           </CheckBox.ToolTip>
         </CheckBox>
-        <!-- ▶ tylko u akcji i panelu (wyzwalacz IsExecutable); u tweaka zwinięty, więc kolumna ma 0 px i tytuły tweaków stoją równo przy polu wyboru -->
-        <ContentPresenter x:Name="Marker" Grid.Column="1" Width="22" VerticalAlignment="Center" Visibility="Collapsed" />
+        <!-- ▶ tylko u akcji i panelu; u tweaka zwinięty, więc kolumna ma 0 px i tytuły tweaków stoją równo przy polu wyboru. Nazwę „RunIcon” rozpoznaje
+             MainWindow.ClassifyClickTarget. Bez fokusu: klawiatura ma Enter na wierszu → „Uruchom”, a przycisk wyłączany w trakcie pracy gubiłby fokus. -->
+        <Button x:Name="RunIcon" Grid.Column="1" Style="{StaticResource RunRowButton}" Focusable="False" Command="{Binding ExecuteCommand}"
+                AutomationProperties.Name="{Binding RunButtonName}" Visibility="{Binding IsExecutable, Converter={StaticResource BoolToVisibility}}" />
         <StackPanel Grid.Column="2" VerticalAlignment="Center">
           <TextBlock Style="{StaticResource ItemTitleText}" Text="{Binding Title}">
             <TextBlock.ToolTip>
               <ToolTip Style="{StaticResource BrandToolTip}" Content="{Binding Summary}" />
             </TextBlock.ToolTip>
           </TextBlock>
-          <DockPanel>
+          <DockPanel Visibility="{Binding HasRowSubtitle, Converter={StaticResource BoolToVisibility}}">
             <Path x:Name="AppliedMark" DockPanel.Dock="Left" Data="M1.5,6 L4.5,9 L10.5,2.5" Stroke="{DynamicResource TextFillColorSecondaryBrush}"
                   StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="12" Height="11"
-                  Margin="0,0,6,0" VerticalAlignment="Center" Visibility="Collapsed" />
-            <TextBlock Style="{StaticResource SubText}" Text="{Binding RowSubtitle}" ToolTip="{Binding RowSubtitle}" />
+                  Margin="0,4,6,0" VerticalAlignment="Top" Visibility="Collapsed" />
+            <!-- Zawijany: w wąskiej liście „Zastosowane. Czeka na restart.” nie mieści się obok „Sugerowane” w jednym wierszu -->
+            <TextBlock Style="{StaticResource SubText}" TextWrapping="Wrap" TextTrimming="None" Text="{Binding RowSubtitle}" />
           </DockPanel>
         </StackPanel>
-        <!-- Żarówka = pozycja sugerowana (wariant C, wybór autora 2026-10-21); znika na pozycji nieobsługiwanej (nie jest wtedy sugerowana) -->
-        <Grid Grid.Column="3" Margin="12,0,12,0" VerticalAlignment="Center" Background="Transparent"
-              ToolTip="{x:Static gui:GuiText.SuggestedTooltip}">
-          <Grid.Style>
-            <Style TargetType="Grid">
-              <Setter Property="Visibility" Value="Collapsed" />
+        <!-- Słowa przed kreskami: „Sugerowane · Ostrożnie”; przy bezpiecznej i niesugerowanej puste. W wąskiej liście oba nie mieszczą się obok
+             tytułu: znika słowo ryzyka (mówią je kreski), „Sugerowane” zostaje. Podpowiedź tylko przy sugerowanej. -->
+        <TextBlock x:Name="RowWords" Grid.Column="3" Margin="16,0,8,0" VerticalAlignment="Center" ToolTipService.IsEnabled="{Binding ShowsSuggested}">
+          <TextBlock.ToolTip>
+            <ToolTip Style="{StaticResource BrandToolTip}" Content="{x:Static gui:GuiText.SuggestedTooltip}" />
+          </TextBlock.ToolTip>
+          <TextBlock.Style>
+            <Style TargetType="TextBlock" BasedOn="{StaticResource SubText}">
+              <Setter Property="Text" Value="{Binding RowWords}" />
               <Style.Triggers>
-                <DataTrigger Binding="{Binding IsSuggested}" Value="True">
-                  <Setter Property="Visibility" Value="Visible" />
-                </DataTrigger>
-                <DataTrigger Binding="{Binding State}" Value="NotSupported">
-                  <Setter Property="Visibility" Value="Collapsed" />
+                <DataTrigger Binding="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=ListBox}, Converter={StaticResource WidthBelow}, ConverterParameter=500}" Value="True">
+                  <Setter Property="Text" Value="{Binding RowWordsNarrow}" />
                 </DataTrigger>
               </Style.Triggers>
             </Style>
-          </Grid.Style>
-          <Grid.Resources>
-            <Style TargetType="ToolTip" BasedOn="{StaticResource BrandToolTip}" />
-          </Grid.Resources>
-          <views:BrandIcon Kind="Suggested" Size="16" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-        </Grid>
+          </TextBlock.Style>
+        </TextBlock>
         <!-- Wskaźnik ryzyka z podpowiedzią „Ryzyko: …” (przezroczyste tło = cel najechania także między kreskami) -->
         <Grid Grid.Column="4" VerticalAlignment="Center" HorizontalAlignment="Right" Background="Transparent"
               AutomationProperties.Name="{Binding RiskToolTip}">
@@ -372,13 +363,8 @@
         <DataTrigger Binding="{Binding IsSelected}" Value="True">
           <Setter TargetName="SeriesEdge" Property="BorderBrush" Value="{DynamicResource BrandAccentBrush}" />
         </DataTrigger>
-        <DataTrigger Binding="{Binding State}" Value="Applied">
+        <DataTrigger Binding="{Binding KnownState}" Value="Applied">
           <Setter TargetName="AppliedMark" Property="Visibility" Value="Visible" />
-        </DataTrigger>
-        <DataTrigger Binding="{Binding IsExecutable}" Value="True">
-          <Setter TargetName="Marker" Property="ContentTemplate" Value="{StaticResource RunMarkerTemplate}" />
-          <Setter TargetName="Marker" Property="Content" Value="" />
-          <Setter TargetName="Marker" Property="Visibility" Value="Visible" />
         </DataTrigger>
       </DataTemplate.Triggers>
     </DataTemplate>
@@ -398,8 +384,21 @@
       </StackPanel>
     </DataTemplate>
 
-    <!-- Nagłówek grupy + cienka linia. Tekst („Ustawienia” / „Akcje”, kategoria sekcji albo „Kategoria · grupa” w wynikach wyszukiwania)
-         albo grupa tematyczna (szablon ListGroupViewModel wyżej).
+    <!-- Nagłówek sekcji („Ustawienia” / „Akcje”, „Naprawy”…); przy akcjach obok dopisek „uruchamiane od razu…”, zawijany, bo mówi o braku cofania -->
+    <DataTemplate DataType="{x:Type vm:ListSection}">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Style="{StaticResource SectionHeaderText}" Text="{Binding Title}" />
+        <TextBlock Grid.Column="1" Style="{StaticResource SubText}" Margin="8,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" TextTrimming="None"
+                   Text="{Binding Note}" />
+      </Grid>
+    </DataTemplate>
+
+    <!-- Nagłówek grupy + cienka linia. Sekcja (szablon ListSection wyżej), grupa tematyczna (szablon ListGroupViewModel wyżej)
+         albo tekst „Kategoria · grupa” w wynikach wyszukiwania. Sekcja bez tytułu nie ma nagłówka ani linii.
          Odstęp 16 nad każdym nagłówkiem poza pierwszą widoczną grupą (GroupStyle.AlternationCount numeruje grupy od 0). -->
     <DataTemplate x:Key="SectionHeaderTemplate">
       <StackPanel x:Name="HeaderRoot">
@@ -416,15 +415,15 @@
         <DataTrigger Binding="{Binding (ItemsControl.AlternationIndex), RelativeSource={RelativeSource AncestorType=GroupItem}}" Value="0">
           <Setter TargetName="Header" Property="Margin" Value="0,0,0,4" />
         </DataTrigger>
-        <!-- Pierwszy nagłówek strony kategorii („Ustawienia” albo pierwsza widoczna grupa tematyczna) przejmuje stały wiersz nad listą
-             (z „Zaznacz sugerowane”): zwinięty, bez dubla. W wynikach (wyszukiwanie, „Zaznaczone”) stały wiersz ma sam przycisk, więc nagłówek zostaje.
-             Strona „Naprawy i narzędzia” (IsService, jedyna z grupami z kategorii: CategoryListGrouping.Categories) zawsze zostawia nagłówek „Naprawy”. -->
+        <DataTrigger Binding="{Binding Name}" Value="{x:Static vm:ListSection.Untitled}">
+          <Setter TargetName="HeaderRoot" Property="Visibility" Value="Collapsed" />
+        </DataTrigger>
+        <!-- Pierwszy nagłówek grup tematycznych pokazuje stały wiersz nad listą (ShowsGroupHeader): zwinięty, bez dubla. Wszędzie indziej
+             („Ustawienia”, „Naprawy”, wyniki) stałego wiersza nie ma i nagłówek zostaje w liście. -->
         <MultiDataTrigger>
           <MultiDataTrigger.Conditions>
             <Condition Binding="{Binding (ItemsControl.AlternationIndex), RelativeSource={RelativeSource AncestorType=GroupItem}}" Value="0" />
-            <Condition Binding="{Binding DataContext.IsSelectSuggestedVisible, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="True" />
-            <Condition Binding="{Binding DataContext.UsesResultsView, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="False" />
-            <Condition Binding="{Binding DataContext.SelectedCategory.IsService, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="False" />
+            <Condition Binding="{Binding DataContext.ShowsGroupHeader, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="True" />
           </MultiDataTrigger.Conditions>
           <Setter TargetName="HeaderRoot" Property="Visibility" Value="Collapsed" />
         </MultiDataTrigger>
@@ -456,6 +455,33 @@
         <views:BrandIcon Kind="Warning" Size="16" Foreground="{DynamicResource SystemFillColorCautionBrush}"
                          Margin="0,1,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" />
         <TextBlock Grid.Column="1" Style="{StaticResource DetailBodyText}" Text="{Binding}" />
+      </Grid>
+    </DataTemplate>
+
+    <!-- Uwaga w szczegółach: informacja zwykłym tekstem, bez trójkąta -->
+    <DataTemplate x:Key="NoteTemplate">
+      <TextBlock Style="{StaticResource DetailBodyText}" Margin="0,10,0,0" Text="{Binding}" />
+    </DataTemplate>
+
+    <!-- Akapit na początku „Szczegółów technicznych”; pusty nie zajmuje miejsca -->
+    <Style x:Key="TechnicalParagraph" TargetType="TextBlock" BasedOn="{StaticResource DetailBodyText}">
+      <Setter Property="Margin" Value="0,0,0,5" />
+      <Style.Triggers>
+        <Trigger Property="Text" Value="">
+          <Setter Property="Visibility" Value="Collapsed" />
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <!-- Wiersz tabeli „Szczegółów technicznych”: „Gdzie”, „Zmiana”, „Cofnięcie”, „Identyfikator” (etykieta 13 px o 1 px niżej = wspólna linia pisma z 14 px) -->
+    <DataTemplate x:Key="TechnicalFactTemplate" DataType="{x:Type gui:SeriesFact}">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" SharedSizeGroup="TechnicalKey" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Style="{StaticResource DetailKeyText}" Margin="0,1,16,5" Text="{Binding Name}" />
+        <TextBlock Grid.Column="1" Style="{StaticResource DetailValueText}" TextWrapping="Wrap" TextTrimming="None" Margin="0,0,0,5" Text="{Binding Value}" />
       </Grid>
     </DataTemplate>
   </Window.Resources>
@@ -549,7 +575,7 @@
         </TextBlock>
       </DockPanel>
     </Border>
-    <!-- Baner „Efekt będzie widać po restarcie Eksploratora”: pod banerem restartu komputera, styl banera strażnika. Liczy zmiany z tego
+    <!-- Baner „N zmian czeka na restart Eksploratora”: pod banerem restartu komputera, styl banera strażnika. Liczy zmiany z tego
          uruchomienia, których skutek na to czeka; „Uruchom ponownie Eksplorator” działa od razu, bo tekst mówi, co restart zamknie
          (nieaktywny w trakcie operacji i potwierdzenia). Gdy czeka tylko ponowne logowanie: sam tekst i „Ukryj”.
          „Ukryj” chowa baner do następnej zmiany. -->
@@ -710,7 +736,7 @@
         <ColumnDefinition x:Name="DetailColumn" Width="246" />
       </Grid.ColumnDefinitions>
 
-      <!-- Tab: szukaj → „Pokaż” → filtr ryzyka → „Odśwież stan” → „Zaznacz sugerowane” → lista (TabIndex lokalnie w tym panelu; w drzewie przyciski są pierwsze) -->
+      <!-- Tab: szukaj → „Pokaż” → filtr ryzyka → „Zaznacz sugerowane” → „Odśwież” → lista (TabIndex lokalnie w tym panelu; w drzewie przyciski są pierwsze) -->
       <DockPanel Margin="0,0,20,0" KeyboardNavigation.TabNavigation="Local">
         <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
           <Grid.ColumnDefinitions>
@@ -721,8 +747,29 @@
             <TextBlock Style="{StaticResource PageTitleText}" Text="{Binding PageTitle}" />
             <TextBlock Style="{StaticResource SubText}" Text="{Binding PageSubtitle}" ToolTip="{Binding PageSubtitle}" />
           </StackPanel>
-          <Button Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Style="{StaticResource SecondaryButton}"
-                  Content="{l:T 'Odśwież stan'}" Tag="Refresh" Command="{Binding RefreshCommand}" KeyboardNavigation.TabIndex="4" />
+          <!-- „Zaznacz sugerowane” obok „Odśwież”, jak w „Aplikacjach”. Nagłówek węższy niż 450 = „Odśwież” jako sama ikona (nazwa w podpowiedzi
+               i dla czytnika ekranu), żeby tytuł strony mieścił się bez wielokropka. -->
+          <StackPanel Grid.Column="1" Margin="12,0,0,0" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button Margin="0,0,8,0" Style="{StaticResource SecondaryButton}" Content="{l:T 'Zaznacz sugerowane'}"
+                    Command="{Binding SelectSuggestedCommand}" KeyboardNavigation.TabIndex="4"
+                    Visibility="{Binding IsSelectSuggestedVisible, Converter={StaticResource BoolToVisibility}}" />
+            <Button x:Name="RefreshStateButton" Tag="Refresh" Command="{Binding RefreshCommand}" KeyboardNavigation.TabIndex="5"
+                    AutomationProperties.Name="{l:T 'Odśwież'}">
+              <Button.ToolTip>
+                <ToolTip Style="{StaticResource BrandToolTip}" Content="{l:T 'Odśwież'}" />
+              </Button.ToolTip>
+              <Button.Style>
+                <Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+                  <Setter Property="Content" Value="{l:T 'Odśwież'}" />
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Grid}, Converter={StaticResource WidthBelow}, ConverterParameter=450}" Value="True">
+                      <Setter Property="Content" Value="" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </Button.Style>
+            </Button>
+          </StackPanel>
         </Grid>
 
         <!-- Wyszukiwarka (wszystkie kategorie; Esc czyści tekst, a bez tekstu wychodzi z widoku „Zaznaczone”), filtr „Pokaż” (stan) i filtr ryzyka.
@@ -753,76 +800,23 @@
           </StackPanel>
         </views:SearchFilterRow>
 
-        <!-- Stały wiersz nagłówka listy z „Zaznacz sugerowane” po prawej (nie przewija się z listą). Na stronie kategorii niesie nagłówek
-             „Ustawienia” (jego własny w liście jest wtedy zwinięty, patrz SectionHeaderTemplate), bo sugerowane są wyłącznie ustawienia, a ustawienia
-             idą w liście pierwsze. Kategoria z grupami tematycznymi niesie tu w miejsce „Ustawień” nagłówek pierwszej widocznej grupy z licznikiem
-             (CategoryViewModel.FirstVisibleGroup, po filtrze), więc lista nie traci wiersza na nagłówek. Przy liście z własnymi nagłówkami
-             (IsListGrouped) etykiety „Ustawienia” nie ma; w wynikach (wyszukiwanie i widok „Zaznaczone”, UsesResultsView) jest sam przycisk.
-             Widoczny tylko przy IsSelectSuggestedVisible. -->
-        <Grid DockPanel.Dock="Top" Visibility="{Binding IsSelectSuggestedVisible, Converter={StaticResource BoolToVisibility}}">
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="Auto" />
-          </Grid.ColumnDefinitions>
-          <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-          </Grid.RowDefinitions>
-          <Grid.Style>
-            <Style TargetType="Grid">
-              <Setter Property="Margin" Value="0,0,0,4" />
+        <!-- Stały nagłówek nad listą z grupami tematycznymi: nazwa i licznik grupy, która jest teraz na górze listy (StickyGroup), nie przewija się
+             z listą. Pierwszy nagłówek w liście jest wtedy zwinięty (SectionHeaderTemplate). Poza grupami tematycznymi, w wynikach i nad pustą listą go nie ma. -->
+        <StackPanel DockPanel.Dock="Top">
+          <StackPanel.Style>
+            <Style TargetType="StackPanel">
+              <Setter Property="Visibility" Value="{Binding ShowsGroupHeader, Converter={StaticResource BoolToVisibility}}" />
               <Style.Triggers>
-                <DataTrigger Binding="{Binding UsesResultsView}" Value="True">
-                  <Setter Property="Margin" Value="0,0,0,8" />
+                <DataTrigger Binding="{Binding (l:StickyGroup.Current), ElementName=ItemList}" Value="{x:Null}">
+                  <Setter Property="Visibility" Value="Collapsed" />
                 </DataTrigger>
               </Style.Triggers>
             </Style>
-          </Grid.Style>
-          <!-- Nagłówek pierwszej widocznej grupy tematycznej (szablon ListGroupViewModel), tylko przy grupach z katalogu i poza wynikami.
-               ContentControl, nie ContentPresenter: ContentPresenter poza szablonem zostawiał przy wiązaniu ścieżki Content = null (sprawdzone). -->
-          <ContentControl VerticalAlignment="Center" Margin="0,0,12,4" Focusable="False" IsTabStop="False"
-                          Content="{Binding SelectedCategory.FirstVisibleGroup}">
-            <ContentControl.Style>
-              <Style TargetType="ContentControl">
-                <Setter Property="Visibility" Value="Collapsed" />
-                <Style.Triggers>
-                  <MultiDataTrigger>
-                    <MultiDataTrigger.Conditions>
-                      <Condition Binding="{Binding SelectedCategory.Grouping}" Value="{x:Static vm:CategoryListGrouping.CatalogGroups}" />
-                      <Condition Binding="{Binding UsesResultsView}" Value="False" />
-                    </MultiDataTrigger.Conditions>
-                    <Setter Property="Visibility" Value="Visible" />
-                  </MultiDataTrigger>
-                </Style.Triggers>
-              </Style>
-            </ContentControl.Style>
-          </ContentControl>
-          <TextBlock VerticalAlignment="Center" Margin="0,0,12,4" Text="{x:Static vm:ItemViewModel.SettingsSection}">
-            <TextBlock.Style>
-              <Style TargetType="TextBlock" BasedOn="{StaticResource SectionHeaderText}">
-                <Style.Triggers>
-                  <DataTrigger Binding="{Binding IsListGrouped}" Value="True">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                  </DataTrigger>
-                </Style.Triggers>
-              </Style>
-            </TextBlock.Style>
-          </TextBlock>
-          <Button Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource SecondaryButton}"
-                  Content="{l:T 'Zaznacz sugerowane'}" Command="{Binding SelectSuggestedCommand}" KeyboardNavigation.TabIndex="5" />
-          <Border Grid.Row="1" Grid.ColumnSpan="2" Height="1">
-            <Border.Style>
-              <Style TargetType="Border">
-                <Setter Property="Background" Value="{DynamicResource DividerStrokeColorDefaultBrush}" />
-                <Style.Triggers>
-                  <DataTrigger Binding="{Binding UsesResultsView}" Value="True">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                  </DataTrigger>
-                </Style.Triggers>
-              </Style>
-            </Border.Style>
-          </Border>
-        </Grid>
+          </StackPanel.Style>
+          <!-- ContentControl, nie ContentPresenter: ContentPresenter poza szablonem zostawiał przy wiązaniu ścieżki Content = null (sprawdzone). -->
+          <ContentControl Margin="0,0,0,4" Focusable="False" IsTabStop="False" Content="{Binding (l:StickyGroup.Current), ElementName=ItemList}" />
+          <Border Height="1" Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+        </StackPanel>
 
         <!-- Lista (kategoria z sekcjami albo wyniki – wyszukiwanie, „Zaznaczone” – z nagłówkami kategorii), pod nią „Ukryte przez filtr”.
              Esc na liście jak w wyszukiwarce (EscapeCommand w OnItemListKeyDown). -->
@@ -833,7 +827,7 @@
           </Grid.RowDefinitions>
           <TextBlock VerticalAlignment="Top" Style="{StaticResource BodyText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                      Text="{Binding EmptyText}" />
-          <ListBox x:Name="ItemList" l:ListStart.Version="{Binding ListVersion}" IsSynchronizedWithCurrentItem="True" ItemTemplate="{StaticResource ItemRowTemplate}"
+          <ListBox x:Name="ItemList" l:ListStart.Version="{Binding ListVersion}" l:StickyGroup.IsTracked="True" IsSynchronizedWithCurrentItem="True" ItemTemplate="{StaticResource ItemRowTemplate}"
                    AutomationProperties.Name="{l:T 'Pozycje'}" PreviewMouseLeftButtonDown="OnItemListMouseDown" PreviewMouseLeftButtonUp="OnItemListMouseUp" PreviewKeyDown="OnItemListKeyDown">
             <ListBox.Style>
               <Style TargetType="ListBox" BasedOn="{StaticResource ItemListBox}">
@@ -859,7 +853,7 @@
 
       <!-- Prawa kolumna: szczegóły bieżącej pozycji; treść przewijana, przyciski przyklejone na dole. Brak pozycji = zwinięta.
            Enter na wierszu listy przenosi tu fokus („Uruchom”); autopowtórzenie Entera nie wciska przycisku (PreviewKeyDown).
-           Tab: treść (przewijana strzałkami i PgUp/PgDn) → „Szczegóły techniczne” → „Uruchom” (TabIndex lokalnie; w drzewie
+           Tab: treść (przewijana strzałkami i PgUp/PgDn) → „Szczegóły techniczne” → „Pełny opis” (gdy rozwinięte) → „Uruchom” (TabIndex lokalnie; w drzewie
            przycisk jest pierwszy; treść to osobny zakres Local, żeby nagłówek rozwijania był przed przyciskiem). -->
       <DockPanel x:Name="DetailPanel" Grid.Column="1" DataContext="{Binding DetailItem}" KeyboardNavigation.TabNavigation="Local"
                  PreviewKeyDown="OnDetailPanelPreviewKeyDown" DataContextChanged="OnDetailPanelDataContextChanged">
@@ -883,89 +877,33 @@
                       Focusable="True" KeyboardNavigation.IsTabStop="True" KeyboardNavigation.TabIndex="1" KeyboardNavigation.TabNavigation="Local"
                       FocusVisualStyle="{StaticResource BrandFocusVisual}" AutomationProperties.Name="{Binding Title}">
           <!-- RequestBringIntoView na treści, nie na ScrollViewerze: jego obsługa klasy działa przed obsługą instancji i oznacza zdarzenie jako obsłużone -->
-          <StackPanel Margin="0,0,12,12" Grid.IsSharedSizeScope="True" RequestBringIntoView="OnDetailContentRequestBringIntoView">
+          <StackPanel Margin="0,0,12,12" RequestBringIntoView="OnDetailContentRequestBringIntoView">
             <TextBlock Style="{StaticResource DetailTitleText}" Text="{Binding Title}" />
-            <!-- Co zyskasz (tylko tweak i akcja): płaskie neutralne tło (jak bloki Ustawień Windows 11), bez obrysu i paska – wariant B, wybór autora.
-                 Panel nie ma benefitu: opis bez nagłówka. -->
-            <Border Margin="0,14,0,0" Padding="14,11,14,13" CornerRadius="4"
-                    Background="{DynamicResource SubtleFillColorSecondaryBrush}"
-                    Visibility="{Binding HasBenefit, Converter={StaticResource BoolToVisibility}}">
-              <StackPanel>
-                <TextBlock Style="{StaticResource SectionHeaderText}" Margin="0,0,0,4" Text="{l:T 'Co zyskasz'}" />
-                <TextBlock Style="{StaticResource DetailSummaryText}" Text="{Binding Benefit}" />
-              </StackPanel>
+            <!-- Ryzyko z kreskami i fakty niedomyślne w jednym zawijanym tekście (bez odstępów między elementami: każdy byłby dodatkową spacją) -->
+            <TextBlock Style="{StaticResource DetailValueText}" Margin="0,6,0,0" TextWrapping="Wrap" TextTrimming="None"><Run
+              Text="{Binding DetailRiskText, Mode=OneWay}" /><InlineUIContainer BaselineAlignment="Center"><Grid Margin="8,0,0,0" Background="Transparent" AutomationProperties.Name="{Binding RiskToolTip}">
+                <Grid.ToolTip>
+                  <ToolTip Style="{StaticResource BrandToolTip}" Content="{Binding RiskToolTip}" />
+                </Grid.ToolTip>
+                <ContentPresenter Content="{Binding Risk}" ContentTemplate="{StaticResource RiskMeterTemplate}" />
+              </Grid></InlineUIContainer><Run Text="{Binding FactsText, Mode=OneWay}" /></TextBlock>
+            <!-- Jeden opis: płaskie neutralne tło (jak bloki Ustawień Windows 11), bez nagłówka, obrysu i paska -->
+            <Border Margin="0,12,0,0" Padding="14,11,14,13" CornerRadius="4" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+              <TextBlock Style="{StaticResource DetailSummaryText}" Text="{Binding Summary}" />
             </Border>
-            <TextBlock Style="{StaticResource SectionHeaderText}" Margin="0,16,0,4" Text="{l:T 'Co zmienia'}"
-                       Visibility="{Binding HasBenefit, Converter={StaticResource BoolToVisibility}}" />
-            <TextBlock Text="{Binding Summary}">
-              <TextBlock.Style>
-                <Style TargetType="TextBlock" BasedOn="{StaticResource DetailSummaryText}">
-                  <Setter Property="Margin" Value="0,10,0,0" />
-                  <Style.Triggers>
-                    <DataTrigger Binding="{Binding HasBenefit}" Value="True">
-                      <Setter Property="Margin" Value="0" />
-                    </DataTrigger>
-                  </Style.Triggers>
-                </Style>
-              </TextBlock.Style>
-            </TextBlock>
-            <ItemsControl ItemsSource="{Binding Warnings}" ItemTemplate="{StaticResource WarningTemplate}" Focusable="False" />
-            <!-- Edycje (tylko pozycje z polem editions): pod „Co zmienia”, przed linią serii (render edycja-home) -->
-            <TextBlock Style="{StaticResource DetailBodyText}" Margin="0,10,0,0" TextWrapping="Wrap" Text="{Binding EditionsText}"
+            <ItemsControl Margin="0,4,0,0" ItemsSource="{Binding Warnings}" ItemTemplate="{StaticResource WarningTemplate}" Focusable="False" />
+            <ItemsControl ItemsSource="{Binding Notes}" ItemTemplate="{StaticResource NoteTemplate}" Focusable="False" />
+            <!-- Edycje (tylko pozycje z polem editions) -->
+            <TextBlock Style="{StaticResource DetailBodyText}" Margin="0,10,0,0" Text="{Binding EditionsText}"
                        Visibility="{Binding HasEditions, Converter={StaticResource BoolToVisibility}}" />
-            <!-- Seria (tylko tweak): czy pozycja jest zaznaczona do Zastosuj/Cofnij na pasku nad dziennikiem -->
-            <TextBlock Style="{StaticResource DetailBodyText}" Margin="0,10,0,0" FontWeight="SemiBold" Text="{Binding SeriesLineText}"
-                       Visibility="{Binding IsTweak, Converter={StaticResource BoolToVisibility}}" />
-            <!-- Od razu widoczne tylko Stan, Ryzyko i Restart; Cofanie, Identyfikator i opis techniczny w „Szczegółach technicznych”.
-                 Kolumna etykiet wspólna dla obu siatek (SharedSizeGroup), żeby wartości po rozwinięciu stały w jednej linii. -->
-            <Grid Margin="0,14,0,0">
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" SharedSizeGroup="DetailKey" />
-                <ColumnDefinition Width="*" />
-              </Grid.ColumnDefinitions>
-              <Grid.RowDefinitions>
-                <RowDefinition />
-                <RowDefinition />
-                <RowDefinition />
-              </Grid.RowDefinitions>
-              <TextBlock Style="{StaticResource DetailKeyText}" Text="{l:T 'Stan'}" />
-              <TextBlock Grid.Column="1" Style="{StaticResource DetailValueText}" FontWeight="SemiBold"
-                         TextWrapping="Wrap" TextTrimming="None" Text="{Binding DetailStateText}" ToolTip="{Binding DetailStateText}" />
-              <TextBlock Grid.Row="1" Style="{StaticResource DetailKeyText}" Text="{l:T 'Ryzyko'}" />
-              <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
-                <TextBlock Style="{StaticResource DetailValueText}" VerticalAlignment="Center" Text="{Binding DetailRiskText}" />
-                <Grid Margin="8,1,0,0" VerticalAlignment="Center" Background="Transparent" AutomationProperties.Name="{Binding RiskToolTip}">
-                  <Grid.ToolTip>
-                    <ToolTip Style="{StaticResource BrandToolTip}" Content="{Binding RiskToolTip}" />
-                  </Grid.ToolTip>
-                  <ContentPresenter Content="{Binding Risk}" ContentTemplate="{StaticResource RiskMeterTemplate}" />
-                </Grid>
-              </StackPanel>
-              <TextBlock Grid.Row="2" Style="{StaticResource DetailKeyText}" Text="{l:T 'Restart po zmianie'}" />
-              <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource DetailValueText}" Text="{Binding DetailRebootText}" />
-            </Grid>
             <!-- Rozwinięcie zapamiętane w MainViewModel do zamknięcia programu (DataContext panelu = pozycja, więc wiązanie do okna) -->
-            <Expander Style="{StaticResource TechnicalDetailsExpander}" Margin="0,12,0,0" Header="{l:T 'Szczegóły techniczne'}"
+            <Expander Style="{StaticResource TechnicalDetailsExpander}" Margin="0,16,0,0" Header="{l:T 'Szczegóły techniczne'}"
                       AutomationProperties.Name="{l:T 'Szczegóły techniczne'}" Expanded="OnTechnicalDetailsExpanded"
                       IsExpanded="{Binding DataContext.TechnicalDetailsExpanded, RelativeSource={RelativeSource AncestorType=Window}, Mode=TwoWay}">
               <StackPanel>
-                <Grid>
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="DetailKey" />
-                    <ColumnDefinition Width="*" />
-                  </Grid.ColumnDefinitions>
-                  <Grid.RowDefinitions>
-                    <RowDefinition />
-                    <RowDefinition />
-                  </Grid.RowDefinitions>
-                  <TextBlock Style="{StaticResource DetailKeyText}" Text="{l:T 'Cofanie'}" />
-                  <TextBlock Grid.Column="1" Style="{StaticResource DetailValueText}" Text="{Binding DetailUndoText}" />
-                  <TextBlock Grid.Row="1" Style="{StaticResource DetailKeyText}" Text="{l:T 'Identyfikator'}" />
-                  <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource DetailValueText}" Text="{Binding Id}"
-                             ToolTip="{Binding Id}" />
-                </Grid>
-                <TextBlock Style="{StaticResource DetailBodyText}" Margin="0,6,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                           Text="{Binding Description}" />
+                <TextBlock Style="{StaticResource TechnicalParagraph}" Text="{Binding Description}" />
+                <ItemsControl ItemsSource="{Binding TechnicalFacts}" ItemTemplate="{StaticResource TechnicalFactTemplate}" Focusable="False" Grid.IsSharedSizeScope="True" />
+                <Button Style="{StaticResource TextLinkButton}" HorizontalAlignment="Left" Margin="-2,2,0,0" Content="{l:T 'Pełny opis'}" Click="OnOpenDocsClick" />
               </StackPanel>
             </Expander>
           </StackPanel>
@@ -1033,8 +971,18 @@
         </StackPanel>
         <Button Grid.Column="1" Margin="12,0,12,0" Style="{StaticResource TextLinkButton}" Content="{l:T 'Odznacz wszystko'}"
                 Command="{Binding ClearSelectionCommand}" />
-        <Button Grid.Column="2" Margin="0,0,8,0" VerticalAlignment="Center" Style="{StaticResource SecondaryButton}"
-                Content="{Binding UndoSelectedText}" Command="{Binding UndoSelectedCommand}" />
+        <!-- „Cofnij (N)” tylko wtedy, gdy jest co cofnąć -->
+        <Button Grid.Column="2" Margin="0,0,8,0" VerticalAlignment="Center" Content="{Binding UndoSelectedText}" Command="{Binding UndoSelectedCommand}">
+          <Button.Style>
+            <Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding UndoableCount}" Value="0">
+                  <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </Button.Style>
+        </Button>
         <Button Grid.Column="3" VerticalAlignment="Center" Style="{StaticResource PrimaryButton}"
                 Content="{Binding ApplySelectedText}" Command="{Binding ApplySelectedCommand}" />
       </Grid>

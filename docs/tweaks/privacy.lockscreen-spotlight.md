@@ -23,7 +23,7 @@ Odczyt z VM Home i Pro (angielski Windows), 2026-11-07: klucz `ContentDeliveryMa
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`, `suggested=false`: ekran blokady traci Windows Spotlight (lista przechodzi na zwykły obraz).
-- Ostrzeżenie w katalogu: „Wyłącza Spotlight na ekranie blokady – zamiast zdjęć dnia będzie zwykły obraz.”
+- Bez ostrzeżeń w katalogu; że zamiast zdjęć dnia jest zwykły obraz, mówi opis pozycji.
 - Związek z `privacy.spotlight` (tło pulpitu): polityka tamtej pozycji (`DisableWindowsSpotlightFeatures` = 1) nie zmieniła listy „Personalizuj ekran blokady” na Home ani na Pro, także po restarcie VM. Obie pozycje zapisują różne wartości i działają na różne miejsca: ta na ekran blokady, tamta na tło pulpitu.
 - Pole „Get fun facts, tips, tricks, and more on your lock screen” pojawia się po zapisie jako wyłączone; jego brzmienia po polsku nie odczytano.
 

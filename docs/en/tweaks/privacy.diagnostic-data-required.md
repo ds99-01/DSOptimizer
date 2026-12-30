@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.diagnostic-data-required.md sha256: 9bf65dc9744535c6d7bcb9e8ad2a0bc5c47d2eeb16ccae291de34b49dbc8cb81 -->
+<!-- source: docs/tweaks/privacy.diagnostic-data-required.md sha256: 92a30e10dab013b993c48d35cdc28544f5b833d7a6740c3257c147dd4e9d69eb -->
 
 # privacy.diagnostic-data-required – Limit diagnostic data to required data
 
@@ -26,7 +26,7 @@ Reading from Home and Pro VMs (Polish Windows), 2026-10-21: `HKLM\SOFTWARE\Polic
 
 ## Risks and warnings
 - `risk=caution`, `suggested=true`.
-- Warnings in the catalog: "This is a limit, not a shutoff – Microsoft still receives required data." and "Settings will show a message that some settings are managed by your organization."
+- No warnings in the catalog. Note in the catalog: "This is a limit, not a shutoff – Microsoft still receives required data." Organization notice in the program (`organizationNotice` = `settings`): "Settings will show a notice that some settings are managed by your organization."
 - The optional data toggle in Settings is grayed out until the change is undone.
 - A restart isn't required (`requiresReboot=false`); File Explorer doesn't need to be restarted either.
 

@@ -31,7 +31,8 @@ Nie dotyczy: `kind=action` nie ma detekcji ani cofnięcia. **Odczytu zwrotnego s
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`: usuwa ręczną konfigurację IP i zmienia stos sieciowy; brak cofnięcia.
-- Ostrzeżenia w katalogu (pokazywane też w oknie potwierdzenia): „Wymaga restartu; ręcznie ustawiony adres IP, maska i brama znikną – karta pobierze adres z DHCP (DNS zostają).” oraz „Bez cofania – obecne ustawienia IP DSOptimizer zapisze w logu; VPN i programy sieciowe mogą wymagać ponownej konfiguracji.”
+- Ostrzeżenia w katalogu (pokazywane też w oknie potwierdzenia): „Ręcznie ustawiony adres IP, maska i brama znikną. Karta sieciowa pobierze adres automatycznie (DHCP).” oraz „VPN i programy sieciowe mogą wymagać ustawienia od nowa.” O restarcie mówi pole `requiresReboot`, a brak cofania wynika z `kind=action`.
+- Uwagi w katalogu: „Obecne ustawienia IP DSOptimizer zapisuje w logu, więc możesz je potem wpisać ręcznie.” oraz „Ręcznie ustawione serwery DNS zostają.”
 - Pomiar wykonano przy rozłączonej karcie (netsh zapisał `DisableDhcpOnConnect=1` przy `EnableDHCP=1`); przypadku „karta podłączona, `EnableDHCP=0`” nie zmierzono.
 - Pozycja celowo nie używa: `netcfg -d`, `ipconfig /release|/renew`, `netsh winhttp reset proxy`.
 

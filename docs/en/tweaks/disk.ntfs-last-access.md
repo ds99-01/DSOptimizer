@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/disk.ntfs-last-access.md sha256: 3fc48f5e8ff2506e305afaf1df550369ac08cbc6332d1b259599a30b910fbbd5 -->
+<!-- source: docs/tweaks/disk.ntfs-last-access.md sha256: cf3a12bbc90b2c6629f103c116b05b20ea788b259df24a8df0e0e07a316a4c06 -->
 
 # disk.ntfs-last-access – Turn off recording the last access time of files
 
@@ -12,7 +12,7 @@ In the program as a setting, risk: safe. The registry value exists on a fresh 26
 
 ## Sources
 - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/fsutil-behavior – MS, accessed 2026-10-17 (updated_at 2026-02-16): `disablelastaccess {1|0}`, the parameter updates `NtfsDisableLastAccessUpdate`, "You must restart your computer for this parameter to take effect"; tools (Backup, Remote Storage) may be affected. The documentation describes only 0 and 1.
-- https://learn.microsoft.com/en-us/archive/blogs/embedded/preventing-last-access-chatter – MS archive (2006), accessed 2026-10-17.
+- https://learn.microsoft.com/en-us/archive/blogs/embedded/preventing-last-access-chatter – MS archive (2006), accessed 2026-10-17. Accessed 2026-12-30: "this attribute is updated in memory and then later the attribute is written, with a delay of up to one hour, to two places on the disk".
 - https://winaero.com/disable-ntfs-last-access-time-updates-in-windows-10 – hint, accessed 2026-10-17: modes 0-3 and `0x8000000N` (outside the MS documentation).
 - Reading from 26H2 Home and Pro VMs, 2026-10-18.
 
@@ -30,10 +30,11 @@ Reading from Home and Pro VMs (build 26300.9457), 2026-10-18 (Home = Pro):
 
 ## Risks and warnings
 - `risk=safe` (reversible value, doesn't delete data).
-- Warnings in the catalog: "Requires a computer restart." and "Programs that rely on the last access time (backups, cleanup scripts) will get outdated data."
+- Warning in the catalog: "Programs that check the last access time, such as backup tools and cleanup scripts, will get outdated data."
 - According to MS, the parameter may affect Backup and Remote Storage. MS requires a restart, while `fsutil` says it isn't needed; the MS version was adopted.
 - According to the Winaero hint, in system-managed mode the timestamp is modified at system startup, and a few comments say that `0x80000003` went back to `0x80000002` after a restart; unconfirmed, mode 3 out of scope.
 - The performance gain wasn't measured.
+- According to an archived Microsoft post (2006, Windows Embedded), the last access time is written to disk with a delay of up to one hour, so turning it off reduces the number of writes. This wasn't measured on 26H2.
 
 ## VM test
 Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-18 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version.

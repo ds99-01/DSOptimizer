@@ -550,7 +550,7 @@ public class InstallEnglishTests
     {
         using (L.Use(UiLanguage.English))
         {
-            Assert.Equal("Double-click a row or checkbox to select it for installation.", InstallText.SelectionBarTitle(0));
+            Assert.Equal("Select what you want to install.", InstallText.SelectionBarTitle(0));
             Assert.Equal("1 app selected", InstallText.SelectionBarTitle(1));
             Assert.Equal("2 apps selected", InstallText.SelectionBarTitle(2));
             Assert.Equal("22 apps selected", InstallText.SelectionBarTitle(22));

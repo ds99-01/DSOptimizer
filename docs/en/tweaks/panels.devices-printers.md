@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/panels.devices-printers.md sha256: 3e3e02a8df005a351e9d92ad48a180a3e439b5a6a0015c33c621051e1c729eee -->
+<!-- source: docs/tweaks/panels.devices-printers.md sha256: 8e44f5a581256681195a0d09bee28f77dc7f7a5e169a3b11df36afd63cbb53f4 -->
 
 # panels.devices-printers – Devices and Printers
 
@@ -25,6 +25,7 @@ Not applicable: the item doesn't read or write any settings. The only system sta
 Not applicable: `kind=panel` has no detection and no undo. `Executed` only means that the process started; the program doesn't check whether the window appeared.
 
 ## Risks and warnings
+- No warnings in the catalog. Note in the catalog: "Needs File Explorer running for the signed-in account – if DSOptimizer runs under another administrator account, the item fails."
 - `risk=safe`: the item changes nothing in the system; you close the window yourself (DSOptimizer doesn't wait for it and doesn't close it).
 - The panel starts through `%SystemRoot%\explorer.exe` and needs a running File Explorer of the same account in the current session. Without it (for example, the app elevated with a different administrator account than the signed-in user), the item ends with an error and starts nothing: an elevated File Explorer would remain as a separate process (measured in the VM).
 - The window was checked on Polish and English Windows; with other regional settings the title may differ.

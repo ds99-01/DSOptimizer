@@ -65,7 +65,7 @@ public class AutostartTextTests
         Assert.Equal("Odczyt po zapisie nie potwierdził zmiany, a poprzedniego stanu nie udało się przywrócić.", AutostartText.RollbackIncomplete);
         Assert.Equal("Zmieniono poza programem.", AutostartText.ChangedOutside);
         Assert.Equal("Nie udało się zapisać journala – nic nie zmieniono: dysk", AutostartText.JournalFailed("dysk"));
-        Assert.Equal("Zapis stanu zmienił się od odczytu listy – nic nie zmieniono. Odśwież listę.", AutostartText.FormatChanged);
+        Assert.Equal("Zapis stanu zmienił się od odczytu listy – nic nie zmieniono. Kliknij „Odśwież”.", AutostartText.FormatChanged);
         Assert.Equal("Przywrócono stan sprzed zmiany – zadziała od następnego logowania.", AutostartText.UndoneFromHistory);
         Assert.Equal("Brak aktywnej zmiany tej pozycji w Historii zmian.", AutostartText.NoActiveEntry);
     }
@@ -179,7 +179,7 @@ public class AutostartTextTests
         Assert.Equal("Tego programu nie ma w ostatnim pomiarze rozruchu Windows.", AutostartText.NotInMeasurement);
         Assert.Equal("Plik nie istnieje, więc Windows nie miał czego zmierzyć.", AutostartText.FileMissingNote);
         Assert.Equal(" (ostatni start)", AutostartText.LastStart);
-        Assert.Equal("Kliknij dwukrotnie wiersz albo pole wyboru, żeby zaznaczyć.", AutostartText.SelectionBarTitle(0));
+        Assert.Equal("Zaznacz to, co chcesz włączyć albo wyłączyć.", AutostartText.SelectionBarTitle(0));
         Assert.Equal("Zaznaczono 1 pozycję", AutostartText.SelectionBarTitle(1));
         Assert.Equal("Zaznaczono 3 pozycje", AutostartText.SelectionBarTitle(3));
         Assert.Equal("Zaznaczono 5 pozycji", AutostartText.SelectionBarTitle(5));
@@ -200,6 +200,7 @@ public class AutostartTextTests
             Assert.Equal("Search by name, publisher or command", AutostartText.SearchPlaceholder);
             Assert.Equal("High (Windows thresholds)", AutostartText.Impact(StartupImpactLevel.High));
             Assert.Equal(" (last start)", AutostartText.LastStart);
+            Assert.Equal("Select what you want to enable or disable.", AutostartText.SelectionBarTitle(0));
             Assert.Equal("3 items selected", AutostartText.SelectionBarTitle(3));
             Assert.Equal("Disable (3)", AutostartText.DisableButton(3));
             Assert.Equal("Enable (2)", AutostartText.EnableButton(2));
@@ -220,7 +221,6 @@ public class AutostartTextTests
         Assert.Equal("Kopiuj nazwę", AutostartText.CopyNameButton);
         Assert.Equal("Szukaj w autostarcie", AutostartText.SearchName);
         Assert.Equal("Grupy autostartu", AutostartText.GroupsName);
-        Assert.Equal("Niezaznaczona – kliknij dwukrotnie wiersz, żeby dodać", AutostartText.NotSelectedLine);
         Assert.Equal("nieznany", AutostartText.UnknownPublisher);
         Assert.Equal("nieznane", AutostartText.UnknownAccount);
         Assert.Equal("Brak pozycji w tej grupie.", AutostartText.EmptyGroup);

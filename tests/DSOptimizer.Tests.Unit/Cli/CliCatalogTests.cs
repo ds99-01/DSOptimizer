@@ -8,7 +8,7 @@ namespace DSOptimizer.Tests.Unit.Cli;
 
 public class CliCatalogTests
 {
-    private const string ValidJson = "[{\"id\":\"vmtest.a\",\"category\":\"vmtest\",\"kind\":\"tweak\",\"title\":\"A\",\"summary\":\"Opis A.\",\"benefit\":\"Zysk A.\",\"risk\":\"safe\",\"scope\":\"machine\",\"registry\":[{\"path\":\"HKLM\\\\SOFTWARE\\\\X\",\"name\":\"A\",\"type\":\"DWord\",\"value\":1,\"original\":\"<RemoveEntry>\"}]}]";
+    private const string ValidJson = "[{\"id\":\"vmtest.a\",\"category\":\"vmtest\",\"kind\":\"tweak\",\"title\":\"A\",\"summary\":\"Opis A.\",\"risk\":\"safe\",\"scope\":\"machine\",\"registry\":[{\"path\":\"HKLM\\\\SOFTWARE\\\\X\",\"name\":\"A\",\"type\":\"DWord\",\"value\":1,\"original\":\"<RemoveEntry>\"}]}]";
 
     [Fact]
     public void Load_NoExternal_UsesBuiltInSources()

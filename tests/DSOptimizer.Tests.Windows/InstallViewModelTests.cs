@@ -311,6 +311,17 @@ public class InstallViewModelTests
         Assert.Equal(2, vm.SelectedCount);
     }
 
+    /// <summary>Długość gotowej listy nic nie mówi o komputerze, więc w menu jest sama nazwa.</summary>
+    [Fact]
+    public async Task NavToolTip_NameWithoutCounter()
+    {
+        var h = await Loaded(State(Ready));
+
+        await h.ViewModel.EnterAsync();
+
+        Assert.Equal("Instalacja", h.ViewModel.NavToolTip);
+    }
+
     [Fact]
     public async Task SearchResults_NotPartOfAll()
     {

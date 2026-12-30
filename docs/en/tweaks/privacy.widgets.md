@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.widgets.md sha256: 591e31c64f3cf53ffd1eaf58c94129dc98eee382bfbff6561c827f2a2bdcaec7 -->
+<!-- source: docs/tweaks/privacy.widgets.md sha256: db0ec46f6e09534284d70bf61c7890dc6621d5a70da0a26eb1c71060be3c3f84 -->
 
 # privacy.widgets – Turn off Widgets
 
@@ -23,7 +23,7 @@ Reading from Home and Pro VMs, 2026-10-21: `HKLM\SOFTWARE\Policies\Microsoft\Dsh
 
 ## Risks and warnings
 - `risk=safe`, `suggested=true`.
-- Warning in the catalog: "The button disappears after you sign in again (or after you restart File Explorer in "Repairs and tools")."
+- No warnings in the catalog. The `effectAfter` = `explorerRestart` field says that the button disappears only after File Explorer restarts.
 - Restarting File Explorer is the `tools.restart-explorer` item. After the change the "Widgets" toggle in Settings is grayed out (the policy locks it and this can't be avoided).
 
 ## VM test

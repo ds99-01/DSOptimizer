@@ -41,29 +41,34 @@ public static class GuiRules
         return tweak.Kind == TweakKind.Action && tweak.Handler is { } handler && ActionHandlerNames.LongRunning.Contains(handler);
     }
 
-    public static bool RequiresConfirmation(TweakDefinition tweak)
+    /// <summary>
+    /// Czy przed operacją pytać: ryzyko inne niż „Bezpieczne”, akcja, pozycja sugerowana, a przy cofaniu także ostrzeżenie o skutku cofnięcia
+    /// (<see cref="TweakDefinition.UndoWarnings"/>), którego bez okna nikt by nie zobaczył.
+    /// </summary>
+    public static bool RequiresConfirmation(TweakDefinition tweak, GuiOperation operation)
     {
         Check(tweak);
-        return tweak.Risk != RiskLevel.Safe || tweak.Kind == TweakKind.Action || tweak.Suggested;
+        return tweak.Risk != RiskLevel.Safe || tweak.Kind == TweakKind.Action || tweak.Suggested
+            || (operation == GuiOperation.Undo && tweak.UndoWarnings.Count > 0);
     }
 
     /// <summary>Seria zawsze wymaga potwierdzenia, gdy ma więcej niż jedną pozycję albo którakolwiek wymaga go sama.</summary>
-    public static bool SeriesRequiresConfirmation(IReadOnlyList<TweakDefinition> tweaks)
+    public static bool SeriesRequiresConfirmation(IReadOnlyList<TweakDefinition> tweaks, GuiOperation operation)
     {
         if (tweaks is null)
         {
             throw new ArgumentNullException(nameof(tweaks));
         }
 
-        return tweaks.Count > 1 || tweaks.Any(RequiresConfirmation);
+        return tweaks.Count > 1 || tweaks.Any(tweak => RequiresConfirmation(tweak, operation));
     }
 
     /// <summary>
     /// Co robi klik w wiersz. Pojedynczy klik tylko pokazuje pozycję (robi to ListBox). Dwuklik wiersza przełącza serię (tweak)
-    /// albo uruchamia (akcja/panel); ▶ uruchamia już pierwszym klikiem; pole wyboru przełącza się samo.
+    /// albo uruchamia (akcja/panel). ▶ i pole wyboru to osobne kontrolki, które reagują same, więc klik w nie nic tu nie robi.
     /// Wiersz reaguje tylko na dokładnie drugi klik: trzeci i dalsze nic nie robią (akcja nie ruszy drugi raz po zamknięciu potwierdzenia).
     /// <paramref name="firstTarget"/> to cel pierwszego kliku tej serii w tym samym wierszu (null = nieznany albo inny wiersz):
-    /// gdy pierwszy klik trafił w ▶ i już uruchomił akcję, drugi (na granicy ▶ i wiersza) nie uruchamia jej ponownie.
+    /// gdy pierwszy klik trafił w ▶ i już uruchomił akcję, drugi (na granicy ▶ i wiersza albo w ▶ nieaktywny w trakcie pracy) nie uruchamia jej ponownie.
     /// </summary>
     public static RowClickAction RowClick(bool isTweak, RowClickTarget target, int clickCount, RowClickTarget? firstTarget = null)
     {
@@ -71,7 +76,6 @@ public static class GuiRules
         {
             RowClickTarget.Row when clickCount == 2 && firstTarget == RowClickTarget.RunIcon => RowClickAction.None,
             RowClickTarget.Row when clickCount == 2 => isTweak ? RowClickAction.ToggleSeries : RowClickAction.Run,
-            RowClickTarget.RunIcon when !isTweak && clickCount == 1 => RowClickAction.Run,
             _ => RowClickAction.None,
         };
     }

@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.edge-shopping-recommendations.md sha256: 68ae1cba13b7d4b8a5d08208ca4cd8c5b1a8ee74697e2e28a9f093c7b967c7c5 -->
+<!-- source: docs/tweaks/privacy.edge-shopping-recommendations.md sha256: c40fb2cc95308ea534eb7a1b27b62651f6cf278009ae0d95b464742428fba750 -->
 
 # privacy.edge-shopping-recommendations – Turn off shopping and recommendations in Edge
 
@@ -14,9 +14,9 @@ In the program as a setting, risk: safe. It is not one of the suggested items. T
 - Test on 26H2 Home and Pro VMs, 2026-11-07 (build 26300.9457, Windows not activated, local account, with network): write through the registry API (.NET) and observation in Edge (UI Automation, screenshots), plus reading the `edge://policy` table.
 - Microsoft Edge policy pages (MS Learn, accessed 2026-11-07; all of them: path `SOFTWARE\Policies\Microsoft\Edge`, `REG_DWORD`, not marked as deprecated, not limited to domain-joined or MDM-managed computers):
   - policy index: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies (ms.date 2026-11-04);
-  - `EdgeShoppingAssistantEnabled`: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/edgeshoppingassistantenabled (ms.date 2026-05-20): "If you disable this policy, shopping features such as price comparison, coupons, rebates, and express checkout aren't automatically found for retail domains.";
-  - `ShowRecommendationsEnabled`: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/showrecommendationsenabled (ms.date 2026-05-20): "If you disable this setting, users won't receive any recommendations or notifications from Microsoft Edge.";
-  - `SpotlightExperiencesAndRecommendationsEnabled`: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/spotlightexperiencesandrecommendationsenabled (ms.date 2026-05-20): "If you disable this setting, spotlight experiences and recommendations are turned off.", "Requires browser restart", Windows only.
+  - `EdgeShoppingAssistantEnabled`: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/edgeshoppingassistantenabled (ms.date 2026-05-20): "If you disable this policy, shopping features such as price comparison, coupons, rebates, and express checkout aren't automatically found for retail domains."; accessed 2026-12-30: "Applies to a profile that is signed in with a Microsoft account: No";
+  - `ShowRecommendationsEnabled`: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/showrecommendationsenabled (ms.date 2026-05-20): "If you disable this setting, users won't receive any recommendations or notifications from Microsoft Edge."; accessed 2026-12-30: "Applies to a profile that is signed in with a Microsoft account: No";
+  - `SpotlightExperiencesAndRecommendationsEnabled`: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/spotlightexperiencesandrecommendationsenabled (ms.date 2026-05-20): "If you disable this setting, spotlight experiences and recommendations are turned off.", "Requires browser restart", Windows only; accessed 2026-12-30: "Applies to a profile that is signed in with a Microsoft account: Yes".
 - Win11Debloat: https://github.com/Raphire/Win11Debloat (branch master), files `Config/Features.json` lines 540–544 and `Regfiles/Disable_Edge_Ads_And_Suggestions.reg` lines 2–16; accessed 2026-11-06.
 - privacy.sexy: https://github.com/undergroundwires/privacy.sexy (branch master), file `src/application/collections/windows.yaml`, lines 10145–10277; accessed 2026-11-06.
 
@@ -31,7 +31,7 @@ Reading from Home and Pro VMs (English Windows), 2026-11-07: the `HKLM\SOFTWARE\
 
 ## Risks and warnings
 - `risk=safe`, `suggested=false`: turns off Edge shopping features; no loss of another function was observed.
-- Warning in the catalog: "Edge will show the shopping setting as managed by your organization and won't let you change it until you undo this."
+- No warnings in the catalog. Note in the catalog: "If Edge is signed in with a Microsoft account, the change may not work; this wasn't checked." Organization notice in the program (`organizationNotice` = `edge`): "Edge treats these settings as managed by your organization and won't let you change them."
 - The policies show in `edge://policy` as set for the device. The Polish wording of this notice and of the shopping setting wasn't read, so the program's Polish texts describe them without a quote; in English: "This setting is managed by your organization." next to "Save time and money with Shopping in Microsoft Edge".
 - According to Microsoft's page, `ShowRecommendationsEnabled` turns off all Edge recommendations and notifications; on the VM there were no prompts, banners or a separate setting, so this effect wasn't observed.
 
@@ -44,3 +44,4 @@ Windows 11 26H2 (build 26300.9457), 2026-11-08: **Passed** on Home (English Wind
 - Only the shopping setting showed an effect, that is `EdgeShoppingAssistantEnabled`. For `ShowRecommendationsEnabled` and `SpotlightExperiencesAndRecommendationsEnabled` there were no prompts, banners or a separate setting, so their effect wasn't observed (status OK in `edge://policy`, behavior according to Microsoft's pages).
 - The `edge://settings` and `edge://newtab` pages showed no differences, even though the policies had status OK. The main settings page in this Edge version doesn't have the shopping setting.
 - Not checked: the shopping suggestions themselves on a store page (price comparisons, coupons).
+- Not checked: an Edge profile signed in with a Microsoft account.

@@ -10,6 +10,8 @@ Jest w programie jako ustawienie, ryzyko: bezpieczne. Test na VM 26H2 (Home i Pr
 
 ## Źródła
 - https://learn.microsoft.com/en-us/windows/advanced-settings/ – MS Learn „Advanced Windows Settings” (2026-01-22): przełącznik „Enable end task in taskbar by right click” w System > Zaawansowane (25H2 i nowsze; wcześniej Dla deweloperów).
+- https://blogs.windows.com/windowsdeveloper/2023/09/26/new-experiences-designed-to-make-every-developer-more-productive-on-windows-11/ – Microsoft, 2023-09-26, dostęp 2026-12-30: program można zamknąć prawym kliknięciem na pasku zadań, bez otwierania Menedżera zadań.
+- https://support.microsoft.com/en-us/servicing/os/windows-11/2024/07/july-25-2024-kb5040527-os-builds-22621-3958-and-22631-3958-preview – Microsoft, 2024-07-25, dostęp 2026-12-30: „The End task option no longer shows a not responding dialog before it stops a task.”
 - Test na VM 26H2 Home i Pro, 2026-10-21 (build 26300.9457): mechanizm odczytany z przełącznika w Ustawieniach i zmiana przez API rejestru.
 
 ## Wartości domyślne na świeżym 26H2
@@ -21,8 +23,9 @@ Odczyt z VM Home i Pro, 2026-10-21: `TaskbarEndTask` **brak wartości** (wyłąc
 
 ## Ryzyka i ostrzeżenia
 - `risk=safe`, `suggested=false`.
-- Ostrzeżenia w katalogu: „Pozycja pojawi się po ponownym zalogowaniu (albo po restarcie Eksploratora w „Naprawach i narzędziach”).” oraz „„Zakończ zadanie” kończy proces programu; niezapisane dane w tym programie mogą przepaść.”
-- DSOptimizer sam Eksploratora nie restartuje (robi to pozycja `tools.restart-explorer`). Uwaga o utracie danych opisuje zakończenie procesu, nie pomiar.
+- Ostrzeżenie w katalogu: „Niezapisane dane w programie zamkniętym przez „Zakończ zadanie” mogą przepaść.” „Zakończ zadanie” kończy proces programu.
+- Że pozycja pojawia się dopiero po restarcie Eksploratora, mówi pole `effectAfter` = `explorerRestart`.
+- DSOptimizer sam Eksploratora nie restartuje (robi to pozycja `tools.restart-explorer`). Ostrzeżenie o utracie danych opisuje zakończenie procesu, nie pomiar.
 
 ## Test VM
 Windows 11 26H2 (build 26300.9457), Home i Pro: 2026-10-21 (polski Windows) i 2026-11-05 (polski i angielski Windows): **Passed** na każdej wersji.

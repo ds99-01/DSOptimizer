@@ -13,6 +13,35 @@ public class GuiLayoutTests
         Assert.True(GuiLayout.NavMenuHeight(13, 4) <= GuiLayout.InitialBounds(new LayoutRect(0, 0, 1366, 720)).Height);
     }
 
+    /// <summary>
+    /// Okno potwierdzenia rośnie wokół środka, ale zostaje w obszarze roboczym swojego monitora, więc stopka z przyciskami nie znika.
+    /// </summary>
+    [Theory]
+    [InlineData(200, 400, 500, 0, 852, 150)] // miejsce z obu stron: środek zostaje
+    [InlineData(440, 412, 767, 0, 852, 85)] // okno programu przy dolnej krawędzi
+    [InlineData(20, 412, 767, 0, 852, 0)] // przy górnej
+    [InlineData(300, 767, 412, 0, 852, 440)] // zwinięcie przy dolnej krawędzi: ogranicza też mniejsze okno
+    [InlineData(-900, 400, 600, -1080, 1032, -1000)] // drugi monitor nad głównym, współrzędne ujemne
+    [InlineData(-500, 400, 900, -1080, 1032, -948)] // jak wyżej, przy jego dolnej krawędzi
+    [InlineData(100, 400, 700, 40, 672, 40)] // niższe od okna: wygrywa góra (pasek tytułu)
+    public void DialogTop_KeepsCenterInsideWorkArea(double top, double previous, double height, double areaTop, double areaHeight, double expected)
+        => Assert.Equal(expected, GuiLayout.DialogTop(top, previous, height, new LayoutRect(-1920, areaTop, 1920, areaHeight)), 3);
+
+    /// <summary>Obszar roboczy z Win32 jest w pikselach: przy skali 150% monitor 1920×1080 ma tylko 672 DIP wysokości nad paskiem zadań.</summary>
+    [Theory]
+    [InlineData(0, 0, 1920, 1008, 1.5, 0, 0, 1280, 672)]
+    [InlineData(-1920, -72, 0, 936, 1.5, -1280, -48, 1280, 672)]
+    [InlineData(2560, 200, 3926, 920, 1, 2560, 200, 1366, 720)]
+    public void WorkAreaInDip_UsesScaleOfThatMonitor(int left, int top, int right, int bottom, double scale, double x, double y, double width, double height)
+    {
+        var area = GuiLayout.WorkAreaInDip(left, top, right, bottom, 1 / scale, 1 / scale);
+
+        Assert.Equal(x, area.Left, 3);
+        Assert.Equal(y, area.Top, 3);
+        Assert.Equal(width, area.Width, 3);
+        Assert.Equal(height, area.Height, 3);
+    }
+
     [Fact]
     public void NavMenuHeight_NegativeArguments_Throw()
     {
@@ -218,6 +247,20 @@ public class GuiLayoutTests
     {
         Assert.Equal(expected, GuiLayout.MaxLogHeight(windowHeight), 2);
     }
+
+    /// <summary>Stały nagłówek listy: ostatnia grupa, która zaczyna się na górnej krawędzi widoku albo nad nią (z tolerancją 1 DIP).</summary>
+    [Theory]
+    [InlineData(new double[] { 0, 200, 500 }, 0)]
+    [InlineData(new double[] { -200, 0, 300 }, 1)]
+    [InlineData(new[] { -200, 0.8, 300 }, 1)]
+    [InlineData(new[] { -200, 1.2, 300 }, 0)]
+    [InlineData(new double[] { -500, -300, -10 }, 2)]
+    [InlineData(new double[] { 40, 200 }, 0)]
+    [InlineData(new double[0], -1)]
+    public void TopGroupIndex_LastGroupAtOrAboveTop(double[] tops, int expected) => Assert.Equal(expected, GuiLayout.TopGroupIndex(tops));
+
+    [Fact]
+    public void TopGroupIndex_Null_Throws() => Assert.Throws<ArgumentNullException>(() => GuiLayout.TopGroupIndex(null!));
 
     [Fact]
     public void LogCollapsedHeight_Is36() => Assert.Equal(36, GuiLayout.LogCollapsedHeight);

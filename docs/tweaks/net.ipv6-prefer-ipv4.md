@@ -5,7 +5,7 @@ Jest w programie jako ustawienie, ryzyko: ostrożnie. Wartość 0x20 jest wprost
 
 ## Co zmienia
 - `HKLM\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters`, wartość `DisabledComponents`, **DWord**: brak -> `0x20` (32). `scope=machine`, zapis przez API rejestru w C#, bez skryptu.
-- Wg MS wartość to maska bitów; 0x20 = tylko bit PreferIpv4. Zmiana działa po restarcie (MS: „You must restart your computer for these changes to take effect”), więc `requiresReboot=true`.
+- Wg MS wartość to maska bitów; 0x20 = tylko bit PreferIpv4. Zmiana i jej cofnięcie działają po restarcie (MS: „You must restart your computer for these changes to take effect”), więc `requiresReboot=true`.
 - Ta sama wartość rejestru jest zapisywana przez `net.ipv6-disable` (0xFF). Pozycje są oznaczone w katalogu jako wzajemnie konfliktowe (pole `conflicts`, wymuszane przez silnik przy Apply).
 
 ## Źródła
@@ -25,7 +25,7 @@ Odczyt z VM Home i Pro (build 26300.9457), 2026-10-18 (Home = Pro):
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`.
-- Ostrzeżenie w katalogu: „Wymaga restartu komputera.”
+- Bez ostrzeżeń w katalogu.
 - Zapisywana jest cała wartość: inne bity niż 0x20 są nadpisywane, a rozpoznawane jest tylko dokładnie 0x20.
 - Konflikt z `net.ipv6-disable`: opis w „Detekcja i undo”.
 - Wpływ na ruch i aplikacje niezmierzony (VM bez sieci).

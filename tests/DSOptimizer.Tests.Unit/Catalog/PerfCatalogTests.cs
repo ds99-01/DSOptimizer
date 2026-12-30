@@ -64,11 +64,13 @@ public class PerfCatalogTests
             Assert.Equal(TweakScope.Machine, d.Scope);
             Assert.NotEmpty(d.Warnings);
             // Spec 5: opisy bez obietnic wydajności i bez liczb spoza MS.
-            var text = d.Description + " " + string.Join(" ", d.Warnings);
+            var text = string.Join(" ", d.Warnings.Concat(d.Notes).Prepend(d.Summary).Prepend(d.Description));
             Assert.DoesNotContain("%", text, StringComparison.Ordinal);
             Assert.DoesNotContain("32 GB", text, StringComparison.OrdinalIgnoreCase);
             Assert.DoesNotContain("przyspiesz", text, StringComparison.OrdinalIgnoreCase);
             Assert.DoesNotContain("WSL2", text, StringComparison.OrdinalIgnoreCase);
+            // Zysku nikt nie potwierdził, więc mówi to pierwszy tekst pozycji.
+            Assert.Contains("niepotwierdzony", d.Summary, StringComparison.Ordinal);
         });
     }
 
@@ -85,9 +87,12 @@ public class PerfCatalogTests
         Assert.True(service.Stop);
         Assert.Equal(ServiceStartType.Automatic, service.Original); // VM 26H2 Home i Pro: Auto, DelayedAutoStart=false
         var warnings = string.Join(" ", def.Warnings);
-        Assert.Contains("Microsoft", warnings, StringComparison.Ordinal);
-        // Spec opisów 2026-10-26: uwaga techniczna o wycofaniu zmiany przeniesiona do szczegółów technicznych.
-        Assert.Contains("limicie czasu", def.Description, StringComparison.Ordinal);
+        // Najważniejszy fakt pierwszy: jedyny znany koszt wyłączenia, potem brak opisu skutków.
+        Assert.StartsWith("Według Microsoftu ta usługa poprawia wydajność systemu.", warnings, StringComparison.Ordinal);
+        Assert.Contains("Maintains and improves system performance over time.", Doc("perf.sysmain"), StringComparison.Ordinal);
+        Assert.Contains("przywraca poprzedni typ startu", def.Description, StringComparison.Ordinal);
+        // Kiedy zatrzymanie jest odrzucane (usługi zależne, limit czasu) mówi opis pozycji.
+        Assert.Contains("działają usługi zależne albo upłynął czas", Doc("perf.sysmain"), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -106,8 +111,9 @@ public class PerfCatalogTests
         Assert.Contains("pamięci", warnings, StringComparison.OrdinalIgnoreCase);
         // Spec opisów 2026-10-26 (przegląd T3): archiwalne źródła Microsoftu w szczegółach technicznych, nie w uwagach.
         Assert.Contains("archiw", def.Description, StringComparison.OrdinalIgnoreCase);
-        // „restart” zamiast „restarc”: reguła CatalogCopyRules wymaga słowa „restart”/„ponown” (forma „restarcie” go nie zawiera).
-        Assert.Contains("restart", warnings, StringComparison.OrdinalIgnoreCase);
+        // O restarcie mówi pole requiresReboot (wyżej); że cofnięcie też go wymaga, mówią szczegóły i opis pozycji.
+        Assert.Contains("Cofnięcie też zadziała dopiero po restarcie", def.Description, StringComparison.Ordinal);
+        Assert.Contains("Cofnięcie też działa dopiero po restarcie", Doc("perf.paging-executive"), StringComparison.Ordinal);
     }
 
     // ---- Silnik na fake'ach ----

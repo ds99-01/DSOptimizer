@@ -31,7 +31,6 @@ public class EndToEndTests
             Kind = TweakKind.Tweak,
             Title = "Test końcowy",
             Summary = "Test końcowy na prawdziwym rejestrze.",
-            Benefit = "Zysk testowy.",
             Risk = RiskLevel.Safe,
             Scope = TweakScope.User,
             Registry = new[]

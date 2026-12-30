@@ -150,8 +150,8 @@
       "en": "Couldn't save the journal – nothing was changed: {0}"
     },
     {
-      "pl": "Zapis stanu zmienił się od odczytu listy – nic nie zmieniono. Odśwież listę.",
-      "en": "The state changed since the list was read – nothing was changed. Refresh the list."
+      "pl": "Zapis stanu zmienił się od odczytu listy – nic nie zmieniono. Kliknij „Odśwież”.",
+      "en": "The state changed since the list was read – nothing was changed. Click \"Refresh\"."
     },
     {
       "pl": "Przywrócono stan sprzed zmiany – zadziała od następnego logowania.",
@@ -354,8 +354,8 @@
       "en": "All accounts on this PC"
     },
     {
-      "pl": "Kliknij dwukrotnie wiersz albo pole wyboru, żeby zaznaczyć.",
-      "en": "Double-click a row or tick its box to select it."
+      "pl": "Zaznacz to, co chcesz włączyć albo wyłączyć.",
+      "en": "Select what you want to enable or disable."
     },
     {
       "pl": "Od następnego logowania. Cofniesz w Historii zmian.",
@@ -442,8 +442,8 @@
       "en": "Applies to all accounts on this PC."
     },
     {
-      "pl": "Wśród zaznaczonych jest pozycja, której nie można tak przełączyć – nic nie zmieniono. Odśwież listę.",
-      "en": "The selection includes an item that can't be switched this way – nothing was changed. Refresh the list."
+      "pl": "Wśród zaznaczonych jest pozycja, której nie można tak przełączyć – nic nie zmieniono. Kliknij „Odśwież”.",
+      "en": "The selection includes an item that can't be switched this way – nothing was changed. Click \"Refresh\"."
     },
     {
       "pl": "Bez zmian",

@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/ux.file-extensions.md sha256: 1fa5eae19a65f2915cea3950bd31f47bddac800f46cd4ba1058571546dcd6ffe -->
+<!-- source: docs/tweaks/ux.file-extensions.md sha256: d5d89c1ea511c7c58d59e515dd880db98386b1633e2c890684d4c93d8fafadf4 -->
 
 # ux.file-extensions – Show file name extensions
 
@@ -7,6 +7,7 @@ In the program as a setting, risk: safe. On Windows 11 26H2 (Home and Pro) one r
 
 ## What it changes
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`, value `HideFileExt`, **DWord**, set to `0` (`0` shows extensions, `1` hides them); `scope=user`, which means the signed-in user's setting.
+- The extension is the ending of the name after the dot. It shows the file type, and Windows uses it to choose the program that opens the file.
 
 ## Sources
 - Definition in Windows Folder Options: `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Folder\HideFileExt` (`0` shows, `1` hides, default `1`), read 2026-12-30, build 26300.10251.
@@ -26,8 +27,8 @@ Read on 2026-12-30 on the account used for the measurement and on a new account 
 
 ## Risks and warnings
 - `risk=safe`, `suggested=false`.
-- Warning in the catalog: "When you rename a file, keep the part after the dot; without it, Windows doesn't know which program opens the file."
-- Warning in the catalog: "The desktop and open folder windows show the change after you press F5."
+- Warning in the catalog: "When you rename a file, keep the part after the dot, or Windows won't know which program opens it."
+- Note in the catalog: "The desktop and open folder windows show the change after you press F5."
 - Not checked: whether, with a Microsoft account, sync or restoring a Windows backup brings this setting over from another computer.
 - Not checked on Windows 11 24H2 and 25H2.
 

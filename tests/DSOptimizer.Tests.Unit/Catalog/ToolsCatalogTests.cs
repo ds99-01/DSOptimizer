@@ -32,7 +32,7 @@ public class ToolsCatalogTests
 
     private static string Apply() => Assert.IsType<string>(Get().Script!.Apply);
 
-    private static string AllText(TweakDefinition def) => def.Description + " " + string.Join(" ", def.Warnings);
+    private static string AllText(TweakDefinition def) => RepairCatalogTests.AllText(def);
 
     // ---- katalog ----
 
@@ -67,14 +67,19 @@ public class ToolsCatalogTests
     }
 
     [Fact]
-    public void Warnings_MentionClosedWindowsTaskbarGapAndUntouchedAutoRestartShell()
+    public void Texts_WarnAboutClosedWindows_NoteTaskbarGap_AndDocsSayAutoRestartShellIsUntouched()
     {
         var def = Get();
-        Assert.Contains(def.Warnings, w => w.Contains("okna", StringComparison.OrdinalIgnoreCase) && w.Contains("Eksploratora", StringComparison.Ordinal));
-        Assert.Contains(def.Warnings, w => w.Contains("pasek zadań", StringComparison.OrdinalIgnoreCase) && w.Contains("pulpit", StringComparison.OrdinalIgnoreCase));
-        // Spec opisów 2026-10-26: szczegół techniczny (odczyt AutoRestartShell bez zmiany) w szczegółach technicznych, nie w uwagach.
+        var warning = Assert.Single(def.Warnings);
+        Assert.Contains("okna Eksploratora", warning, StringComparison.Ordinal);
+        Assert.Contains("kopiowanie zostanie przerwane", warning, StringComparison.Ordinal);
+        Assert.Equal("Pasek zadań i pulpit znikają na kilka sekund.", Assert.Single(def.Notes));
         Assert.Contains("AutoRestartShell", def.Description, StringComparison.Ordinal);
-        Assert.Contains("i jej nie zmienia", def.Description, StringComparison.Ordinal);
+        Assert.Contains("Menedżer zadań > Uruchom nowe zadanie > explorer.exe", def.Description, StringComparison.Ordinal);
+        Assert.Contains(
+            "Akcja nie zmienia `AutoRestartShell`",
+            File.ReadAllText(RepoRoot.Combine("docs", "tweaks", Id + ".md"), Encoding.UTF8),
+            StringComparison.Ordinal);
         Assert.DoesNotContain("Explorer zrestartowany!", AllText(def), StringComparison.Ordinal);
     }
 
@@ -344,7 +349,7 @@ public class ToolsWinUtilCatalogTests
     private static TweakDefinition Get()
         => CatalogLoader.Load(BuiltInCatalog.Sources).Definitions.Single(d => d.Id == Id);
 
-    private static string AllText(TweakDefinition def) => def.Summary + " " + def.Benefit + " " + def.Description + " " + string.Join(" ", def.Warnings);
+    private static string AllText(TweakDefinition def) => RepairCatalogTests.AllText(def);
 
     [Fact]
     public void Entry_IsCautionActionInToolsCategory_WithLegacyAlias_AndWinUtilHandlerOnly()
@@ -383,12 +388,12 @@ public class ToolsWinUtilCatalogTests
         Assert.Contains(def.Warnings, w => w.Contains("uruchamiasz cudzy kod z internetu jako admin", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(def.Warnings, w => w.Contains("DSOptimizer nie sprawdza treści", StringComparison.Ordinal));
         Assert.Contains(def.Warnings, w => w.Contains("nie śledzi i nie cofa", StringComparison.Ordinal));
-        // Spec opisów 2026-10-26: SHA256, wymóg sieci i brak presetów w szczegółach technicznych (najwyżej 2 uwagi).
-        Assert.Contains("SHA256 potwierdza tylko zgodność z wydaniem GitHuba", def.Description, StringComparison.Ordinal);
-        Assert.Contains("sieci", def.Description, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("nic się nie otwiera", def.Description, StringComparison.Ordinal);
+        Assert.Contains("SHA256 potwierdza tylko, że plik jest zgodny z wydaniem GitHuba, a nie że jest bezpieczny", def.Description, StringComparison.Ordinal);
         Assert.Contains("preset", def.Description, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("deweloperskiej", def.Description, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Potrzebny internet", Assert.Single(def.Notes), StringComparison.Ordinal);
+        var doc = File.ReadAllText(RepoRoot.Combine("docs", "tweaks", Id + ".md"), Encoding.UTF8);
+        Assert.Contains("Wymaga sieci; bez niej nic się nie otwiera.", doc, StringComparison.Ordinal);
+        Assert.Contains("Bez presetów i bez gałęzi deweloperskiej.", doc, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -398,7 +403,10 @@ public class ToolsWinUtilCatalogTests
         Assert.Contains("ChrisTitusTech/winutil", def.Description, StringComparison.Ordinal);
         Assert.Contains("winutil.ps1", def.Description, StringComparison.Ordinal);
         Assert.Contains("SHA256", def.Description, StringComparison.Ordinal);
-        Assert.Contains("-File", def.Description, StringComparison.Ordinal);
+        Assert.Contains(
+            "-ExecutionPolicy RemoteSigned -File",
+            File.ReadAllText(RepoRoot.Combine("docs", "tweaks", Id + ".md"), Encoding.UTF8),
+            StringComparison.Ordinal);
         Assert.DoesNotContain("optymalizuje", AllText(def), StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("przyspiesza", AllText(def), StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("niczego nie pobiera", AllText(def), StringComparison.OrdinalIgnoreCase);
@@ -459,13 +467,16 @@ public class ToolsNetFx35CatalogTests
     }
 
     [Fact]
-    public void Warnings_InternetTimeAndNoUndo()
+    public void Notes_InternetTimeAndHowToTurnOff()
     {
+        // Bez szkody, więc bez ostrzeżeń; brak cofania niesie kind=action.
         var def = Get();
-        Assert.Equal(2, def.Warnings.Count);
-        Assert.Contains("Wymaga internetu", def.Warnings[0], StringComparison.Ordinal);
-        Assert.Contains("Bez cofania w programie", def.Warnings[1], StringComparison.Ordinal);
-        Assert.Contains("Szybkości komputera to nie zmienia", def.Benefit, StringComparison.Ordinal);
+        Assert.Empty(def.Warnings);
+        Assert.Equal(2, def.Notes.Count);
+        Assert.Contains("Potrzebny internet", def.Notes[0], StringComparison.Ordinal);
+        Assert.Contains("nie da się przerwać", def.Notes[0], StringComparison.Ordinal);
+        Assert.Contains("wyłączysz ręcznie w oknie „Funkcje systemu Windows”", def.Notes[1], StringComparison.Ordinal);
+        Assert.Contains("Szybkości komputera to nie zmienia", def.Summary, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -474,13 +485,13 @@ public class ToolsNetFx35CatalogTests
         var text = File.ReadAllText(RepoRoot.Combine("docs", "tweaks", Id + ".md"), Encoding.UTF8);
         Assert.Contains("/Online /English /Get-FeatureInfo /FeatureName:NetFx3", text, StringComparison.Ordinal);
         Assert.Contains("/Online /English /Enable-Feature /FeatureName:NetFx3 /All /NoRestart", text, StringComparison.Ordinal);
-        Assert.Contains("dism.exe /Online /English /Enable-Feature /FeatureName:NetFx3 /All /NoRestart", Get().Description, StringComparison.Ordinal);
+        Assert.Contains("NetFx3", Get().Description, StringComparison.Ordinal);
         Assert.Contains("0x80240438", text, StringComparison.Ordinal);
         Assert.Contains("niezmierzon", text, StringComparison.Ordinal);
         Assert.Contains("tools-netfx35-offline", text, StringComparison.Ordinal);
-        foreach (var warning in Get().Warnings)
+        foreach (var note in Get().Notes)
         {
-            Assert.Contains(warning.TrimEnd('.'), text, StringComparison.Ordinal);
+            Assert.Contains(note, text, StringComparison.Ordinal);
         }
     }
 }

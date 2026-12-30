@@ -87,11 +87,10 @@ public class AppEnglishTests
                 var vm = MainViewModelTests.Create(temp);
                 var items = vm.Categories.SelectMany(category => category.Items).ToList();
                 var tweak = items.First(item => item.IsTweak && item.Definition.RequiresReboot && item.Definition.Reversible);
-                Assert.Equal("Settings", tweak.SectionName);
+                Assert.Equal(new ListSection("Settings", null), tweak.Section);
                 Assert.Equal("Checking…", tweak.StateText);
-                Assert.Equal("Required", tweak.DetailRebootText);
-                Assert.Equal("Available", tweak.DetailUndoText);
-                Assert.Equal("Not required", items.First(item => item.IsTweak && !item.Definition.RequiresReboot).DetailRebootText);
+                Assert.Equal("\u00A0· Requires a restart", tweak.FactsText);
+                Assert.Equal(string.Empty, items.First(item => item.IsTweak && !item.Definition.RequiresReboot && item.Definition.EffectAfter is null).FactsText);
 
                 // Wbudowany katalog nie ma nieodwracalnego tweaka: pozycja spoza katalogu, tylko do odczytu tekstów.
                 var irreversible = new ItemViewModel(
@@ -106,12 +105,15 @@ public class AppEnglishTests
                         Reversible = false,
                     },
                     vm);
-                Assert.Equal("Not available", irreversible.DetailUndoText);
+                Assert.Equal("\u00A0· Can't be undone", irreversible.FactsText);
 
                 var action = items.First(item => item.Definition.Kind == TweakKind.Action);
-                Assert.Equal("Actions", action.SectionName);
-                Assert.Equal("This operation can't be undone", action.RowSubtitle);
-                Assert.Equal("Not applicable", action.DetailUndoText);
+                Assert.Equal(new ListSection("Actions", "run right after you confirm, can't be undone"), action.Section);
+                Assert.Equal(string.Empty, action.RowSubtitle);
+                var protection = items.Single(item => item.Id == GuiNav.SystemProtectionId);
+                protection.SetState(DetectionState.NotApplied);
+                Assert.Equal("Off – restore points aren't created", protection.RowSubtitle);
+                Assert.EndsWith(", Can't be undone", action.AutomationName);
                 Assert.Equal("Opens a system window", items.First(item => item.Definition.Kind == TweakKind.Panel).RowSubtitle);
             }
         });
@@ -148,7 +150,7 @@ public class AppEnglishTests
             Assert.Equal("Restart", restart.PrimaryText);
             Assert.Equal("Stop", SeriesWindowViewModel.StopText);
             Assert.Equal("Stopping…", SeriesWindowViewModel.StoppingText);
-            Assert.Equal("Stopping finishes the current step and doesn't start the next ones.", SeriesWindowViewModel.StopNote);
+            Assert.Equal("Finishes the current step, then stops. Changes already made stay.", SeriesWindowViewModel.StopNote);
 
             var item = new SeriesItemViewModel(new SeriesItem(
                 "test.a", "Test", RiskLevel.Safe, "Summary", Array.Empty<string>(), Array.Empty<string>(), Array.Empty<SeriesFact>()));

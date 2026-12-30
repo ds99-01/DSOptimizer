@@ -137,6 +137,9 @@ public class AppPagesEnglishTests
                     "Command: \"C:\\Trial\\uninstall.exe\" /S",
                     "Manufacturer's cleanup tool: https://example.com/cleanup"),
                 vm.TechnicalText);
+            Assert.Null(vm.SelectionLineText);
+            vm.IsSelected = true;
+            Assert.Equal("Selected for removal", vm.SelectionLineText);
 
             var store = new InstalledApp(
                 "appx:Example.App_8wekyb3d8bbwe", AppKind.Store, "Example", null, "1.0", AppScope.User, null,
@@ -211,7 +214,7 @@ public class AppPagesEnglishTests
     {
         using (L.Use(UiLanguage.English))
         {
-            Assert.Equal("Refresh status", PrepText.RefreshButton);
+            Assert.Equal("Refresh", PrepText.RefreshButton);
             Assert.Contains("{x:Static prep:PrepText.RefreshButton}", ReadView("PrepView.xaml"), StringComparison.Ordinal);
         }
     }
@@ -241,8 +244,7 @@ public class AppPagesEnglishTests
                 ["Systemowy"] = "System",
                 ["Jasny"] = "Light",
                 ["Ciemny"] = "Dark",
-                ["Systemowy zmienia się razem z motywem Windows. Pasek marki i menu zostają grafitowe."] =
-                    "\"System\" follows the Windows theme. The brand bar and the menu stay graphite.",
+                ["Systemowy zmienia się razem z motywem Windows."] = "\"System\" follows the Windows theme.",
             });
         }
     }
@@ -258,8 +260,8 @@ public class AppPagesEnglishTests
                 ["Zmiany zapisują się od razu."] = "Changes are saved right away.",
                 ["Zmiany w systemie"] = "System changes",
                 ["Twórz punkt przywracania przed zmianami"] = "Create a restore point before changes",
-                ["Przed pierwszą zmianą każdego „Zastosuj” (pojedynczego i w serii) program próbuje utworzyć punkt przywracania Windows. Gdy się nie uda, na przykład przy wyłączonej ochronie systemu, zmiany i tak zostaną wprowadzone, a dziennik pokaże ostrzeżenie. Nie dotyczy „Cofnij” ani akcji."] =
-                    "Before the first change of every \"Apply\" (single or in a batch), the program tries to create a Windows restore point. If that fails, for example when System Protection is off, the changes are still made and the log shows a warning. This doesn't apply to \"Undo\" or to actions.",
+                ["Program próbuje utworzyć punkt przywracania przed zmianami. Gdy się nie uda, zmiany i tak zostaną wprowadzone, a dziennik pokaże ostrzeżenie."] =
+                    "The program tries to create a restore point before changes. If that fails, the changes are still made and the log shows a warning.",
                 ["Wygląd i język"] = "Appearance and language",
                 ["Autor"] = "Author",
                 ["Licencja"] = "License",
@@ -351,7 +353,9 @@ public class AppPagesEnglishTests
             {
                 ["Zapisz raport"] = "Save report",
                 ["Specyfikacja"] = "Specification",
-                ["Odśwież stan"] = "Refresh status",
+                ["Dane tego komputera. Zmiany wybiera się na stronach w menu po lewej."] =
+                    "Information about this computer. Choose changes on the pages in the menu on the left.",
+                ["Odśwież"] = "Refresh",
                 ["Kopiuj"] = "Copy",
                 ["Otwórz github.com/ds99-01/DSOptimizer"] = "Open github.com/ds99-01/DSOptimizer",
             });

@@ -14,7 +14,7 @@ namespace DSOptimizer.App.ViewModels;
 /// Strona kategorii z lewej kolumny (<see cref="NavCategoryPage"/>): pozycje sekcja po sekcji (w sekcji najpierw tweaki, potem akcje
 /// i panele), widok pogrupowany i filtrowany filtrem ryzyka, zaznaczona pozycja i licznik do menu. Zwykła kategoria ma jedną sekcję
 /// i grupy „Ustawienia”/„Akcje” albo (<see cref="CategoryListGrouping.CatalogGroups"/>) grupy tematyczne z licznikami; strona
-/// „Naprawy i narzędzia” ma sekcje napraw, narzędzi i paneli, grupy = nazwy tych kategorii.
+/// „Naprawy i narzędzia” ma na górze swoje ustawienia bez nagłówka, a pod nimi sekcje napraw, narzędzi i paneli.
 /// </summary>
 public sealed class CategoryViewModel : ObservableObject
 {
@@ -24,7 +24,6 @@ public sealed class CategoryViewModel : ObservableObject
     private ShowFilter _show = ShowFilter.All;
     private int _hiddenCount;
     private int _shownDespiteFilterCount;
-    private ListGroupViewModel? _firstVisibleGroup;
 
     public CategoryViewModel(NavCategoryPage page, MainViewModel owner)
     {
@@ -69,17 +68,21 @@ public sealed class CategoryViewModel : ObservableObject
         else
         {
             Groups = Array.Empty<ListGroupViewModel>();
+            if (IsService)
+            {
+                // Stabilnie, bo ustawienia ze wszystkich sekcji to jedna grupa na górze.
+                items = items.OrderBy(item => item.IsTweak ? 0 : 1).ToList();
+            }
         }
 
         Items = items;
         _view = new ListCollectionView(Items.ToList()) { Filter = PassesFilter };
         _view.GroupDescriptions.Add(new PropertyGroupDescription(Grouping switch
         {
-            CategoryListGrouping.Categories => nameof(ItemViewModel.CategoryName),
+            CategoryListGrouping.Categories => nameof(ItemViewModel.ServiceSection),
             CategoryListGrouping.CatalogGroups => nameof(ItemViewModel.ListGroup),
-            _ => nameof(ItemViewModel.SectionName),
+            _ => nameof(ItemViewModel.Section),
         }));
-        _firstVisibleGroup = FindFirstVisibleGroup();
         _selectedItem = Items.Count > 0 ? Items[0] : null;
         _view.MoveCurrentTo(_selectedItem);
         _view.CurrentChanged += (_, _) => SyncSelectedItem();
@@ -97,23 +100,13 @@ public sealed class CategoryViewModel : ObservableObject
     public bool IsService { get; }
 
     /// <summary>
-    /// Podział listy: strona „Naprawy i narzędzia” = kategorie sekcji; kategoria z grupami w katalogu, w której każda pozycja ma znaną grupę = grupy
+    /// Podział listy: strona „Naprawy i narzędzia” = ustawienia bez nagłówka i kategorie sekcji; kategoria z grupami w katalogu, w której każda pozycja ma znaną grupę = grupy
     /// tematyczne; w pozostałych przypadkach (także pozycja bez grupy z zewnętrznego katalogu) sekcje „Ustawienia”/„Akcje”, więc nic nie ginie.
     /// </summary>
     public CategoryListGrouping Grouping { get; }
 
     /// <summary>Grupy tematyczne w kolejności katalogu (tylko niepuste); pusta lista przy sekcjach i na stronie „Naprawy i narzędzia”.</summary>
     public IReadOnlyList<ListGroupViewModel> Groups { get; }
-
-    /// <summary>
-    /// Pierwsza grupa tematyczna widoku po filtrze (nagłówek w stałym wierszu nad listą, obok „Zaznacz sugerowane”); null bez grup tematycznych
-    /// albo przy pustym widoku. Liczona po każdym odświeżeniu widoku.
-    /// </summary>
-    public ListGroupViewModel? FirstVisibleGroup
-    {
-        get => _firstVisibleGroup;
-        private set => SetProperty(ref _firstVisibleGroup, value);
-    }
 
     /// <summary>Licznik w menu tylko przy stronie z tweakami; strona „Naprawy i narzędzia” go nie ma.</summary>
     public bool HasCounter => !IsService && Items.Any(item => item.IsTweak);
@@ -136,8 +129,8 @@ public sealed class CategoryViewModel : ObservableObject
     public string NavToolTip => HasCounter ? GuiText.CategoryNavToolTip(Name, CounterText) : Name;
 
     /// <summary>
-    /// Lista do środkowej kolumny, pogrupowana według <see cref="Grouping"/>: „Ustawienia” i „Akcje”, grupy tematyczne
-    /// (<see cref="ItemViewModel.ListGroup"/>) albo kategorie sekcji (tworzona na wątku UI), z filtrem ryzyka.
+    /// Lista do środkowej kolumny, pogrupowana według <see cref="Grouping"/>: „Ustawienia” i „Akcje” (<see cref="ItemViewModel.Section"/>), grupy tematyczne
+    /// (<see cref="ItemViewModel.ListGroup"/>) albo kategorie sekcji (<see cref="ItemViewModel.ServiceSection"/>; tworzona na wątku UI), z filtrem ryzyka.
     /// Zaznaczenie wiersza idzie przez bieżący element widoku (ListBox z IsSynchronizedWithCurrentItem), więc przy zmianie
     /// kategorii lista od razu pokazuje zapamiętaną pozycję tej kategorii, bez wyścigu dwóch wiązań (ItemsSource i SelectedItem).
     /// </summary>
@@ -175,6 +168,15 @@ public sealed class CategoryViewModel : ObservableObject
         Refresh();
     }
 
+    /// <summary>Pokazuje pozycję w panelu szczegółów i zaznacza jej wiersz (bieżący element widoku); pozycja schowana filtrem niczego nie zmienia.</summary>
+    public void Show(ItemViewModel item)
+    {
+        if (_view.Contains(item))
+        {
+            _view.MoveCurrentTo(item);
+        }
+    }
+
     /// <summary>Pozycja przechodzi filtry tej strony (ryzyko i „Pokaż”), czyli jest w <see cref="ItemsView"/>.</summary>
     internal bool IsShown(ItemViewModel item) => PassesFilter(item);
 
@@ -194,13 +196,9 @@ public sealed class CategoryViewModel : ObservableObject
     private bool PassesFilter(object value)
         => value is ItemViewModel item && ItemFilter.IsVisible(item.Definition, item.KnownState, null, _filter, _show);
 
-    private ListGroupViewModel? FindFirstVisibleGroup()
-        => _view.Groups?.OfType<CollectionViewGroup>().Select(group => group.Name).OfType<ListGroupViewModel>().FirstOrDefault();
-
     private void Refresh()
     {
         _view.Refresh();
-        FirstVisibleGroup = FindFirstVisibleGroup();
         if (_view.CurrentItem is not ItemViewModel current || !PassesFilter(current))
         {
             _view.MoveCurrentToFirst();

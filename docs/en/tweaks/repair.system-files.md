@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/repair.system-files.md sha256: 6cff5798a77845eaabac90b21ac9dd40f5c925efec6129693232b5f26c6d2c89 -->
+<!-- source: docs/tweaks/repair.system-files.md sha256: 244e1f52c8f4dec2904d14b5081e3181e8b27bcff43931c8cd27d5b653d648a5 -->
 
 # repair.system-files – Check and repair system files
 
@@ -8,7 +8,7 @@ In the program as an action, risk: safe ("Repairs" category, a long repair with 
 ## What it changes
 The program runs two Windows tools one after the other and reads their result:
 1. When a `dism`, `sfc` or `cleanmgr` process is already running, it refuses (`Refused`): "The previous servicing operation is still in progress – try again in a moment." Nothing starts.
-2. Step 1 of 2 "DISM": `%SystemRoot%\System32\dism.exe /Online /Cleanup-Image /RestoreHealth`, wait limit 45 min. The program never kills the tool.
+2. Step 1 of 2 "DISM": `%SystemRoot%\System32\dism.exe /Online /Cleanup-Image /RestoreHealth`, wait limit 45 min. The program never kills the tool, and it takes the progress in the window from the percentages in the tools' output.
 3. DISM verdict from the exit code and the part of `%SystemRoot%\Logs\CBS\CBS.log` from this run: code 0 and `Total Detected Corruption` = 0 → healthy; > 0 and everything repaired → repaired; fewer repaired → error; code 0 without the summary block → "healthy or repaired". Code 3010 → restart. `0x800F081F`, `0x800F0906` → "the repair files weren't found – an internet connection (Windows Update) or installation media is needed". `0x800F0907` → "this computer's policies don't allow downloading the repair files from Windows Update. Ask the administrator". Any other code (including `0x800F0950`) → error with the code and the path `%SystemRoot%\Logs\DISM\dism.log`. After a DISM failure, SFC starts anyway.
 4. Between the steps, "Stop" = a result with DISM only and the line "SFC skipped – stopped." (`NotConfirmed`, and after a DISM failure `Failed`; never `Executed`).
 5. Step 2 of 2 "SFC": `%SystemRoot%\System32\sfc.exe /scannow`, wait limit 45 min. Before and after SFC the program reads the key `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending`.
@@ -30,7 +30,7 @@ Component store healthy (`Total Detected Corruption: 0`), SFC without violations
 Not applicable: `kind=action` without detection and undo. The effect is confirmed by the exit codes and the part of `CBS.log` from this run (the DISM summary block and the SFC `[SR]` markers); without them the result is `NotConfirmed`, never "Done". The system file repair can't be undone – it restores the state from the component store.
 
 ## Risks and warnings
-- `risk=safe`: DISM and SFC repair only from the component store and (DISM) Windows Update; they don't change settings.
+- `risk=safe`: DISM and SFC repair only from the component store and (DISM) Windows Update; they don't change settings. On a healthy system they only confirm that the files are fine.
 - Time: usually 2–3 min on a VM, with Windows Update active DISM about 10 min, with real damage longer (not measured). Wait limit 45 min per tool; after it, the tool keeps working in the background.
 - "Stop" works only between steps.
 - Without an internet connection, DISM may report missing source files (not measured – a healthy store doesn't reach for a source).

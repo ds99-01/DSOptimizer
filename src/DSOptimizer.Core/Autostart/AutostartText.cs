@@ -66,7 +66,7 @@ public static class AutostartText
     public static string JournalFailed(string error) => L.F("Nie udało się zapisać journala – nic nie zmieniono: {0}", error);
 
     /// <summary>Świeży odczyt przed zapisem pokazał format tylko do odczytu albo zapis od zera bez dowodu.</summary>
-    public static string FormatChanged => L.T("Zapis stanu zmienił się od odczytu listy – nic nie zmieniono. Odśwież listę.");
+    public static string FormatChanged => L.T("Zapis stanu zmienił się od odczytu listy – nic nie zmieniono. Kliknij „Odśwież”.");
 
     /// <summary>Powód „tylko do odczytu”; null, gdy pozycję można przełączać.</summary>
     public static string? Blocked(AutostartBlocker blocker) => blocker switch
@@ -315,7 +315,7 @@ public static class AutostartText
     }
 
     public static string SelectionBarTitle(int selected) => selected <= 0
-        ? L.T("Kliknij dwukrotnie wiersz albo pole wyboru, żeby zaznaczyć.")
+        ? L.T("Zaznacz to, co chcesz włączyć albo wyłączyć.")
         : L.P("Zaznaczono {0} pozycję", "Zaznaczono {0} pozycje", "Zaznaczono {0} pozycji", selected);
 
     public static string SelectionBarDetails => L.T("Od następnego logowania. Cofniesz w Historii zmian.");
@@ -326,9 +326,6 @@ public static class AutostartText
     public static string DisableButton(int count) => L.F("Wyłącz ({0})", count);
 
     public static string EnableButton(int count) => L.F("Włącz ({0})", count);
-
-    /// <summary>Linia zaznaczenia w panelu, gdy wiersz można zaznaczyć, a nie jest zaznaczony (ten sam tekst co w Aplikacjach).</summary>
-    public static string NotSelectedLine => L.T("Niezaznaczona – kliknij dwukrotnie wiersz, żeby dodać");
 
     /// <summary>Opis licznika w menu (podpowiedź, czytnik ekranu): „16 pozycji”.</summary>
     public static string CounterDescription(int count) => L.P("{0} pozycja", "{0} pozycje", "{0} pozycji", count);
@@ -433,7 +430,7 @@ public static class AutostartText
     /// <summary>Ostrzeżenie pozycji „wszystkie konta” (HKLM: Run, Run 32-bit, folder wspólny).</summary>
     public static string AllAccountsWarning => L.T("Dotyczy wszystkich kont na tym komputerze.");
 
-    public static string SelectionRefused => L.T("Wśród zaznaczonych jest pozycja, której nie można tak przełączyć – nic nie zmieniono. Odśwież listę.");
+    public static string SelectionRefused => L.T("Wśród zaznaczonych jest pozycja, której nie można tak przełączyć – nic nie zmieniono. Kliknij „Odśwież”.");
 
     /// <summary>
     /// Status wyniku pozycji (krok okna serii i linia dziennika): sukces nazwany kierunkiem zmiany (także cofnięcie aktywnego wpisu przy

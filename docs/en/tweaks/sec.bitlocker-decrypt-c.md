@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/sec.bitlocker-decrypt-c.md sha256: b40f22cb0cb82a5a266994df66f99985bdfd8b2b89e399cfa16635bb69b157a6 -->
+<!-- source: docs/tweaks/sec.bitlocker-decrypt-c.md sha256: 39d087fc6de3e5c881862ddba5000489cc4d1f42bd8871e2fa55b1ec4659e975 -->
 
 # sec.bitlocker-decrypt-c – Turn off BitLocker encryption on the C: drive
 
@@ -41,6 +41,7 @@ No detection (`kind=action`). **No undo** (no journal): decryption has no revers
 
 ## Risks and warnings
 - `risk=caution`. Word for word from MS: "Calling the Decrypt method leaves data unprotected."; after decryption finishes, all key protectors on the volume are removed.
+- Warnings in the catalog: "A decrypted drive doesn't protect your data if the computer is stolen." and "DSOptimizer can't undo this. You turn encryption back on in Windows Settings." Notes in the catalog: "Decryption runs in the background, even after a restart, and can take a while." and "Windows may encrypt the drive again, for example if your company or school requires it."
 - No undo; the action doesn't wait for the end (progress: the next run or Settings).
 - Auto-unlock keys of other drives (0x80310029): `Failed`, the action doesn't remove them. By hand: `Clear-BitLockerAutoUnlock`, if it's a deliberate decision.
 - Without `sec.bitlocker-prevent-auto`, device encryption may start again (not measured; MS doesn't describe this). A company or school policy may require encryption or encrypt the drive again.

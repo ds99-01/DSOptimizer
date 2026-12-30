@@ -61,7 +61,7 @@ public class InstallTextTests
     }
 
     [Theory]
-    [InlineData(0, "Kliknij dwukrotnie wiersz albo pole wyboru, żeby dodać do instalacji.")]
+    [InlineData(0, "Zaznacz to, co chcesz zainstalować.")]
     [InlineData(1, "Zaznaczono 1 aplikację")]
     [InlineData(3, "Zaznaczono 3 aplikacje")]
     [InlineData(8, "Zaznaczono 8 aplikacji")]

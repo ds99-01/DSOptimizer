@@ -13,6 +13,18 @@ public enum CategoryListGrouping
 }
 
 /// <summary>
+/// Sekcja środkowej listy na stronie bez grup tematycznych: tytuł i dopisek szarym tekstem obok. Lista grupuje po równości, więc równe wartości to jedna sekcja.
+/// </summary>
+public sealed record ListSection(string Title, string? Note)
+{
+    /// <summary>Sekcja bez nagłówka i linii: ustawienia strony „Naprawy i narzędzia” nad „Naprawami”.</summary>
+    public static ListSection Untitled { get; } = new(string.Empty, null);
+
+    /// <summary>Nazwa grupy tam, gdzie WPF pokazuje grupę jako tekst (np. nazwa elementu grupy dla czytnika ekranu).</summary>
+    public override string ToString() => Title;
+}
+
+/// <summary>
 /// Grupa tematyczna w środkowej liście (<see cref="CategoryListGrouping.CatalogGroups"/>): nagłówek z nazwą i licznikiem „zastosowane/wszystkie”
 /// jak licznik kategorii w menu, odświeżanym przy zmianie stanu pozycji grupy.
 /// </summary>

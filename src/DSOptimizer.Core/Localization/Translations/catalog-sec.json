@@ -7,48 +7,56 @@
       "en": "Block automatic drive encryption (BitLocker)"
     },
     {
-      "pl": "Ustawia opisaną przez Microsoft blokadę automatycznego szyfrowania. Nie odszyfrowuje już zaszyfrowanego dysku.",
-      "en": "Sets Microsoft's documented block on automatic encryption. Doesn't decrypt an already encrypted drive."
+      "pl": "Według opisu Microsoftu Windows nie szyfruje wtedy dysku sam przy pierwszym uruchomieniu. Dysk już zaszyfrowany zostaje bez zmian.",
+      "en": "According to Microsoft, Windows then doesn't encrypt the drive by itself during its first start. An already encrypted drive stays as it is."
     },
     {
-      "pl": "Microsoft opisuje tę blokadę dla pierwszego uruchomienia Windows. Dysk już zaszyfrowany zostaje bez zmian.",
-      "en": "Microsoft describes this block for the first start of Windows. A drive that is already encrypted stays as it is."
+      "pl": "Dysk bez szyfrowania nie chroni danych po kradzieży lub zgubieniu komputera.",
+      "en": "An unencrypted drive doesn't protect data if the computer is stolen or lost."
     },
     {
-      "pl": "Ustawia PreventDeviceEncryption = 1 w HKLM\\SYSTEM\\CurrentControlSet\\Control\\BitLocker – wartość, którą Microsoft podaje jako blokadę automatycznego szyfrowania urządzenia (BitLocker automatic device encryption) przy pierwszym uruchomieniu Windows (OOBE); skutek na już działającym systemie nie jest opisany. Pozycja tylko zapisuje tę wartość i nie odszyfrowuje dysku – do tego służy „Wyłącz szyfrowanie BitLocker na dysku C:”. Zdanie o licencji pochodzi z dokumentu Microsoftu dla producentów urządzeń (OEM); decyzja o użyciu pozycji należy do użytkownika. Cofnięcie przywraca poprzednią wartość, a jeśli jej nie było – usuwa ją. Jeśli wartość 1 ustawił wcześniej np. producent, cofnięcie bez zapisu sprzed zmiany też ją usuwa (wraca domyślny stan Windows).",
-      "en": "Sets PreventDeviceEncryption = 1 in HKLM\\SYSTEM\\CurrentControlSet\\Control\\BitLocker – the value Microsoft gives as the block for automatic device encryption (BitLocker automatic device encryption) during the first start of Windows (OOBE); the effect on a system that is already running isn't described. The item only writes this value and doesn't decrypt the drive – that's what \"Turn off BitLocker encryption on the C: drive\" is for. The sentence about the license comes from a Microsoft document for device manufacturers (OEMs); the decision to use the item is up to the user. Undo restores the previous value, or deletes it if there was none. If the value 1 was set earlier, for example by the manufacturer, undo without a record from before the change deletes it too (the Windows default comes back)."
+      "pl": "Microsoft w poradniku dla producentów komputerów nazywa to naruszeniem licencji Windows i odradza przy funkcji Recall.",
+      "en": "Microsoft's guide for computer manufacturers calls this a Windows license violation and advises against it on devices with Recall."
     },
     {
-      "pl": "Dysk bez szyfrowania nie chroni danych po kradzieży lub zgubieniu komputera; polityka firmy lub szkoły może wymagać szyfrowania.",
-      "en": "An unencrypted drive doesn't protect data if the computer is stolen or lost; a company or school policy may require encryption."
+      "pl": "Microsoft nie opisuje, czy blokada działa w systemie, którego już używasz.",
+      "en": "Microsoft doesn't describe whether the block works on a system you already use."
     },
     {
-      "pl": "Poradnik Microsoftu dla producentów sprzętu nazywa wyłączanie szyfrowania poza ich scenariuszem naruszeniem licencji; odradza przy Recall.",
-      "en": "Microsoft's guide for device makers calls disabling encryption outside their case a license violation and advises against it with Recall."
+      "pl": "Firma lub szkoła może wymagać szyfrowania.",
+      "en": "Your company or school may require encryption."
+    },
+    {
+      "pl": "Zdanie o licencji pochodzi z dokumentu dla producentów komputerów; wyjątkiem jest ich własne szyfrowanie. Do odszyfrowania dysku służy osobna pozycja „Wyłącz szyfrowanie BitLocker na dysku C:”.",
+      "en": "The sentence about the license comes from a document for computer manufacturers; the exception is their own encryption. To decrypt the drive, use the separate item \"Turn off BitLocker encryption on the C: drive\"."
     },
     {
       "pl": "Wyłącz szyfrowanie BitLocker na dysku C:",
       "en": "Turn off BitLocker encryption on the C: drive"
     },
     {
-      "pl": "Odszyfrowuje dysk C: – Windows robi to w tle i może to potrwać, także po restarcie.",
-      "en": "Decrypts the C: drive – Windows does this in the background and it can take a while. It continues after a restart."
+      "pl": "Windows odszyfrowuje dysk C:, a na koniec usuwa z niego wszystkie klucze BitLockera.",
+      "en": "Windows decrypts the C: drive and, when it's done, removes all BitLocker keys from it."
     },
     {
-      "pl": "Po zakończeniu dysk C: nie jest już zaszyfrowany, a Windows usuwa z niego wszystkie klucze BitLockera.",
-      "en": "When it's done, the C: drive is no longer encrypted, and Windows removes all BitLocker keys from it."
+      "pl": "Odszyfrowany dysk nie chroni danych po kradzieży komputera.",
+      "en": "A decrypted drive doesn't protect your data if the computer is stolen."
     },
     {
-      "pl": "Odczytuje ConversionStatus woluminu C: (Win32_EncryptableVolume, GetConversionStatus); gdy dysk jest już odszyfrowany, nic nie zmienia. W innym wypadku wywołuje metodę Decrypt, która wraca od razu, a Windows odszyfrowuje dysk w tle, także po restarcie; po zakończeniu usuwa wszystkie protektory klucza woluminu. Akcja nie czeka na koniec: sprawdza tylko, czy ConversionStatus to teraz 3 (odszyfrowywanie w toku) albo 0, a każdy inny wynik kończy się błędem z kodem hex. Postęp w procentach zobaczysz, uruchamiając akcję ponownie, albo w Ustawieniach. Gdy na komputerze są klucze automatycznego odblokowania innych dysków (kod 0x80310029), akcja kończy się błędem i ich nie usuwa – zrób to świadomie poleceniem Clear-BitLockerAutoUnlock. Zablokowany dysk też daje błąd z kodem. Bez pozycji „Zablokuj automatyczne szyfrowanie dysku (BitLocker)” Windows może zaszyfrować dysk ponownie; polityka firmy lub szkoły może wymagać szyfrowania. Bez cofania – ponowne zaszyfrowanie dysku to osobna decyzja w Ustawieniach Windows.",
-      "en": "Reads the ConversionStatus of the C: volume (Win32_EncryptableVolume, GetConversionStatus); if the drive is already decrypted, it changes nothing. Otherwise it calls the Decrypt method, which returns right away, and Windows decrypts the drive in the background, even after a restart; when it's done, it removes all key protectors of the volume. The action doesn't wait for the end: it only checks that ConversionStatus is now 3 (decryption in progress) or 0, and any other result ends with an error with a hex code. You can see the progress as a percentage by running the action again, or in Settings. If the computer has auto-unlock keys of other drives (code 0x80310029), the action ends with an error and doesn't remove them – do that deliberately with Clear-BitLockerAutoUnlock. A locked drive also gives an error with a code. Without the \"Block automatic drive encryption (BitLocker)\" item, Windows may encrypt the drive again; a company or school policy may require encryption. No undo – encrypting the drive again is a separate decision in Windows Settings."
+      "pl": "DSOptimizer tego nie cofnie. Szyfrowanie włączysz ponownie w Ustawieniach Windows.",
+      "en": "DSOptimizer can't undo this. You turn encryption back on in Windows Settings."
     },
     {
-      "pl": "Nie da się tego cofnąć w DSOptimizerze – szyfrowanie włączysz ponownie w Ustawieniach; do tego czasu dane nie są chronione po kradzieży.",
-      "en": "This can't be undone in DSOptimizer – you turn encryption back on in Settings; until then, data isn't protected if the computer is stolen."
+      "pl": "Odszyfrowywanie działa w tle, także po restarcie komputera, i może potrwać.",
+      "en": "Decryption runs in the background, even after a restart, and can take a while."
     },
     {
-      "pl": "Windows może zaszyfrować dysk ponownie, jeśli nie zablokujesz automatycznego szyfrowania albo wymaga go firma lub szkoła.",
-      "en": "Windows may encrypt the drive again if you don't block automatic encryption, or if your company or school requires it."
+      "pl": "Windows może zaszyfrować dysk ponownie, np. gdy wymaga tego firma lub szkoła.",
+      "en": "Windows may encrypt the drive again, for example if your company or school requires it."
+    },
+    {
+      "pl": "Postęp w procentach zobaczysz, uruchamiając akcję ponownie, albo w Ustawieniach. Gdy komputer ma klucze automatycznego odblokowania innych dysków, akcja kończy się błędem i ich nie usuwa. Usuwa je polecenie Clear-BitLockerAutoUnlock. Automatycznego szyfrowania dotyczy pozycja „Zablokuj automatyczne szyfrowanie dysku (BitLocker)”.",
+      "en": "To see the progress as a percentage, run the action again or open Settings. If the computer has auto-unlock keys of other drives, the action ends with an error and doesn't remove them. The Clear-BitLockerAutoUnlock command removes them. Automatic encryption is covered by the item \"Block automatic drive encryption (BitLocker)\"."
     },
     {
       "pl": "Win32_EncryptableVolume zwróciło więcej niż jeden wolumin dla C:.",
@@ -123,24 +131,24 @@
       "en": "Add \"Take ownership\" to the context menu"
     },
     {
-      "pl": "Po kliknięciu prawym przyciskiem z wciśniętym Shift pojawia się wpis, który daje administratorom pełny dostęp do pliku lub folderu.",
-      "en": "When you right-click while holding Shift, a \"Take ownership\" entry appears that gives administrators full access to the file or folder."
+      "pl": "W menu prawego przycisku (z klawiszem Shift) jest wpis, który daje administratorom pełny dostęp do pliku lub folderu.",
+      "en": "The right-click menu (with Shift held down) has an entry that gives administrators full access to a file or folder."
     },
     {
-      "pl": "Plik albo folder, do którego Windows odmawia dostępu, odblokujesz z menu prawego przycisku zamiast poleceniami w konsoli.",
-      "en": "You unlock a file or folder that Windows denies access to from the right-click menu instead of with console commands."
+      "pl": "Użycie wpisu zdejmuje ochronę pliku. Na plikach systemowych i w WindowsApps może zepsuć aktualizacje i aplikacje.",
+      "en": "Using the entry removes the file's protection. On system files and in WindowsApps it can break updates and apps."
     },
     {
-      "pl": "Dodaje dla plików i folderów pozycję „Przejmij na własność” z podmenu „Przejmij na własność (administrator)” – widoczną tylko z Shift, w klasycznym menu „Pokaż więcej opcji”. Po zgodzie w UAC uruchamia takeown i icacls z SID grupy Administratorzy (S-1-5-32-544): plik dostaje właściciela Administratorzy i pełną kontrolę dla tej grupy, a w folderze to samo dotyczy całego drzewa, co na dużych folderach trwa długo. Wpisy leżą w HKLM\\SOFTWARE\\Classes\\* i Directory (klucz DSOptimizer.TakeOwnership), bez skryptu. Zmiana właściciela plików systemowych może zepsuć Windows Update i Windows Resource Protection, a przywrócenie właściciela TrustedInstaller nie jest łatwe. W podfolderze, którego administrator nie może wylistować, takeown /r /d Y zastępuje całą listę ACL wpisem Administratorów – inne konta (np. SYSTEM i Users) tracą dostęp, dlatego przejęcie np. C:\\Program Files\\WindowsApps może zepsuć aplikacje. Foldery C:\\Windows są wykluczone, ale tylko pod tą ścieżką i tylko dla folderów: Windows zainstalowany na inną literę dysku i pliki w C:\\Windows nie są wykluczone. Korzeń dysku nie dostaje pozycji. Nazwy ze znakiem % nie działają: polecenie kończy się błędem i niczego nie zmienia (prawdopodobna przyczyna: cmd.exe rozwija %...% także w cudzysłowie). Cofnięcie usuwa tylko wpisy menu i nie cofa zmian właściciela ani uprawnień zrobionych z menu.",
-      "en": "Adds a \"Take ownership\" entry for files and folders with the submenu \"Take ownership (administrator)\" – shown only with Shift, in the classic \"Show more options\" menu. The entry name follows the program language at the time you apply it (\"Take ownership\" in English, \"Przejmij na własność\" in Polish). After you approve the UAC prompt, it runs takeown and icacls with the SID of the Administrators group (S-1-5-32-544): the file gets Administrators as its owner and full control for that group, and in a folder the same applies to the whole tree, which takes a long time on large folders. The entries are in HKLM\\SOFTWARE\\Classes\\* and Directory (key DSOptimizer.TakeOwnership), without a script. Changing the owner of system files can break Windows Update and Windows Resource Protection, and restoring the TrustedInstaller owner isn't easy. In a subfolder that an administrator can't list, takeown /r /d Y replaces the whole ACL with an Administrators entry – other accounts (for example SYSTEM and Users) lose access, so taking over, for example, C:\\Program Files\\WindowsApps can break apps. C:\\Windows folders are excluded, but only under that path and only for folders: Windows installed on a different drive letter and files in C:\\Windows aren't excluded. The drive root doesn't get the entry. Names with the % character don't work: the command ends with an error and changes nothing (likely cause: cmd.exe expands %...% even inside quotes). Undo removes only the menu entries and doesn't undo owner or permission changes made from the menu."
+      "pl": "Inne konta, także system, mogą stracić dostęp do plików. Cofnięcie nie przywraca właścicieli ani uprawnień.",
+      "en": "Other accounts, including the system, can lose access to the files. Undo doesn't restore owners or permissions."
     },
     {
-      "pl": "Zdejmuje ochronę pliku: pełny dostęp dla administratorów. Na plikach systemowych i w WindowsApps może zepsuć aktualizacje i aplikacje.",
-      "en": "Removes the file's protection: administrators get full access. On system files and in WindowsApps it can break updates and apps."
+      "pl": "Użyty na folderze obejmuje całą jego zawartość, a przy dużym folderze trwa długo.",
+      "en": "Used on a folder, it covers everything inside and takes a long time if the folder is large."
     },
     {
-      "pl": "Cofnięcie usuwa tylko wpis z menu; zmienionych właścicieli i uprawnień plików nie przywraca.",
-      "en": "Undo only removes the menu entry; it doesn't restore changed file owners and permissions."
+      "pl": "Wpis jest w klasycznym menu („Pokaż więcej opcji”) i wymaga zgody administratora (UAC). Folder C:\\Windows i jego podfoldery go nie mają, ale pliki w nich tak. W podfolderach niedostępnych dla administratora inne konta tracą dostęp. Nazwy ze znakiem % nie działają.",
+      "en": "The entry is in the classic menu (\"Show more options\") and needs administrator approval (UAC). The C:\\Windows folder and its subfolders don't have it, but the files in them do. In subfolders closed to administrators, other accounts lose access. Names with the % character don't work."
     },
     {
       "pl": "Przejmij na własność",

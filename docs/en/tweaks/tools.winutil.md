@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/tools.winutil.md sha256: 8bd403b2c4201c600c3bcc790bcdfa4cb001d61dac07e4195f832f38cbc86961 -->
+<!-- source: docs/tweaks/tools.winutil.md sha256: 6992f4f6244a8990243a7643562778208e0654b7d5ff2cafc2b174f6d20b324b -->
 
 # tools.winutil – Open WinUtil (Chris Titus)
 
 ## Verdict for 26H2
-In the program as an action, risk: caution. The item downloads the official `winutil.ps1` from the latest stable GitHub release, checks its SHA256 and opens it in a separate PowerShell window. It does nothing more. This is someone else's code from the internet, run as administrator, and DSOptimizer doesn't assess its content.
+In the program as an action, risk: caution. The item downloads the official `winutil.ps1` from the latest stable GitHub release, checks its SHA256 and opens it in a separate PowerShell window. It does nothing more; the user doesn't have to look up the command that starts WinUtil. This is someone else's code from the internet, run as administrator, and DSOptimizer doesn't assess its content.
 
 This is the **second exception** to the rule "the program doesn't download anything by itself" (the first: RustDesk from GitHub). Scope: one file (`winutil.ps1`), one repo (`ChrisTitusTech/winutil`), one source (`releases/latest`).
 
@@ -14,7 +14,7 @@ DSOptimizer itself changes nothing in the system apart from the script file in t
 3. Checking the address: https, host `github.com`, path exactly `/ChrisTitusTech/winutil/releases/download/<tag>/winutil.ps1`.
 4. Download to `%ProgramData%\DSOptimizer\downloads\<guid>.ps1`: redirects only to `release-assets.githubusercontent.com`/`objects.githubusercontent.com` over https, 5 MB and 2 min limits.
 5. The SHA256 of the file on disk, computed right before the start, must equal the `digest` from the API (a mismatch = the file is deleted, nothing starts).
-6. `powershell.exe -NoExit -NoProfile -ExecutionPolicy RemoteSigned -File "<file>"` in a separate window, with administrator rights inherited from DSOptimizer.
+6. `powershell.exe -NoExit -NoProfile -ExecutionPolicy RemoteSigned -File "<file>"` in a separate window, with administrator rights inherited from DSOptimizer. DSOptimizer doesn't wait for this window to close.
 
 After every failure the file is deleted. After the start it stays (PowerShell reads it) and is removed at the next download (WinUtil or RustDesk) once it's more than 24 h old; without a next download the file stays. The program log records the tag, path, size and SHA256.
 
@@ -38,6 +38,7 @@ Not applicable: `kind=action` without detection and undo. `Executed` means the f
 
 ## Risks and warnings
 - Warnings in the catalog (the gist of the first: you run someone else's code from the internet as administrator): "You run someone else's code from the internet as administrator – DSOptimizer doesn't check what the script contains." and "DSOptimizer doesn't track or undo changes made in the WinUtil window."
+- Note in the catalog: "Needs internet: it downloads the latest release from GitHub every time."
 - DSOptimizer doesn't check the content – SHA256 only confirms that the file matches the GitHub release, not that the code is safe; every new release may work differently.
 - Requires a network connection; without it nothing opens.
 - No presets and no development branch. Changes made in the WinUtil window aren't undone by DSOptimizer.

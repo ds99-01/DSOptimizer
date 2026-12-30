@@ -179,7 +179,7 @@ public class CoreEnglishTests
             var disabledApi = new FakeRestorePointApi(registry) { ThrowOnCall = new COMException("x", unchecked((int)0x80070422)) };
             var disabled = new RestorePointService(registry, disabledApi, new ListLog(), clock, new FakeSleeper(clock).Sleep).Create("d");
             Assert.Equal(RestorePointStatus.ProtectionDisabled, disabled.Status);
-            Assert.Equal("System Protection is turned off (HRESULT 0x80070422, error 1058).", disabled.Message);
+            Assert.Equal("System Protection is turned off.", disabled.Message);
 
             var neverApi = new FakeRestorePointApi(registry) { AppearsOnReadNumber = null };
             var never = new RestorePointService(registry, neverApi, new ListLog(), clock, new FakeSleeper(clock).Sleep).Create("d");
@@ -222,11 +222,11 @@ public class CoreEnglishTests
             var json = Assert.Throws<CatalogLoadException>(() => CatalogLoader.Load(new[] { new CatalogSource("b.json", "[{") }));
             Assert.StartsWith("b.json (line 1, column 2): invalid JSON – ", json.Message, StringComparison.Ordinal);
 
-            var tweak = TestTweaks.TwoValues() with { Summary = new string('x', 161), Benefit = "b" };
+            var tweak = TestTweaks.TwoValues() with { Summary = new string('x', 161) };
             var error = Assert.Single(CatalogValidator.Validate(new[] { tweak }));
             Assert.Equal("test.two-values [summary]: summary has 161 characters (limit 160).", error.ToString());
 
-            var noSummary = CatalogValidator.Validate(new[] { TestTweaks.TwoValues() with { Benefit = "b" } });
+            var noSummary = CatalogValidator.Validate(new[] { TestTweaks.TwoValues() });
             Assert.Equal("Missing short description (summary).", Assert.Single(noSummary).Message);
         }
     }

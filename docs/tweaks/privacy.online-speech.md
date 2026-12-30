@@ -26,9 +26,9 @@ Odczyt z VM Home i Pro (angielski Windows), 2026-11-07: klucz `HKCU\Software\Mic
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`, `suggested=false`: wyłącza rozpoznawanie mowy online; Windows pisze przy przełączniku wprost, że z aplikacji z tą technologią nie można wtedy korzystać.
-- Ostrzeżenie w katalogu: „Nie będzie można korzystać z aplikacji używających rozpoznawania mowy online firmy Microsoft (tak opisuje to Windows przy przełączniku).”
+- Ostrzeżenie w katalogu: „Według Windows nie użyjesz wtedy aplikacji, które korzystają z rozpoznawania mowy online firmy Microsoft.” Uwaga w katalogu: „Na nowej instalacji Windows przełącznik rozpoznawania mowy online jest zwykle już wyłączony.”
 - Podstawą ostrzeżenia jest opis Windows przy przełączniku: po angielsku „If you turn off online speech recognition, you won’t be able to use apps that use Microsoft’s online speech recognition technology. …”, po polsku „Jeśli wyłączysz rozpoznawanie mowy online, nie będzie można korzystać z aplikacji używających technologii rozpoznawania mowy online firmy Microsoft. …”.
-- Dyktowanie (Win+H): nie sprawdzono, czy przestaje działać. Ostrzeżenie w katalogu tego nie obiecuje.
+- Dyktowanie (Win+H): nie sprawdzono, czy przestaje działać. Program mówi w opisie technicznym, że tego nie sprawdzono.
 
 ## Test VM
 Windows 11 26H2 (build 26300.9457), 2026-11-08: **Passed** na Home (angielski Windows) i Pro (angielski i polski Windows). Test wykrył stan przed zmianą (`NotApplied`), zastosował pozycję (`Applied`), cofnął ją i znowu wykrył `NotApplied`. To test zapisu i cofnięcia; skutek opisuje „Obserwacja skutku”.

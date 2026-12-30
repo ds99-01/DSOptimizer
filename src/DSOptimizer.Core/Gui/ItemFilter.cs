@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using DSOptimizer.Core.Model;
 
 namespace DSOptimizer.Core.Gui;
@@ -7,7 +8,7 @@ namespace DSOptimizer.Core.Gui;
 /// <summary>Widoczność pozycji listy: zapytanie wyszukiwarki, filtr ryzyka i filtr „Pokaż” (stan). Pozycja musi przejść wszystkie.</summary>
 public static class ItemFilter
 {
-    /// <summary>Każde słowo zapytania (po <see cref="SearchText.Fold"/>) musi wystąpić w tytule, skrócie, opisie lub nazwie grupy. Puste zapytanie = wszystko.</summary>
+    /// <summary>Każde słowo zapytania (po <see cref="SearchText.Fold"/>) musi wystąpić w tytule, opisie, uwagach, nazwie grupy albo szczegółach technicznych. Puste zapytanie = wszystko.</summary>
     public static bool MatchesQuery(TweakDefinition item, string? query)
     {
         var words = SearchText.Fold(query);
@@ -16,7 +17,7 @@ public static class ItemFilter
             return true;
         }
 
-        var haystack = SearchText.Fold(item.Title + " " + item.Summary + " " + item.Description + " " + GuiText.GroupName(item.Category, item.Group));
+        var haystack = SearchText.Fold(string.Join(" ", SearchedTexts(item)));
         foreach (var word in words.Split(' '))
         {
             if (haystack.IndexOf(word, StringComparison.Ordinal) < 0)
@@ -27,6 +28,12 @@ public static class ItemFilter
 
         return true;
     }
+
+    /// <summary>Bez wiersza „Cofnięcie”: to stałe zdanie, wspólne dla wszystkich pozycji z rejestrem, więc „zmiany” pasowałoby do połowy listy.</summary>
+    private static IEnumerable<string> SearchedTexts(TweakDefinition item)
+        => new[] { item.Title, item.Summary, item.Description, GuiText.GroupName(item.Category, item.Group) }
+            .Concat(item.Notes)
+            .Concat(TechnicalDetails.For(item).Where(fact => fact.Name != TechnicalDetails.UndoName).Select(fact => fact.Value));
 
     /// <summary>Tweak zastosowany lub częściowy jest pokazany zawsze, niezależnie od filtra.</summary>
     public static bool PassesRisk(TweakDefinition item, DetectionState? state, RiskFilter filter)

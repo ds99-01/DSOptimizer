@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/disk.reserved-storage.md sha256: 2cc7a9b4a9fe1977d38b6cca2e9fcd5e4a50c4f60f51b5a571105be82ff9320a -->
+<!-- source: docs/tweaks/disk.reserved-storage.md sha256: 3f45197de13938fa95da28d740e57ff99c787663e09bc41b576ddcbd0fe7600a -->
 
 # disk.reserved-storage – Turn off reserved storage for updates
 
@@ -31,7 +31,7 @@ Reading from Home and Pro VMs (build 26300.9457), 2026-10-18:
 
 ## Risks and warnings
 - `risk=caution`.
-- Warning in the catalog: "When free space is low, updates may fail more often."
+- Warning in the catalog: "When free space is low, updates may fail more often." Note in the catalog: "If Windows has an unfinished update, the change ends with an error and changes nothing."
 - The operation isn't possible during servicing, and `MiscPolicyInfo` stays after undo.
 - In managed environments (WSUS/ConfigMgr), reserved storage works differently according to the MS description; not tested.
 - Restart: not required (the cmdlets' stdout has no restart message; MS doesn't say it explicitly, unconfirmed in MS sources).

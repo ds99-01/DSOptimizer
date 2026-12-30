@@ -23,7 +23,7 @@ Odczyt z VM Home i Pro (angielski Windows), 2026-11-07: klucza `Windows.SystemTo
 
 ## Ryzyka i ostrzeżenia
 - `risk=safe`, `suggested=false`: wyłącza jedną kategorię powiadomień, utraty innych funkcji nie zaobserwowano.
-- Ostrzeżenie w katalogu: „Przypomnienia o kopii zapasowej przestaną się pojawiać – zostaw je, jeśli nie robisz kopii w inny sposób.”
+- Ostrzeżenie w katalogu: „Zostaw przypomnienia o kopii zapasowej, jeśli nie robisz kopii w inny sposób.”
 - Na Pro w innej fazie testu pojawiło się powiadomienie OneDrive „Turn On Windows Backup”. Miało innego nadawcę (OneDrive), nie tę kategorię.
 - Polskiego brzmienia nazwy tego nadawcy nie odczytano (nadawca pojawia się dopiero po zapisie, a listę w Ustawieniach oglądano tylko na angielskim Windows), dlatego teksty programu po polsku opisują go bez nazwy.
 

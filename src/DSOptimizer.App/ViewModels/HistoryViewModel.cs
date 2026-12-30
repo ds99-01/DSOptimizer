@@ -298,7 +298,7 @@ public sealed class HistoryViewModel : ObservableObject
 
     /// <summary>
     /// Także nie w trakcie odczytu: po operacji IsBusy wraca na false, zanim historia się przeładuje (tłumaczenie SID-ów
-    /// bywa sekundami), a nieaktualny wiersz „Aktywna” po cofnięciu dałby drugie Undo bez aktywnego wpisu (wartości z katalogu).
+    /// bywa sekundami), a nieaktualny wiersz „Zastosowana” po cofnięciu dałby drugie Undo bez aktywnego wpisu (wartości z katalogu).
     /// </summary>
     private bool CanUndo() => !IsBusy && !IsLoading && SelectedEntry is { IsActive: true, UndoBlockedReason: null };
 

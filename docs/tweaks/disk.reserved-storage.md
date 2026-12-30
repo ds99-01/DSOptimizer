@@ -29,7 +29,7 @@ Odczyt z VM Home i Pro (build 26300.9457), 2026-10-18:
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`.
-- Ostrzeżenie w katalogu: „Przy małej ilości wolnego miejsca aktualizacje mogą częściej kończyć się błędem.”
+- Ostrzeżenie w katalogu: „Przy małej ilości wolnego miejsca aktualizacje mogą częściej kończyć się błędem.” Uwaga w katalogu: „Gdy Windows ma niedokończoną aktualizację, zmiana kończy się błędem i niczego nie zmienia.”
 - Operacja jest niemożliwa w trakcie serwisowania, a `MiscPolicyInfo` zostaje po cofnięciu.
 - W środowiskach zarządzanych (WSUS/ConfigMgr) rezerwa działa wg opisu MS inaczej; nie testowano.
 - Restart: niewymagany (stdout cmdletów bez komunikatu o restarcie; MS nie mówi wprost, niepotwierdzone w źródłach MS).

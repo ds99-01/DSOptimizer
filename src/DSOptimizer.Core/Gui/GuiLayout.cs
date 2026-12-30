@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace DSOptimizer.Core.Gui;
 
@@ -75,6 +76,23 @@ public static class GuiLayout
     }
 
     /// <summary>
+    /// Górna krawędź okna potwierdzenia po zmianie wysokości: środek zostaje w miejscu, ale okno nie wychodzi poza obszar roboczy, bo na dole
+    /// ma przyciski. Okno wyższe od obszaru zaczyna się u jego góry.
+    /// </summary>
+    public static double DialogTop(double top, double previousHeight, double height, LayoutRect workArea)
+    {
+        var centered = top + ((previousHeight - height) / 2);
+        return Math.Max(workArea.Top, Math.Min(centered, workArea.Top + workArea.Height - height));
+    }
+
+    /// <summary>
+    /// Obszar roboczy monitora z pikseli Win32 na DIP. <paramref name="scaleX"/> i <paramref name="scaleY"/> to DIP na piksel okna, które na tym
+    /// monitorze stoi (przy skali 150% = 1/1,5); współrzędne monitora na lewo od głównego albo nad nim są ujemne.
+    /// </summary>
+    public static LayoutRect WorkAreaInDip(int left, int top, int right, int bottom, double scaleX, double scaleY)
+        => new(left * scaleX, top * scaleY, (right - left) * scaleX, (bottom - top) * scaleY);
+
+    /// <summary>
     /// Szerokość kolumny szczegółów: 1/3 treści w granicach 280–420. Przy wąskiej treści (np. ekran 1024×768) szczegóły
     /// ustępują liście, żeby kolumna listy (z odstępem przed szczegółami) miała 360, ale nie schodzą poniżej 240.
     /// </summary>
@@ -99,6 +117,28 @@ public static class GuiLayout
     /// </summary>
     public static bool SearchFiltersWrap(double rowWidth, double filtersWidth)
         => rowWidth - SearchFiltersGap - filtersWidth < SearchMinWidth;
+
+    /// <summary>
+    /// Grupa pokazywana w stałym nagłówku nad listą: ostatnia, której góra leży najwyżej 1 DIP pod górną krawędzią widoku (grupa dojechała do
+    /// krawędzi albo jest już pod nagłówkiem); gdy żadna, pierwsza; pusta lista = −1. <paramref name="groupTops"/> rosną, liczone od góry widoku.
+    /// </summary>
+    public static int TopGroupIndex(IReadOnlyList<double> groupTops)
+    {
+        if (groupTops is null)
+        {
+            throw new ArgumentNullException(nameof(groupTops));
+        }
+
+        for (var i = groupTops.Count - 1; i >= 0; i--)
+        {
+            if (groupTops[i] <= 1)
+            {
+                return i;
+            }
+        }
+
+        return groupTops.Count == 0 ? -1 : 0;
+    }
 
     /// <summary>Startowa wysokość dziennika: 20% okna w granicach 146–240.</summary>
     public static double InitialLogHeight(double windowHeight) =>

@@ -247,7 +247,7 @@
           <TextBlock Style="{StaticResource PageTitleText}" Text="{Binding Name}" />
           <TextBlock Style="{StaticResource SubText}" Text="{Binding Subtitle}" ToolTip="{Binding Subtitle}" />
         </StackPanel>
-        <Button Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Style="{StaticResource SecondaryButton}"
+        <Button x:Name="InstallRefreshButton" Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Style="{StaticResource SecondaryButton}"
                 Content="{x:Static install:InstallText.RefreshButton}" Tag="Refresh" Command="{Binding RefreshCommand}" KeyboardNavigation.TabIndex="3" />
       </Grid>
 

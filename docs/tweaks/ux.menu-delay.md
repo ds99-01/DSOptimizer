@@ -29,8 +29,8 @@ Nierozstrzygnięte (nie testowano): zachowanie systemu po usunięciu wartości.
 
 ## Ryzyka i ostrzeżenia
 - `risk=safe`.
-- Ostrzeżenie w katalogu: „Podmenu przyspieszą po ponownym zalogowaniu; restart Eksploratora nie wystarczy.” Podstawa: pomiar na VM (sekcja „Obserwacja skutku”).
-- Część aplikacji Win32 może ignorować wartość (wskazówka).
+- Bez ostrzeżeń w katalogu. Że podmenu przyspieszają dopiero po ponownym zalogowaniu, mówi pole `effectAfter` = `signIn`. Podstawa: pomiar na VM (sekcja „Obserwacja skutku”).
+- Uwaga w katalogu: „Część programów może to ustawienie ignorować.” Dotyczy części aplikacji Win32 (wskazówka).
 
 ## Test VM
 Windows 11 26H2 (build 26300.9457), Home i Pro: 2026-10-18 (polski Windows) i 2026-11-05 (polski i angielski Windows): **Passed** na każdej wersji.

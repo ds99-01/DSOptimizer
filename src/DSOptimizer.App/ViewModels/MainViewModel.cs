@@ -215,7 +215,7 @@ public sealed class MainViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Dopisuje użytkownika do paska marki i zapamiętuje go dla „Dotyczy konta …” w oknie serii. Tłumaczenie SID → nazwa
+    /// Dopisuje użytkownika do paska marki i zapamiętuje go dla faktu „Zakres” w oknie serii. Tłumaczenie SID → nazwa
     /// konta może blokować (domena bez kontrolera), więc idzie przez Task.Run; błąd albo brak nazwy = pasek bez użytkownika.
     /// </summary>
     public async Task LoadUserNameAsync()
@@ -313,7 +313,7 @@ public sealed class MainViewModel : ObservableObject
             OnPropertyChanged(nameof(SelectedNavItem));
             OnPropertyChanged(nameof(SelectedPinnedItem));
             OnPropertyChanged(nameof(SelectedCategory));
-            OnPropertyChanged(nameof(IsListGrouped));
+            OnPropertyChanged(nameof(ShowsGroupHeader));
             OnPropertyChanged(nameof(IsCategorySelected));
             OnPropertyChanged(nameof(IsSpecificationSelected));
             OnPropertyChanged(nameof(IsPrepSelected));
@@ -483,12 +483,10 @@ public sealed class MainViewModel : ObservableObject
     public bool IsSearching => TextFolding.Fold(_searchText).Length > 0;
 
     /// <summary>
-    /// Lista nie dzieli się na „Ustawienia”/„Akcje”: wyniki wyszukiwania, kategoria z grupami tematycznymi albo strona „Naprawy i narzędzia”.
-    /// Stały wiersz nad listą nie pokazuje wtedy etykiety „Ustawienia”. Przy grupach tematycznych (poza wyszukiwaniem) stoi tam nagłówek
-    /// pierwszej widocznej grupy z licznikiem (<see cref="CategoryViewModel.FirstVisibleGroup"/>), a jego dubel w liście jest zwinięty;
-    /// w wynikach (wyszukiwanie, widok „Zaznaczone”) wiersz ma sam przycisk „Zaznacz sugerowane”, a pierwszy nagłówek „Kategoria · grupa” zostaje w liście.
+    /// Nad listą stoi stały nagłówek grupy, która jest teraz na jej górze (<see cref="Gui.StickyGroup"/>): kategoria z grupami tematycznymi, poza
+    /// wynikami. Pierwszy nagłówek w liście jest wtedy zwinięty, bez dubla; wszędzie indziej wszystkie nagłówki zostają w liście.
     /// </summary>
-    public bool IsListGrouped => UsesResultsView || SelectedCategory is { Grouping: not CategoryListGrouping.Sections };
+    public bool ShowsGroupHeader => !UsesResultsView && SelectedCategory is { Grouping: CategoryListGrouping.CatalogGroups };
 
     /// <summary>
     /// Wyniki wyszukiwania i widok „Zaznaczone”, pogrupowane nagłówkami „Kategoria · grupa” (bez grupy: kategoria), z filtrem zapytania,
@@ -674,8 +672,14 @@ public sealed class MainViewModel : ObservableObject
 
     public IRelayCommand ClearSelectionCommand { get; }
 
-    /// <summary>„Zaznacz sugerowane”: dodaje do zaznaczenia widoczne, sugerowane i niezastosowane ustawienia; nic nie wykonuje i niczego nie odznacza.</summary>
+    /// <summary>
+    /// „Zaznacz sugerowane”: dodaje do zaznaczenia widoczne, sugerowane i niezastosowane ustawienia i pokazuje w panelu pierwsze z nich;
+    /// nic nie wykonuje i niczego nie odznacza.
+    /// </summary>
     public IRelayCommand SelectSuggestedCommand { get; }
+
+    /// <summary>Pozycja, której wiersz okno ma przewinąć do widoku („Zaznacz sugerowane”: pierwsza właśnie zaznaczona).</summary>
+    public event EventHandler<ItemViewModel>? RowRevealRequested;
 
     /// <summary>Przycisk „Zaznacz sugerowane” jest widoczny na stronie kategorii, gdy w widoku (kategoria albo wyniki wyszukiwania) jest pozycja sugerowana.</summary>
     public bool IsSelectSuggestedVisible => IsCategorySelected && SuggestionViewItems().Any(item => item.IsSuggested);
@@ -858,9 +862,9 @@ public sealed class MainViewModel : ObservableObject
         : GuiText.SelectionBarTitle(SelectedCount, ApplicableCount, UndoableCount);
 
     /// <summary>Druga linia paska: restarty i punkt przywracania; pusta przy 0 zaznaczonych.</summary>
-    public string SelectionBarDetails => ShowsServiceHint ? GuiText.ServiceSelectionHintDetails : _selectionBarDetails;
+    public string SelectionBarDetails => _selectionBarDetails;
 
-    /// <summary>Strona „Naprawy i narzędzia” bez zaznaczenia i poza wynikami/„Zaznaczone”: dwuklik uruchamia pozycję, więc pasek mówi to zamiast „dodaj do zmiany”.</summary>
+    /// <summary>Strona „Naprawy i narzędzia” bez zaznaczenia i poza wynikami/„Zaznaczone”: naprawy się uruchamia, a nie zaznacza, więc pasek mówi jak.</summary>
     private bool ShowsServiceHint => SelectedCount == 0 && !UsesResultsView && _selectedPage is CategoryViewModel { IsService: true };
 
     public string ApplySelectedText => L.F("Zastosuj ({0})", ApplicableCount);
@@ -888,7 +892,7 @@ public sealed class MainViewModel : ObservableObject
         };
     }
 
-    /// <summary>Detekcja startowa i „Odśwież stan”. IsBusy = true do końca; pozycje pokazują „Sprawdzanie…”.</summary>
+    /// <summary>Detekcja startowa i „Odśwież”. IsBusy = true do końca; pozycje pokazują „Sprawdzanie…”.</summary>
     public async Task InitializeAsync()
     {
         if (IsBusy || _isConfirming)
@@ -1404,7 +1408,8 @@ public sealed class MainViewModel : ObservableObject
 
     /// <summary>
     /// Przelicza liczniki paska zaznaczenia (wołane przez pozycję przy zmianie zaznaczenia albo stanu). W widoku „Zaznaczone” nowo zaznaczona
-    /// pozycja dochodzi do widoku, a odznaczona w nim zostaje (bez skakania listy) do wyjścia z widoku.
+    /// pozycja dochodzi do widoku, a odznaczona w nim zostaje (bez skakania listy) do wyjścia z widoku. Liczniki biorą ostatni znany stan, więc
+    /// przy „Odśwież” nie spadają do zera; serię w czasie odczytu blokuje samo <see cref="IsBusy"/>, nie licznik.
     /// </summary>
     internal void RefreshSelection()
     {
@@ -1424,12 +1429,13 @@ public sealed class MainViewModel : ObservableObject
         }
 
         SelectedCount = selected.Count;
-        ApplicableCount = selected.Count(item => GuiRules.CanApply(item.Definition, item.State));
-        UndoableCount = selected.Count(item => GuiRules.CanUndo(item.Definition, item.State, item.PendingReboot));
+        ApplicableCount = selected.Count(item => GuiRules.CanApply(item.Definition, item.KnownState));
+        UndoableCount = selected.Count(item => GuiRules.CanUndo(item.Definition, item.KnownState, item.PendingReboot));
         OnPropertyChanged(nameof(HasSelection));
         _selectionBarDetails = selected.Count == 0
             ? string.Empty
-            : GuiText.SelectionBarDetails(selected.Count(item => item.Definition.RequiresReboot), ApplicableCount > 0, restorePoint: _session.CreateRestorePoint);
+            : GuiText.SelectionBarDetails(
+                selected.Count(item => item.Definition.RequiresReboot), ApplicableCount > 0, _session.CreateRestorePoint, SystemProtectionEnabled);
         OnPropertyChanged(nameof(SelectionBarTitle));
         OnPropertyChanged(nameof(SelectionBarDetails));
         OnPropertyChanged(nameof(ApplySelectedText));
@@ -1439,6 +1445,17 @@ public sealed class MainViewModel : ObservableObject
         ClearSelectionCommand.NotifyCanExecuteChanged();
         ShowSelectedCommand.NotifyCanExecuteChanged();
     }
+
+    /// <summary>Ochrona systemu z ostatniego znanego stanu jej pozycji (bez osobnego odczytu); null = nie wiadomo.</summary>
+    private bool? SystemProtectionEnabled
+        => _items.TryGetValue(GuiNav.SystemProtectionId, out var item)
+            ? item.KnownState switch
+            {
+                DetectionState.Applied => true,
+                DetectionState.NotApplied or DetectionState.Partial => false,
+                _ => null,
+            }
+            : null;
 
     /// <summary>
     /// „Zastosuj/Cofnij zaznaczone”: pozycje wg bieżącego stanu (CanApply/CanUndo), jedno potwierdzenie, jedno RunBatch poza wątkiem UI.
@@ -2001,10 +2018,15 @@ public sealed class MainViewModel : ObservableObject
     /// <summary>
     /// Wołane przez pozycję po zmianie stanu (detekcja, operacja). Licznik i widok kategorii odświeża sama kategoria;
     /// tu wyniki wyszukiwania i „Ukryte przez filtr” – stan zmienia widoczność tylko przy filtrze ryzyka innym niż „Wszystkie”
-    /// albo przy „Niezastosowane”/„Zastosowane”.
+    /// albo przy „Niezastosowane”/„Zastosowane”. Od stanu „Ochrony systemu” zależy zdanie o punkcie przywracania w pasku serii.
     /// </summary>
-    internal void OnItemStateChanged()
+    internal void OnItemStateChanged(ItemViewModel item)
     {
+        if (string.Equals(item.Id, GuiNav.SystemProtectionId, StringComparison.Ordinal))
+        {
+            RefreshSelection();
+        }
+
         if (_riskFilter != RiskFilter.All || _showFilter is ShowFilter.NotApplied or ShowFilter.Applied)
         {
             RefreshSearch();
@@ -2087,7 +2109,7 @@ public sealed class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(IsSearching));
         OnPropertyChanged(nameof(UsesResultsView));
         OnPropertyChanged(nameof(IsShowFilterVisible));
-        OnPropertyChanged(nameof(IsListGrouped));
+        OnPropertyChanged(nameof(ShowsGroupHeader));
         OnPropertyChanged(nameof(PageTitle));
         OnPropertyChanged(nameof(PageSubtitle));
         OnPropertyChanged(nameof(EmptyText));
@@ -2129,10 +2151,29 @@ public sealed class MainViewModel : ObservableObject
             return;
         }
 
-        foreach (var item in SuggestedToSelect())
+        // SuggestedToSelect ma kolejność widoku, więc pierwsza nowo zaznaczona jest też pierwsza na liście.
+        ItemViewModel? first = null;
+        foreach (var item in SuggestedToSelect().Where(item => !item.IsSelected))
         {
             item.IsSelected = true;
+            first ??= item;
         }
+
+        if (first is null)
+        {
+            return;
+        }
+
+        if (UsesResultsView)
+        {
+            _searchView.MoveCurrentTo(first);
+        }
+        else
+        {
+            SelectedCategory?.Show(first);
+        }
+
+        RowRevealRequested?.Invoke(this, first);
     }
 
     private void RefreshSelectSuggested()

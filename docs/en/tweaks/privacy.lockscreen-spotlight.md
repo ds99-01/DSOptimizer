@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.lockscreen-spotlight.md sha256: 7401a80f9e0516b304f7a8d8f2172ecefb3c38fb593d242eba6b871fdb36ea6b -->
+<!-- source: docs/tweaks/privacy.lockscreen-spotlight.md sha256: 3d26a545a0a0230a0bc06b81b629eed7fddd82b10aec1f6c573b34cb4f647b2a -->
 
 # privacy.lockscreen-spotlight – Turn off Windows spotlight on the lock screen
 
@@ -25,7 +25,7 @@ Reading from Home and Pro VMs (English Windows), 2026-11-07: the `ContentDeliver
 
 ## Risks and warnings
 - `risk=caution`, `suggested=false`: the lock screen loses Windows spotlight (the list switches to "Picture").
-- Warning in the catalog: "Turns off Windows spotlight on the lock screen – instead of pictures of the day, you get a regular picture."
+- No warnings in the catalog; the item's summary says that a regular picture replaces the pictures of the day.
 - Relation to `privacy.spotlight` (desktop background): that item's policy (`DisableWindowsSpotlightFeatures` = 1) didn't change the "Personalize your lock screen" list on Home or Pro, even after a VM restart. The two items write different values and act on different places: this one on the lock screen, the other one on the desktop background.
 - The "Get fun facts, tips, tricks, and more on your lock screen" checkbox appears after the write, turned off; its Polish label wasn't read.
 

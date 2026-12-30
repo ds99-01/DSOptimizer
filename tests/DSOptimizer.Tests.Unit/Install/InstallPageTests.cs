@@ -71,7 +71,8 @@ public class InstallPageTests
             catalog.Find(vlc.Target.Id)?.Summary);
 
         var brave = rows.Single(row => row.Target.Id == "install.brave");
-        Assert.Equal("Installs only for the signed-in Windows account.", brave.Target.Warning);
+        Assert.Equal("Web browser with built-in ad and tracker blocking. Installs only for the signed-in Windows account.", catalog.Find(brave.Target.Id)?.Summary);
+        Assert.Null(brave.Target.Warning);
     }
 
     [Fact]

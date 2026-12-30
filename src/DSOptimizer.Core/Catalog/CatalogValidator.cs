@@ -14,10 +14,10 @@ public static class CatalogValidator
     /// <summary>Najwięcej znaków w krótkim opisie (summary).</summary>
     public const int SummaryMaxLength = 160;
 
-    /// <summary>Najwięcej znaków w sekcji „Co zyskasz” (benefit).</summary>
-    public const int BenefitMaxLength = 220;
+    /// <summary>Postać id bez kotwic; z tego samego wzorca korzysta <c>ItemDocs</c>, gdy sprawdza adres opisu.</summary>
+    internal const string IdBody = @"[a-z0-9]+(\.[a-z0-9-]+)+";
 
-    private static readonly Regex IdPattern = new(@"^[a-z0-9]+(\.[a-z0-9-]+)+$", RegexOptions.CultureInvariant);
+    private static readonly Regex IdPattern = new("^" + IdBody + "$", RegexOptions.CultureInvariant);
 
     private static readonly string[] AllowedRoots = { @"HKLM\", @"HKCU\", @"HKCR\", @"HKU\" };
 
@@ -95,8 +95,6 @@ public static class CatalogValidator
             Add("summary", L.F("summary ma {0} znaków (limit {1}).", definition.Summary.Length, SummaryMaxLength));
         }
 
-        ValidateBenefit(definition, Add);
-
         if (definition.Suggested && definition.Kind != TweakKind.Tweak)
         {
             Add("suggested", L.T("Pole suggested jest dozwolone tylko dla kind=tweak."));
@@ -113,6 +111,24 @@ public static class CatalogValidator
             {
                 Add("effect-reboot", L.T("Pole effectAfter nie łączy się z requiresReboot: restart komputera obejmuje Eksplorator i ponowne zalogowanie."));
             }
+        }
+
+        if (definition.UndoWarnings.Count > 0)
+        {
+            if (definition.Kind != TweakKind.Tweak || !definition.Reversible)
+            {
+                Add("undo-warnings", L.T("Pole undoWarnings jest dozwolone tylko dla pozycji, którą da się cofnąć (kind=tweak, bez reversible=false)."));
+            }
+            else if (definition.UndoWarnings.Any(number => number < 1 || number > definition.Warnings.Count)
+                || definition.UndoWarnings.Distinct().Count() != definition.UndoWarnings.Count)
+            {
+                Add("undo-warnings", L.F("Pole undoWarnings: numery od 1 do {0} (liczba ostrzeżeń w warnings), bez powtórzeń.", definition.Warnings.Count));
+            }
+        }
+
+        if (definition.OrganizationNotice is not null && definition.Kind != TweakKind.Tweak)
+        {
+            Add("organization-kind", L.T("Pole organizationNotice jest dozwolone tylko dla kind=tweak."));
         }
 
         if (definition.Editions is { } editions)
@@ -172,25 +188,6 @@ public static class CatalogValidator
         else
         {
             ValidateAction(definition, Add);
-        }
-    }
-
-    private static void ValidateBenefit(TweakDefinition definition, Action<string, string> add)
-    {
-        if (definition.Kind == TweakKind.Panel)
-        {
-            if (definition.Benefit is not null)
-            {
-                add("benefit", L.T("Panel nie może mieć benefit – sekcja „Co zyskasz” jest tylko dla tweaków i akcji."));
-            }
-        }
-        else if (string.IsNullOrWhiteSpace(definition.Benefit))
-        {
-            add("benefit", L.T("Brak opisu realnego zysku (benefit)."));
-        }
-        else if (definition.Benefit!.Length > BenefitMaxLength)
-        {
-            add("benefit", L.F("benefit ma {0} znaków (limit {1}).", definition.Benefit.Length, BenefitMaxLength));
         }
     }
 

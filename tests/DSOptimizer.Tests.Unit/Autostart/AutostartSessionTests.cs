@@ -406,7 +406,7 @@ public class AutostartSessionTests
             Assert.Null(report.Batch);
             var line = Assert.Single(report.Lines);
             Assert.Equal(GuiLogLevel.Warning, line.Level);
-            Assert.Equal("Wśród zaznaczonych jest pozycja, której nie można tak przełączyć – nic nie zmieniono. Odśwież listę.", line.Text);
+            Assert.Equal("Wśród zaznaczonych jest pozycja, której nie można tak przełączyć – nic nie zmieniono. Kliknij „Odśwież”.", line.Text);
         }
 
         Assert.Equal(GuiOperation.EnableAutostart, refusedState.Operation);

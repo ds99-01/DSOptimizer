@@ -85,16 +85,19 @@
     </Style>
   </UserControl.Resources>
 
-  <!-- Tytuł + Odśwież stan, grupy w dwóch kolumnach (przewijane), przyciski raportu przyklejone pod treścią -->
+  <!-- Tytuł z podtytułem + „Odśwież”, grupy w dwóch kolumnach (przewijane), przyciski raportu przyklejone pod treścią -->
   <DockPanel>
     <Grid DockPanel.Dock="Top" Margin="0,0,0,14">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="*" />
         <ColumnDefinition Width="Auto" />
       </Grid.ColumnDefinitions>
-      <TextBlock Style="{StaticResource PageTitleText}" Text="{l:T 'Specyfikacja'}" />
+      <StackPanel>
+        <TextBlock Style="{StaticResource PageTitleText}" Text="{l:T 'Specyfikacja'}" />
+        <TextBlock Style="{StaticResource SubText}" TextWrapping="Wrap" TextTrimming="None" Text="{l:T 'Dane tego komputera. Zmiany wybiera się na stronach w menu po lewej.'}" />
+      </StackPanel>
       <Button Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Style="{StaticResource SecondaryButton}"
-              Content="{l:T 'Odśwież stan'}" Tag="Refresh" Command="{Binding RefreshCommand}" />
+              Content="{l:T 'Odśwież'}" Tag="Refresh" Command="{Binding RefreshCommand}" />
     </Grid>
 
     <!-- Przyciski poza przewijaniem: zawsze widoczne, także przy długiej specyfikacji na 1024×720 -->

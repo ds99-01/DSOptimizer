@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/ux.taskbar-end-task.md sha256: a3de48c29fc4a68d2dc96e8a2c0fc929fc66d0ad99055459aa345ad8182e97fa -->
+<!-- source: docs/tweaks/ux.taskbar-end-task.md sha256: e65355278ce12a0734b93b5ad4db74d37c939c20fc1525790f11c495206a7470 -->
 
 # ux.taskbar-end-task – Add "End task" to the taskbar menu
 
@@ -12,6 +12,8 @@ In the program as a setting, risk: safe. A test on a 26H2 VM (Home and Pro) show
 
 ## Sources
 - https://learn.microsoft.com/en-us/windows/advanced-settings/ – MS Learn "Advanced Windows Settings" (2026-01-22): the toggle "Enable end task in taskbar by right click" in System > Advanced (25H2 and later; previously For developers).
+- https://blogs.windows.com/windowsdeveloper/2023/09/26/new-experiences-designed-to-make-every-developer-more-productive-on-windows-11/ – Microsoft, 2023-09-26, accessed 2026-12-30: you can close an app by right-clicking it on the taskbar, without opening Task Manager.
+- https://support.microsoft.com/en-us/servicing/os/windows-11/2024/07/july-25-2024-kb5040527-os-builds-22621-3958-and-22631-3958-preview – Microsoft, 2024-07-25, accessed 2026-12-30: "The End task option no longer shows a not responding dialog before it stops a task."
 - Test on 26H2 Home and Pro VMs, 2026-10-21 (build 26300.9457): mechanism read from the toggle in Settings and the change made through the registry API.
 
 ## Defaults on a fresh 26H2
@@ -23,8 +25,9 @@ Reading from the Home and Pro VMs, 2026-10-21: `TaskbarEndTask` **value missing*
 
 ## Risks and warnings
 - `risk=safe`, `suggested=false`.
-- Warnings in the catalog: "The "End task" entry appears after you sign in again (or after you restart File Explorer in "Repairs and tools")." and ""End task" ends the program's process; unsaved data in that program may be lost."
-- DSOptimizer doesn't restart File Explorer by itself (the `tools.restart-explorer` item does that). The note about data loss describes ending a process, not a measurement.
+- Warning in the catalog: "Unsaved data in a program you close with "End task" may be lost." "End task" ends the program's process.
+- The `effectAfter` = `explorerRestart` field says that the entry appears only after File Explorer restarts.
+- DSOptimizer doesn't restart File Explorer by itself (the `tools.restart-explorer` item does that). The warning about data loss describes ending a process, not a measurement.
 
 ## VM test
 Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-21 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version.

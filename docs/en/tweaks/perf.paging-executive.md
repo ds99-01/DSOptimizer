@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/perf.paging-executive.md sha256: 5465cd782768d25ea88fa3afd0d3e3aa9ab883c1264187b12c45ad530b0522ff -->
+<!-- source: docs/tweaks/perf.paging-executive.md sha256: 3603bab83ac903c63067bedb0c44841fda32c1fbfd15c83724d1251b8c4d89e9 -->
 
 # perf.paging-executive – Keep kernel and driver code in memory
 
@@ -23,11 +23,11 @@ Reading from the Home and Pro VMs (build 26300.9457), 2026-10-18 (Home = Pro):
 
 ## Detection and undo
 - Detection: registry only; value DWORD 1 -> `Applied`, any other or missing -> `NotApplied`. The real kernel state isn't available through any documented API, so `Applied` means "value set according to MS", not "measured effect". Apply returns `Applied` with the required restart flag (`requiresReboot`); `PendingReboot` only when detection after the write doesn't confirm the value.
-- Undo: restores the value from the snapshot in the journal. If the value wasn't there on some image, undo deletes it (`<RemoveEntry>` from the snapshot) instead of writing 0. The `original` fallback = 0 (confirmed by a VM reading).
+- Undo: restores the value from the snapshot in the journal. If the value wasn't there on some image, undo deletes it (`<RemoveEntry>` from the snapshot) instead of writing 0. The `original` fallback = 0 (confirmed by a VM reading). Undo also takes effect only after a restart.
 
 ## Risks and warnings
 - `risk=experimental`.
-- Warnings in the catalog: "Requires a computer restart." and "Part of the RAM stays permanently in use."
+- Warning in the catalog: "Part of the RAM stays permanently in use."
 - The MS sources are only archived (2003/2007) and mention a gain only on machines with a lot of memory and depending on the application. No evidence of a benefit on 26H2.
 - The previous version's description ("drastically speeds up syscalls") and the "32 GB RAM" threshold have no MS source, so they don't go into the catalog.
 

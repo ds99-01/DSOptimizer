@@ -26,6 +26,10 @@
       "en": "unknown field '{0}'"
     },
     {
+      "pl": "pole 'benefit' usunięto – cały opis pozycji wpisz w 'summary'",
+      "en": "the 'benefit' field was removed – put the whole item description in 'summary'"
+    },
+    {
       "pl": "pole '{0}' musi być tekstem",
       "en": "field '{0}' must be text"
     },
@@ -44,6 +48,10 @@
     {
       "pl": "pole '{0}' musi być tablicą tekstów",
       "en": "field '{0}' must be an array of text values"
+    },
+    {
+      "pl": "pole '{0}' musi być tablicą liczb całkowitych",
+      "en": "field '{0}' must be an array of integers"
     },
     {
       "pl": "pole '{0}' musi być tablicą obiektów",
@@ -98,6 +106,18 @@
       "en": "The effectAfter field cannot be combined with requiresReboot: restarting the computer covers File Explorer and signing in again."
     },
     {
+      "pl": "Pole organizationNotice jest dozwolone tylko dla kind=tweak.",
+      "en": "The organizationNotice field is allowed only for kind=tweak."
+    },
+    {
+      "pl": "Pole undoWarnings jest dozwolone tylko dla pozycji, którą da się cofnąć (kind=tweak, bez reversible=false).",
+      "en": "The undoWarnings field is allowed only for an item that can be undone (kind=tweak, without reversible=false)."
+    },
+    {
+      "pl": "Pole undoWarnings: numery od 1 do {0} (liczba ostrzeżeń w warnings), bez powtórzeń.",
+      "en": "The undoWarnings field: numbers from 1 to {0} (the number of warnings in warnings), without repeats."
+    },
+    {
       "pl": "Pole editions nie może być puste (pomiń je, by pozycja działała na wszystkich edycjach).",
       "en": "The editions field can't be empty (leave it out so the item works on all editions)."
     },
@@ -132,18 +152,6 @@
     {
       "pl": "handler '{0}' nie jest znany (dozwolone: {1}).",
       "en": "handler '{0}' isn't known (allowed: {1})."
-    },
-    {
-      "pl": "Panel nie może mieć benefit – sekcja „Co zyskasz” jest tylko dla tweaków i akcji.",
-      "en": "A panel can't have benefit – the \"What you gain\" section is only for tweaks and actions."
-    },
-    {
-      "pl": "Brak opisu realnego zysku (benefit).",
-      "en": "Missing description of the real gain (benefit)."
-    },
-    {
-      "pl": "benefit ma {0} znaków (limit {1}).",
-      "en": "benefit has {0} characters (limit {1})."
     },
     {
       "pl": "Tweak scope=user może zmieniać tylko HKCU\\.",
@@ -658,8 +666,8 @@
       "en": "{0} (preview {1})"
     },
     {
-      "pl": "Ochrona systemu jest wyłączona (HRESULT 0x80070422, błąd 1058).",
-      "en": "System Protection is turned off (HRESULT 0x80070422, error 1058)."
+      "pl": "Ochrona systemu jest wyłączona.",
+      "en": "System Protection is turned off."
     },
     {
       "pl": "Nie można odczytać listy punktów przywracania.",

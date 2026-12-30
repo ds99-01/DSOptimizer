@@ -6,10 +6,6 @@
       "en": "Search by name or publisher"
     },
     {
-      "pl": "Odśwież listę",
-      "en": "Refresh list"
-    },
-    {
       "pl": "Lista nie została jeszcze odczytana",
       "en": "The list hasn't been read yet"
     },
@@ -24,10 +20,6 @@
     {
       "pl": "Zaznaczona do usunięcia",
       "en": "Selected for removal"
-    },
-    {
-      "pl": "Niezaznaczona – kliknij dwukrotnie wiersz, żeby dodać",
-      "en": "Not selected – double-click the row to select it"
     },
     {
       "pl": "Szczegóły techniczne",
@@ -118,8 +110,8 @@
       "en": "A protected or blocked app can't be removed – nothing was changed."
     },
     {
-      "pl": "Kliknij dwukrotnie wiersz albo pole wyboru, żeby dodać do usunięcia.",
-      "en": "Double-click a row or checkbox to select it for removal."
+      "pl": "Zaznacz to, co chcesz usunąć.",
+      "en": "Select what you want to remove."
     },
     {
       "pl": "Zaznaczono {0} aplikację do usunięcia",
@@ -224,6 +216,38 @@
     {
       "pl": "Dla konta {0}.",
       "en": "For account {0}."
+    },
+    {
+      "pl": "Aplikacje ze Sklepu",
+      "en": "Store apps"
+    },
+    {
+      "pl": "Dla wszystkich kont na tym komputerze i z obrazu systemu",
+      "en": "For all accounts on this computer and from the Windows image"
+    },
+    {
+      "pl": "Dla zalogowanego konta",
+      "en": "For the signed-in account"
+    },
+    {
+      "pl": "Dla zalogowanego konta i z obrazu systemu, żeby nie wracały na nowych kontach",
+      "en": "For the signed-in account and from the Windows image, so they don't come back on new accounts"
+    },
+    {
+      "pl": "Dla zalogowanego konta; z obrazu systemu także {0} z {1}, żeby nie wracały na nowych kontach",
+      "en": "For the signed-in account; {0} of {1} also from the Windows image, so they don't come back on new accounts"
+    },
+    {
+      "pl": "Dla konta {0}",
+      "en": "For account {0}"
+    },
+    {
+      "pl": "Dla konta {0} i z obrazu systemu, żeby nie wracały na nowych kontach",
+      "en": "For account {0} and from the Windows image, so they don't come back on new accounts"
+    },
+    {
+      "pl": "Dla konta {0}; z obrazu systemu także {1} z {2}, żeby nie wracały na nowych kontach",
+      "en": "For account {0}; {1} of {2} also from the Windows image, so they don't come back on new accounts"
     },
     {
       "pl": "DSOptimizer działa na koncie {0}, innym niż zalogowane ({1}): aplikacje ze Sklepu zostaną usunięte dla wszystkich kont na tym komputerze i z obrazu systemu.",

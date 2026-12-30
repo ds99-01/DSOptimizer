@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.windows-tips.md sha256: 0580aed50ab864d66f1643b344f1c3e2c26ec6d991f5d91b105718875522a887 -->
+<!-- source: docs/tweaks/privacy.windows-tips.md sha256: bd98761ed9aa329d2ffbe1b2c1ed3835353d3ac5695fc83eb7ff671534f3f957 -->
 
 # privacy.windows-tips – Turn off Windows tips and suggestions
 
@@ -24,7 +24,7 @@ Reading from Home and Pro VMs, 2026-10-21: `SubscribedContent-338389Enabled` = *
 
 ## Risks and warnings
 - `risk=safe`, `suggested=true`.
-- No warnings in the catalog.
+- No warnings in the catalog. The item doesn't lock the checkbox (it writes the checkbox's value, not a policy); you can still change it by hand.
 
 ## VM test
 Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-21 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version.

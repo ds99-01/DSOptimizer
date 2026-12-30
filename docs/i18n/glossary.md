@@ -55,8 +55,8 @@ How to read the tables:
   interface does not use "tweak" either – it says "ustawienie" (setting).
 - **"seria" = batch.** Several selected items run one after another from one "Apply (N)", "Undo (N)", "Remove (N)"
   or "Install (N)" click. "Batch" is plain and short; "queue" suggests waiting, "series" sounds unnatural.
-- **"Co zyskasz" = What you gain.** Matches the README ("what it changes and what you gain") and keeps the friendly,
-  second-person tone of the Polish heading. "Benefits" was rejected as marketing-like.
+- **"ostrzeżenie" = warning, "uwaga" = note** (texts of an item). A warning names real harm and has a triangle; a note is
+  plain information. In item texts and their documents the two are never swapped.
 - **"Szczegóły techniczne" = Technical details.**
 - **"Wymagany restart." = Restart required.** "Restart" (not "reboot") as in Windows.
 - **"Uruchom ponownie teraz" = Restart now** – one shared text for restarting the program (language change) and the
@@ -133,7 +133,7 @@ How to read the tables:
 | Kopiuj / Kopiuj wszystko / Kopiuj wynik | Copy / Copy all / Copy result | |
 | Zapisz raport | Save report | Specification page |
 | Zapisz jako (okno Windows) | Save As | Windows file dialog title, set by Windows. unverified – title of the common Save dialog in English Windows 11 |
-| Odśwież / Odśwież stan / Odśwież listę | Refresh / Refresh status / Refresh list | |
+| Odśwież | Refresh | One label for the refresh button on every page |
 | Odznacz wszystko | Clear selection | "Clear" per Style rule 12 |
 | Pokaż wszystkie / Pokaż które | Show all / Show which ones | "Show which ones" = restart banner link to Change history |
 | Pokaż / Pokaż zaznaczone | Show / Show selected | List filter label; link in the series bar |
@@ -172,9 +172,9 @@ How to read the tables:
 | Zainstalowano (zgłoszone przez winget) | Installed (reported by winget) | Result (`InstalledUnverified`) |
 | Nie potwierdzono | Not confirmed | Result (`NotConfirmed`); also as a prefix: `Nie potwierdzono – ` → `Not confirmed – ` |
 | Nie wykonano | Not done | History state and prefix of install failures: `Nie wykonano – ` → `Not done – `. Checked in Stage 5 before every reason (38 entries); own program term, not a Windows name. |
-| Aktywna / Cofnięta / Przerwana | Active / Undone / Interrupted | Change history row states |
+| Zastosowana / Cofnięta / Przerwana | Applied / Undone / Interrupted | Change history row states; the filter stays "Aktywne" = Active, because it also covers waiting for restart, installed and removed |
 | Usunięta / Zainstalowana | Removed / Installed | Change history row states (apps) |
-| Czeka na restart / Czeka na ponowne uruchomienie. | Waiting for restart / Waiting for a restart. | |
+| Czeka na restart | Waiting for restart | Same words in the item row, the details panel and the change history |
 | W toku / w toku | In progress / in progress | |
 | Zakończono / Zakończono z błędem | Finished / Finished with an error | |
 | bezpieczne / ostrożnie / eksperymentalne | safe / caution / experimental | Risk levels, lower case because they are inserted after "Risk: " |
@@ -208,29 +208,38 @@ How to read the tables:
 | Sklep / Aplikacja ze Sklepu | Store / Store app | Short and long app kind; in sentences "from Microsoft Store" |
 | seria | batch | See Key decisions. "Anulowano serię" → "Batch canceled" |
 | zmiana / aktywna zmiana | change / active change | "3 active changes" |
-| Co zyskasz | What you gain | See Key decisions |
-| Co zmienia | What it changes | Detail panel heading |
 | Szczegóły / Szczegóły techniczne / Ukryj szczegóły techniczne | Details / Technical details / Hide technical details | |
 | Dziennik | Log | On-screen log panel; see Key decisions |
 | Rozwiń dziennik / Zwiń dziennik | Expand log / Collapse log | Button name of the log bar (collapsed to one line / expanded) |
 | plik logu | log file | |
 | Wysokość dziennika | Log height | Settings |
-| Sugerowane / Sugerowane do usunięcia | Suggested / Suggested for removal | |
+| Sugerowane / Sugerowana / Sugerowane do usunięcia | Suggested / Suggested / Suggested for removal | "Sugerowana" is the screen reader form for one item |
+| Pełny opis | Full description | Link to the item's page in the repository docs |
 | Zaznacz sugerowane | Select suggested | Przycisk dodaje do zaznaczenia widoczne sugerowane pozycje; program nie zaznacza ich sam. |
 | Chronione / Pozostałe | Protected / Other | App groups |
 | Wymagany restart. | Restart required. | Banner title |
 | `Wymagany restart. ` | `Restart required. ` | Trailing space kept (sentence continues) |
-| Restart po zmianie | Restart after change | Detail label; values "Required" / "Not required" / "Not needed" (Wymagany / Niewymagany / Niepotrzebny) |
+| Wymaga restartu / Bez cofania | Requires a restart / Can't be undone | Facts under the detail panel title, shown only when they apply |
+| Efekt po restarcie Eksploratora / Efekt po ponownym zalogowaniu | Takes effect after File Explorer restarts / Takes effect after you sign in again | Facts under the detail panel title, shown only when they apply |
 | Zadziała po ponownym uruchomieniu. | Takes effect after a restart. | Pattern for "zadziała (dopiero) po ponownym uruchomieniu komputera" → "takes effect (only) after the computer restarts" |
 | Komputer uruchomi się ponownie. Zapisz pracę w otwartych programach. | The computer will restart. Save your work in open programs. | Restart confirmation |
 | Przygotowanie… | Preparing… | Progress stage, not the page name |
 | Krok {0} z {1} / Dalej: {0} | Step {0} of {1} / Next: {0} | Long repair window |
 | krok {0} z {1} / Aplikacja {0} z {1} | step {0} of {1} / App {0} of {1} | Batch window subtitle (lower case "step" as in Polish) |
-| W serii / Nie w serii | In the batch / Not in the batch | Detail panel line |
+| Zaznaczona / Zaznaczona do cofnięcia | Selected / Selected to undo | Facts under the detail panel title |
 | Przebieg | Events | Change history detail section: the journal events of one entry |
-| Polecenie / Gdzie / Zmiana | Command / Where / Change | Technical details labels in the confirmation window; "{0} na {1}" = "{0} to {1}" |
+| Polecenie / Gdzie / Zmiana / Cofnięcie | Command / Where / Change / Undo | Technical details labels in the confirmation window and the detail panel; "{0} na {1}" = "{0} to {1}" |
+| przywraca stan sprzed zmiany | restores the state from before the change | "Undo" line in the technical details |
+| usługa zatrzymana / (wartość domyślna) / {0}: usunięta | service stopped / (default value) / {0}: removed | "Where" and "Change" lines in the technical details |
 | Cofanie | Undo | Confirmation window fact name (whether the change can be undone) |
-| Wymagany dla {N} pozycji / Niepotrzebny | Required for {N} items / Not needed | Confirmation window "Restart" fact |
+| Wymagany dla {N} pozycji / Niepotrzebny | Required for {N} items / Not needed | Confirmation window "Restart" fact; "Not needed; 2 changes show after you sign in again" |
+| {N} zmian widać po restarcie Eksploratora / po ponownym zalogowaniu | {N} changes show after File Explorer restarts / after you sign in again | Second part of the "Restart" fact; "{N} zmian czeka na restart Eksploratora." = "{N} changes are waiting for File Explorer to restart." in the banner and the batch result |
+| Nie powstanie – ochrona systemu jest wyłączona | Won't be created – System Protection is turned off | "Restore point" fact in the confirmation window |
+| Ustawienia Windows (fakt) | Windows Settings | Confirmation window fact with the notice about management by an organization; the "Microsoft Edge" fact next to it isn't translated |
+| traktuje ustawienia jako narzucone przez organizację | treats the settings as managed by your organization | Fixed sentence of the program about Edge policies; the Windows notice is "niektórymi ustawieniami zarządza organizacja" (Catalog) |
+| Aplikacje ze Sklepu (fakt) / z obrazu systemu | Store apps / from the Windows image | Removal confirmation fact: from which accounts the apps disappear |
+| Zakres | Scope | Confirmation window fact: how many changes are for the account and how many for the whole computer |
+| Przeczytaj przed zastosowaniem / Przeczytaj przed cofnięciem / Pozostałe | Read before applying / Read before undoing / Other items | Sections of the confirmation window; the "Pozostałe" app group stays "Other" |
 | Ukryte przez filtr: {0} | Hidden by the filter: {0} | Note under the list |
 | Skopiowano adres / Skopiowano ścieżkę | Address copied / Path copied | Log lines after copying to the clipboard |
 | Nieoczekiwany błąd | Unexpected error | Log and result messages |
@@ -239,12 +248,13 @@ How to read the tables:
 | Anulowano | Canceled | US spelling, as in "Batch canceled" |
 | detekcja (stanu) | status check | "Detekcja … przerwana" → "Status check of … was interrupted"; same word as in "Unknown (check failed)" |
 | Zaznaczono {N} pozycji | {N} items selected | Selection bar; plural rule 8 |
-| Kliknij dwukrotnie wiersz albo pole wyboru, … | Double-click a row or checkbox, … | "pole wyboru" = checkbox |
+| Zaznacz to, co chcesz … (zmienić, zainstalować, usunąć) | Select what you want to … | Hint in the selection bar when nothing is selected; the same pattern on every page |
+| pole wyboru | checkbox | |
 | Nie udało się … | Couldn't … | Style rule 4 |
 | nic nie zmieniono | nothing was changed | Common ending after " – " |
 | Trwa inna operacja – spróbuj za chwilę. | Another operation is in progress – try again in a moment. | |
 | Brak wyników / Nic nie pasuje do „{0}”. | No results / Nothing matches "{0}". | |
-| konto / zalogowane konto / wszystkie konta | account / signed-in account / all accounts | Style rule 11; "bieżące konto" → signed-in account ("for the signed-in account"); "current account" only in the fallback "Applies to the current account." (account name unknown; the process may run as a different account than the signed-in one) |
+| konto / zalogowane konto / wszystkie konta | account / signed-in account / all accounts | Style rule 11; "bieżące konto" → signed-in account ("for the signed-in account"); "current account" only in the confirmation window when the account name is unknown ("the current account", "Applies to the current account."; the process may run as a different account than the signed-in one) |
 | cały komputer | whole PC | Change history "Account" column. Exception to the "computer, not PC" rule: the column fits about 11 characters, and "whole computer" was cut to "whole comput…" next to "dso" even in a 1600 px window. |
 | obraz systemu | Windows image | Store apps provisioned for new accounts, as in [Remove-AppxProvisionedPackage](https://learn.microsoft.com/en-us/powershell/module/dism/remove-appxprovisionedpackage) ("removes app packages (.appx) from a Windows image"). Not "system image": in English Windows that is a backup (System Image Recovery). |
 | deinstalator / instalator | uninstaller / installer | "manufacturer's uninstaller" |
@@ -337,9 +347,9 @@ How to read the tables:
 | potok / Job Object | pipe / Job Object | Process plumbing in Windows layer errors; "Job Object" kept as the Windows name |
 | Ponowne uruchomienie programu: {0} | Restarting the program: {0} | Startup log line before the program restarts itself |
 | Ostatnie sprawdzenie: {0} | Last check: {0} | Category subtitle after a status check: "Last check: 14:05" (24-hour time in both languages) |
+| uruchamiane od razu po potwierdzeniu, bez cofania | run right after you confirm, can't be undone | Note next to the header of a section with actions ("Repairs run right after you confirm, can't be undone") |
 | Akcje (sekcja listy) | Actions | Section header in the item list (actions and panels), next to "Ustawienia" = Settings (see Pages and menu) |
 | Identyfikator / identyfikator aplikacji / identyfikator pakietu | ID / app ID / package ID | Detail panel label and command-line messages ("Invalid app ID '{0}'", "separate IDs with a comma"); `<id>` stays lower case in the syntax line |
-| Dostępne / Niedostępne / Nie dotyczy | Available / Not available / Not applicable | Detail panel "Undo" values |
 | Administrator | Administrator | Brand bar badge: the program runs as administrator |
 | {0}, użytkownik {1} | {0}, user {1} | Brand bar: "PC-1, Windows 11 Pro 26100.1, user Dawid" |
 | DSOptimizer – uwaga / DSOptimizer – błąd | DSOptimizer – warning / DSOptimizer – error | Startup and error message box titles |
@@ -373,15 +383,20 @@ How to read the tables:
 
 ## Catalog
 
-Rules for the texts of catalog items (title, "What you gain", "What it changes", technical details, warnings) and of
-the app lists. The English texts follow the same copy rules as the Polish ones; the repository tests check every
+Rules for the texts of catalog items (title, one description, warnings, notes, technical details) and of the app
+lists. The English texts follow the same copy rules as the Polish ones; the repository tests check every
 translated field.
 
 | Polski | English | Notes/source |
 |---|---|---|
-| Co zyskasz | What you gain | Heading of the benefit field (see Key decisions) |
-| Co zmienia | What it changes | Heading of the description field |
-| Szczegóły techniczne | Technical details | Collapsed section with the technical description |
+| Szczegóły techniczne | Technical details | Collapsed section with the `description` field and the table "Where / Change / Undo / ID" |
+| Zysk niepotwierdzony – … | The benefit is unconfirmed – … | Start of the second sentence of a description when no gain was shown; the reason follows the dash |
+| Według Microsoftu … / Według Windows … | According to Microsoft, … / According to Windows, … | A statement of Microsoft or a Windows label that the program doesn't confirm itself |
+| Microsoft odradza tę zmianę / Microsoft nie zaleca … | Microsoft advises against this / Microsoft doesn't recommend … | Warnings; "odradza" only when the source says so directly |
+| Microsoft nie opisuje … | Microsoft doesn't document … / Microsoft doesn't describe … | "document" for a setting or service, "describe" for an effect |
+| Potrzebny internet. | Needs internet. | Notes; the longer "Wymaga internetu." stays "Requires an internet connection." |
+| nie da się przerwać | can't be stopped | Notes and warnings of long repairs |
+| Na nowej instalacji Windows … jest zwykle już wyłączony. | On a new Windows installation … is usually already off. | Notes |
 
 - **Quoting another item.** When a text refers to another catalog item by its title (Polish „Ochrona systemu”), the
   English text quotes the English title of that item exactly, in straight double quotes. The test
@@ -390,13 +405,14 @@ translated field.
   Windows 11 exactly, as in the "Windows names" table below; a new Windows term goes there with its source address.
 - **Identifiers stay as they are:** registry paths, service names, cmdlets, file names, `shell:::{GUID}` and `0x…`
   codes are copied character for character. Product names (titles of the install list) are not translated.
-- **Limits are the same as in Polish:** title up to 60 characters, summary up to 160, "What you gain" up to 220
-  characters and 2 sentences, at most 2 warnings of up to 140 characters each. The restart warning and the "can't be
-  undone" warning stay among the warnings in English too.
+- **Limits (words, Polish / English):** `summary` 20 / 25, warning 16 / 20, note 14 / 18, `description` 40 / 50; also
+  title up to 60 characters, `summary` up to 160, warning up to 140, at most 2 warnings (1 for a safe setting) and 2 notes.
 - **Not in visible texts:** measurements, test machines, Windows build numbers, dates of checks and quotes from
   Microsoft – the same forbidden phrases as in Polish.
-- **Warnings** are the short notes that change the decision (restart, no undo, something stops working); the
-  interface has no heading for them, so there is no fixed term.
+- **Warnings and notes** have no heading in the interface. A warning names only real harm (data loss, weaker protection,
+  something stops working, no undo or incomplete undo, Microsoft advises against it); a note tells about time, scope or a surprise.
+- **Said by the program, not by the texts:** a restart, File Explorer, signing in again, the organization notice and the
+  account come from the item's data, so descriptions, warnings and notes don't repeat them.
 
 ### Catalog – system panels
 
@@ -467,7 +483,6 @@ separator of the Polish text (">"), and use the English page names exactly.
 | Eksplorator (restart) | File Explorer | "restarting File Explorer", "after File Explorer restarts" (see Windows names) |
 | ponowne zalogowanie | sign in again | Style rule 11: "after you sign in again" |
 | od następnego logowania | at the next sign-in | Style rule 11; Startup apps results: "takes effect at the next sign-in" |
-| Wymaga restartu komputera. | Requires a computer restart. | Restart warning of items with "Restart required" |
 | Opcje Eksploratora plików | File Explorer Options | Control Panel window, canonical name Microsoft.FolderOptions. unverified – labels read from Windows 11 26H2 in English and Polish (UI Automation, 2026-11-07). |
 | Pokaż powiadomienia dostawcy synchronizacji / powiadomienia dostawcy synchronizacji | Show sync provider notifications / sync provider notifications | Checkbox in File Explorer Options. unverified – same source as "File Explorer Options". |
 | ekran blokady | lock screen | Windows term; [Windows spotlight](https://learn.microsoft.com/en-us/windows/configuration/windows-spotlight/) describes spotlight on the lock screen |
@@ -496,7 +511,7 @@ separator of the Polish text (">"), and use the English page names exactly.
 | przycisk „Czat” (Copilot w Edge) | the "Chat" button (Copilot in Edge) | Edge toolbar button; [Microsoft365CopilotChatIconEnabled](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/microsoft365copilotchaticonenabled) ("Copilot doesn't appear in the toolbar"). unverified – labels read from Edge in English and Polish (UI Automation, 2026-11-07). |
 | pasek narzędzi (Edge) | toolbar | Same source ("the toolbar") |
 | pasek boczny (Edge) | sidebar | [HubsSidebarEnabled](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/hubssidebarenabled) ("the Sidebar"); `privacy.edge-copilot` doesn't set this policy |
-| wyszukiwanie w historii tylko dosłowne | history search by exact match only | [EdgeHistoryAISearchEnabled](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/edgehistoryaisearchenabled) ("exact match (verbatim) searches in their history") |
+| wyszukiwanie w historii przestaje rozumieć synonimy i literówki / tylko dosłowne | history search no longer understands synonyms or typos / by exact match only | [EdgeHistoryAISearchEnabled](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/edgehistoryaisearchenabled) ("exact match (verbatim) searches in their history") |
 | profil Edge zalogowany kontem Microsoft Entra | Edge profile signed in with a Microsoft Entra account | [CopilotPageContext](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/copilotpagecontext) ("Microsoft Entra ID profiles in Microsoft Edge") |
 | funkcje AI Notatnika | Notepad's AI features / AI features in Notepad | [Manage AI features in Notepad](https://learn.microsoft.com/en-us/windows/client-management/manage-notepad) ("To disable AI features in Notepad") |
 | przycisk „Narzędzia do pisania” (Notatnik) | the "Writing tools" button (Notepad) | Notepad button with AI tools. unverified – labels read from Notepad 11.2605.34.0 in English and Polish (UI Automation, 2026-11-07). |
@@ -531,7 +546,7 @@ the Polish text sometimes uses a descriptive name, the English text then uses th
 | aplikacja producenta / asystent producenta | the manufacturer's app / the manufacturer's assistant | Manufacturer tools (Lenovo, ASUS, Acer, HP, Dell) |
 | wersja próbna antywirusa … preinstalowana przez producenta komputera | trial version of the … antivirus, preinstalled by the computer manufacturer | |
 | Własny deinstalator potrafi zostawić resztki. | Its own uninstaller can leave leftovers behind. | |
-| Instaluje się tylko dla bieżącego konta Windows. | Installs only for the signed-in Windows account. | Install list warning (`catalog-apps.json`); Style rule 11 |
+| Instaluje się tylko dla bieżącego konta Windows. | Installs only for the signed-in Windows account. | Last sentence of the install list description (`catalog-apps.json`); Style rule 11 |
 | pakiet aplikacji / menu kontekstowe | app package / context menu | Install list warnings ("Also adds the … app package") |
 | Autostart (wszystkich kont) | Startup (for all accounts) | RustDesk warning: the Startup folder |
 
@@ -563,7 +578,7 @@ Titles of the "Repairs" items (other texts quote them exactly) and the terms of 
 | Utwórz punkt przywracania teraz / Ochrona systemu | Create a restore point now / System Protection | Item titles; both are quoted in warnings of the other item |
 | Sprawdź i napraw pliki systemowe / Wyczyść dysk / Usuń poprzednią instalację Windows | Check and repair system files / Clean up the disk / Remove the previous Windows installation | Item titles; "Clean up the disk" is the program's own item, not the Windows tool Disk Cleanup |
 | Napraw winget (Instalator aplikacji) / Napraw Microsoft Store na tym koncie | Repair winget (App Installer) / Repair Microsoft Store on this account | Item titles; "Repair winget" as in "Go to: Repair winget" |
-| Bez cofania – … / Bez cofania w DSOptimizerze – … | No undo – … / No undo in DSOptimizer – … | Uniform start of the "no undo" sentence in repair descriptions and warnings |
+| Bez cofania (w opisach pozycji) | No undo | Only in `docs/en/tweaks`; the program says "Can't be undone" (Concepts) |
 | skutku nie potwierdzono | the effect wasn't confirmed | Script messages after a failed verification; see "odczyt zwrotny" = verification ("(odczyt zwrotny)" = "(verified)") |
 | Sukces dopiero po … | It counts as success only after … | Descriptions |
 | pamięć DNS | DNS cache | [Clear-DnsClientCache](https://learn.microsoft.com/en-us/powershell/module/dnsclient/clear-dnsclientcache) ("Clears the contents of the DNS client cache") |
@@ -638,7 +653,7 @@ come from the template `docs/en/tweaks/README.md`, in the same order as in Polis
 | Polski | English | Notes/source |
 |---|---|---|
 | Werdykt 26H2 | Verdict for 26H2 | Template heading |
-| Co zmienia | What it changes | Template heading; same as the detail panel heading (Concepts) |
+| Co zmienia | What it changes | Template heading |
 | Źródła | Sources | Template heading |
 | Wartości domyślne na świeżym 26H2 | Defaults on a fresh 26H2 | Template heading |
 | Detekcja i undo | Detection and undo | Template heading |
@@ -663,6 +678,7 @@ come from the template `docs/en/tweaks/README.md`, in the same order as in Polis
 | Hint co do listy i polecenia, nie dowód skutku | A hint for the list and the command, not evidence of the effect | WinUtil source line |
 | Bez ostrzeżeń w katalogu. | No warnings in the catalog. | "Risks and warnings" |
 | Ostrzeżenie w katalogu: / Ostrzeżenia w katalogu: | Warning in the catalog: / Warnings in the catalog: | "Risks and warnings"; not "Catalog warning(s)" |
+| Uwaga w katalogu: / Uwagi w katalogu: | Note in the catalog: / Notes in the catalog: | "Risks and warnings"; the `notes` field |
 | Poza uwagami w programie (w szczegółach technicznych albo tylko tutaj) | Beyond the notes in the program (in the technical details or only here) | Recurring sentence in "Risks and warnings" |
 | skutek uboczny / odmowa (przed zmianą) | side effect / refusal | |
 | Przebieg łącznie: | Whole run: | Intro of the run summary in "VM test" |

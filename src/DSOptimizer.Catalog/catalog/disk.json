@@ -7,13 +7,13 @@
     "category": "disk",
     "kind": "tweak",
     "title": "Wyłącz hibernację",
-    "summary": "Wyłącza hibernację i usuwa plik hibernacji z dysku C: – Szybkie uruchamianie przestaje działać.",
-    "benefit": "Odzyskujesz miejsce na dysku C: zajmowane przez plik hibernacji.",
-    "description": "Wywołuje powercfg /hibernate off. Stan jest odczytywany przez udokumentowane API zasilania (CallNtPowerInformation, SYSTEM_POWER_CAPABILITIES) i wartość HibernateEnabled, bez parsowania tekstu. Na sprzęcie bez obsługi hibernacji pozycja jest niedostępna i niczego nie zapisuje. Bez hibernacji nie działa też hybrydowy stan uśpienia. Cofnięcie (powercfg /hibernate on) włącza hibernację z domyślnymi ustawieniami, jeśli była włączona przed zmianą.",
+    "summary": "Na dysku C: odzyskujesz miejsce zajmowane przez plik hibernacji.",
+    "description": "Używa polecenia powercfg /hibernate off. Na komputerze bez obsługi hibernacji pozycja jest niedostępna. Cofnięcie włącza hibernację z domyślnymi ustawieniami; poprzedniego typu i rozmiaru pliku DSOptimizer nie zapisuje. Działania na komputerze z hibernacją nie sprawdzono.",
     "risk": "experimental",
     "scope": "machine",
     "warnings": [
-      "Znika hibernacja i Szybkie uruchamianie, a na laptopie rozładowanie baterii w uśpieniu grozi utratą niezapisanych danych."
+      "Bez hibernacji brak zasilania w uśpieniu (np. rozładowana bateria laptopa) grozi utratą niezapisanych danych.",
+      "Przestają działać Szybkie uruchamianie i hybrydowy stan uśpienia."
     ],
     "script": {
       "detect": [
@@ -175,15 +175,13 @@
     "category": "disk",
     "kind": "tweak",
     "title": "Wyłącz zapisywanie czasu ostatniego dostępu do plików",
-    "summary": "Windows przestaje zapisywać, kiedy ostatnio otwarto każdy plik.",
-    "benefit": "Dysk dostaje mniej drobnych zapisów przy każdym otwarciu pliku.",
-    "description": "NtfsDisableLastAccessUpdate = 0x80000001 (tryb zarządzany przez użytkownika, aktualizacje wyłączone) zamiast domyślnego 0x80000002 (zarządzany przez system, aktualizacje włączone) w HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem – tę samą wartość zapisuje fsutil behavior set disablelastaccess 1. Stan jest odczytywany z dolnych 2 bitów wartości: tryby 1 i 3 oznaczają zastosowaną zmianę. Microsoft wymaga restartu, choć samo fsutil podaje, że zmiana działa od razu. Cofnięcie przywraca dokładnie poprzednią wartość albo jej brak.",
+    "summary": "Windows przestaje zapisywać, kiedy ostatnio otwarto każdy plik. Zysk niepotwierdzony – szybkości dysku nie sprawdzono.",
+    "description": "Zapisuje tę samą wartość rejestru co polecenie fsutil behavior set disablelastaccess 1. Skutku na samych plikach nie sprawdzono.",
     "risk": "safe",
     "scope": "machine",
     "requiresReboot": true,
     "warnings": [
-      "Wymaga restartu komputera.",
-      "Programy korzystające z czasu ostatniego dostępu (kopie zapasowe, skrypty porządkujące) dostaną nieaktualne dane."
+      "Programy, które sprawdzają czas ostatniego dostępu (np. kopie zapasowe, skrypty porządkujące), dostaną nieaktualne dane."
     ],
     "script": {
       "detect": [
@@ -441,13 +439,15 @@
     "category": "disk",
     "kind": "tweak",
     "title": "Wyłącz tworzenie krótkich nazw plików 8.3",
-    "summary": "Nowe pliki na dodatkowych dyskach i partycjach nie dostają krótkiej nazwy w stylu DOS (np. PROGRA~1).",
-    "benefit": "Windows nie utrzymuje już zgodności, z której korzystają tylko bardzo stare programy. Dysk C: zwykle ma to wyłączone od instalacji.",
-    "description": "NtfsDisable8dot3NameCreation = 1 (wyłączone dla wszystkich woluminów) zamiast domyślnego 2 (ustawienie osobno dla każdego woluminu) w HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem. Wolumin C: ma zwykle krótkie nazwy wyłączone już od instalacji (flaga woluminu), więc zmiana obejmuje głównie nowe i dodatkowe woluminy, także dyski podłączane później. Dotyczy tylko nowych nazw – istniejące nazwy 8.3 zostają. Cofnięcie przywraca poprzednią wartość.",
+    "summary": "Nowe pliki na dodatkowych dyskach nie dostają drugiej, krótkiej nazwy (np. PROGRA~1). Zysk niepotwierdzony – szybkości dysku nie sprawdzono.",
+    "description": "Obejmuje też partycje i dyski podłączone później. Krótkie nazwy istniejących plików zostają. Pliki utworzone w międzyczasie nie dostaną ich nawet po cofnięciu. Skutku na samych plikach nie sprawdzono.",
     "risk": "caution",
     "scope": "machine",
     "warnings": [
-      "Starsze programy i instalatory, które używają krótkich nazw, mogą przestać działać."
+      "Starsze programy, instalatory i kopie zapasowe, które używają krótkich nazw, mogą przestać działać."
+    ],
+    "notes": [
+      "Na dysku C: krótkie nazwy są zwykle wyłączone już od instalacji Windows."
     ],
     "registry": [
       {
@@ -467,13 +467,15 @@
     "category": "disk",
     "kind": "tweak",
     "title": "Wyłącz rezerwę miejsca na aktualizacje",
-    "summary": "Windows przestaje trzymać na dysku C: zarezerwowane miejsce na aktualizacje.",
-    "benefit": "Odzyskujesz miejsce na dysku C:, które Windows trzyma na aktualizacje – kilka GB.",
-    "description": "Set-WindowsReservedStorageState -State Disabled; stan jest odczytywany przez (Get-WindowsReservedStorageState).ReservedStorageState. W trakcie serwisowania systemu (oczekująca aktualizacja) operacja kończy się błędem z komunikatem Microsoftu i niczego nie zmienia. Cofnięcie przywraca poprzedni stan rezerwy; w rejestrze zostaje wtedy wartość ReserveManager\\MiscPolicyInfo, której wcześniej nie było.",
+    "summary": "Na dysku C: odzyskujesz miejsce, które Windows trzyma na aktualizacje.",
+    "description": "Rozmiaru rezerwy nie sprawdzono. Używa polecenia Set-WindowsReservedStorageState. Po cofnięciu w rejestrze zostaje wartość ReserveManager\\MiscPolicyInfo, której wcześniej nie było.",
     "risk": "caution",
     "scope": "machine",
     "warnings": [
       "Przy małej ilości wolnego miejsca aktualizacje mogą częściej kończyć się błędem."
+    ],
+    "notes": [
+      "Gdy Windows ma niedokończoną aktualizację, zmiana kończy się błędem i niczego nie zmienia."
     ],
     "script": {
       "detect": [

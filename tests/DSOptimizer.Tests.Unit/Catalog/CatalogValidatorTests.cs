@@ -18,7 +18,6 @@ public class CatalogValidatorTests
         Kind = TweakKind.Tweak,
         Title = "T",
         Summary = "Opis dla człowieka.",
-        Benefit = "Co realnie zyskujesz.",
         Risk = RiskLevel.Safe,
         Scope = TweakScope.Machine,
         Registry = new[]
@@ -34,7 +33,6 @@ public class CatalogValidatorTests
         Kind = TweakKind.Action,
         Title = "A",
         Summary = "Opis dla człowieka.",
-        Benefit = "Co realnie zyskujesz.",
         Risk = RiskLevel.Safe,
         Scope = TweakScope.Machine,
         Script = new ScriptSet { Apply = "Write-Output ok" },
@@ -112,38 +110,29 @@ public class CatalogValidatorTests
         => Assert.Empty(CatalogValidator.Validate(new[] { Valid() with { Summary = new string('a', CatalogValidator.SummaryMaxLength) } }));
 
     [Fact]
-    public void Validate_TweakWithoutBenefit_Error()
+    public void OrganizationNotice_OnlyForTweaks()
     {
-        Assert.Contains("benefit", Rules(Valid() with { Benefit = null }));
-        Assert.Contains("benefit", Rules(Valid() with { Benefit = string.Empty }));
+        Assert.Empty(Rules(Valid() with { OrganizationNotice = OrganizationNotice.Edge }));
+        Assert.Equal(new[] { "organization-kind" }, Rules(ValidAction() with { OrganizationNotice = OrganizationNotice.Settings }));
+        Assert.Equal(new[] { "organization-kind" }, Rules(ValidPanel() with { OrganizationNotice = OrganizationNotice.Settings }));
     }
 
+    /// <summary>Numer spoza listy wskazywałby ostrzeżenie, którego nie ma, więc okno cofania przemilczałoby szkodę.</summary>
     [Fact]
-    public void Validate_ActionWhitespaceBenefit_Error()
-        => Assert.Contains("benefit", Rules(ValidAction() with { Benefit = "   " }));
-
-    [Fact]
-    public void Validate_Benefit221_Error()
+    public void UndoWarnings_PointToExistingWarningsOfUndoableTweak()
     {
-        var error = Assert.Single(CatalogValidator.Validate(new[] { Valid() with { Benefit = new string('a', CatalogValidator.BenefitMaxLength + 1) } }));
-        Assert.Equal("benefit", error.Rule);
-        Assert.Contains("221", error.Message, StringComparison.Ordinal);
-        Assert.Contains("220", error.Message, StringComparison.Ordinal);
-    }
+        var two = Valid() with { Warnings = new[] { "Pierwsze.", "Drugie." } };
+        var expected = new[] { "undo-warnings" };
 
-    [Fact]
-    public void Validate_Benefit220_Ok()
-    {
-        Assert.Equal(220, CatalogValidator.BenefitMaxLength);
-        Assert.Empty(CatalogValidator.Validate(new[] { ValidAction() with { Benefit = new string('a', CatalogValidator.BenefitMaxLength) } }));
-    }
-
-    [Fact]
-    public void Validate_PanelWithBenefit_Error()
-    {
-        Assert.Contains("benefit", Rules(ValidPanel() with { Benefit = "Zysk." }));
-        Assert.Contains("benefit", Rules(ValidPanel() with { Benefit = " " }));
-        Assert.Empty(Rules(ValidPanel()));
+        Assert.Empty(Rules(two with { UndoWarnings = new[] { 2 } }));
+        Assert.Empty(Rules(two with { UndoWarnings = new[] { 1, 2 } }));
+        Assert.Equal(expected, Rules(two with { UndoWarnings = new[] { 0 } }));
+        Assert.Equal(expected, Rules(two with { UndoWarnings = new[] { 3 } }));
+        Assert.Equal(expected, Rules(two with { UndoWarnings = new[] { 2, 2 } }));
+        Assert.Equal(expected, Rules(Valid() with { UndoWarnings = new[] { 1 } }));
+        Assert.Equal(expected, Rules(two with { Reversible = false, UndoWarnings = new[] { 1 } }));
+        Assert.Equal(expected, Rules(ValidAction() with { Warnings = two.Warnings, UndoWarnings = new[] { 1 } }));
+        Assert.Equal(expected, Rules(ValidPanel() with { Warnings = two.Warnings, UndoWarnings = new[] { 1 } }));
     }
 
     [Fact]

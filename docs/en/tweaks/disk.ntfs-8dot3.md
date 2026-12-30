@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/disk.ntfs-8dot3.md sha256: 80ef9e295ccf0aab3f2a9774851e1d56269adf275fd3618876161b25ba51fdfd -->
+<!-- source: docs/tweaks/disk.ntfs-8dot3.md sha256: 74c5584593cb43e513b2ddc89d95bdb5c7f55e68a01ae8c51158cc9df47e25a9 -->
 
 # disk.ntfs-8dot3 – Turn off creating 8.3 short file names
 
@@ -29,7 +29,7 @@ Reading from Home and Pro VMs (build 26300.9457), 2026-10-18 (Home = Pro):
 
 ## Risks and warnings
 - `risk=caution`.
-- Warning in the catalog: "Older programs and installers that rely on short names may stop working."
+- Warning in the catalog: "Older programs, installers and backups that rely on short names may stop working." Note in the catalog: "On the C: drive, short names have usually been off since Windows was installed."
 - Backups that refer to 8.3 names may stop working too; the change only affects new names, and on a fresh 26H2 it changes nothing for C:.
 - Value 1 also applies to external volumes connected later.
 - `requiresReboot` = false: MS doesn't state a restart requirement for `disable8dot3` (a conclusion from the missing sentence in the documentation, unconfirmed on a VM).

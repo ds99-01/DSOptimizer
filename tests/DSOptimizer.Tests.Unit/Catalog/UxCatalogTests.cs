@@ -54,10 +54,17 @@ public class UxCatalogTests
         Assert.Equal(RegValue.FromString("400"), entry.Original);
         // Pomiar 2026-12-28 (Pro i Home): restart Eksploratora nic nie zmienia, skutek jest po ponownym zalogowaniu.
         Assert.Equal(EffectAfter.SignIn, def.EffectAfter);
-        var warning = Assert.Single(def.Warnings);
-        Assert.Contains("po ponownym zalogowaniu", warning, StringComparison.Ordinal);
-        Assert.Contains("restart Eksploratora nie wystarczy", warning, StringComparison.Ordinal);
+        Assert.Empty(def.Warnings);
+        Assert.Contains("po wylogowaniu i ponownym zalogowaniu: Windows czyta tę wartość przy logowaniu, a restart Eksploratora nic nie zmienia", Doc(def.Id), StringComparison.Ordinal);
+        // Które programy ignorują ustawienie, nie sprawdzono, więc skutek nie jest obiecany wszędzie.
+        Assert.Equal(new[] { "Część programów może to ustawienie ignorować." }, def.Notes);
     }
+
+    private static string Doc(string id) => File.ReadAllText(RepoRoot.Combine("docs", "tweaks", id + ".md"), Encoding.UTF8);
+
+    /// <summary>Wszystkie teksty pozycji poza tytułem, razem z uwagami: zakaz ma widzieć zdanie w każdym polu.</summary>
+    private static string AllText(TweakDefinition def)
+        => string.Join(" ", new[] { def.Summary, def.Description }.Concat(def.Warnings).Concat(def.Notes));
 
     [Fact]
     public void GameDvrUser_IsNotPortedButDocumented()
@@ -80,6 +87,26 @@ public class UxCatalogTests
         Assert.Equal("AllowGameDVR", entry.Name);
         Assert.Equal(RegValue.FromDWord(0), entry.Value);
         Assert.Equal(RegValue.Absent, entry.Original);
+    }
+
+    /// <summary>Egzekwowania polityki nie sprawdzono, a Microsoft opisuje ją tylko dla Windows 10 bez Home: pozycja mówi to wprost.</summary>
+    [Fact]
+    public void GameDvrPolicy_SaysEffectIsNotConfirmed()
+    {
+        var def = Get("ux.game-dvr-policy");
+        Assert.Contains("skutku nie potwierdzono", def.Summary, StringComparison.Ordinal);
+        Assert.Contains("Pasek gier zostaje", def.Summary, StringComparison.Ordinal);
+        Assert.Equal(
+            new[]
+            {
+                "W Windows 11 i w edycji Home blokada może nie działać.",
+                "W Ustawieniach może pojawić się komunikat, że niektórymi ustawieniami zarządza organizacja.",
+            },
+            def.Notes);
+        Assert.Null(def.OrganizationNotice);
+        Assert.Contains("działa tylko w Windows 10, w edycjach Pro i wyższych", def.Description, StringComparison.Ordinal);
+        Assert.Contains("„The policy is only enforced in Windows 10 for desktop”", Doc(def.Id), StringComparison.Ordinal);
+        Assert.Contains("**Nie testowano**, czy polityka jest egzekwowana na 26H2 Home/Pro", Doc(def.Id), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -135,41 +162,55 @@ public class UxCatalogTests
     public void ClassicContextMenu_TextStaysWithinObservation()
     {
         var def = Get("ux.classic-context-menu");
-        var text = def.Summary + " " + def.Benefit;
+        var text = AllText(def);
         Assert.DoesNotContain("pełne", text, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("Pokaż więcej opcji", text, StringComparison.Ordinal);
-        Assert.Contains("Win32", text, StringComparison.Ordinal);
+        Assert.Contains("klasyczne menu Win32", Doc(def.Id), StringComparison.Ordinal);
+        Assert.Equal(new[] { "Microsoft nie opisuje tego ustawienia; test potwierdził je na pulpicie i na plikach." }, def.Notes);
+        Assert.Contains("Nie sprawdzono prawego kliknięcia na folderze i na pustym miejscu w folderze ani nowszego menu w Windows Home.", def.Description, StringComparison.Ordinal);
+        Assert.Contains("Nie sprawdzono prawego kliknięcia na pustym miejscu w folderze ani na folderze.", Doc(def.Id), StringComparison.Ordinal);
+        Assert.Contains("Nie sprawdzono obu kluczy na Home z nowszym menu.", Doc(def.Id), StringComparison.Ordinal);
     }
 
     [Fact]
     public void TaskbarEndTask_WarnsNeutrallyAboutProcessTermination()
     {
-        var text = string.Join(" ", Get("ux.taskbar-end-task").Warnings);
-        Assert.DoesNotContain("bez zapisywania danych", text, StringComparison.Ordinal);
-        Assert.Contains("kończy proces programu; niezapisane dane w tym programie mogą przepaść", text, StringComparison.Ordinal);
+        var def = Get("ux.taskbar-end-task");
+        Assert.DoesNotContain("bez zapisywania danych", AllText(def), StringComparison.Ordinal);
+        Assert.DoesNotContain("zawiesz", AllText(def), StringComparison.OrdinalIgnoreCase);
+        Assert.Equal("Niezapisane dane w programie zamkniętym przez „Zakończ zadanie” mogą przepaść.", Assert.Single(def.Warnings));
+        Assert.Contains("„Zakończ zadanie” kończy proces programu", Doc(def.Id), StringComparison.Ordinal);
     }
 
     [Theory]
     [InlineData("ux.classic-context-menu")]
     [InlineData("ux.taskbar-end-task")]
-    public void ConvenienceItems_WarnAboutExplorerRestartAndPointToAction(string id)
+    public void ConvenienceItems_NeedExplorerRestart_DocPointsToAction(string id)
     {
-        // Spec opisów 2026-10-26: akcja wskazana nazwą kategorii, bez identyfikatora; „sam nie restartuje” w szczegółach technicznych.
-        var def = Get(id);
-        var text = string.Join(" ", def.Warnings);
-        Assert.Contains("restarcie Eksploratora w „Naprawach i narzędziach”", text, StringComparison.Ordinal);
-        Assert.Contains("nie restartuje", def.Description, StringComparison.OrdinalIgnoreCase);
+        // O restarcie Eksploratora mówi pole danych, a dokument podaje akcję i to, że program sam niczego nie restartuje.
+        Assert.Equal(EffectAfter.ExplorerRestart, Get(id).EffectAfter);
+        var doc = Doc(id);
+        Assert.Contains("użyj akcji `tools.restart-explorer` albo zaloguj się ponownie", doc, StringComparison.Ordinal);
+        Assert.Contains("DSOptimizer sam Eksploratora nie restartuje", doc, StringComparison.Ordinal);
     }
 
-    [Theory]
-    [InlineData("ux.classic-context-menu")]
-    [InlineData("ux.taskbar-end-task")]
-    public void ConvenienceItems_HaveSummaryBenefitAndValidEntry(string id)
+    /// <summary>Kategoria ma jeden opis w summary; reguły długości są w <see cref="CatalogTextLimitsTests"/>.</summary>
+    [Fact]
+    public void UxEntries_HaveOneDescriptionAndAreValid()
     {
-        var def = Get(id);
-        Assert.False(string.IsNullOrWhiteSpace(def.Summary));
-        Assert.False(string.IsNullOrWhiteSpace(def.Benefit));
-        Assert.Empty(CatalogValidator.Validate(new[] { def }));
+        var ux = CatalogLoader.Load(BuiltInCatalog.Sources).Definitions.Where(d => d.Category == "ux").ToList();
+        Assert.Equal(10, ux.Count);
+        Assert.All(ux, def => Assert.False(string.IsNullOrWhiteSpace(def.Summary)));
+        Assert.Empty(CatalogValidator.Validate(ux));
+    }
+
+    /// <summary>Trójkąt tylko przy trzech pozycjach, w których coś może przepaść albo przestać działać.</summary>
+    [Fact]
+    public void UxEntries_WarnOnlyWhereSomethingCanBeLost()
+    {
+        var warned = CatalogLoader.Load(BuiltInCatalog.Sources).Definitions.Where(d => d.Category == "ux" && d.Warnings.Count > 0).ToList();
+        Assert.Equal(new[] { "ux.file-extensions", "ux.hidden-files", "ux.taskbar-end-task" }, warned.Select(d => d.Id));
+        Assert.All(warned, d => Assert.Single(d.Warnings));
     }
 
     [Theory]

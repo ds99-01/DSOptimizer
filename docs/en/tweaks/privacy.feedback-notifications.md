@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.feedback-notifications.md sha256: 236ce92335ee7b289f94aae1a3385464ec3e3bba3442e3280cbe70f63ce2b2b3 -->
+<!-- source: docs/tweaks/privacy.feedback-notifications.md sha256: 4eecc8273f63a1325eba5a3a393ac9b063fe4c5fcaaa1bf8d23c0b1ad187eef8 -->
 
 # privacy.feedback-notifications – Turn off feedback notifications
 
@@ -23,7 +23,7 @@ Reading from Home and Pro VMs (Polish Windows), 2026-10-21: the `DataCollection`
 
 ## Risks and warnings
 - `risk=safe`, `suggested=true`.
-- Warning in the catalog: "Settings will show a message that some settings are managed by your organization." Evidence: page state in Settings; the notifications themselves weren't observed.
+- No warnings in the catalog. Organization notice in the program (`organizationNotice` = `settings`): "Settings will show a notice that some settings are managed by your organization." Evidence: page state in Settings; the notifications themselves weren't observed.
 
 ## VM test
 Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-21 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version.

@@ -28,6 +28,7 @@ Brak detekcji (`kind=action`). **Brak cofnięcia** (brak journala): akcja wypisu
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`. Dosłownie z MS: Private = „networks at home or work, where you know and trust the people and devices on the network”; w Private „Your PC is discoverable and can be used for printer and file sharing if you set it up”. Na obcej sieci (kawiarnia, hotel, cudze biuro) to obniżenie ochrony. Zapora Windows przełącza się na reguły profilu Private; MS nie wymienia na stronie przeglądowej, które reguły są wtedy włączone, więc narzędzie nie obiecuje konkretnych skutków.
+- Ostrzeżenie w katalogu: „Tylko w zaufanej sieci domowej lub firmowej. W kawiarni, hotelu i obcej sieci osłabia ochronę komputera.”
 - Polityka „Network List Manager Policies” (wskazówka z MS Q&A) może blokować zmianę kategorii; zachowanie `Set-NetConnectionProfile` pod nią niesprawdzone.
 - Potwierdzenie w UI przed uruchomieniem.
 

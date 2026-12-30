@@ -1,10 +1,10 @@
 # ux.game-dvr-policy – Zablokuj nagrywanie i transmisję gier na całym komputerze
 
 ## Werdykt 26H2
-Jest w programie jako ustawienie, ryzyko: ostrożnie, z ostrzeżeniem. Mechanizm jest udokumentowany przez MS (Policy CSP / ADMX), ale dokumentacja mówi o egzekwowaniu na Windows 10 i nie wymienia edycji Home, więc skuteczność na 26H2 jest niepotwierdzona.
+Jest w programie jako ustawienie, ryzyko: ostrożnie, z dwiema uwagami. Mechanizm jest udokumentowany przez MS (Policy CSP / ADMX), ale dokumentacja mówi o egzekwowaniu na Windows 10 i nie wymienia edycji Home, więc skuteczność na 26H2 jest niepotwierdzona.
 
 ## Co zmienia
-- `HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR`, wartość `AllowGameDVR`, **DWord**, ustawiana na `0` (Not allowed); `scope=machine`.
+- `HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR`, wartość `AllowGameDVR`, **DWord**, ustawiana na `0` (Not allowed); `scope=machine`. Microsoft nazywa te zasady „Windows Game Recording and Broadcasting”.
 - Na świeżym 26H2 nie istnieje ani wartość, ani klucz `GameDVR`. Apply tworzy klucz; undo usuwa wartość **i** pusty klucz `GameDVR` utworzony przez apply (mechanizm silnika dla `registry[]`), a klucz nadrzędny `...\Policies\Microsoft\Windows` zostaje.
 
 **Zmiana względem poprzedniej wersji:** `ux_gamedvr` było przełącznikiem użytkownika (klucze HKCU). Teraz ta nazwa wskazuje na tę pozycję, czyli politykę maszynową dla wszystkich użytkowników. Odpowiednika użytkownika (`GameDVR_Enabled`) w programie nie ma (patrz `ux.game-dvr.md`: brak źródła MS).
@@ -23,7 +23,7 @@ Odczyt z VM Home i Pro (build 26300.9457), 2026-10-18:
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`: polityka maszynowa, dotyczy wszystkich użytkowników, wymaga admina.
-- Ostrzeżenia w katalogu: „Microsoft opisuje tę politykę dla Windows 10 Pro i wyższych; na Windows 11 i edycji Home może nie działać.” oraz „W Ustawieniach może pojawić się komunikat, że niektórymi ustawieniami zarządza organizacja.”
+- Bez ostrzeżeń w katalogu. Uwagi w katalogu: „W Windows 11 i w edycji Home blokada może nie działać.” oraz „W Ustawieniach może pojawić się komunikat, że niektórymi ustawieniami zarządza organizacja.” Że skutku nie potwierdzono, mówi opis pozycji.
 - **Nie testowano**, czy polityka jest egzekwowana na 26H2 Home/Pro; test VM sprawdza zapis, detekcję i czysty undo, nie zmianę zachowania systemu.
 - Wyłącza nagrywanie i transmisję; nie usuwa Game Bar.
 - Zysku w grach nie mierzono.

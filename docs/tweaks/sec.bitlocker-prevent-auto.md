@@ -32,7 +32,7 @@ Odczyt z VM Home i Pro (build 26300.9457, 2026-10-18; obie tak samo):
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`.
-- Ostrzeżenia w katalogu: „Dysk bez szyfrowania nie chroni danych po kradzieży lub zgubieniu komputera; polityka firmy lub szkoły może wymagać szyfrowania.” oraz „Poradnik Microsoftu dla producentów sprzętu nazywa wyłączanie szyfrowania poza ich scenariuszem naruszeniem licencji; odradza przy Recall.”
+- Ostrzeżenia w katalogu: „Dysk bez szyfrowania nie chroni danych po kradzieży lub zgubieniu komputera.” oraz „Microsoft w poradniku dla producentów komputerów nazywa to naruszeniem licencji Windows i odradza przy funkcji Recall.” Uwagi w katalogu: „Microsoft nie opisuje, czy blokada działa w systemie, którego już używasz.” oraz „Firma lub szkoła może wymagać szyfrowania.”
 - Pełne cytaty MS są w sekcji „Źródła”: licencja poza scenariuszem OEM i brak zalecenia przy funkcji Recall.
 - Pozycja nie odszyfrowuje dysku (do tego `sec.bitlocker-decrypt-c`). MS opisuje wartość jako blokadę auto-szyfrowania przy pierwszym uruchomieniu (OOBE), a skutek na działającym systemie nie jest opisany.
 - Bez obietnic ochrony ani wydajności.

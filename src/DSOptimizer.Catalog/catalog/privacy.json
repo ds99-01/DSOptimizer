@@ -5,16 +5,12 @@
     "group": "start",
     "kind": "tweak",
     "title": "Wyłącz Widżety",
-    "summary": "Win+W przestaje otwierać Widżety, a przycisk znika z paska zadań.",
-    "benefit": "Z paska zadań znika tablica z wiadomościami i pogodą – nic nie wyskakuje po najechaniu myszą.",
-    "description": "Polityka AllowNewsAndInterests = 0 w HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh, dla wszystkich kont. Win+W przestaje otwierać tablicę od razu, a przełącznik „Widżety” w Ustawieniach (Personalizacja > Pasek zadań) jest wyszarzony, dopóki nie cofniesz zmiany. DSOptimizer sam nie restartuje Eksploratora. Cofnięcie usuwa wartość, a także klucz Dsh, jeśli powstał przy zmianie.",
+    "summary": "Z paska zadań znika przycisk otwierający tablicę z pogodą i wiadomościami. Skrót Win+W też jej nie otworzy.",
+    "description": "Win+W przestaje działać od razu. Przełącznik „Widżety” w Ustawieniach (Personalizacja > Pasek zadań) jest potem wyszarzony.",
     "risk": "safe",
     "scope": "machine",
     "effectAfter": "explorerRestart",
     "suggested": true,
-    "warnings": [
-      "Przycisk zniknie po ponownym zalogowaniu (albo po restarcie Eksploratora w „Naprawach i narzędziach”)."
-    ],
     "registry": [
       { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh", "name": "AllowNewsAndInterests", "type": "DWord", "value": 0, "original": "<RemoveEntry>" }
     ]
@@ -25,14 +21,13 @@
     "group": "start",
     "kind": "tweak",
     "title": "Wyłącz wyniki z internetu w wyszukiwaniu Windows",
-    "summary": "Wyszukiwanie w menu Start i na pasku zadań przestaje pokazywać podpowiedzi i wyniki z internetu.",
-    "benefit": "Szukasz programu albo pliku i widzisz tylko to, co jest na komputerze – bez podpowiedzi Bing.",
-    "description": "Dwie wartości dla zalogowanego użytkownika. BingSearchEnabled = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search wyłącza wyniki Bing, także poza Europejskim Obszarem Gospodarczym. IsGlobalWebSearchProviderToggleEnabled = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings wyłącza przełącznik „Zezwalaj aplikacjom wyszukiwania na wyświetlanie wyników” (Prywatność > Wyszukaj), który Windows pokazuje w tym obszarze. Pola wyszukiwania w Eksploratorze plików pozycja nie zmienia. DSOptimizer sam nie restartuje Eksploratora. Cofnięcie przywraca poprzednie wartości.",
+    "summary": "Wyszukiwanie na pasku zadań i w menu Start pokazuje tylko to, co masz na komputerze, bez podpowiedzi Bing.",
+    "description": "Działa także poza Europejskim Obszarem Gospodarczym. W tym obszarze wyłącza też przełącznik „Zezwalaj aplikacjom wyszukiwania na wyświetlanie wyników” (Prywatność > Wyszukaj), czyli wszystkich dostawców wyników z sieci. Wyszukiwania w Eksploratorze plików nie zmienia.",
     "risk": "safe",
     "scope": "user",
     "suggested": true,
-    "warnings": [
-      "Z ekranu wyszukiwania znikają też wyróżnienia: obrazek dnia, quiz i popularne wyszukiwania."
+    "notes": [
+      "Z ekranu wyszukiwania znikają też obrazek dnia, quiz i popularne wyszukiwania."
     ],
     "registry": [
       { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search", "name": "BingSearchEnabled", "type": "DWord", "value": 0, "original": "<RemoveEntry>" },
@@ -45,9 +40,8 @@
     "group": "ads",
     "kind": "tweak",
     "title": "Wyłącz rekomendacje i oferty w Ustawieniach",
-    "summary": "Wyłącza przełącznik „Rekomendacje i oferty w ustawieniach” w sekcji Prywatność.",
-    "benefit": "Aplikacja Ustawienia przestaje podsuwać propozycje i oferty Microsoftu.",
-    "description": "Trzy wartości ustawione na 0: SubscribedContent-338393Enabled, SubscribedContent-353694Enabled i SubscribedContent-353696Enabled w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager, dla zalogowanego użytkownika. To te same wartości, które zapisuje przełącznik w Ustawieniach; przełącznik nie jest blokowany. Cofnięcie przywraca poprzednie wartości.",
+    "summary": "Aplikacja Ustawienia przestaje podsuwać propozycje i oferty Microsoftu.",
+    "description": "Wyłącza przełącznik „Rekomendacje i oferty w ustawieniach” (sekcja Prywatność).",
     "risk": "safe",
     "scope": "user",
     "suggested": true,
@@ -63,9 +57,8 @@
     "group": "ads",
     "kind": "tweak",
     "title": "Wyłącz porady i sugestie Windows",
-    "summary": "Odznacza pole „Uzyskaj porady i sugestie podczas korzystania z systemu Windows” w ustawieniach powiadomień.",
-    "benefit": "Windows przestaje wyświetlać porady i podpowiedzi podczas pracy.",
-    "description": "SubscribedContent-338389Enabled = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager, dla zalogowanego użytkownika. Pole jest w System > Powiadomienia > Ustawienia dodatkowe; po zmianie jest odznaczone tak samo jak po ręcznym odznaczeniu i nadal można je zmieniać ręcznie. Cofnięcie przywraca poprzednią wartość.",
+    "summary": "Windows przestaje wyświetlać porady i podpowiedzi podczas pracy.",
+    "description": "Odznacza pole „Uzyskaj porady i sugestie podczas korzystania z systemu Windows” (System > Powiadomienia > Ustawienia dodatkowe).",
     "risk": "safe",
     "scope": "user",
     "suggested": true,
@@ -79,9 +72,8 @@
     "group": "ads",
     "kind": "tweak",
     "title": "Wyłącz powiadomienia o koncie w Ustawieniach",
-    "summary": "Wyłącza przełącznik „Pokaż powiadomienia w ustawieniach”, czyli komunikaty o koncie w aplikacji Ustawienia.",
-    "benefit": "Ustawienia przestają pokazywać komunikaty o koncie.",
-    "description": "EnableAccountNotifications = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\SystemSettings\\AccountNotifications, dla zalogowanego użytkownika. Przełącznik pokazuje potem stan „wyłączone” tak samo jak po ręcznym wyłączeniu i nie jest blokowany. Cofnięcie przywraca poprzedni stan.",
+    "summary": "Aplikacja Ustawienia przestaje pokazywać komunikaty o twoim koncie.",
+    "description": "Wyłącza przełącznik „Pokaż powiadomienia w ustawieniach”.",
     "risk": "safe",
     "scope": "user",
     "suggested": true,
@@ -95,13 +87,12 @@
     "group": "start",
     "kind": "tweak",
     "title": "Wyłącz porady i propozycje aplikacji w menu Start",
-    "summary": "Wyłącza w menu Start porady i propozycje nowych aplikacji. Sekcja „Proponowane” („Ostatnie”) z ostatnimi plikami zostaje.",
-    "benefit": "Menu Start przestaje podsuwać porady i nowe aplikacje. Sekcję z ostatnimi plikami ukrywa osobna pozycja obok.",
-    "description": "Start_IrisRecommendations = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced, dla zalogowanego użytkownika (Personalizacja > Start). Ustawienia pokazują nowy stan od razu. DSOptimizer sam nie restartuje Eksploratora. Cofnięcie przywraca poprzedni stan przełącznika.",
+    "summary": "Menu Start przestaje podsuwać porady i nowe aplikacje. Sekcja „Proponowane” („Ostatnie”) z ostatnimi plikami zostaje.",
+    "description": "Wyłącza przełącznik porad i propozycji aplikacji w Ustawieniach (Personalizacja > Start).",
     "risk": "safe",
     "scope": "user",
     "suggested": true,
-    "warnings": [
+    "notes": [
       "Zmiana zadziała po ponownym zalogowaniu; sam restart Eksploratora może nie wystarczyć."
     ],
     "registry": [
@@ -114,16 +105,14 @@
     "group": "start",
     "kind": "tweak",
     "title": "Ukryj całą sekcję „Proponowane” („Ostatnie”) w menu Start",
-    "summary": "Chowa z menu Start całą sekcję „Proponowane” (w nowszym menu „Ostatnie”): polecane i nowe aplikacje, ostatnie pliki i strony.",
-    "benefit": "Menu Start jest krótsze: znika sekcja z polecanymi treściami i ostatnio otwieranymi plikami.",
-    "description": "Polityka HideRecommendedSection = 1 w HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer, dla zalogowanego użytkownika. Sekcja znika po restarcie Eksploratora, po ponownym zalogowaniu albo po restarcie komputera; w niektórych wersjach Windows 11 może zostać. Pozycja nie jest sugerowana, bo ukrywa też ostatnio otwierane pliki. Cofnięcie usuwa wartość, a także klucz Explorer, jeśli powstał przy zmianie.",
+    "summary": "Menu Start jest krótsze: znikają polecane i nowe aplikacje, ostatnio otwierane pliki i ostatnie strony internetowe.",
+    "description": "W nowszym menu Start sekcja „Proponowane” nazywa się „Ostatnie”.",
     "risk": "safe",
     "scope": "user",
     "effectAfter": "explorerRestart",
     "suggested": false,
-    "warnings": [
-      "Razem z sekcją znikają z menu Start ostatnio otwierane pliki.",
-      "Zmiana zadziała po ponownym uruchomieniu Eksploratora albo po ponownym zalogowaniu. W niektórych wersjach Windows 11 sekcja może zostać."
+    "notes": [
+      "W niektórych wersjach Windows 11 sekcja może zostać."
     ],
     "registry": [
       { "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer", "name": "HideRecommendedSection", "type": "DWord", "value": 1, "original": "<RemoveEntry>" }
@@ -135,9 +124,8 @@
     "group": "ads",
     "kind": "tweak",
     "title": "Wyłącz identyfikator reklamowy",
-    "summary": "Wyłącza identyfikator reklamowy, którego aplikacje mogą używać do dopasowywania reklam.",
-    "benefit": "Reklamy w aplikacjach przestają być dopasowywane na podstawie tego identyfikatora.",
-    "description": "Enabled = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo oraz Value = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\CPSS\\Store\\AdvertisingInfo, dla zalogowanego użytkownika. Przełącznik w Ustawieniach przy wyłączaniu dodatkowo usuwa sam identyfikator (wartość Id) – ta pozycja go nie usuwa, a stan przełącznika jest taki sam jak po ręcznym wyłączeniu. Jeśli przy pierwszej konfiguracji Windows wybrano „nie”, identyfikator bywa już wyłączony i nic się nie zmienia. Cofnięcie przywraca poprzednie wartości.",
+    "summary": "Reklamy w aplikacjach przestają być dopasowywane do ciebie na podstawie tego identyfikatora.",
+    "description": "Identyfikator bywa już wyłączony, jeśli przy konfiguracji Windows wybrano „nie”. DSOptimizer nie kasuje samego identyfikatora; robi to przełącznik w Ustawieniach, gdy wyłączysz go ręcznie.",
     "risk": "safe",
     "scope": "user",
     "suggested": true,
@@ -152,12 +140,14 @@
     "group": "ads",
     "kind": "tweak",
     "title": "Wyłącz spersonalizowane oferty",
-    "summary": "Wyłącza przełącznik „Spersonalizowane oferty”, przez który Microsoft może dobierać porady i oferty do tego, jak używasz komputera.",
-    "benefit": "Microsoft nie dobiera porad i ofert do tego, jak używasz komputera. Na nowej instalacji przełącznik jest zwykle już wyłączony – pozycja zapisuje ten wybór wprost.",
-    "description": "PersonalizedOffersEnabled = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy, dla zalogowanego użytkownika. Brak tej wartości też oznacza wyłączony przełącznik, ale DSOptimizer uznaje pozycję za zastosowaną dopiero po zapisaniu 0. Cofnięcie przywraca poprzedni stan.",
+    "summary": "Microsoft przestaje dobierać porady i oferty do tego, jak używasz komputera.",
+    "description": "Wyłącza przełącznik „Spersonalizowane oferty” w Ustawieniach. Gdy jest już wyłączony, ale Windows nie zapisał tego wyboru, pozycja jest pokazana jako niezastosowana.",
     "risk": "safe",
     "scope": "user",
     "suggested": true,
+    "notes": [
+      "Na nowej instalacji Windows przełącznik tych ofert jest zwykle już wyłączony."
+    ],
     "registry": [
       { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy", "name": "PersonalizedOffersEnabled", "type": "DWord", "value": 0, "original": "<RemoveEntry>" }
     ]
@@ -168,15 +158,15 @@
     "group": "ads",
     "kind": "tweak",
     "title": "Wyłącz Windows Spotlight (zdjęcia dnia)",
-    "summary": "Wyłącza Windows Spotlight, czyli codzienne zdjęcia od Microsoftu na pulpicie z podpisami i linkami do Binga.",
-    "benefit": "Pulpit dostaje zwykłe tło zamiast codziennego zdjęcia od Microsoftu i znika ikona „Dowiedz się więcej o tym zdjęciu”.",
-    "description": "Polityka DisableWindowsSpotlightFeatures = 1 w HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent, dla zalogowanego użytkownika. Tło pulpitu przełącza się z „W centrum uwagi Windows” na „Obraz” od razu, bez restartu. Opis Microsoftu obejmuje też ekran blokady, ale wymienia tylko Enterprise i Education; na Home i Pro ekranu blokady nie sprawdzono. Pozycja nie jest sugerowana. Cofnięcie usuwa politykę i klucz CloudContent, ale tło zostaje „Obraz”.",
+    "summary": "Zamiast codziennego zdjęcia od Microsoftu pulpit ma zwykłe tło. Znika też ikona „Dowiedz się więcej o tym zdjęciu”.",
+    "description": "Tło zmienia się od razu z „W centrum uwagi Windows” na „Obraz”. Opis Microsoftu obejmuje też ekran blokady, ale wymienia tylko Enterprise i Education; na Home i Pro ekranu blokady nie sprawdzono.",
     "risk": "caution",
     "scope": "user",
     "suggested": false,
     "warnings": [
-      "Cofnięcie nie przywraca zdjęć dnia: wybierz je ponownie w Ustawienia > Personalizacja > Tło."
+      "Cofnięcie nie przywraca zdjęć dnia. Wybierz je potem ponownie w Ustawieniach: Personalizacja > Tło."
     ],
+    "undoWarnings": [ 1 ],
     "registry": [
       { "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent", "name": "DisableWindowsSpotlightFeatures", "type": "DWord", "value": 1, "original": "<RemoveEntry>" }
     ]
@@ -187,16 +177,15 @@
     "group": "telemetry",
     "kind": "tweak",
     "title": "Ogranicz dane diagnostyczne do wymaganych",
-    "summary": "Polityka ogranicza dane diagnostyczne wysyłane do Microsoftu do wymaganych i blokuje przełącznik danych opcjonalnych.",
-    "benefit": "Opcjonalnych danych diagnostycznych nie da się włączyć – do Microsoftu trafiają tylko wymagane.",
-    "description": "Polityka AllowTelemetry = 1 w HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection, dla wszystkich kont: ogranicz dane diagnostyczne do wymaganych. Nie wyłącza wysyłania danych diagnostycznych. Wartość 0 działa tylko w edycjach Enterprise i Education, dlatego pozycja jej nie używa. Przełącznik opcjonalnych danych (Prywatność i zabezpieczenia > Diagnostyka i opinie) jest wyszarzony, dopóki nie cofniesz zmiany. Cofnięcie usuwa tylko wartość; klucz DataCollection istniał wcześniej i zostaje.",
+    "summary": "Windows wysyła do Microsoftu tylko wymagane dane diagnostyczne. Opcjonalnych nie da się włączyć w Ustawieniach.",
+    "description": "Przełącznik opcjonalnych danych (Prywatność i zabezpieczenia > Diagnostyka i opinie) jest potem wyszarzony.",
     "risk": "caution",
     "scope": "machine",
     "suggested": true,
-    "warnings": [
-      "To ograniczenie, a nie wyłączenie – Microsoft nadal otrzymuje dane wymagane.",
-      "W Ustawieniach pojawi się komunikat, że niektórymi ustawieniami zarządza organizacja."
+    "notes": [
+      "To ograniczenie, a nie wyłączenie – Microsoft nadal otrzymuje dane wymagane."
     ],
+    "organizationNotice": "settings",
     "registry": [
       { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection", "name": "AllowTelemetry", "type": "DWord", "value": 1, "original": "<RemoveEntry>" }
     ]
@@ -207,15 +196,12 @@
     "group": "telemetry",
     "kind": "tweak",
     "title": "Wyłącz powiadomienia o opiniach",
-    "summary": "Wyłącza powiadomienia z prośbą o opinię i chowa listę „Częstotliwość opinii” w Ustawieniach.",
-    "benefit": "Nie wyskakują już powiadomienia z prośbą o opinię o Windows.",
-    "description": "Polityka DoNotShowFeedbackNotifications = 1 w HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection, dla wszystkich kont. Na stronie Diagnostyka i opinie znika lista „Częstotliwość opinii”. Cofnięcie usuwa tylko wartość; klucz DataCollection istniał wcześniej i zostaje.",
+    "summary": "Windows przestaje wyświetlać powiadomienia z prośbą o opinię.",
+    "description": "Z Ustawień (Prywatność i zabezpieczenia > Diagnostyka i opinie) znika też lista „Częstotliwość opinii”.",
     "risk": "safe",
     "scope": "machine",
     "suggested": true,
-    "warnings": [
-      "W Ustawieniach pojawi się komunikat, że niektórymi ustawieniami zarządza organizacja."
-    ],
+    "organizationNotice": "settings",
     "registry": [
       { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection", "name": "DoNotShowFeedbackNotifications", "type": "DWord", "value": 1, "original": "<RemoveEntry>" }
     ]
@@ -226,14 +212,16 @@
     "group": "telemetry",
     "kind": "tweak",
     "title": "Wyłącz usługę telemetrii DiagTrack",
-    "summary": "Zatrzymuje usługę „Środowiska i telemetria połączonego użytkownika” (DiagTrack) i nie pozwala jej startować.",
-    "benefit": "Usługa zbierająca dane telemetrii przestaje działać w tle i nie wraca po restarcie komputera.",
-    "description": "Usługa DiagTrack (Connected User Experiences and Telemetry): typ startu Wyłączony i zatrzymanie. Stan pozycji zależy od typu startu, a nie od tego, czy usługa akurat działa. Polityki danych diagnostycznych nie zmienia – to osobna pozycja „Ogranicz dane diagnostyczne do wymaganych”. Cofnięcie przywraca poprzedni typ startu i uruchamia usługę, jeśli działała.",
+    "summary": "W tle przestaje działać usługa Windows, która zbiera dane diagnostyczne. Nie wraca po ponownym uruchomieniu komputera.",
+    "description": "Pełna nazwa usługi: „Środowiska i telemetria połączonego użytkownika” (DiagTrack). Opcjonalne dane diagnostyczne blokuje osobna pozycja „Ogranicz dane diagnostyczne do wymaganych”.",
     "risk": "caution",
     "scope": "machine",
     "suggested": true,
     "warnings": [
-      "Microsoft nie opisuje wyłączania tej usługi, a dane o błędach Windows Update mogą przestać być wysyłane. Przy kłopotach cofnij zmianę.",
+      "Dane o błędach Windows Update mogą przestać być wysyłane. Microsoft nie opisuje wyłączania tej usługi."
+    ],
+    "notes": [
+      "Przy kłopotach z aktualizacjami cofnij zmianę.",
       "Nie gwarantuje, że Windows przestanie wysyłać dane diagnostyczne."
     ],
     "services": [
@@ -246,9 +234,8 @@
     "group": "ads",
     "kind": "tweak",
     "title": "Wyłącz powiadomienia dostawcy synchronizacji",
-    "summary": "Odznacza pole „Pokaż powiadomienia dostawcy synchronizacji” w Opcjach Eksploratora plików.",
-    "benefit": "Eksplorator plików przestaje pokazywać powiadomienia dostawcy synchronizacji.",
-    "description": "ShowSyncProviderNotifications = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced, dla zalogowanego użytkownika. Pole „Pokaż powiadomienia dostawcy synchronizacji” w Opcjach Eksploratora plików jest potem odznaczone, bez restartu Eksploratora. Cofnięcie przywraca poprzedni stan pola.",
+    "summary": "Eksplorator plików przestaje pokazywać w swoim oknie powiadomienia programów do synchronizacji plików, np. OneDrive.",
+    "description": "Odznacza pole „Pokaż powiadomienia dostawcy synchronizacji” w Opcjach Eksploratora plików (zakładka Widok).",
     "risk": "safe",
     "scope": "user",
     "suggested": true,
@@ -262,15 +249,11 @@
     "group": "ads",
     "kind": "tweak",
     "title": "Wyłącz Windows Spotlight na ekranie blokady",
-    "summary": "Przełącza ekran blokady z Windows Spotlight na zwykły obraz.",
-    "benefit": "W ustawieniach ekranu blokady zamiast Windows Spotlight jest wybrany zwykły obraz.",
-    "description": "SubscribedContent-338387Enabled = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager, dla zalogowanego użytkownika. Lista „Personalizuj ekran blokady” w Ustawieniach przechodzi od razu z „W centrum uwagi Windows” na zwykły obraz. Cofnięcie przywraca poprzedni stan; gdy wartości wcześniej nie było, lista wraca do „W centrum uwagi Windows”.",
+    "summary": "Ekran blokady pokazuje zwykły obraz zamiast zdjęć dnia od Microsoftu. Tło pulpitu się nie zmienia.",
+    "description": "Lista „Personalizuj ekran blokady” w Ustawieniach przechodzi od razu z „W centrum uwagi Windows” na zwykły obraz.",
     "risk": "caution",
     "scope": "user",
     "suggested": false,
-    "warnings": [
-      "Wyłącza Spotlight na ekranie blokady – zamiast zdjęć dnia będzie zwykły obraz."
-    ],
     "registry": [
       { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-338387Enabled", "type": "DWord", "value": 0, "original": "<RemoveEntry>" }
     ]
@@ -281,9 +264,8 @@
     "group": "ads",
     "kind": "tweak",
     "title": "Wyłącz powiadomienia o koncie w menu Start",
-    "summary": "Wyłącza przełącznik „Pokaż powiadomienia związane z kontem” w ustawieniach menu Start.",
-    "benefit": "Menu Start przestaje pokazywać powiadomienia związane z kontem.",
-    "description": "Start_AccountNotifications = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced, dla zalogowanego użytkownika (Personalizacja > Start). To ta sama wartość, którą zapisuje przełącznik w Ustawieniach (wyłączony 0, włączony 1); Ustawienia pokazują nowy stan od razu, bez restartu Eksploratora. Cofnięcie przywraca poprzedni stan przełącznika.",
+    "summary": "Menu Start przestaje pokazywać komunikaty o twoim koncie.",
+    "description": "Wyłącza przełącznik „Pokaż powiadomienia związane z kontem” w Ustawieniach (Personalizacja > Start).",
     "risk": "safe",
     "scope": "user",
     "suggested": true,
@@ -297,9 +279,8 @@
     "group": "ads",
     "kind": "tweak",
     "title": "Wyłącz systemowe powiadomienia z sugestiami",
-    "summary": "Wyłącza systemowego nadawcę powiadomień z sugestiami; w ustawieniach powiadomień widać go potem jako wyłączonego.",
-    "benefit": "Windows przestaje wyświetlać powiadomienia z sugestiami od tego systemowego nadawcy.",
-    "description": "Enabled = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings\\Windows.SystemToast.Suggested, dla zalogowanego użytkownika. Na liście nadawców w System > Powiadomienia pojawia się wtedy ten nadawca z wyłączonym przełącznikiem; bez tej wartości nie ma go na liście. Działa od razu, bez restartu. Cofnięcie przywraca poprzedni stan; gdy wartości nie było, usuwa ją razem z kluczem Windows.SystemToast.Suggested, jeśli powstał przy zmianie.",
+    "summary": "Windows przestaje wyświetlać jeden rodzaj powiadomień: systemowe sugestie. Inne powiadomienia zostają.",
+    "description": "Na liście w System > Powiadomienia pojawia się nadawca tych sugestii z wyłączonym przełącznikiem. Przed zmianą zwykle go tam nie ma.",
     "risk": "safe",
     "scope": "user",
     "suggested": true,
@@ -313,14 +294,13 @@
     "group": "ads",
     "kind": "tweak",
     "title": "Wyłącz systemowe przypomnienia o kopii zapasowej",
-    "summary": "Wyłącza systemowego nadawcę powiadomień z przypomnieniami o kopii zapasowej; w ustawieniach powiadomień widać go potem jako wyłączonego.",
-    "benefit": "Windows przestaje wyświetlać przypomnienia o kopii zapasowej od tego systemowego nadawcy.",
-    "description": "Enabled = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings\\Windows.SystemToast.BackupReminder, dla zalogowanego użytkownika. Na liście nadawców w System > Powiadomienia pojawia się wtedy ten nadawca z wyłączonym przełącznikiem; bez tej wartości nie ma go na liście. Działa od razu, bez restartu. Powiadomienie OneDrive o kopii zapasowej ma innego nadawcę. Pozycja nie jest sugerowana, bo wyłącza przypomnienia o kopii. Cofnięcie przywraca poprzedni stan; gdy wartości nie było, usuwa ją razem z kluczem Windows.SystemToast.BackupReminder, jeśli powstał przy zmianie.",
+    "summary": "Windows przestaje przypominać o kopii zapasowej. Powiadomienia OneDrive zostają.",
+    "description": "Na liście w System > Powiadomienia pojawia się nadawca tych przypomnień z wyłączonym przełącznikiem. Przed zmianą zwykle go tam nie ma.",
     "risk": "safe",
     "scope": "user",
     "suggested": false,
     "warnings": [
-      "Przypomnienia o kopii zapasowej przestaną się pojawiać – zostaw je, jeśli nie robisz kopii w inny sposób."
+      "Zostaw przypomnienia o kopii zapasowej, jeśli nie robisz kopii w inny sposób."
     ],
     "registry": [
       { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings\\Windows.SystemToast.BackupReminder", "name": "Enabled", "type": "DWord", "value": 0, "original": "<RemoveEntry>" }
@@ -332,15 +312,15 @@
     "group": "ads",
     "kind": "tweak",
     "title": "Wyłącz zakupy i rekomendacje w Edge",
-    "summary": "Wyłącza w Edge funkcje zakupowe, takie jak porównywanie cen i kupony, oraz rekomendacje i powiadomienia od przeglądarki.",
-    "benefit": "Edge nie szuka już sam kuponów ani porównań cen na stronach sklepów i nie podsuwa własnych rekomendacji ani powiadomień.",
-    "description": "Trzy polityki Edge ustawione na 0 w HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge, dla wszystkich kont: EdgeShoppingAssistantEnabled (funkcje zakupowe), ShowRecommendationsEnabled (rekomendacje i powiadomienia Edge) i SpotlightExperiencesAndRecommendationsEnabled (treści i rekomendacje Spotlight w Edge). Ustawienie zakupów w ustawieniach Edge jest potem wyłączone i zablokowane, z informacją, że zarządza nim organizacja. Dla dwóch pozostałych polityk osobnego skutku nie zaobserwowano; ich działanie opisuje Microsoft. Zmianę widać w Edge uruchomionym po niej; otwarte okno Edge może jej nie pokazać do ponownego uruchomienia przeglądarki. Pozycja nie jest sugerowana ze względu na tę informację o organizacji w Edge. Cofnięcie usuwa wartości, a także klucz Edge, jeśli powstał przy zmianie; wartości innych pozycji Edge w tym kluczu zostają.",
+    "summary": "Edge nie szuka już sam kuponów ani porównań cen na stronach sklepów i nie podsuwa własnych rekomendacji ani powiadomień.",
+    "description": "Zmianę widać po ponownym uruchomieniu Edge. W teście ustawienie zakupów było potem wyłączone i zablokowane. Samych kuponów i porównań cen na stronach sklepów nie sprawdzono, a o rekomendacjach i powiadomieniach wiadomo tylko z opisu Microsoftu.",
     "risk": "safe",
     "scope": "machine",
     "suggested": false,
-    "warnings": [
-      "Edge pokaże przy ustawieniu zakupów informację, że zarządza nim organizacja, i nie pozwoli go zmienić do czasu cofnięcia."
+    "notes": [
+      "W Edge zalogowanym kontem Microsoft zmiana może nie zadziałać; tego nie sprawdzono."
     ],
+    "organizationNotice": "edge",
     "registry": [
       { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "EdgeShoppingAssistantEnabled", "type": "DWord", "value": 0, "original": "<RemoveEntry>" },
       { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "ShowRecommendationsEnabled", "type": "DWord", "value": 0, "original": "<RemoveEntry>" },
@@ -353,15 +333,15 @@
     "group": "ads",
     "kind": "tweak",
     "title": "Ukryj treści MSN i domyślne kafelki na nowej karcie Edge",
-    "summary": "Nowa karta w Edge przestaje pokazywać kanał MSN z artykułami i reklamami oraz domyślnie podsunięte kafelki witryn.",
-    "benefit": "Po otwarciu nowej karty w Edge nie widać już artykułów i reklam produktów z MSN ani podsuniętych kafelków sklepów i serwisów.",
-    "description": "Dwie polityki Edge w HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge, dla wszystkich kont: NewTabPageContentEnabled ustawiona na 0 (bez treści Microsoftu na nowej karcie) i NewTabPageHideDefaultTopSites ustawiona na 1 (bez domyślnych kafelków witryn). Każda z nich osobno dała widoczny skutek: z nowej karty znika kanał MSN z artykułami i reklamami, a z domyślnych kafelków zostaje tylko Microsoft 365. Zmianę widać w Edge uruchomionym po niej. Edge traktuje te ustawienia jako obowiązkowe polityki urządzenia, czyli zarządzane przez organizację, dlatego pozycja nie jest sugerowana. Cofnięcie usuwa obie wartości, a także klucz Edge, jeśli powstał przy zmianie; wartości innych pozycji Edge w tym kluczu zostają.",
+    "summary": "Z nowej karty Edge znikają artykuły, reklamy i podsunięte kafelki sklepów i serwisów. Zostaje kafelek Microsoft 365.",
+    "description": "Zmianę widać po ponownym uruchomieniu Edge. Nie sprawdzono, co dzieje się z kafelkami dodanymi przez ciebie.",
     "risk": "safe",
     "scope": "machine",
     "suggested": false,
-    "warnings": [
-      "Edge będzie traktować te ustawienia nowej karty jako narzucone przez organizację, aż cofniesz tę pozycję."
+    "notes": [
+      "W Edge zalogowanym kontem Microsoft zmiana może nie zadziałać; tego nie sprawdzono."
     ],
+    "organizationNotice": "edge",
     "registry": [
       { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "NewTabPageContentEnabled", "type": "DWord", "value": 0, "original": "<RemoveEntry>" },
       { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "NewTabPageHideDefaultTopSites", "type": "DWord", "value": 1, "original": "<RemoveEntry>" }
@@ -373,14 +353,13 @@
     "group": "telemetry",
     "kind": "tweak",
     "title": "Wyłącz poprawianie wyników Start i wyszukiwania",
-    "summary": "Wyłącza przełącznik „Popraw wyniki uruchamiania i wyszukiwania” w ustawieniach prywatności.",
-    "benefit": "Windows przestaje dopasowywać wyniki w menu Start i w wyszukiwaniu do tego, jakich aplikacji używasz.",
-    "description": "Start_TrackProgs = 0 w HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced, dla zalogowanego użytkownika. To ta sama wartość, którą zapisuje przełącznik „Popraw wyniki uruchamiania i wyszukiwania” w Ustawieniach (wyłączony 0, włączony 1); Ustawienia pokazują nowy stan od razu, bez restartu. Pole „Pokaż najczęściej używane aplikacje” w Personalizacja > Start jest potem nieaktywne. Cofnięcie przywraca poprzedni stan przełącznika.",
+    "summary": "Menu Start i wyszukiwanie przestają dopasowywać wyniki do tego, jakich aplikacji używasz.",
+    "description": "Wyłącza przełącznik „Popraw wyniki uruchamiania i wyszukiwania” w Ustawieniach (sekcja Prywatność).",
     "risk": "caution",
     "scope": "user",
     "suggested": false,
     "warnings": [
-      "Pole „Pokaż najczęściej używane aplikacje” w ustawieniach menu Start będzie nieaktywne – tej listy nie da się wtedy włączyć."
+      "W ustawieniach menu Start nie da się już włączyć pola „Pokaż najczęściej używane aplikacje”."
     ],
     "registry": [
       { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "Start_TrackProgs", "type": "DWord", "value": 0, "original": "<RemoveEntry>" }
@@ -392,14 +371,16 @@
     "group": "telemetry",
     "kind": "tweak",
     "title": "Wyłącz rozpoznawanie mowy online",
-    "summary": "Wyłącza rozpoznawanie mowy online, czyli używanie głosu w aplikacjach korzystających z technologii rozpoznawania mowy online firmy Microsoft.",
-    "benefit": "Rozpoznawanie mowy online zostaje wyłączone, także jeśli ktoś wcześniej je włączył. Na nowym Windows jest już wyłączone.",
-    "description": "HasAccepted = 0 w HKCU\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy, dla zalogowanego użytkownika. To ta sama wartość, którą zapisuje przełącznik rozpoznawania mowy online w Ustawieniach (wyłączony 0, włączony 1); Ustawienia pokazują nowy stan od razu, bez restartu. Na nowym Windows przełącznik jest już wyłączony, a tej wartości i jej klucza nie ma, więc DSOptimizer pokazuje pozycję jako niezastosowaną, a zastosowanie niczego nie zmienia na ekranie. Pozycja ma sens, gdy rozpoznawanie mowy online zostało wcześniej włączone; nie jest sugerowana. Cofnięcie przywraca poprzedni stan; gdy wartości nie było, usuwa ją razem z kluczami Settings i OnlineSpeechPrivacy, jeśli powstały przy zmianie.",
+    "summary": "W aplikacjach przestaje działać rozpoznawanie mowy przez internet, które zapewnia Microsoft.",
+    "description": "Wyłącza przełącznik rozpoznawania mowy online w Ustawieniach. Gdy jest już wyłączony, ale Windows nie zapisał tego wyboru, pozycja jest pokazana jako niezastosowana. Nie sprawdzono, czy przestaje działać dyktowanie (Win+H).",
     "risk": "caution",
     "scope": "user",
     "suggested": false,
     "warnings": [
-      "Nie będzie można korzystać z aplikacji używających rozpoznawania mowy online firmy Microsoft (tak opisuje to Windows przy przełączniku)."
+      "Według Windows nie użyjesz wtedy aplikacji, które korzystają z rozpoznawania mowy online firmy Microsoft."
+    ],
+    "notes": [
+      "Na nowej instalacji Windows przełącznik rozpoznawania mowy online jest zwykle już wyłączony."
     ],
     "registry": [
       { "path": "HKCU\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy", "name": "HasAccepted", "type": "DWord", "value": 0, "original": "<RemoveEntry>" }
@@ -411,15 +392,15 @@
     "group": "telemetry",
     "kind": "tweak",
     "title": "Wyłącz słownik niestandardowy pisania i pisma odręcznego",
-    "summary": "Wyłącza przełącznik „Niestandardowe pisanie odręczne i słownik pisania” w ustawieniach prywatności.",
-    "benefit": "Windows przestaje tworzyć słownik niestandardowy z informacji o tym, co piszesz na klawiaturze i odręcznie.",
-    "description": "Cztery wartości, które zapisuje przełącznik „Niestandardowe pisanie odręczne i słownik pisania” w Ustawieniach, dla zalogowanego użytkownika: RestrictImplicitInkCollection = 1 i RestrictImplicitTextCollection = 1 w HKCU\\Software\\Microsoft\\InputPersonalization, HarvestContacts = 0 w HKCU\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore oraz AcceptedPrivacyPolicy = 0 w HKCU\\Software\\Microsoft\\Personalization\\Settings. Przełącznik jest potem wyłączony tak samo jak po ręcznym wyłączeniu; Ustawienia pokazują nowy stan od razu, bez restartu. Inne wartości, które przełącznik zapisuje przy okazji (m.in. ustawienia edytorów IME), zostają bez zmian. Cofnięcie przywraca poprzednie wartości.",
+    "summary": "Windows przestaje tworzyć słownik z tego, co piszesz na klawiaturze i odręcznie, i dopasowywać do ciebie sugestie przy pisaniu.",
+    "description": "Wyłącza przełącznik „Niestandardowe pisanie odręczne i słownik pisania” w Ustawieniach (sekcja Prywatność). Nie sprawdzono, czy słownik naprawdę znika.",
     "risk": "caution",
     "scope": "user",
     "suggested": false,
     "warnings": [
-      "Według opisu Windows wyłączenie czyści słownik niestandardowy pisania i pisma odręcznego; cofnięcie może go nie przywrócić."
+      "Według Windows słownik niestandardowy zostanie wyczyszczony. Cofnięcie może go nie przywrócić."
     ],
+    "undoWarnings": [ 1 ],
     "registry": [
       { "path": "HKCU\\Software\\Microsoft\\InputPersonalization", "name": "RestrictImplicitInkCollection", "type": "DWord", "value": 1, "original": 0 },
       { "path": "HKCU\\Software\\Microsoft\\InputPersonalization", "name": "RestrictImplicitTextCollection", "type": "DWord", "value": 1, "original": 0 },
@@ -433,16 +414,15 @@
     "group": "telemetry",
     "kind": "tweak",
     "title": "Wyłącz dane diagnostyczne i opinie w Edge",
-    "summary": "Wyłącza w Edge zbieranie danych diagnostycznych, także wymaganych, oraz możliwość wysyłania opinii o przeglądarce.",
-    "benefit": "Edge nie zbiera danych diagnostycznych dla Microsoftu, ani opcjonalnych, ani wymaganych, i nie pozwala wysyłać opinii o przeglądarce.",
-    "description": "Trzy polityki Edge ustawione na 0 w HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge, dla wszystkich kont: DiagnosticData (dane diagnostyczne; 0 wyłącza także dane wymagane, czego Microsoft nie zaleca), PersonalizationReportingEnabled (wysyłanie do Microsoftu historii i innych danych przeglądania na potrzeby personalizacji reklam, wyszukiwania i wiadomości) i UserFeedbackAllowed (wysyłanie opinii z Edge). Ustawienia danych diagnostycznych i opinii w ustawieniach Edge są potem wyłączone i zablokowane, z informacją, że zarządza nimi organizacja. Dla PersonalizationReportingEnabled osobnego skutku nie zaobserwowano; jej działanie opisuje Microsoft. Zmianę widać w Edge uruchomionym po niej; otwarte okno Edge może jej nie pokazać do ponownego uruchomienia przeglądarki. Pozycja nie jest sugerowana. Cofnięcie usuwa wartości, a także klucz Edge, jeśli powstał przy zmianie; wartości innych pozycji Edge w tym kluczu zostają.",
+    "summary": "Edge nie zbiera danych diagnostycznych dla Microsoftu i nie pozwala wysyłać opinii.",
+    "description": "Zmianę widać po ponownym uruchomieniu Edge. Według Microsoftu Edge nie wysyła też wtedy historii i innych danych przeglądania do personalizacji reklam, wyszukiwania i wiadomości.",
     "risk": "caution",
     "scope": "machine",
     "suggested": false,
     "warnings": [
-      "Wyłącza też wymagane dane diagnostyczne Edge, czego Microsoft nie zaleca.",
-      "Edge pokaże przy ustawieniach danych diagnostycznych i opinii informację, że zarządza nimi organizacja, i nie pozwoli ich zmienić."
+      "Wyłącza także dane wymagane, czego Microsoft nie zaleca."
     ],
+    "organizationNotice": "edge",
     "registry": [
       { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "DiagnosticData", "type": "DWord", "value": 0, "original": "<RemoveEntry>" },
       { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "PersonalizationReportingEnabled", "type": "DWord", "value": 0, "original": "<RemoveEntry>" },
@@ -455,16 +435,16 @@
     "group": "ai",
     "kind": "tweak",
     "title": "Ukryj przycisk Copilota w Edge",
-    "summary": "Ustawia polityki Edge dotyczące Copilota i funkcji AI przeglądarki; z paska narzędzi Edge znika przycisk „Czat”.",
-    "benefit": "Na pasku narzędzi Edge nie ma już przycisku „Czat”, czyli stale widocznego wejścia do Copilota przy każdej otwartej stronie.",
-    "description": "Sześć polityk Edge ustawionych na 0 w HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge, dla wszystkich kont: Microsoft365CopilotChatIconEnabled (według Microsoftu po wyłączeniu Copilot nie pojawia się na pasku narzędzi), CopilotPageContext, EdgeEntraCopilotPageContext, NewTabPageBingChatEnabled, EdgeHistoryAISearchEnabled (wyszukiwanie w historii tylko dosłowne) i ComposeInlineEnabled. Z paska narzędzi Edge znika potem przycisk „Czat” (Copilot); skutek dotyczy całego zestawu, polityk nie sprawdzano pojedynczo. Według Microsoftu część z nich działa tylko w profilach Edge zalogowanych kontem Microsoft Entra. Pozycja nie wyłącza paska bocznego Edge. Zmianę widać w Edge uruchomionym po niej. Edge traktuje te ustawienia jako obowiązkowe polityki urządzenia, czyli zarządzane przez organizację, dlatego pozycja nie jest sugerowana. Cofnięcie usuwa wartości, a także klucz Edge, jeśli powstał przy zmianie; wartości innych pozycji Edge w tym kluczu zostają.",
+    "summary": "Z paska narzędzi Edge znika przycisk „Czat”, który otwiera Copilota. Pasek boczny zostaje.",
+    "description": "Zmianę widać po ponownym uruchomieniu Edge. Według Microsoftu część zmian dotyczy wyłącznie kont Microsoft Entra.",
     "risk": "caution",
     "scope": "machine",
     "suggested": false,
-    "warnings": [
-      "Przycisku „Czat” (Copilot) nie będzie na pasku narzędzi Edge, aż cofniesz tę pozycję.",
-      "Edge będzie traktować te ustawienia Copilota jako narzucone przez organizację, aż cofniesz tę pozycję."
+    "notes": [
+      "Według Microsoftu wyszukiwanie w historii Edge przestaje rozumieć synonimy i literówki.",
+      "W Edge zalogowanym kontem Microsoft zmiana może nie zadziałać; tego nie sprawdzono."
     ],
+    "organizationNotice": "edge",
     "registry": [
       { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "CopilotPageContext", "type": "DWord", "value": 0, "original": "<RemoveEntry>" },
       { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "EdgeEntraCopilotPageContext", "type": "DWord", "value": 0, "original": "<RemoveEntry>" },
@@ -480,15 +460,11 @@
     "group": "ai",
     "kind": "tweak",
     "title": "Wyłącz funkcje AI w Notatniku",
-    "summary": "Wyłącza funkcje AI w Notatniku; z Notatnika znika przycisk „Narzędzia do pisania”.",
-    "benefit": "W Notatniku nie ma już przycisku „Narzędzia do pisania” z funkcjami AI; według Microsoftu ta wartość wyłącza funkcje AI Notatnika.",
-    "description": "DisableAIFeatures ustawiona na 1 w HKLM\\SOFTWARE\\Policies\\WindowsNotepad, dla wszystkich kont. To wartość, którą Microsoft opisuje do wyłączania funkcji AI w Notatniku. W Notatniku uruchomionym po zmianie nie ma przycisku „Narzędzia do pisania”, a sam Notatnik uruchamia się i działa. Cofnięcie przywraca poprzedni stan; gdy wartości wcześniej nie było, usuwa ją, a także klucz WindowsNotepad, jeśli powstał przy zmianie.",
+    "summary": "Z Notatnika znika przycisk „Narzędzia do pisania” z funkcjami AI.",
+    "description": "Zmianę widać po ponownym uruchomieniu Notatnika.",
     "risk": "caution",
     "scope": "machine",
     "suggested": false,
-    "warnings": [
-      "Funkcje AI Notatnika (przycisk „Narzędzia do pisania”) będą niedostępne, aż cofniesz tę pozycję."
-    ],
     "registry": [
       { "path": "HKLM\\SOFTWARE\\Policies\\WindowsNotepad", "name": "DisableAIFeatures", "type": "DWord", "value": 1, "original": "<RemoveEntry>" }
     ]

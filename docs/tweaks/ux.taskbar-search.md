@@ -6,6 +6,7 @@ Jest w programie jako ustawienie, ryzyko: bezpieczne. Na Windows 11 26H2 (Home i
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Search`, wartość `SearchboxTaskbarMode`, **DWord**, ustawiana na `0` (`0` ukrywa, `1` ikona, `2` pole, `3` ikona z napisem); `scope=user`, czyli ustawienie zalogowanego użytkownika.
 - Program nie zapisuje `SearchboxTaskbarModeCache` ani polityki `ConfigureSearchOnTaskbarMode`.
+- Bez pola wyszukiwania na pasku zostaje więcej miejsca na programy.
 
 ## Źródła
 - Dokumentacji Microsoftu dla tej wartości nie znaleziono; dowodem jest test (sekcja „Obserwacja skutku”).

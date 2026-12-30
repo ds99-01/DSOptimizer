@@ -1,12 +1,12 @@
-<!-- source: docs/tweaks/ux.game-dvr-policy.md sha256: 6c313420a40aaa1fee573b206ba33ba07eca1709ff4153054d03a8dfbaddbcdc -->
+<!-- source: docs/tweaks/ux.game-dvr-policy.md sha256: c5ea44d64832c18e797de4d234783f5cd5f5f51807baee1a8f8d171ca835cf4b -->
 
 # ux.game-dvr-policy – Block game recording and broadcasting on the whole computer
 
 ## Verdict for 26H2
-In the program as a setting, risk: caution, with a warning. The mechanism is documented by MS (Policy CSP / ADMX), but the documentation talks about enforcement on Windows 10 and doesn't list the Home edition, so its effectiveness on 26H2 is unconfirmed.
+In the program as a setting, risk: caution, with two notes. The mechanism is documented by MS (Policy CSP / ADMX), but the documentation talks about enforcement on Windows 10 and doesn't list the Home edition, so its effectiveness on 26H2 is unconfirmed.
 
 ## What it changes
-- `HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR`, value `AllowGameDVR`, **DWord**, set to `0` (Not allowed); `scope=machine`.
+- `HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR`, value `AllowGameDVR`, **DWord**, set to `0` (Not allowed); `scope=machine`. Microsoft calls these policies "Windows Game Recording and Broadcasting".
 - On a fresh 26H2 neither the value nor the `GameDVR` key exists. Apply creates the key; undo deletes the value **and** the empty `GameDVR` key created by apply (the engine mechanism for `registry[]`), and the parent key `...\Policies\Microsoft\Windows` stays.
 
 **Change from the previous version:** `ux_gamedvr` was a per-user switch (HKCU keys). That name now points to this item, that is, a machine policy for all users. The per-user equivalent (`GameDVR_Enabled`) isn't in the program (see `ux.game-dvr.md`: no MS source).
@@ -25,7 +25,7 @@ Reading from the Home and Pro VMs (build 26300.9457), 2026-10-18:
 
 ## Risks and warnings
 - `risk=caution`: a machine policy, applies to all users, requires administrator rights.
-- Warnings in the catalog: "Microsoft documents this policy for Windows 10 Pro and higher; it may not work on Windows 11 or on the Home edition." and "Settings may show a message that some settings are managed by your organization."
+- No warnings in the catalog. Notes in the catalog: "The block may not work on Windows 11 or on the Home edition." and "Settings may show a message that some settings are managed by your organization." The item's summary says that the effect isn't confirmed.
 - **Not tested** whether the policy is enforced on 26H2 Home/Pro; the VM test checks the write, detection and a clean undo, not a change in system behavior.
 - It turns off recording and broadcasting; it doesn't remove Game Bar.
 - The gain in games wasn't measured.

@@ -84,7 +84,7 @@ public sealed class SpecificationViewModel : ObservableObject
     /// <summary>Nazwa pozycji w menu (etykieta, podpowiedź w zwiniętym menu, nazwa dla czytnika ekranu).</summary>
     public string Name { get; } = L.T("Specyfikacja");
 
-    /// <summary>„Odśwież stan” na tej stronie: ponowny odczyt.</summary>
+    /// <summary>„Odśwież” na tej stronie: ponowny odczyt.</summary>
     public IAsyncRelayCommand RefreshCommand { get; }
 
     public IAsyncRelayCommand SaveReportCommand { get; }
@@ -108,7 +108,7 @@ public sealed class SpecificationViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Odczyt (start przy Loaded okna i „Odśwież stan”). Wołać z wątku UI. Loader nigdy nie rzuca; wynik odczytu zastąpionego
+    /// Odczyt (start przy Loaded okna i „Odśwież”). Wołać z wątku UI. Loader nigdy nie rzuca; wynik odczytu zastąpionego
     /// nowszym nie zmienia ekranu.
     /// </summary>
     public async Task LoadAsync()

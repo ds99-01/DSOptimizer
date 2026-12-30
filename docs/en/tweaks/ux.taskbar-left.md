@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/ux.taskbar-left.md sha256: 728dc8f1c28e238c8a32a9e37ef17720ddaf69b49771c75b4704f8fc5869e045 -->
+<!-- source: docs/tweaks/ux.taskbar-left.md sha256: b2fce99fe662e3ef496bfdde33a021d2e58d0b2a0764999b280106631b0358e9 -->
 
 # ux.taskbar-left – Align taskbar icons to the left
 
@@ -25,7 +25,7 @@ Read on 2026-12-30 on the account used for the measurement and on a new account 
 
 ## Risks and warnings
 - `risk=safe`, `suggested=false`.
-- No warnings in the catalog.
+- No warnings in the catalog. Note in the catalog: "The widgets button moves to the right side of the taskbar."
 - Not checked: whether, with a Microsoft account, sync or restoring a Windows backup brings this setting over from another computer.
 - Not checked: the taskbar on a side edge of the screen, multiple monitors, and Windows 11 24H2 and 25H2.
 

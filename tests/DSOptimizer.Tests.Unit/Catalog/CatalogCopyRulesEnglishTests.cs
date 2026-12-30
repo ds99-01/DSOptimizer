@@ -52,16 +52,12 @@ public class CatalogCopyRulesEnglishTests
 
     private static readonly Regex SentenceEnd = new(@"[.!?](\s|$)", RegexOptions.CultureInvariant);
 
-    private static readonly Regex RestartWords = new(@"restart|sign (out|in)", Ci);
-
     private static readonly Regex NoUndoWords = new(@"undo|revers|revert", Ci);
 
     private const int MaxTitleLength = 60;
     private const int MaxSummaryLength = 160;
-    private const int MaxBenefitLength = 220;
     private const int MaxWarnings = 2;
     private const int MaxWarningLength = 140;
-    private const int MaxBenefitSentences = 2;
 
     private static readonly LoadedCatalog Polish = CatalogLoader.Load(BuiltInCatalog.Sources);
 
@@ -91,7 +87,7 @@ public class CatalogCopyRulesEnglishTests
     private static bool Translated(string? pl, string? en)
         => en is not null && !string.Equals(pl, en, StringComparison.Ordinal);
 
-    /// <summary>Pola tłumaczone w oknie od razu: tytuł, summary, benefit, uwagi.</summary>
+    /// <summary>Pola tłumaczone w oknie od razu: tytuł, summary, ostrzeżenia i uwagi.</summary>
     private static IEnumerable<string> ImmediateTranslated(TweakDefinition pl, TweakDefinition en)
     {
         if (Translated(pl.Title, en.Title))
@@ -104,16 +100,19 @@ public class CatalogCopyRulesEnglishTests
             yield return en.Summary;
         }
 
-        if (Translated(pl.Benefit, en.Benefit))
-        {
-            yield return en.Benefit!;
-        }
-
         for (var i = 0; i < en.Warnings.Count && i < pl.Warnings.Count; i++)
         {
             if (Translated(pl.Warnings[i], en.Warnings[i]))
             {
                 yield return en.Warnings[i];
+            }
+        }
+
+        for (var i = 0; i < en.Notes.Count && i < pl.Notes.Count; i++)
+        {
+            if (Translated(pl.Notes[i], en.Notes[i]))
+            {
+                yield return en.Notes[i];
             }
         }
     }
@@ -141,14 +140,6 @@ public class CatalogCopyRulesEnglishTests
     [InlineData(161, true)]
     public void EnglishSummary_LengthLimit(int length, bool flagged)
         => Assert.Equal(flagged, TooLong(new string('a', length), MaxSummaryLength));
-
-    [Theory]
-    [InlineData(220, false)]
-    [InlineData(221, true)]
-    public void EnglishBenefit_LengthLimit(int length, bool flagged)
-        => Assert.Equal(flagged, TooLong(new string('a', length), MaxBenefitLength));
-
-    internal static bool MentionsRestart(string text) => RestartWords.IsMatch(text);
 
     internal static bool MentionsNoUndo(string text) => NoUndoWords.IsMatch(text);
 
@@ -207,14 +198,14 @@ public class CatalogCopyRulesEnglishTests
                 violations.Add($"{pl.Id}: title has {en.Title.Length} characters (limit {MaxTitleLength})");
             }
 
+            if (pl.Kind != TweakKind.Panel)
+            {
+                continue; // Pozostałe limity ustawień i akcji są w CatalogTextLimitsTests.
+            }
+
             if (Translated(pl.Summary, en.Summary) && TooLong(en.Summary, MaxSummaryLength))
             {
                 violations.Add($"{pl.Id}: summary has {en.Summary.Length} characters (limit {MaxSummaryLength})");
-            }
-
-            if (Translated(pl.Benefit, en.Benefit) && TooLong(en.Benefit!, MaxBenefitLength))
-            {
-                violations.Add($"{pl.Id}: benefit has {en.Benefit!.Length} characters (limit {MaxBenefitLength})");
             }
 
             if (en.Warnings.Count > MaxWarnings)
@@ -229,11 +220,6 @@ public class CatalogCopyRulesEnglishTests
                     violations.Add($"{pl.Id}: warning has {en.Warnings[i].Length} characters (limit {MaxWarningLength}): \"{en.Warnings[i]}\"");
                 }
             }
-
-            if (Translated(pl.Benefit, en.Benefit) && CountSentences(en.Benefit!) > MaxBenefitSentences)
-            {
-                violations.Add($"{pl.Id}: benefit has more than {MaxBenefitSentences} sentences: \"{en.Benefit}\"");
-            }
         }
 
         Assert.True(violations.Count == 0, string.Join(Environment.NewLine, violations));
@@ -246,7 +232,7 @@ public class CatalogCopyRulesEnglishTests
         var violations = new List<string>();
         foreach (var (pl, en) in Pairs(category))
         {
-            // Sprawdzamy dopiero, gdy wszystkie uwagi pozycji są przetłumaczone (nieprzetłumaczona mogłaby być właśnie ta o restarcie).
+            // Sprawdzamy dopiero, gdy wszystkie uwagi pozycji są przetłumaczone (nieprzetłumaczona mogłaby być właśnie ta o braku cofania).
             var allTranslated = en.Warnings.Count > 0
                 && en.Warnings.Count == pl.Warnings.Count
                 && en.Warnings.Select((w, i) => Translated(pl.Warnings[i], w)).All(t => t);
@@ -258,11 +244,6 @@ public class CatalogCopyRulesEnglishTests
             if (pl.Kind == TweakKind.Tweak && !pl.Reversible && !en.Warnings.Any(MentionsNoUndo))
             {
                 violations.Add($"{pl.Id}: irreversible tweak without a warning about no undo");
-            }
-
-            if (pl.RequiresReboot && !en.Warnings.Any(MentionsRestart))
-            {
-                violations.Add($"{pl.Id}: item that needs a restart without a restart warning");
             }
         }
 
@@ -447,14 +428,6 @@ public class CatalogCopyRulesEnglishTests
     [InlineData("One sentence without a period", 0)]
     public void EnglishSentences_IgnoreAbbreviations(string text, int expected)
         => Assert.Equal(expected, CountSentences(text));
-
-    [Theory]
-    [InlineData("Takes effect after you sign out.", true)]
-    [InlineData("Takes effect after you sign in again.", true)]
-    [InlineData("Needs a restart.", true)]
-    [InlineData("Works right away.", false)]
-    public void EnglishRestart_Accepts(string text, bool expected)
-        => Assert.Equal(expected, MentionsRestart(text));
 
     [Theory]
     [InlineData("This can't be undone.", true)]

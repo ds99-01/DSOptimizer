@@ -561,7 +561,6 @@ public class WindowsEnglishTests
             ["kind"] = "tweak",
             ["title"] = "Test języka " + name,
             ["summary"] = "Opis testowy.",
-            ["benefit"] = "Zysk testowy.",
             ["risk"] = "safe",
             ["scope"] = "user",
             ["registry"] = new JArray(new JObject

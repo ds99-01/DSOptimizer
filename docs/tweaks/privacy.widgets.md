@@ -21,7 +21,7 @@ Odczyt z VM Home i Pro, 2026-10-21: `HKLM\SOFTWARE\Policies\Microsoft\Dsh` **bra
 
 ## Ryzyka i ostrzeżenia
 - `risk=safe`, `suggested=true`.
-- Ostrzeżenie w katalogu: „Przycisk zniknie po ponownym zalogowaniu (albo po restarcie Eksploratora w „Naprawach i narzędziach”).”
+- Bez ostrzeżeń w katalogu. Że przycisk znika dopiero po restarcie Eksploratora, mówi pole `effectAfter` = `explorerRestart`.
 - Restart Eksploratora to pozycja `tools.restart-explorer`. Przełącznik „Widżety” w Ustawieniach jest po zmianie wyszarzony (polityka go blokuje i nie da się tego uniknąć).
 
 ## Test VM

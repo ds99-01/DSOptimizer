@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/README.md sha256: ed9bda45482c6bf3b77a3ff665c90165e88a54f5cb48a8b4605301fc6b8d61aa -->
+<!-- source: docs/tweaks/README.md sha256: 640ea09b6181c17b3341b630f44dd546157af455f65090adc1f21a422550db3c -->
 
 # Catalog item documentation
 
@@ -24,7 +24,12 @@ Values read from a clean 26H2 Home and Pro VM, with the reading date (write a mi
 How the catalog detects the state (`Applied` / `NotApplied`) and how undo works; what is a snapshot and what is only the `original` fallback.
 
 ## Risks and warnings
-Risk level, side effects and warnings shown to the user (consistent with the `risk` and `warnings` fields in the catalog).
+Risk level, side effects and the texts shown to the user, consistent with the `risk`, `warnings` and `notes` fields in the catalog:
+- **warning** (`warnings`, shown in the program with a triangle): only real harm, that is data loss, weaker protection, something stops working, no undo or incomplete undo, Microsoft advises against it;
+- **note** (`notes`, plain text in the program): duration, scope, the need for internet access and other things that may surprise the user but do no harm.
+Quote them as "Warning in the catalog: …" and "Note in the catalog: …"; when there are no warnings, write "No warnings in the catalog.". The program itself
+mentions a restart, File Explorer, signing in again and the organization notice, based on the `requiresReboot`, `effectAfter` and `organizationNotice` fields, so the texts don't repeat them.
+A warning about the effect of undoing also has its number in the `undoWarnings` field in the catalog: the undo window shows only such warnings.
 
 ## VM test
 Result of the VM test: date, build, edition (Home/Pro) and Windows language, `Passed` or `Skipped` with the reason, without machine

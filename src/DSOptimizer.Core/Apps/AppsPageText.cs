@@ -10,12 +10,11 @@ public static class AppsPageText
 {
     public static string PageTitle => L.T("Aplikacje");
     public static string SearchPlaceholder => L.T("Szukaj po nazwie albo wydawcy");
-    public static string RefreshButton => L.T("Odśwież listę");
+    public static string RefreshButton => L.T("Odśwież");
     public static string NotRead => L.T("Lista nie została jeszcze odczytana");
     public static string Reading => L.T("Odczyt listy w toku");
     public static string ProtectedTooltip => L.T("Chroniona – DSOptimizer jej nie usuwa");
     public static string SelectedLine => L.T("Zaznaczona do usunięcia");
-    public static string NotSelectedLine => L.T("Niezaznaczona – kliknij dwukrotnie wiersz, żeby dodać");
     public static string TechnicalHeader => L.T("Szczegóły techniczne");
     public static string EmptyGroup => L.T("Brak aplikacji w tej grupie.");
     public static string EmptySearch => L.T("Żadna aplikacja w tej grupie nie pasuje do wyszukiwania.");
@@ -30,6 +29,7 @@ public static class AppsPageText
     public static string RestorePointFact => L.T("Punkt przywracania");
     public static string RestartFact => L.T("Restart");
     public static string UndoFact => L.T("Cofanie");
+    public static string StoreFact => L.T("Aplikacje ze Sklepu");
 
     public static string RestorePointRequired => L.T("Tak (wymagany przy programach)");
     public static string RestorePointBySetting => L.T("Tak (według Ustawień)");
@@ -64,7 +64,7 @@ public static class AppsPageText
         }
 
         return selected == 0
-            ? L.T("Kliknij dwukrotnie wiersz albo pole wyboru, żeby dodać do usunięcia.")
+            ? L.T("Zaznacz to, co chcesz usunąć.")
             : L.P("Zaznaczono {0} aplikację do usunięcia", "Zaznaczono {0} aplikacje do usunięcia", "Zaznaczono {0} aplikacji do usunięcia", selected);
     }
 
@@ -152,6 +152,36 @@ public static class AppsPageText
         return fromImage
             ? L.F("Dla konta {0} i z obrazu systemu, żeby nie wróciła na nowym koncie.", userName!.Trim())
             : L.F("Dla konta {0}.", userName!.Trim());
+    }
+
+    /// <summary>
+    /// Fakt potwierdzenia o wszystkich aplikacjach ze Sklepu naraz: skąd znikną. Ta sama reguła co <see cref="StoreRemoval"/> dla jednej
+    /// (z obrazu systemu tylko grupa <c>microsoft</c>), każdy wariant to osobny pełny tekst.
+    /// </summary>
+    /// <param name="fromImage">Ile aplikacji serii znika także z obrazu systemu (nie wszystkie Microsoftu, więc liczba, a nie wydawca).</param>
+    /// <param name="total">Ile aplikacji ze Sklepu jest w serii.</param>
+    public static string StoreScope(string? userName, int fromImage, int total, bool allUsers)
+    {
+        if (allUsers)
+        {
+            return L.T("Dla wszystkich kont na tym komputerze i z obrazu systemu");
+        }
+
+        if (string.IsNullOrWhiteSpace(userName))
+        {
+            return fromImage == 0
+                ? L.T("Dla zalogowanego konta")
+                : fromImage < total
+                    ? L.F("Dla zalogowanego konta; z obrazu systemu także {0} z {1}, żeby nie wracały na nowych kontach", fromImage, total)
+                    : L.T("Dla zalogowanego konta i z obrazu systemu, żeby nie wracały na nowych kontach");
+        }
+
+        var name = userName!.Trim();
+        return fromImage == 0
+            ? L.F("Dla konta {0}", name)
+            : fromImage < total
+                ? L.F("Dla konta {0}; z obrazu systemu także {1} z {2}, żeby nie wracały na nowych kontach", name, fromImage, total)
+                : L.F("Dla konta {0} i z obrazu systemu, żeby nie wracały na nowych kontach", name);
     }
 
     /// <summary>Ostrzeżenie potwierdzenia, gdy SID procesu ≠ SID zalogowanego, a w serii jest aplikacja ze Sklepu (tekst dosłowny).</summary>

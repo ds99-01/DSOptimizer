@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/ux.classic-context-menu.md sha256: 9432a581ff7f09388ed9233df0be99ccb4b6201aab202da2a7d671740c43a4cb -->
+<!-- source: docs/tweaks/ux.classic-context-menu.md sha256: f8089560c3ee2f876b6d9ef46652d785be9585f8cd148d13c33e0db49d514c11 -->
 
 # ux.classic-context-menu – Bring back the classic right-click menu
 
@@ -15,6 +15,7 @@ In the program as a setting, risk: caution. A test on a 26H2 VM (Home and Pro) s
 - Test on 26H2 Home and Pro VMs, 2026-10-21 (build 26300.9457): write and undo through the registry API (.NET `RegistryKey`), observation of the menu window.
 - Test on a 26H2 VM with the newer Windows 11 menu, 2026-12-28 (Pro, build 26300.10251): comparison of the first key, the second key and both together (section "Observed effect").
 - Second key: WinUtil code, `functions/private/Set-WinUtilClassicContextMenu.ps1`, since 2026-11-18 (https://github.com/ChrisTitusTech/winutil/pull/5253, accessed 2026-12-27). Only the key identifier is taken from it, not the code.
+- https://blogs.windows.com/windowsdeveloper/2021/07/19/extending-the-context-menu-and-share-dialog-in-windows-11/ – Microsoft, 2021-07-19, accessed 2026-10-20: "Show more options" opens the Windows 10 menu. The post doesn't describe bringing this menu back permanently.
 
 ## Defaults on a fresh 26H2
 Reading from the Home and Pro VMs, 2026-10-21: `HKU\<SID>\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}` **key missing**, `...\InprocServer32` **key missing** (Home and Pro identical).
@@ -27,7 +28,7 @@ Reading of 2026-12-27/28: `...\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}` **k
 
 ## Risks and warnings
 - `risk=caution`, `suggested=false`.
-- Warning in the catalog: "The menu changes after you sign in again (or after you restart File Explorer in "Repairs and tools")."
+- No warnings in the catalog. Note in the catalog: "Microsoft doesn't document this setting; a test confirmed it on the desktop and on files." The `effectAfter` = `explorerRestart` field says that the menu changes only after File Explorer restarts.
 - DSOptimizer doesn't restart File Explorer by itself (the `tools.restart-explorer` item does that). The entries in HKCU override the registration of the Windows 11 menu for this account, and undo restores the state from before the change.
 
 ## VM test

@@ -23,50 +23,45 @@
       "id": "install.brave",
       "wingetId": "Brave.Brave",
       "title": "Brave",
-      "summary": "Przeglądarka internetowa z wbudowanym blokowaniem reklam i śledzenia.",
+      "summary": "Przeglądarka internetowa z wbudowanym blokowaniem reklam i śledzenia. Instaluje się tylko dla bieżącego konta Windows.",
       "category": "browsers",
       "match": { "displayName": "Brave" },
-      "warning": "Instaluje się tylko dla bieżącego konta Windows.",
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/b/Brave/Brave"
     },
     {
       "id": "install.opera",
       "wingetId": "Opera.Opera",
       "title": "Opera",
-      "summary": "Przeglądarka internetowa z wbudowanym VPN i blokowaniem reklam.",
+      "summary": "Przeglądarka internetowa z wbudowanym VPN i blokowaniem reklam. Instaluje się tylko dla bieżącego konta Windows.",
       "category": "browsers",
       "match": { "displayName": "Opera Stable*", "publisher": "Opera Software" },
-      "warning": "Instaluje się tylko dla bieżącego konta Windows.",
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/o/Opera/Opera"
     },
     {
       "id": "install.discord",
       "wingetId": "Discord.Discord",
       "title": "Discord",
-      "summary": "Komunikator tekstowy i głosowy z serwerami społeczności.",
+      "summary": "Komunikator tekstowy i głosowy z serwerami społeczności. Instaluje się tylko dla bieżącego konta Windows.",
       "category": "messengers",
       "match": { "displayName": "Discord", "publisher": "Discord Inc." },
-      "warning": "Instaluje się tylko dla bieżącego konta Windows.",
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/d/Discord/Discord"
     },
     {
       "id": "install.telegram",
       "wingetId": "Telegram.TelegramDesktop",
       "title": "Telegram",
-      "summary": "Komunikator Telegram w wersji na komputer.",
+      "summary": "Komunikator Telegram w wersji na komputer. Instaluje się tylko dla bieżącego konta Windows.",
       "category": "messengers",
       "match": { "displayName": "Telegram Desktop*", "publisher": "Telegram FZ-LLC" },
-      "warning": "Instaluje się tylko dla bieżącego konta Windows.",
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/t/Telegram/TelegramDesktop"
     },
     {
       "id": "install.signal",
       "wingetId": "OpenWhisperSystems.Signal",
       "title": "Signal",
-      "summary": "Szyfrowany komunikator Signal w wersji na komputer (wymaga konta w telefonie).",
+      "summary": "Szyfrowany komunikator Signal w wersji na komputer (wymaga konta w telefonie). Instaluje się tylko dla bieżącego konta Windows.",
       "category": "messengers",
       "match": { "displayName": "Signal*", "publisher": "Signal Messenger, LLC" },
-      "warning": "Instaluje się tylko dla bieżącego konta Windows.",
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/o/OpenWhisperSystems/Signal"
     },
     {
@@ -148,10 +143,9 @@
       "id": "install.gimp",
       "wingetId": "GIMP.GIMP.3",
       "title": "GIMP",
-      "summary": "Edytor grafiki rastrowej do retuszu zdjęć i tworzenia obrazów.",
+      "summary": "Edytor grafiki rastrowej do retuszu zdjęć i tworzenia obrazów. Instaluje się tylko dla bieżącego konta Windows.",
       "category": "multimedia",
       "match": { "displayName": "GIMP 3.*", "publisher": "The GIMP Team" },
-      "warning": "Instaluje się tylko dla bieżącego konta Windows.",
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/GIMP/GIMP/3"
     },
     {
@@ -227,10 +221,9 @@
       "id": "install.sumatrapdf",
       "wingetId": "SumatraPDF.SumatraPDF",
       "title": "SumatraPDF",
-      "summary": "Mała i szybka przeglądarka plików PDF, EPUB i DjVu.",
+      "summary": "Mała i szybka przeglądarka plików PDF, EPUB i DjVu. Instaluje się tylko dla bieżącego konta Windows.",
       "category": "documents",
       "match": { "displayName": "SumatraPDF", "publisher": "Krzysztof Kowalczyk" },
-      "warning": "Instaluje się tylko dla bieżącego konta Windows.",
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/SumatraPDF/SumatraPDF"
     },
     {
@@ -275,10 +268,10 @@
       "id": "install.powertoys",
       "wingetId": "Microsoft.PowerToys",
       "title": "PowerToys",
-      "summary": "Zestaw dodatków Microsoftu do Windows: układy okien, zmiana nazw wielu plików, próbnik kolorów i inne.",
+      "summary": "Zestaw dodatków Microsoftu do Windows: układy okien, zmiana nazw wielu plików, próbnik kolorów i inne. Instaluje się tylko dla bieżącego konta Windows.",
       "category": "tools",
       "match": { "displayName": "PowerToys*", "publisher": "Microsoft Corporation" },
-      "warning": "Instaluje się tylko dla bieżącego konta Windows. Dodaje też 5 pakietów aplikacji (m.in. Command Palette).",
+      "warning": "Dodaje też 5 pakietów aplikacji (m.in. Command Palette).",
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Microsoft/PowerToys"
     },
     {
@@ -342,10 +335,9 @@
       "id": "install.winscp",
       "wingetId": "WinSCP.WinSCP",
       "title": "WinSCP",
-      "summary": "Przesyłanie plików przez SFTP, FTP i SCP.",
+      "summary": "Przesyłanie plików przez SFTP, FTP i SCP. Instaluje się tylko dla bieżącego konta Windows.",
       "category": "tools",
       "match": { "displayName": "WinSCP *", "publisher": "Martin Prikryl" },
-      "warning": "Instaluje się tylko dla bieżącego konta Windows.",
       "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/w/WinSCP/WinSCP"
     },
     {

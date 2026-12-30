@@ -95,7 +95,8 @@ public class UxSwitchesTests
         Assert.DoesNotContain(
             definitions.Where(d => d.Script is not null).SelectMany(d => new[] { d.Script!.Apply, d.Script.Undo, d.Script.Detect, d.Script.Capture }),
             script => script is not null && script.IndexOf(name, StringComparison.OrdinalIgnoreCase) >= 0);
-        Assert.Contains("Wartość ShowSuperHidden, od której zależą chronione pliki systemowe, zostaje bez zmian.", Get("ux.hidden-files").Description, StringComparison.Ordinal);
+        Assert.Contains("Ustawienie chronionych plików systemowych się nie zmienia.", Get("ux.hidden-files").Summary, StringComparison.Ordinal);
+        Assert.Contains("Bez zmian zostaje `ShowSuperHidden` w tym samym kluczu, czyli pokazywanie chronionych plików systemowych.", Doc("ux.hidden-files", "docs", "tweaks"), StringComparison.Ordinal);
     }
 
     [Theory]
@@ -198,14 +199,13 @@ public class UxSwitchesTests
     public void FileSwitches_TellUserToPressF5(string id)
     {
         var def = Get(id);
-        Assert.Equal(2, def.Warnings.Count);
-        Assert.Equal("Pulpit i otwarte okna folderów pokażą zmianę po naciśnięciu F5.", def.Warnings[1]);
-        Assert.Contains("Nowe okna folderów pokazują zmianę od razu, a pulpit i otwarte okna po naciśnięciu F5.", def.Description, StringComparison.Ordinal);
+        Assert.Equal(new[] { "Pulpit i otwarte okna folderów pokażą zmianę po naciśnięciu F5." }, def.Notes);
+        Assert.Contains("nowe okno folderu pokazało zmianę od razu", Doc(id, "docs", "tweaks"), StringComparison.Ordinal);
     }
 
     [Fact]
     public void TaskbarLeft_SaysThatWidgetsButtonMoves()
-        => Assert.Contains("Przycisk widżetów przechodzi wtedy na prawą stronę paska.", Get("ux.taskbar-left").Description, StringComparison.Ordinal);
+        => Assert.Equal(new[] { "Przycisk widżetów przechodzi na prawą stronę paska." }, Get("ux.taskbar-left").Notes);
 
     private static IReadOnlyList<string> Drift(EngineFixture f, TweakDefinition def, DetectionState state)
         => SettingsDrift.Compute(f.Journal.Current, new[] { def }, new Dictionary<string, DetectionState> { [def.Id] = state }, f.User.Sid, f.Clock.UtcNow);

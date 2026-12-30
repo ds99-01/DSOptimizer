@@ -101,7 +101,7 @@ public sealed class ShellActions
             if (refusal is not null)
             {
                 var copied = Copy(url, L.T("Nie udało się skopiować adresu do schowka."));
-                _log.Warn(Component, GuiText.OpenUrlFailed(refusal.Message, copied));
+                _log.Warn(Component, GuiText.OpenUrlFailed(refusal.Message, url, copied));
             }
         }
         finally

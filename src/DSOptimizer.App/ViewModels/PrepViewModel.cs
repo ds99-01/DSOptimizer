@@ -12,7 +12,7 @@ namespace DSOptimizer.App.ViewModels;
 
 /// <summary>
 /// Strona „Przygotowanie”: odczyt 6 części w tle (kroki wypełniają się po każdej), linki do Ustawień i stron producentów.
-/// Odczyt przy każdym wejściu na stronę, na F5 i na „Odśwież stan”. Aktualizacje loadera trafiają na wątek UI przez
+/// Odczyt przy każdym wejściu na stronę, na F5 i na „Odśwież”. Aktualizacje loadera trafiają na wątek UI przez
 /// <see cref="Progress{T}"/> utworzony na wątku UI; odczyt zastąpiony nowszym jest odrzucany przez <see cref="PrepPage"/>.
 /// Linki idą przez <see cref="ShellActions.OpenUrlAsync"/> (lista dozwolonych adresów, odmowa = ostrzeżenie i kopia adresu).
 /// </summary>
@@ -35,7 +35,7 @@ public sealed class PrepViewModel : ObservableObject
         _systemDrive = systemDrive ?? throw new ArgumentNullException(nameof(systemDrive));
         _steps = PrepSteps.Build(_page.Snapshot, _systemDrive);
 
-        // „Odśwież stan” zawsze aktywne (makieta scenariusza 3): nowy odczyt zastępuje trwający, starszy wynik odrzuca PrepPage.
+        // „Odśwież” zawsze aktywne (makieta scenariusza 3): nowy odczyt zastępuje trwający, starszy wynik odrzuca PrepPage.
         RefreshCommand = new AsyncRelayCommand(RefreshAsync, AsyncRelayCommandOptions.AllowConcurrentExecutions);
         // Domyślnie bez równoległych wykonań: linki są nieaktywne tylko w czasie trwającego otwierania.
         OpenCommand = new AsyncRelayCommand<PrepAction>(OpenAsync);
@@ -53,14 +53,14 @@ public sealed class PrepViewModel : ObservableObject
         private set => SetProperty(ref _steps, value);
     }
 
-    /// <summary>„Odśwież stan”: ponowny odczyt, także w trakcie poprzedniego (ten zostaje odrzucony).</summary>
+    /// <summary>„Odśwież”: ponowny odczyt, także w trakcie poprzedniego (ten zostaje odrzucony).</summary>
     public IAsyncRelayCommand RefreshCommand { get; }
 
     /// <summary>Link kroku albo wiersza; parametr = <see cref="PrepAction"/>.</summary>
     public IAsyncRelayCommand<PrepAction> OpenCommand { get; }
 
     /// <summary>
-    /// Nowy odczyt (wejście na stronę, F5, „Odśwież stan”). Wołać z wątku UI. Nigdy nie rzuca: błąd = jedna linia Error w dzienniku, ekran zostaje w
+    /// Nowy odczyt (wejście na stronę, F5, „Odśwież”). Wołać z wątku UI. Nigdy nie rzuca: błąd = jedna linia Error w dzienniku, ekran zostaje w
     /// poprzednim stanie; wynik odczytu zastąpionego nowszym nie zmienia ekranu.
     /// </summary>
     public async Task RefreshAsync()

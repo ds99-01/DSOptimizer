@@ -58,7 +58,7 @@ public static class HistoryText
 
     public static string State(HistoryState state) => state switch
     {
-        HistoryState.Active => L.T("Aktywna"),
+        HistoryState.Active => L.T("Zastosowana"),
         HistoryState.PendingReboot => L.T("Czeka na restart"),
         HistoryState.UndonePendingReboot => L.T("Cofnięta, czeka na restart"),
         HistoryState.Undone => L.T("Cofnięta"),

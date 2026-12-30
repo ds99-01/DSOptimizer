@@ -1,4 +1,4 @@
-<!-- source: docs/apps/install-README.md sha256: 2dde6fe37f2221bf2d4c8f5340e47563a954a342985a5a7ca325f9df28950366 -->
+<!-- source: docs/apps/install-README.md sha256: b4e4363acef5142afafa1a5f837b4160e64e33009adfa13e3ce682a755f39cef -->
 
 # App install – list `apps.json`
 
@@ -37,7 +37,7 @@ from `ChrisTitusTech/winutil`, rules in `WinUtilSource`.
   of them). Allowed only for items from the list in the code (`GitHubSources`): today only `install.rustdesk` → `rustdesk/rustdesk`
   (exact comparison); any other pair = file error. The download address, file, hash and signature are checked by `RustDeskSource`, not by the JSON.
 - `title`: name in the program, at most 60 characters.
-- `summary`: one sentence in Polish (what it is), at most 160 characters.
+- `summary`: one sentence in Polish (what it is), at most 160 characters; an app that installs for one account gets a second sentence (section "Warnings" below).
 - `category`: one of the values `browsers` (Browsers), `messengers` (Messaging), `multimedia` (Multimedia),
   `documents` (Documents), `tools` (Tools), `hardware` (Hardware and disks), `remote-help` (Remote support), `games` (Games),
   `runtimes` (Runtimes). Order = order in the UI (`InstallCategory`), display names from `InstallText.CategoryName`.
@@ -295,8 +295,9 @@ Raw results outside git (`releases.json`, `download.json`, `install.json`, `diff
 
 ### Warnings (`warning`) from the measurement
 
-- **Only for the signed-in account** (entry in HKU): Brave, Opera, Discord, Telegram, Signal, SumatraPDF, PowerToys, GIMP, WinSCP. Text:
-  "Installs only for the signed-in Windows account."
+- **Only for the signed-in account** (entry in HKU): Brave, Opera, Discord, Telegram, Signal, SumatraPDF, PowerToys, GIMP, WinSCP. The sentence
+  "Installs only for the signed-in Windows account." is at the end of the description (`summary`), not in `warning`: it's information, and the description is visible
+  next to the item and in the batch confirmation.
 - **Additional components:** Firefox → `Mozilla Maintenance Service` service, LibreOffice → Microsoft Visual C++ v14
   Redistributable (x64) (winget dependency), Epic Games Launcher → Microsoft GameInput, Adobe Acrobat Reader → AppX package
   `AdobeAcrobatReaderCoreApp` (account and Windows image), PowerToys → 5 AppX packages, WinRAR → `WinRAR.ShellExtension`,

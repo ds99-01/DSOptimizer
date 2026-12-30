@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/net.smb-guest-access.md sha256: c4d6908c5ae61b4451c47e8e0ab43a910696cb80260b03b8cd9b8559cf7290c4 -->
+<!-- source: docs/tweaks/net.smb-guest-access.md sha256: bb210ec361b7aa7c38ab1b21876c153a7e0bd0cf27a57ec2f3427ee457940c0d -->
 
 # net.smb-guest-access – Allow guest logons to network shares
 
@@ -51,9 +51,9 @@ Undo: the engine restores `AllowInsecureGuestAuth` from the journal snapshot (th
 **Without an entry in the change history** (undo to defaults) the item deletes the `AllowInsecureGuestAuth` value, so the edition's default comes back (Home: `EnableInsecureGuestLogons` True, Pro: False). This doesn't lower protection below the Windows default. The return to the default after the value is deleted was confirmed by the VM run of 2026-10-18, but the discriminating evidence is only on Pro, because on Home both no value and the value 1 give the reading True. **Not checked:** apply/undo behavior under Group Policy or after a restart (only the policy's effect on the cmdlet reading was measured, described above).
 
 ## Risks and warnings
-- `risk=caution`. Warnings in the catalog: "Microsoft advises against this: a fake server on the network can take over the connection without a password, and traffic isn't encrypted." and "You usually also need to apply "Don't require SMB signing on the client" – without it, Windows still blocks the guest."
+- `risk=caution`. Warnings in the catalog: "Microsoft advises against this: a fake server on the network can take over the connection without asking for a password." and "Data sent this way isn't encrypted." Note in the catalog: "Without the "Don't require SMB signing on the client" item, Windows usually still blocks the guest."
 - Basis – MS quotes: "enabling guest logons can pose a security threat" – a spoofed server without a credentials prompt, ransomware, AitM; "We recommend that you don't enable insecure guest logons."; "Guest logons don't support standard security features such as SMB signing and SMB encryption".
-- On Windows 11 24H2 Pro/Enterprise/Education, allowing guest access alone isn't enough: "Requiring SMB signing also disables guest access to shares". On a fresh 26H2, client signing is required on Home and Pro (VM reading), so a guest connection also needs `net.smb-signing-client-off`.
+- On Windows 11 24H2 Pro/Enterprise/Education, allowing guest access alone isn't enough: "Requiring SMB signing also disables guest access to shares". On a fresh 26H2, client signing is required on Home and Pro (VM reading), so a guest connection also needs `net.smb-signing-client-off`. The second item you need weakens protection even more.
 - No promise of computer visibility on the LAN. Solution preferred by MS: credentials.
 - On Home, the item initially shows `Partial` (see Detection).
 

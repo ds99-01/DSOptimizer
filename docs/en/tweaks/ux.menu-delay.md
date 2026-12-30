@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/ux.menu-delay.md sha256: 615bc729705a70317adfc5baae3be6d981065cfe9d0ccb2e24b5023ee4aa6e4c -->
+<!-- source: docs/tweaks/ux.menu-delay.md sha256: b03de5e93dba5e76acf99593e23d442260d8c162ecdce831c193db05d88d8a74 -->
 
 # ux.menu-delay – Open submenus faster
 
@@ -31,8 +31,8 @@ Not settled (not tested): the system's behavior after the value is deleted.
 
 ## Risks and warnings
 - `risk=safe`.
-- Warning in the catalog: "Submenus open faster after you sign in again; restarting File Explorer isn't enough." Basis: the VM measurement (section "Observed effect").
-- Some Win32 applications may ignore the value (hint).
+- No warnings in the catalog. The `effectAfter` = `signIn` field says that submenus open faster only after you sign in again. Basis: the VM measurement (section "Observed effect").
+- Note in the catalog: "Some programs may ignore this setting." This applies to some Win32 applications (hint).
 
 ## VM test
 Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-18 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version.

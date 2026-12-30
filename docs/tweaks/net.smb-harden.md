@@ -39,7 +39,7 @@ Brak detekcji (`kind=action`): w UI nie ma wiersza stanu, a ponowne uruchomienie
 **Współdziałanie z `net.smb-guest-access` i `net.smb-signing-client-off`** (tweaki z journalem, ten sam klucz rejestru): akcja nadpisuje ich stan. Jeśli któryś był zastosowany, jego późniejsze cofnięcie przywróci snapshot z journala sprzed jego zastosowania (poprzednią wartość albo brak wartości), czyli zdejmie utwardzenie. Silnik tego nie wykrywa; ostrzeżenie w katalogu mówi o tym wprost.
 
 ## Ryzyka i ostrzeżenia
-- `risk=caution`. Ostrzeżenia (zgodne z polem `warnings` w katalogu): „Stare NAS-y i dyski sieciowe bez podpisywania albo wpuszczające tylko gościa mogą przestać się łączyć.” oraz „Późniejsze cofnięcie pozycji logowania gościa albo podpisywania SMB zdejmie to zabezpieczenie.”
+- `risk=caution`. Ostrzeżenia w katalogu: „Stare NAS-y i dyski sieciowe bez podpisywania albo wpuszczające tylko gościa mogą przestać się łączyć.” oraz „Późniejsze cofnięcie pozycji logowania gościa albo podpisywania SMB zdejmie to zabezpieczenie.”
 - Brak cofnięcia; polecenie do ręcznego cofnięcia jest w „Detekcja i undo”. Akcja nadpisuje też stan pozycji SMB zastosowanych wcześniej.
 - Microsoft: „Windows disables insecure guest logons by default” oraz „We recommend that you don't enable insecure guest logons.” Na Home wyłączenie gościa jest zmianą względem stanu domyślnego.
 - Podpisywanie jest już True na obu edycjach, ale jego wymuszenie może zablokować połączenia z urządzeniami bez podpisywania (`STATUS_INVALID_SIGNATURE`, „security policies block unauthenticated guest access”).

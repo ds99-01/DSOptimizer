@@ -152,6 +152,96 @@ public class SelectSuggestedTests
             Assert.Equal(SuggestedPrivacy + 1, vm.SelectedCount);
         });
 
+    /// <summary>Panel i lista pokazują to, co przycisk właśnie zaznaczył, a nie pozycję oglądaną wcześniej.</summary>
+    [Fact]
+    public void SelectSuggested_ShowsFirstSelectedItemInPanel()
+        => Run(vm =>
+        {
+            var privacy = Category(vm, "privacy");
+            vm.SelectedPage = privacy;
+            SetAllStates(privacy, DetectionState.NotApplied);
+            privacy.ItemsView.MoveCurrentTo(privacy.Items.Single(item => item.Id == "privacy.edge-diagnostic-data"));
+            ItemViewModel? revealed = null;
+            vm.RowRevealRequested += (_, item) => revealed = item;
+
+            vm.SelectSuggestedCommand.Execute(null);
+
+            Assert.Equal("privacy.widgets", vm.DetailItem?.Id);
+            Assert.Same(vm.DetailItem, revealed);
+        });
+
+    [Fact]
+    public void SelectSuggested_InSearch_ShowsFirstSelectedResult()
+        => Run(vm =>
+        {
+            var privacy = Category(vm, "privacy");
+            vm.SelectedPage = privacy;
+            SetAllStates(privacy, DetectionState.NotApplied);
+            vm.SearchText = "powiadomienia";
+            var results = vm.SearchResultsView.Cast<ItemViewModel>().ToList();
+            var expected = results.First(item => item.IsSuggested && item.KnownState == DetectionState.NotApplied);
+            var other = results.Last(item => item != expected);
+            vm.SearchResultsView.MoveCurrentTo(other);
+            Assert.Same(other, vm.DetailItem);
+            ItemViewModel? revealed = null;
+            vm.RowRevealRequested += (_, item) => revealed = item;
+
+            vm.SelectSuggestedCommand.Execute(null);
+
+            Assert.True(expected.IsSelected);
+            Assert.Same(expected, vm.DetailItem);
+            Assert.Same(expected, revealed);
+        });
+
+    [Fact]
+    public void SelectSuggested_NothingNewSelected_KeepsPanelAndScroll()
+        => Run(vm =>
+        {
+            var privacy = Category(vm, "privacy");
+            vm.SelectedPage = privacy;
+            SetAllStates(privacy, DetectionState.NotApplied);
+            vm.SelectSuggestedCommand.Execute(null);
+            var viewed = privacy.Items.Single(item => item.Id == "privacy.edge-diagnostic-data");
+            privacy.Show(viewed);
+            var reveals = 0;
+            vm.RowRevealRequested += (_, _) => reveals++;
+
+            vm.SelectSuggestedCommand.Execute(null);
+
+            Assert.Same(viewed, vm.DetailItem);
+            Assert.Equal(0, reveals);
+        });
+
+    /// <summary>„Nieobsługiwane w tym systemie”: bez pola wyboru i bez zaznaczenia, więc licznik paska serii nie obiecuje zmiany, której nie będzie.</summary>
+    [Fact]
+    public void NotSupportedItem_CannotBeSelected_AndDropsSelection()
+        => Run(vm =>
+        {
+            var item = Category(vm, "disk").Items.Single(candidate => candidate.Id == "disk.hibernation");
+            item.SetState(DetectionState.NotApplied);
+            Assert.True(item.CanSelect);
+            item.IsSelected = true;
+            Assert.Equal(1, vm.SelectedCount);
+            var changed = new List<string?>();
+            item.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+            item.SetState(DetectionState.NotSupported);
+
+            Assert.False(item.CanSelect);
+            Assert.False(item.IsSelected);
+            Assert.Equal(0, vm.SelectedCount);
+            Assert.Contains(nameof(ItemViewModel.CanSelect), changed);
+            Assert.Contains(nameof(ItemViewModel.IsSelected), changed);
+
+            item.IsSelected = true;
+            Assert.False(item.IsSelected);
+            Assert.Equal(0, vm.SelectedCount);
+
+            // Ponowne sprawdzanie nie zmienia ostatniego znanego stanu, więc pole nie wraca na chwilę.
+            item.SetChecking();
+            Assert.False(item.CanSelect);
+        });
+
     [Fact]
     public void SelectSuggested_Button_HiddenOnCategoryWithoutSuggestions()
         => Run(vm =>

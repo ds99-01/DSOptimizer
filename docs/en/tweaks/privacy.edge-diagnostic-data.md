@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.edge-diagnostic-data.md sha256: 822b9f9c86c5d8528e58465710e9e46bd9cd7a80c324c56deca4bf7a8fdc4fbb -->
+<!-- source: docs/tweaks/privacy.edge-diagnostic-data.md sha256: caacf1cf36553b94bec46f9d0d9d7aaddce450b825dffa9e12b447b5afc84e8b -->
 
 # privacy.edge-diagnostic-data – Turn off diagnostic data and feedback in Edge
 
@@ -32,7 +32,7 @@ Reading from Home and Pro VMs (English Windows), 2026-11-07: the `HKLM\SOFTWARE\
 
 ## Risks and warnings
 - `risk=caution`, `suggested=false`: `DiagnosticData` = 0 also turns off Edge's required diagnostic data ("'Off' turns off required and optional diagnostic data collection"), and Microsoft doesn't recommend it ("Off (Not recommended)"). The value `0` stays, because the sources write it and the test showed an effect with it.
-- Warnings in the catalog: "It also turns off Edge's required diagnostic data, which Microsoft doesn't recommend." and "Edge will show the diagnostic data and feedback settings as managed by your organization and won't let you change them."
+- Warning in the catalog: "It also turns off required data, which Microsoft doesn't recommend." Organization notice in the program (`organizationNotice` = `edge`): "Edge treats these settings as managed by your organization and won't let you change them."
 - The Polish wording of the Edge settings and of the organization notice wasn't read, so the program's Polish texts describe them without a quote; in English: "Required diagnostic data", "Send optional diagnostic data to improve Microsoft products", "Feedback", "This setting is managed by your organization".
 
 ## VM test

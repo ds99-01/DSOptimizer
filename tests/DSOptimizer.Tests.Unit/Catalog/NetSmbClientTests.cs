@@ -32,7 +32,7 @@ public class NetSmbClientTests
     private static string Doc(string id)
         => File.ReadAllText(Path.Combine(RepoRoot.Combine("docs", "tweaks"), id + ".md"), Encoding.UTF8);
 
-    private static string AllText(TweakDefinition def) => def.Description + " " + string.Join(" ", def.Warnings);
+    private static string AllText(TweakDefinition def) => def.Description + " " + string.Join(" ", def.Warnings.Concat(def.Notes).Prepend(def.Summary));
 
     // ---- katalog ----
 
@@ -98,13 +98,19 @@ public class NetSmbClientTests
         Assert.Contains("We recommend that you don't enable insecure guest logons.", doc, StringComparison.Ordinal);
         Assert.Contains("Guest logons don't support standard security features such as SMB signing and SMB encryption", doc, StringComparison.Ordinal);
         Assert.Contains("Requiring SMB signing also disables guest access to shares", doc, StringComparison.Ordinal);
-        // W programie: ostrzeżenie Microsoftu po polsku w uwagach, druga potrzebna pozycja nazwana tytułem, stan częściowy i cofnięcie bez zapisu.
+        // W programie: odradzenie i brak szyfrowania w ostrzeżeniach, druga potrzebna pozycja nazwana tytułem w uwadze, stan częściowy w szczegółach.
         var warnings = string.Join(" ", def.Warnings);
         Assert.Contains("Microsoft odradza", warnings, StringComparison.Ordinal);
-        Assert.Contains(Get(SigningId).Title, warnings, StringComparison.Ordinal);
-        Assert.Contains("24H2", text, StringComparison.Ordinal);
-        Assert.Contains("nie ma zapisu sprzed zmiany", text, StringComparison.Ordinal);
-        Assert.Contains("częściowy", text, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("bez pytania o hasło", warnings, StringComparison.Ordinal);
+        Assert.Contains("nie są szyfrowane", warnings, StringComparison.Ordinal);
+        Assert.Contains(def.Notes, n => n.Contains(Get(SigningId).Title, StringComparison.Ordinal));
+        // Koszt drugiej potrzebnej pozycji: w szczegółach i w opisie.
+        Assert.Contains("Druga potrzebna pozycja osłabia ochronę jeszcze bardziej", text, StringComparison.Ordinal);
+        Assert.Contains("Druga potrzebna pozycja osłabia ochronę jeszcze bardziej", doc, StringComparison.Ordinal);
+        Assert.Contains("24H2", doc, StringComparison.Ordinal);
+        Assert.Contains("**Bez wpisu w historii zmian** (undo z wartości domyślnych) pozycja usuwa wartość `AllowInsecureGuestAuth`", doc, StringComparison.Ordinal);
+        Assert.Contains("„Częściowo”", text, StringComparison.Ordinal);
+        Assert.Contains("nie sprawdzono", text, StringComparison.Ordinal); // połączenia z prawdziwym udziałem nikt nie zrobił
         Assert.DoesNotContain("Komputery widoczne", text, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("przyspiesz", text, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("%", text, StringComparison.Ordinal);
@@ -122,9 +128,13 @@ public class NetSmbClientTests
         Assert.Contains("Requiring SMB signing also disables guest access to shares", doc, StringComparison.Ordinal);
         Assert.Contains("Microsoft odradza", string.Join(" ", def.Warnings), StringComparison.Ordinal);
         Assert.Contains(Get(GuestId).Title, text, StringComparison.Ordinal);
-        Assert.Contains("klient", text, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("serwer", text, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("nie ma zapisu sprzed zmiany", text, StringComparison.Ordinal);
+        Assert.Contains("podszyć się pod serwer lub zmienić przesyłane dane", string.Join(" ", def.Warnings), StringComparison.Ordinal);
+        Assert.Contains("SMB signing ensures data integrity by verifying that data isn't tampered with during transmission.", doc, StringComparison.Ordinal);
+        Assert.Contains("which helps prevent adversary-in-the-middle attacks", doc, StringComparison.Ordinal);
+        Assert.Contains("tylko połączeń wychodzących", text, StringComparison.Ordinal);
+        Assert.Contains("serwera SMB nie zmienia", text, StringComparison.Ordinal);
+        Assert.Contains("nie sprawdzono", text, StringComparison.Ordinal);
+        Assert.Contains("**Bez wpisu w historii zmian** pozycja usuwa wartość `RequireSecuritySignature`", doc, StringComparison.Ordinal);
         Assert.DoesNotContain("przyspiesz", text, StringComparison.OrdinalIgnoreCase);
     }
 

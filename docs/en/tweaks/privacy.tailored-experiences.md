@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.tailored-experiences.md sha256: 1a3ab2524291a317d8544ef670f60167abb34d5bedc6afc27e628cbf82b0339b -->
+<!-- source: docs/tweaks/privacy.tailored-experiences.md sha256: b8798baf027e9ab7e53805ffe647a5cfd41a723baadb4cee3b2b3bfb07b214e3 -->
 
 # privacy.tailored-experiences – Turn off personalized offers
 
@@ -26,7 +26,7 @@ Reading from Home and Pro VMs, 2026-10-21: the `Privacy` key exists, `Personaliz
 
 ## Risks and warnings
 - `risk=safe`, `suggested=true`.
-- No warnings in the catalog.
+- No warnings in the catalog. Note in the catalog: "On a new Windows installation the toggle for these offers is usually already off."
 
 ## VM test
 Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-21 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version.

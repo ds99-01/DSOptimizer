@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/net.ipv6-disable.md sha256: 925f2bc0c0a4079c0798ef6da542d77dbf6fbe3d5a101afd75f0f7fb471b003a -->
+<!-- source: docs/tweaks/net.ipv6-disable.md sha256: 65eabc49ee92cca70d23e463933f9eaab5e8eea8660b55ce1668239a4f8be891 -->
 
 # net.ipv6-disable – Turn off IPv6
 
@@ -8,7 +8,7 @@ In the program as a setting, risk: experimental, with warnings based on the MS d
 ## What it changes
 - `HKLM\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters`, value `DisabledComponents`, **DWord**: none -> `0xFF` (255). `scope=machine`, written through the registry API in C#, no script.
 - The value `0xFFFFFFFF` isn't used: MS writes that it delays system startup by five seconds, and that the correct value is 0xFF.
-- The change takes effect after a restart (MS), so `requiresReboot=true`.
+- The change and its undo take effect after a restart (MS), so `requiresReboot=true`.
 - The same registry value is written by `net.ipv6-prefer-ipv4` (0x20); the items are marked as conflicting with each other (the `conflicts` field, enforced by the engine on Apply).
 
 ## Sources
@@ -27,7 +27,7 @@ Read from the Home and Pro VMs (build 26300.9457), 2026-10-18 (Home = Pro):
 
 ## Risks and warnings
 - `risk=experimental`.
-- Warnings in the catalog: "Microsoft doesn't recommend turning off IPv6: some Windows features may stop working, such as the Routing and Remote Access service." and "Requires a computer restart."
+- Warning in the catalog: "Microsoft doesn't recommend turning off IPv6: some Windows features may stop working, such as Routing and Remote Access."
 - MS recommends Prefer IPv4 instead of disabling. The Routing and Remote Access service stops working at values other than 0 and 32; `::1` still responds, and the adapter's IPv6 checkbox doesn't change.
 - Conflict with `net.ipv6-prefer-ipv4`: described in "Detection and undo".
 - No performance promises.

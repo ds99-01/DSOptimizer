@@ -7,20 +7,20 @@
       "en": "Turn off hibernation"
     },
     {
-      "pl": "Wyłącza hibernację i usuwa plik hibernacji z dysku C: – Szybkie uruchamianie przestaje działać.",
-      "en": "Turns off hibernation and deletes the hibernation file from the C: drive – fast startup stops working."
-    },
-    {
-      "pl": "Odzyskujesz miejsce na dysku C: zajmowane przez plik hibernacji.",
+      "pl": "Na dysku C: odzyskujesz miejsce zajmowane przez plik hibernacji.",
       "en": "You get back the space on the C: drive that the hibernation file takes up."
     },
     {
-      "pl": "Wywołuje powercfg /hibernate off. Stan jest odczytywany przez udokumentowane API zasilania (CallNtPowerInformation, SYSTEM_POWER_CAPABILITIES) i wartość HibernateEnabled, bez parsowania tekstu. Na sprzęcie bez obsługi hibernacji pozycja jest niedostępna i niczego nie zapisuje. Bez hibernacji nie działa też hybrydowy stan uśpienia. Cofnięcie (powercfg /hibernate on) włącza hibernację z domyślnymi ustawieniami, jeśli była włączona przed zmianą.",
-      "en": "Runs powercfg /hibernate off. The state is read through the documented power API (CallNtPowerInformation, SYSTEM_POWER_CAPABILITIES) and the HibernateEnabled value, without parsing text. On hardware without hibernation support, the item is unavailable and writes nothing. Without hibernation, hybrid sleep doesn't work either. Undo (powercfg /hibernate on) turns hibernation back on with default settings if it was on before the change."
+      "pl": "Bez hibernacji brak zasilania w uśpieniu (np. rozładowana bateria laptopa) grozi utratą niezapisanych danych.",
+      "en": "Without hibernation, losing power during sleep, such as when a laptop battery runs out, can cause loss of unsaved data."
     },
     {
-      "pl": "Znika hibernacja i Szybkie uruchamianie, a na laptopie rozładowanie baterii w uśpieniu grozi utratą niezapisanych danych.",
-      "en": "Hibernation and fast startup go away; on a laptop, if the battery runs out during sleep, unsaved data can be lost."
+      "pl": "Przestają działać Szybkie uruchamianie i hybrydowy stan uśpienia.",
+      "en": "Fast startup and hybrid sleep stop working."
+    },
+    {
+      "pl": "Używa polecenia powercfg /hibernate off. Na komputerze bez obsługi hibernacji pozycja jest niedostępna. Cofnięcie włącza hibernację z domyślnymi ustawieniami; poprzedniego typu i rozmiaru pliku DSOptimizer nie zapisuje. Działania na komputerze z hibernacją nie sprawdzono.",
+      "en": "It uses the powercfg /hibernate off command. On a computer without hibernation support, the item is unavailable. Undo turns hibernation on with default settings; DSOptimizer doesn't save the previous file type and size. It wasn't checked on a computer that supports hibernation."
     },
     {
       "pl": "CallNtPowerInformation (SystemPowerCapabilities) zwróciło NTSTATUS 0x{0:X8}.",
@@ -79,20 +79,16 @@
       "en": "Turn off recording the last access time of files"
     },
     {
-      "pl": "Windows przestaje zapisywać, kiedy ostatnio otwarto każdy plik.",
-      "en": "Windows stops recording when each file was last opened."
+      "pl": "Windows przestaje zapisywać, kiedy ostatnio otwarto każdy plik. Zysk niepotwierdzony – szybkości dysku nie sprawdzono.",
+      "en": "Windows stops recording when each file was last opened. The benefit is unconfirmed – drive speed wasn't checked."
     },
     {
-      "pl": "Dysk dostaje mniej drobnych zapisów przy każdym otwarciu pliku.",
-      "en": "The disk gets fewer small writes every time a file is opened."
+      "pl": "Programy, które sprawdzają czas ostatniego dostępu (np. kopie zapasowe, skrypty porządkujące), dostaną nieaktualne dane.",
+      "en": "Programs that check the last access time, such as backup tools and cleanup scripts, will get outdated data."
     },
     {
-      "pl": "NtfsDisableLastAccessUpdate = 0x80000001 (tryb zarządzany przez użytkownika, aktualizacje wyłączone) zamiast domyślnego 0x80000002 (zarządzany przez system, aktualizacje włączone) w HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem – tę samą wartość zapisuje fsutil behavior set disablelastaccess 1. Stan jest odczytywany z dolnych 2 bitów wartości: tryby 1 i 3 oznaczają zastosowaną zmianę. Microsoft wymaga restartu, choć samo fsutil podaje, że zmiana działa od razu. Cofnięcie przywraca dokładnie poprzednią wartość albo jej brak.",
-      "en": "NtfsDisableLastAccessUpdate = 0x80000001 (user-managed mode, updates off) instead of the default 0x80000002 (system-managed, updates on) in HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem – fsutil behavior set disablelastaccess 1 writes the same value. The state is read from the lowest 2 bits of the value: modes 1 and 3 mean the change is applied. Microsoft requires a restart, although fsutil itself says the change takes effect right away. Undo restores exactly the previous value or its absence."
-    },
-    {
-      "pl": "Programy korzystające z czasu ostatniego dostępu (kopie zapasowe, skrypty porządkujące) dostaną nieaktualne dane.",
-      "en": "Programs that rely on the last access time (backups, cleanup scripts) will get outdated data."
+      "pl": "Zapisuje tę samą wartość rejestru co polecenie fsutil behavior set disablelastaccess 1. Skutku na samych plikach nie sprawdzono.",
+      "en": "It writes the same registry value as the fsutil behavior set disablelastaccess 1 command. The effect on the files themselves wasn't checked."
     },
     {
       "pl": "Brak klucza HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem.",
@@ -147,40 +143,40 @@
       "en": "Turn off creating 8.3 short file names"
     },
     {
-      "pl": "Nowe pliki na dodatkowych dyskach i partycjach nie dostają krótkiej nazwy w stylu DOS (np. PROGRA~1).",
-      "en": "New files on additional drives and partitions don't get a DOS-style short name (for example PROGRA~1)."
+      "pl": "Nowe pliki na dodatkowych dyskach nie dostają drugiej, krótkiej nazwy (np. PROGRA~1). Zysk niepotwierdzony – szybkości dysku nie sprawdzono.",
+      "en": "New files on additional drives don't get a second, short name (for example PROGRA~1). The benefit is unconfirmed – drive speed wasn't checked."
     },
     {
-      "pl": "Windows nie utrzymuje już zgodności, z której korzystają tylko bardzo stare programy. Dysk C: zwykle ma to wyłączone od instalacji.",
-      "en": "Windows no longer maintains compatibility that only very old programs use. On the C: drive this is usually already turned off when Windows is installed."
+      "pl": "Starsze programy, instalatory i kopie zapasowe, które używają krótkich nazw, mogą przestać działać.",
+      "en": "Older programs, installers and backups that rely on short names may stop working."
     },
     {
-      "pl": "NtfsDisable8dot3NameCreation = 1 (wyłączone dla wszystkich woluminów) zamiast domyślnego 2 (ustawienie osobno dla każdego woluminu) w HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem. Wolumin C: ma zwykle krótkie nazwy wyłączone już od instalacji (flaga woluminu), więc zmiana obejmuje głównie nowe i dodatkowe woluminy, także dyski podłączane później. Dotyczy tylko nowych nazw – istniejące nazwy 8.3 zostają. Cofnięcie przywraca poprzednią wartość.",
-      "en": "NtfsDisable8dot3NameCreation = 1 (off for all volumes) instead of the default 2 (set separately for each volume) in HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem. On the C: volume, short names are usually already turned off when Windows is installed (a volume flag), so the change mainly covers new and additional volumes, including drives connected later. It only affects new names – existing 8.3 names stay. Undo restores the previous value."
+      "pl": "Na dysku C: krótkie nazwy są zwykle wyłączone już od instalacji Windows.",
+      "en": "On the C: drive, short names have usually been off since Windows was installed."
     },
     {
-      "pl": "Starsze programy i instalatory, które używają krótkich nazw, mogą przestać działać.",
-      "en": "Older programs and installers that rely on short names may stop working."
+      "pl": "Obejmuje też partycje i dyski podłączone później. Krótkie nazwy istniejących plików zostają. Pliki utworzone w międzyczasie nie dostaną ich nawet po cofnięciu. Skutku na samych plikach nie sprawdzono.",
+      "en": "It also covers partitions and drives connected later. Existing files keep their short names. Files created in the meantime won't get them even after undo. The effect on the files themselves wasn't checked."
     },
     {
       "pl": "Wyłącz rezerwę miejsca na aktualizacje",
       "en": "Turn off reserved storage for updates"
     },
     {
-      "pl": "Windows przestaje trzymać na dysku C: zarezerwowane miejsce na aktualizacje.",
-      "en": "Windows stops keeping reserved space for updates on the C: drive."
-    },
-    {
-      "pl": "Odzyskujesz miejsce na dysku C:, które Windows trzyma na aktualizacje – kilka GB.",
-      "en": "You get back the space on the C: drive that Windows keeps for updates – several GB."
-    },
-    {
-      "pl": "Set-WindowsReservedStorageState -State Disabled; stan jest odczytywany przez (Get-WindowsReservedStorageState).ReservedStorageState. W trakcie serwisowania systemu (oczekująca aktualizacja) operacja kończy się błędem z komunikatem Microsoftu i niczego nie zmienia. Cofnięcie przywraca poprzedni stan rezerwy; w rejestrze zostaje wtedy wartość ReserveManager\\MiscPolicyInfo, której wcześniej nie było.",
-      "en": "Set-WindowsReservedStorageState -State Disabled; the state is read through (Get-WindowsReservedStorageState).ReservedStorageState. While the system is being serviced (an update is pending), the operation ends with an error with Microsoft's message and changes nothing. Undo restores the previous reserved storage state; the registry then keeps the ReserveManager\\MiscPolicyInfo value, which wasn't there before."
+      "pl": "Na dysku C: odzyskujesz miejsce, które Windows trzyma na aktualizacje.",
+      "en": "You get back the space on the C: drive that Windows keeps for updates."
     },
     {
       "pl": "Przy małej ilości wolnego miejsca aktualizacje mogą częściej kończyć się błędem.",
       "en": "When free space is low, updates may fail more often."
+    },
+    {
+      "pl": "Gdy Windows ma niedokończoną aktualizację, zmiana kończy się błędem i niczego nie zmienia.",
+      "en": "If Windows has an unfinished update, the change ends with an error and changes nothing."
+    },
+    {
+      "pl": "Rozmiaru rezerwy nie sprawdzono. Używa polecenia Set-WindowsReservedStorageState. Po cofnięciu w rejestrze zostaje wartość ReserveManager\\MiscPolicyInfo, której wcześniej nie było.",
+      "en": "The size of the reserve wasn't checked. It uses the Set-WindowsReservedStorageState command. After undo, the ReserveManager\\MiscPolicyInfo value, which wasn't there before, stays in the registry."
     },
     {
       "pl": "Nieznana wartość ReservedStorageState: '{0}'.",

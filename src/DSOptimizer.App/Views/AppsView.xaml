@@ -6,7 +6,7 @@
              xmlns:l="clr-namespace:DSOptimizer.App.Gui"
              xmlns:apps="clr-namespace:DSOptimizer.Core.Apps;assembly=DSOptimizer.Core"
              xmlns:gui="clr-namespace:DSOptimizer.Core.Gui;assembly=DSOptimizer.Core">
-  <!-- Strona „Aplikacje” (wariant B wybrany przez autora 2026-10-21): nagłówek z „Odśwież listę”, wyszukiwarka
+  <!-- Strona „Aplikacje” (wariant B wybrany przez autora 2026-10-21): nagłówek z „Odśwież”, wyszukiwarka
        strony, przełącznik grup z licznikami nad listą, lista jak na stronach kategorii (pole wyboru | nazwa i wydawca | rodzaj),
        panel szczegółów o szerokości jak na stronie kategorii i własny pasek serii „Usuń (N)” (obramowanie „L” jak pasek kategorii).
        Bez kart, ramek i teł do wyróżniania. Teksty z AppsPageText. -->
@@ -108,7 +108,7 @@
         <ColumnDefinition x:Name="DetailColumn" Width="246" />
       </Grid.ColumnDefinitions>
 
-      <!-- Tab: szukaj → „Zaznacz sugerowane” → „Odśwież listę” (oba w wierszu tytułu, TabIndex 2 = kolejność w drzewie) → grupy → lista (TabIndex lokalnie).
+      <!-- Tab: szukaj → „Zaznacz sugerowane” → „Odśwież” (oba w wierszu tytułu, TabIndex 2 = kolejność w drzewie) → grupy → lista (TabIndex lokalnie).
            Przycisk zostaje w wierszu tytułu: przełącznik grup zajmuje już prawie całą kolumnę listy przy 800 px. -->
       <DockPanel Margin="0,0,20,0" KeyboardNavigation.TabNavigation="Local">
         <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
@@ -124,7 +124,7 @@
           <Button Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" Style="{StaticResource SecondaryButton}"
                   Content="{l:T 'Zaznacz sugerowane'}" Command="{Binding SelectSuggestedCommand}" KeyboardNavigation.TabIndex="2"
                   Visibility="{Binding IsSelectSuggestedVisible, Converter={StaticResource BoolToVisibility}}" />
-          <Button Grid.Column="2" Margin="8,0,0,0" VerticalAlignment="Center" Style="{StaticResource SecondaryButton}"
+          <Button x:Name="AppsRefreshButton" Grid.Column="2" Margin="8,0,0,0" VerticalAlignment="Center" Style="{StaticResource SecondaryButton}"
                   Content="{x:Static apps:AppsPageText.RefreshButton}" Tag="Refresh" Command="{Binding RefreshCommand}" KeyboardNavigation.TabIndex="2" />
         </Grid>
 
@@ -233,8 +233,10 @@
               <TextBlock Grid.Row="6" Style="{StaticResource DetailKeyText}" Text="{l:T 'Cofanie'}" />
               <TextBlock Grid.Row="6" Grid.Column="1" Style="{StaticResource DetailValueWrap}" Text="{Binding UndoText}" />
             </Grid>
-            <TextBlock Style="{StaticResource SectionHeaderText}" Margin="0,16,0,4" Text="{x:Static apps:AppsPageText.TechnicalHeader}" />
-            <TextBlock Style="{StaticResource BodyText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding TechnicalText}" />
+            <Expander Style="{StaticResource TechnicalDetailsExpander}" Margin="0,16,0,0" Header="{x:Static apps:AppsPageText.TechnicalHeader}"
+                      AutomationProperties.Name="{x:Static apps:AppsPageText.TechnicalHeader}" Expanded="OnTechnicalDetailsExpanded">
+              <TextBlock Style="{StaticResource BodyText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding TechnicalText}" />
+            </Expander>
           </StackPanel>
         </ScrollViewer>
       </DockPanel>

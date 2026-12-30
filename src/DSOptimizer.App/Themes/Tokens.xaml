@@ -100,7 +100,7 @@
   <Style x:Key="SummaryText" TargetType="TextBlock" BasedOn="{StaticResource BodyText}">
     <Setter Property="FontSize" Value="14" />
   </Style>
-  <!-- Panel szczegółów: większy odstęp wierszy (ok. 1,4× rozmiaru) w opisach „Co zyskasz”, „Co zmienia”, ostrzeżeniach i szczegółach -->
+  <!-- Panel szczegółów: większy odstęp wierszy (ok. 1,4× rozmiaru) w opisie, ostrzeżeniach, uwagach i szczegółach -->
   <Style x:Key="DetailBodyText" TargetType="TextBlock" BasedOn="{StaticResource BodyText}">
     <Setter Property="LineHeight" Value="19" />
     <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
@@ -208,6 +208,10 @@
             </Trigger>
             <Trigger Property="Tag" Value="{x:Null}">
               <Setter TargetName="Icon" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <!-- Sama ikona (pusty tekst): bez odstępu przed tekstem, więc stoi na środku przycisku -->
+            <Trigger Property="Content" Value="">
+              <Setter TargetName="Icon" Property="Margin" Value="0" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
               <Setter TargetName="Face" Property="Opacity" Value="0.45" />
@@ -473,15 +477,30 @@
     </Setter>
   </Style>
 
-  <!-- Znacznik akcji i panelu: trójkąt „uruchom” -->
-  <DataTemplate x:Key="RunMarkerTemplate">
-    <!-- Nazwa „RunIcon” rozpoznaje MainWindow.ClassifyClickTarget: klik w ▶ uruchamia akcję. Przezroczyste tło = większy cel kliknięcia.
-         Podpowiedź z zasobu ustawianego po wyborze języka (Gui/ThemeTexts). -->
-    <Grid x:Name="RunIcon" Background="Transparent" Cursor="Hand" MinHeight="22" ToolTip="{DynamicResource ThemeRunToolTip}">
-      <Path Data="M0,0 L9,5 L0,10 Z" Fill="{DynamicResource TextFillColorSecondaryBrush}" Margin="1,0,0,0"
-            VerticalAlignment="Center" HorizontalAlignment="Left" />
-    </Grid>
-  </DataTemplate>
+  <!-- „Uruchom” w wierszu akcji i panelu: sam trójkąt na przezroczystym tle 22×22 (większy cel kliknięcia).
+       Podpowiedź z zasobu ustawianego po wyborze języka (Gui/ThemeTexts). -->
+  <Style x:Key="RunRowButton" TargetType="Button">
+    <Setter Property="Width" Value="22" />
+    <Setter Property="MinHeight" Value="22" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="ToolTip" Value="{DynamicResource ThemeRunToolTip}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid x:Name="Root" Background="Transparent">
+            <Path Data="M0,0 L9,5 L0,10 Z" Fill="{DynamicResource TextFillColorSecondaryBrush}" Margin="1,0,0,0"
+                  VerticalAlignment="Center" HorizontalAlignment="Left" />
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Root" Property="Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
 
   <!-- Wskaźnik ryzyka: trzy kreski 4×11; bezpieczne 1, ostrożnie 2, eksperymentalne 3 (trzecia w kolorze krytycznym) -->
   <Style x:Key="RiskSegment" TargetType="Rectangle">

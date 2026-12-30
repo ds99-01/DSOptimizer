@@ -56,19 +56,10 @@ public class GuiTextTests
     }
 
     [Fact]
-    public void ItemRowName_TitleAndSubtitle()
+    public void ItemRowName_TitleStateAndSuggested()
     {
-        Assert.Equal(
-            "Wyłącz opóźnienie menu, Zastosowane. Wymaga ponownego uruchomienia.",
-            GuiText.ItemRowName("Wyłącz opóźnienie menu", "Zastosowane. Wymaga ponownego uruchomienia."));
-    }
-
-    [Fact]
-    public void ItemRowHelp_AddsSuggestedMarkerOnlyForSuggested()
-    {
-        Assert.Equal("Opis.", GuiText.ItemRowHelp("Opis.", false));
-        Assert.Equal("Opis. Sugerowane.", GuiText.ItemRowHelp("Opis.", true));
-        Assert.Equal("Sugerowane.", GuiText.ItemRowHelp("", true));
+        Assert.Equal("Wyłącz Widżety, Niezastosowane", GuiText.ItemRowName("Wyłącz Widżety", "Niezastosowane", suggested: false));
+        Assert.Equal("Wyłącz Widżety, Niezastosowane, Sugerowana", GuiText.ItemRowName("Wyłącz Widżety", "Niezastosowane", suggested: true));
     }
 
     [Fact]
@@ -77,11 +68,11 @@ public class GuiTextTests
 
     [Fact]
     public void ItemRowSubtitle_Applied_AddsWaiting()
-        => Assert.Equal("Zastosowane. Czeka na ponowne uruchomienie.", GuiText.ItemRowSubtitle("Zastosowane", RebootPendingKind.Applied));
+        => Assert.Equal("Zastosowane. Czeka na restart.", GuiText.ItemRowSubtitle("Zastosowane", RebootPendingKind.Applied));
 
     [Fact]
     public void ItemRowSubtitle_Undone_ReplacesState()
-        => Assert.Equal("Cofnięta. Czeka na ponowne uruchomienie.", GuiText.ItemRowSubtitle("Zastosowane", RebootPendingKind.Undone));
+        => Assert.Equal("Cofnięta. Czeka na restart.", GuiText.ItemRowSubtitle("Zastosowane", RebootPendingKind.Undone));
 
     [Fact]
     public void ItemNotFound_NamesOperationAndId()
@@ -227,15 +218,6 @@ public class GuiTextTests
     }
 
     [Theory]
-    [InlineData(1, "1 aplikacja na liście")]
-    [InlineData(35, "35 aplikacji na liście")]
-    [InlineData(22, "22 aplikacje na liście")]
-    public void InstallCounterDescription_Plural(int count, string expected)
-    {
-        Assert.Equal(expected, GuiText.InstallCounterDescription(count));
-    }
-
-    [Theory]
     [InlineData(0, "0 aktywnych zmian")]
     [InlineData(1, "1 aktywna zmiana")]
     [InlineData(3, "3 aktywne zmiany")]
@@ -317,16 +299,12 @@ public class GuiTextTests
     }
 
     [Fact]
-    public void ServiceSelectionHint_NoGlyphsAndShort()
-    {
-        Assert.DoesNotContain("▶", GuiText.ServiceSelectionHint + GuiText.ServiceSelectionHintDetails);
-        Assert.True(GuiText.ServiceSelectionHint.Length <= 45);
-        Assert.Equal("Ochronę systemu dodaje się do zmiany polem wyboru albo dwuklikiem.", GuiText.ServiceSelectionHintDetails);
-    }
+    public void ServiceSelectionHint_NamesButtonsWithoutGlyphs()
+        => Assert.Equal("Naprawę uruchamia przycisk w wierszu albo „Uruchom” w panelu.", GuiText.ServiceSelectionHint);
 
     [Fact]
     public void SelectionBar_EmptyText_MentionsDoubleClick()
-        => Assert.Equal("Kliknij dwukrotnie wiersz albo pole wyboru, żeby dodać do zmiany.", GuiText.SelectionBarTitle(0, 0, 0));
+        => Assert.Equal("Zaznacz to, co chcesz zmienić.", GuiText.SelectionBarTitle(0, 0, 0));
 
     [Theory]
     [InlineData(1, "Zaznaczono 1 pozycję")]
@@ -346,14 +324,16 @@ public class GuiTextTests
         => Assert.Equal(expected, GuiText.SelectionBarTitle(selected, toApply, toUndo));
 
     [Theory]
-    [InlineData(0, true, true, "Przed zastosowaniem program spróbuje utworzyć punkt przywracania.")]
-    [InlineData(1, true, true, "1 wymaga restartu. Przed zastosowaniem program spróbuje utworzyć punkt przywracania.")]
-    [InlineData(2, false, true, "2 wymagają restartu.")]
-    [InlineData(5, true, false, "5 wymaga restartu. Bez punktu przywracania.")]
-    [InlineData(0, true, false, "Bez punktu przywracania.")]
-    [InlineData(0, false, true, "")]
-    public void SelectionBarDetails_Table(int rebootCount, bool hasApplicable, bool restorePoint, string expected)
-        => Assert.Equal(expected, GuiText.SelectionBarDetails(rebootCount, hasApplicable, restorePoint));
+    [InlineData(0, true, true, true, "Przed zastosowaniem program spróbuje utworzyć punkt przywracania.")]
+    [InlineData(0, true, true, null, "Przed zastosowaniem program spróbuje utworzyć punkt przywracania.")]
+    [InlineData(0, true, true, false, "Punkt przywracania nie powstanie – ochrona systemu jest wyłączona.")]
+    [InlineData(0, true, false, false, "Bez punktu przywracania.")]
+    [InlineData(1, true, true, true, "1 wymaga restartu. Przed zastosowaniem program spróbuje utworzyć punkt przywracania.")]
+    [InlineData(2, false, true, false, "2 wymagają restartu.")]
+    [InlineData(5, true, false, true, "5 wymaga restartu. Bez punktu przywracania.")]
+    [InlineData(0, false, true, false, "")]
+    public void SelectionBarDetails_Table(int rebootCount, bool hasApplicable, bool restorePoint, bool? protection, string expected)
+        => Assert.Equal(expected, GuiText.SelectionBarDetails(rebootCount, hasApplicable, restorePoint, protection));
 
     [Fact]
     public void BatchRestorePointNotice_Texts()
@@ -361,16 +341,6 @@ public class GuiTextTests
         Assert.Equal("Przed zmianami zostanie utworzony punkt przywracania, jeśli ochrona systemu jest włączona.", GuiText.BatchRestorePointNotice(true));
         Assert.Equal("Punkt przywracania nie zostanie utworzony (wyłączony w Ustawieniach).", GuiText.BatchRestorePointNotice(false));
     }
-
-    [Theory]
-    [InlineData(true, true, false, "W serii – trafi do „Zastosuj”")]
-    [InlineData(true, false, true, "W serii – już zastosowana, trafi do „Cofnij”")]
-    [InlineData(true, true, true, "W serii – możesz ją zastosować albo cofnąć")]
-    [InlineData(true, false, false, "W serii – teraz nie da się jej zastosować ani cofnąć")]
-    [InlineData(false, true, false, "Nie w serii – kliknij dwukrotnie wiersz, żeby dodać")]
-    [InlineData(false, false, true, "Nie w serii – kliknij dwukrotnie wiersz, żeby dodać")]
-    public void SeriesLine_Values(bool inSeries, bool canApply, bool canUndo, string expected)
-        => Assert.Equal(expected, GuiText.SeriesLine(inSeries, canApply, canUndo));
 
     [Theory]
     [InlineData(true, false, "Zaznacz, żeby zastosować w serii (przycisk „Zastosuj”)")]
@@ -423,12 +393,13 @@ public class GuiTextTests
     public void OpenUrlFailed_Texts()
     {
         Assert.Equal(
-            "Nie udało się otworzyć strony: Brak powłoki konta. Skopiowano adres: https://github.com/ds99-01/DSOptimizer",
-            GuiText.OpenUrlFailed("Brak powłoki konta.", true));
+            "Nie udało się otworzyć strony: Brak powłoki konta. Skopiowano adres: https://github.com/ds99-01/DSOptimizer/blob/main/docs/tweaks/ux.menu-delay.md",
+            GuiText.OpenUrlFailed("Brak powłoki konta.", "https://github.com/ds99-01/DSOptimizer/blob/main/docs/tweaks/ux.menu-delay.md", true));
         Assert.Equal(
             "Nie udało się otworzyć strony: Brak powłoki konta. Nie udało się też skopiować adresu.",
-            GuiText.OpenUrlFailed("Brak powłoki konta.", false));
-        Assert.Throws<ArgumentNullException>(() => GuiText.OpenUrlFailed(null!, true));
+            GuiText.OpenUrlFailed("Brak powłoki konta.", "https://x", false));
+        Assert.Throws<ArgumentNullException>(() => GuiText.OpenUrlFailed(null!, "https://x", true));
+        Assert.Throws<ArgumentNullException>(() => GuiText.OpenUrlFailed("Brak powłoki konta.", null!, true));
     }
 
     [Fact]
@@ -473,11 +444,13 @@ public class GuiTextTests
     [InlineData(5, "5 zmian czeka na restart Eksploratora.", "5 changes are waiting for File Explorer to restart.", "5 zmian zadziała", "5 changes take effect")]
     public void EffectAfterTexts_InflectedInBothLanguages(int count, string explorerPl, string explorerEn, string signInPl, string signInEn)
     {
-        Assert.Equal(explorerPl + " Restart zamknie otwarte okna folderów i przerwie trwające w nich kopiowanie.", GuiText.ExplorerRestartText(count));
+        Assert.Equal(explorerPl, GuiText.ExplorerRestartTitle(count));
+        Assert.Equal("Restart zamknie otwarte okna folderów i przerwie kopiowanie.", GuiText.ExplorerRestartText);
         Assert.Equal(signInPl + " dopiero po wylogowaniu i ponownym zalogowaniu do Windows.", GuiText.SignInText(count));
         using (L.Use(UiLanguage.English))
         {
-            Assert.Equal(explorerEn + " The restart closes open folder windows and stops any copying in them.", GuiText.ExplorerRestartText(count));
+            Assert.Equal(explorerEn, GuiText.ExplorerRestartTitle(count));
+            Assert.Equal("The restart closes open folder windows and stops copying.", GuiText.ExplorerRestartText);
             Assert.Equal(signInEn + " only after you sign out of Windows and sign in again.", GuiText.SignInText(count));
         }
     }

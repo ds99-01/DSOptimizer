@@ -11,7 +11,7 @@ namespace DSOptimizer.App.Gui;
 /// </summary>
 internal static class ThemeTexts
 {
-    /// <summary>Podpowiedź trójkąta ▶ przy akcji i panelu (<c>RunMarkerTemplate</c>).</summary>
+    /// <summary>Podpowiedź trójkąta ▶ przy akcji i panelu (styl <c>RunRowButton</c>).</summary>
     public const string RunToolTipKey = "ThemeRunToolTip";
 
     /// <summary>Podpowiedź skrótu przy pustym polu wyszukiwania (<c>SearchTextBox</c>).</summary>

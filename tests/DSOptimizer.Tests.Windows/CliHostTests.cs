@@ -584,7 +584,6 @@ public class CliHostTests
             ["kind"] = "tweak",
             ["title"] = title,
             ["summary"] = "Opis testowy.",
-            ["benefit"] = "Zysk testowy.",
             ["risk"] = "safe",
             ["scope"] = "user",
             ["registry"] = new JArray(new JObject

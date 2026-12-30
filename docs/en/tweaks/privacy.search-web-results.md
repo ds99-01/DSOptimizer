@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.search-web-results.md sha256: 50e035fb45f16765daff6cc922fded36c67df16c9b8167e59886a5a1af6ec978 -->
+<!-- source: docs/tweaks/privacy.search-web-results.md sha256: 14090fd2a93468c0a69ea55692603b9c90b5efc642c594a31bf132cb45ed9400 -->
 
 # privacy.search-web-results – Turn off web results in Windows search
 
@@ -36,7 +36,7 @@ Reading from Home and Pro VMs, 2026-10-21: the `Search` key exists, `BingSearchE
 
 ## Risks and warnings
 - `risk=safe`, `suggested=true`.
-- Warning in the catalog: "Search highlights also disappear from the search screen: the picture of the day, the quiz and trending searches."
+- No warnings in the catalog. Note in the catalog: "The picture of the day, the quiz and trending searches also disappear from the search screen."
 - In the EEA the item turns off all providers of web results.
 - Not checked: a Microsoft account and the US region on the Pro edition.
 

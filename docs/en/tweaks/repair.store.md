@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/repair.store.md sha256: 748563cd7c60aaa931f2ab4d31737d3a61f4feaedec2a9283526c3e8ddfed340 -->
+<!-- source: docs/tweaks/repair.store.md sha256: ebc1fde08e435f9b60a719efc53ce3109dcb59dcf7c404fca74f148c11af67d3 -->
 
 # repair.store – Repair Microsoft Store on this account
 
@@ -37,7 +37,7 @@ The script never calls `wsreset.exe` or `Remove-AppxPackage`.
 Package `Microsoft.WindowsStore` 22506.1400.2.0, `Status` = `Ok`, `Installed` for the user account, `InstallLocation` = `C:\Program Files\WindowsApps\Microsoft.WindowsStore_22506.1400.2.0_x64__8wekyb3d8bbwe` on 26H2 Home and Pro VMs (`Get-AppxPackage -AllUsers` reading from 2026-10-19). The `Administrator` account didn't have the Store until it was registered from its session.
 
 ## Detection and undo
-Not applicable: `kind=action` has no detection or undo. Registering a package has no reverse operation, hence `risk=caution` and the "No undo" warning. The evidence of the effect is the verification in the script (the package for the account in the `Installed` state, `Status` = `Ok`); exit code 0 isn't possible without it.
+Not applicable: `kind=action` has no detection or undo. Registering a package has no reverse operation, hence `risk=caution`, and the warning in the catalog describes what a failed attempt can do. The evidence of the effect is the verification in the script (the package for the account in the `Installed` state, `Status` = `Ok`); exit code 0 isn't possible without it.
 
 ## Risks and warnings
 - `risk=caution`: changes the registration of a system package; a failed attempt may leave Microsoft Store unregistered for the account; no undo.

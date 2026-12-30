@@ -5,6 +5,7 @@ Jest w programie jako ustawienie, ryzyko: bezpieczne. Na Windows 11 26H2 (Home i
 
 ## Co zmienia
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`, wartość `HideFileExt`, **DWord**, ustawiana na `0` (`0` pokazuje rozszerzenia, `1` ukrywa); `scope=user`, czyli ustawienie zalogowanego użytkownika.
+- Rozszerzenie to końcówka nazwy po kropce. Pokazuje typ pliku, a Windows wybiera po niej program do otwarcia pliku.
 
 ## Źródła
 - Definicja w Opcjach folderów Windows: `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Folder\HideFileExt` (`0` pokazuje, `1` ukrywa, domyślnie `1`), odczyt 2026-12-30, build 26300.10251.
@@ -25,7 +26,7 @@ Odczyt 2026-12-30 na koncie użytym do pomiaru i na nowym koncie ok. 2 minuty po
 ## Ryzyka i ostrzeżenia
 - `risk=safe`, `suggested=false`.
 - Ostrzeżenie w katalogu: „Przy zmianie nazwy zostaw końcówkę po kropce; bez niej Windows nie wie, którym programem otworzyć plik.”
-- Ostrzeżenie w katalogu: „Pulpit i otwarte okna folderów pokażą zmianę po naciśnięciu F5.”
+- Uwaga w katalogu: „Pulpit i otwarte okna folderów pokażą zmianę po naciśnięciu F5.”
 - Nie sprawdzono, czy na koncie Microsoft synchronizacja albo przywrócenie kopii zapasowej Windows przenosi to ustawienie z innego komputera.
 - Nie sprawdzono na Windows 11 24H2 i 25H2.
 

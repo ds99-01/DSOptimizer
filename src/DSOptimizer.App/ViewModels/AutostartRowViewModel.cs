@@ -126,8 +126,8 @@ public sealed class AutostartRowViewModel : ObservableObject
 
     public bool HasSource => SourceText is not null;
 
-    /// <summary>„Zaznaczona” albo zachęta; null, gdy wiersza nie da się zaznaczyć (powód jest w wierszu albo w kłódce).</summary>
-    public string? SelectionLineText => !IsSelectable ? null : IsSelected ? AutostartText.SelectedLine : AutostartText.NotSelectedLine;
+    /// <summary>„Zaznaczona”; null = niezaznaczona, bez linii.</summary>
+    public string? SelectionLineText => IsSelected ? AutostartText.SelectedLine : null;
 
     public string CpuText { get; }
 

@@ -151,8 +151,11 @@ public sealed class BatchRun
     /// <summary>Udane pozycje, których skutek widać dopiero po restarcie Eksploratora.</summary>
     public int ExplorerRestartCount { get; private set; }
 
-    /// <summary>Blok restartu Eksploratora w wyniku; null także przy restarcie komputera, bo ten go obejmuje.</summary>
-    public string? ExplorerText => ExplorerRestartCount > 0 && RebootCount <= 0 ? GuiText.ExplorerRestartText(ExplorerRestartCount) : null;
+    /// <summary>Tytuł bloku restartu Eksploratora w wyniku (ile zmian na niego czeka); null także przy restarcie komputera, bo ten go obejmuje.</summary>
+    public string? ExplorerTitle => ExplorerRestartCount > 0 && RebootCount <= 0 ? GuiText.ExplorerRestartTitle(ExplorerRestartCount) : null;
+
+    /// <summary>Co restart Eksploratora przerwie; null razem z <see cref="ExplorerTitle"/>.</summary>
+    public string? ExplorerText => ExplorerTitle is null ? null : GuiText.ExplorerRestartText;
 
     /// <summary>Udane pozycje, których skutek widać dopiero po ponownym zalogowaniu.</summary>
     public int SignInCount { get; private set; }
@@ -261,7 +264,9 @@ public sealed class BatchRun
             }
         }
 
-        var warnings = new List<string>(batch.Warnings);
+        // Powód braku punktu stoi już przy jego kroku; to samo zdanie z ostrzeżeń serii byłoby drugim powtórzeniem.
+        var shownAtStep = _restorePointStep is not null && batch.RestorePoint is { } point ? TweakEngine.RestorePointFailedText(point.Message) : null;
+        var warnings = batch.Warnings.Where(warning => !string.Equals(warning, shownAtStep, StringComparison.Ordinal)).ToList();
         if (!string.IsNullOrEmpty(batch.AbortReason))
         {
             warnings.Add(batch.AbortReason!);
@@ -323,7 +328,7 @@ public sealed class BatchRun
 
         if (ExplorerText is not null)
         {
-            lines.Add(ExplorerText);
+            lines.Add($"{ExplorerTitle} {ExplorerText}");
         }
 
         if (SignInText is not null)
@@ -400,7 +405,10 @@ public sealed class BatchRun
             step.StatusText = L.T("Nie powstał");
             if (!string.IsNullOrEmpty(result.Message))
             {
-                step.Details = new[] { result.Message! };
+                step.Details = new[]
+                {
+                    result.Status == RestorePointStatus.ProtectionDisabled ? $"{result.Message} {GuiText.TurnOnProtectionHint}" : result.Message!,
+                };
             }
         }
     }

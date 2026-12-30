@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.online-speech.md sha256: 4af98b9b295f2b5534b236cba4072ca6ae8dbe38dde8a52a864f7d0d4aefcad9 -->
+<!-- source: docs/tweaks/privacy.online-speech.md sha256: de587781995f60ba39440a5e9cb0e05a95cb52e89839a41501140e0d9ba9df50 -->
 
 # privacy.online-speech – Turn off online speech recognition
 
@@ -28,9 +28,9 @@ Reading from Home and Pro VMs (English Windows), 2026-11-07: the `HKCU\Software\
 
 ## Risks and warnings
 - `risk=caution`, `suggested=false`: turns off online speech recognition; Windows says next to the toggle that apps with this technology can't be used then.
-- Warning in the catalog: "You won't be able to use apps that use Microsoft's online speech recognition technology (as Windows describes it next to the toggle)."
+- Warning in the catalog: "According to Windows, you then can't use apps that rely on Microsoft's online speech recognition." Note in the catalog: "On a new Windows installation the online speech recognition toggle is usually already off."
 - The warning is based on the Windows description next to the toggle: in English "If you turn off online speech recognition, you won’t be able to use apps that use Microsoft’s online speech recognition technology. …", in Polish "Jeśli wyłączysz rozpoznawanie mowy online, nie będzie można korzystać z aplikacji używających technologii rozpoznawania mowy online firmy Microsoft. …".
-- Dictation (Win+H): not checked whether it stops working. The warning in the catalog doesn't promise it.
+- Dictation (Win+H): not checked whether it stops working. The program's technical description says this wasn't checked.
 
 ## VM test
 Windows 11 26H2 (build 26300.9457), 2026-11-08: **Passed** on Home (English Windows) and Pro (English and Polish Windows). The test detected the state before the change (`NotApplied`), applied the item (`Applied`), undid it and detected `NotApplied` again. This tests the write and undo; the effect is described in "Observed effect".

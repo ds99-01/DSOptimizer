@@ -271,6 +271,58 @@ public class BatchRunTests
         Assert.Equal(new[] { "Ochrona systemu wyłączona." }, run.Warnings);
     }
 
+    /// <summary>Powód braku punktu stoi raz, przy jego kroku, zwykłym językiem i z drogą naprawy; pozostałe ostrzeżenia zostają.</summary>
+    [Fact]
+    public void Complete_ProtectionOff_ReasonOnceWithoutCode()
+    {
+        var run = new BatchRun(Confirmation(GuiOperation.Apply, true, 1));
+
+        run.Complete(Report(new BatchResult
+        {
+            RestorePoint = new RestorePointResult(RestorePointStatus.ProtectionDisabled, "Ochrona systemu jest wyłączona.", 1058),
+            Warnings = new[] { TweakEngine.RestorePointFailedText("Ochrona systemu jest wyłączona."), "Inne ostrzeżenie." },
+            Results = new[] { Result("id1", TweakOutcome.Applied) },
+        }));
+
+        Assert.Equal(new[] { "Ochrona systemu jest wyłączona. Włączysz ją w „Naprawach i narzędziach”, pozycja „Ochrona systemu”." }, run.Steps[0].Details);
+        Assert.Equal(new[] { "Inne ostrzeżenie." }, run.Warnings);
+    }
+
+    /// <summary>Inny powód zostaje dosłownie, z kodem, bo to jedyna informacja, i bez odsyłania do ochrony systemu.</summary>
+    [Fact]
+    public void Complete_OtherRestorePointFailure_KeepsReasonOnceAndWithCode()
+    {
+        const string reason = "SystemRestore.CreateRestorePoint zwrócił kod 5 – ochrona systemu może być wyłączona.";
+        var run = new BatchRun(Confirmation(GuiOperation.Apply, true, 1));
+
+        run.Complete(Report(new BatchResult
+        {
+            RestorePoint = new RestorePointResult(RestorePointStatus.Failed, reason, 5),
+            Warnings = new[] { TweakEngine.RestorePointFailedText(reason) },
+            Results = new[] { Result("id1", TweakOutcome.Applied) },
+        }));
+
+        Assert.Equal(new[] { reason }, run.Steps[0].Details);
+        Assert.Empty(run.Warnings);
+    }
+
+    /// <summary>Bez kroku punktu ostrzeżenie jest jedynym miejscem z powodem, więc zostaje.</summary>
+    [Fact]
+    public void Complete_NoRestorePointStep_WarningStays()
+    {
+        var warning = TweakEngine.RestorePointFailedText("Błąd WMI.");
+        var run = new BatchRun(Confirmation(GuiOperation.Apply, false, 1));
+
+        run.Complete(Report(new BatchResult
+        {
+            RestorePoint = new RestorePointResult(RestorePointStatus.Failed, "Błąd WMI."),
+            Warnings = new[] { warning },
+            Results = new[] { Result("id1", TweakOutcome.Applied) },
+        }));
+
+        Assert.Equal(new[] { warning }, run.Warnings);
+    }
+
     [Fact]
     public void Complete_RemoveApps_WithProgram_RestorePointFailed_IsFailureStep()
     {
@@ -303,6 +355,7 @@ public class BatchRunTests
         Assert.Equal("Nie powstał", run.Steps[0].StatusText);
         Assert.Equal(BatchStepState.Warning, run.Steps[0].State);
         Assert.Equal(new[] { "Błąd WMI." }, run.Steps[0].Details);
+        Assert.Empty(run.Warnings);
     }
 
     [Fact]
@@ -935,7 +988,7 @@ public class BatchRunTests
                 Result("id3", TweakOutcome.AlreadyApplied, "Była już wyłączona – nic nie zmieniono."),
                 Result("id4", TweakOutcome.FailedRolledBack, "Odczyt po zapisie nie potwierdził zmiany – przywrócono poprzedni stan."),
                 Result("id5", TweakOutcome.FailedRollbackIncomplete, "Odczyt po zapisie nie potwierdził zmiany, a poprzedniego stanu nie udało się przywrócić.", notRestored: new[] { @"HKLM\x\y = brak" }),
-                Result("id6", TweakOutcome.Refused, "Zapis stanu zmienił się od odczytu listy – nic nie zmieniono. Odśwież listę."),
+                Result("id6", TweakOutcome.Refused, "Zapis stanu zmienił się od odczytu listy – nic nie zmieniono. Kliknij „Odśwież”."),
             },
         }));
 
@@ -1012,8 +1065,9 @@ public class BatchRunTests
             Result("id3", outcome));
 
         Assert.Equal(2, run.ExplorerRestartCount);
-        Assert.Equal(GuiText.ExplorerRestartText(2), run.ExplorerText);
-        Assert.Contains(run.ExplorerText!, run.ResultText(), StringComparison.Ordinal);
+        Assert.Equal("2 zmiany czekają na restart Eksploratora.", run.ExplorerTitle);
+        Assert.Equal("Restart zamknie otwarte okna folderów i przerwie kopiowanie.", run.ExplorerText);
+        Assert.EndsWith("\r\n2 zmiany czekają na restart Eksploratora. Restart zamknie otwarte okna folderów i przerwie kopiowanie.", run.ResultText(), StringComparison.Ordinal);
         Assert.Equal(0, run.SignInCount);
         Assert.Null(run.SignInText);
     }
@@ -1039,6 +1093,7 @@ public class BatchRunTests
             Result("id3", TweakOutcome.PendingReboot, reboot: true));
 
         Assert.NotNull(run.RebootText);
+        Assert.Null(run.ExplorerTitle);
         Assert.Null(run.ExplorerText);
         Assert.Null(run.SignInText);
     }

@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.start-recommended-section.md sha256: 7b6c9be55b66d44e6350e9bd42dd845f676804a652c52b486fec91c8adec0217 -->
+<!-- source: docs/tweaks/privacy.start-recommended-section.md sha256: e5fdde6ca43e07a04838bf187b35763091ec2862f0affeb68002920825b05018 -->
 
 # privacy.start-recommended-section – Hide the whole "Recommended" ("Recent") section in Start
 
@@ -26,7 +26,7 @@ Reading from Home and Pro VMs, 2026-10-21: value `HideRecommendedSection` **none
 
 ## Risks and warnings
 - `risk=safe`, `suggested=false`.
-- Warnings in the catalog: "Recently opened files disappear from the Start menu together with the section." and "The change works after File Explorer restarts or after you sign in again. In some Windows 11 versions the section may stay."
+- No warnings in the catalog. Note in the catalog: "In some Windows 11 versions the section may stay." The item's summary mentions recently opened files, and the `effectAfter` field covers the File Explorer restart.
 - After the change Settings still shows the "Recent" toggle on and active, with no information about a policy (build 26300.10251). Not checked on 25H2 or with a Microsoft account.
 
 ## VM test

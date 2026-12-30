@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/tools.netfx35.md sha256: ba49e970cdbd8105055a9936e3daa30ae6fd96cad1a87fe90a3c9c715c65bf06 -->
+<!-- source: docs/tweaks/tools.netfx35.md sha256: 1963417764b0b5cbca468416263e141ef4f345f48d93384798f0838871aa4ba7 -->
 
 # tools.netfx35 – Turn on .NET Framework 3.5
 
@@ -60,7 +60,7 @@ Not applicable: `kind=action` without detection and undo. The effect is confirme
 
 ## Risks and warnings
 - `risk=safe`: turns on a Windows component whose files Windows downloads itself; doesn't change other settings.
-- Warnings in the catalog: "Needs internet: Windows downloads the component from Windows Update. It usually takes a few minutes, sometimes over ten." and "No undo in the program – turn the component off in the "Windows Features" window."
+- No warnings in the catalog; no undo follows from `kind=action`. Notes in the catalog: "Needs internet. Usually takes a few minutes, sometimes longer; it can't be stopped." and "You can turn the component off by hand in the "Windows Features" window."
 - After the time limit DISM keeps working in the background, and the next long repair gets `Refused`.
 - Not measured: code 3010 and the `Enable Pending` / `Disable Pending` states, `0x800F0954` on a computer with WSUS, `0x800F080C` on a Windows without this component, and `0x800F081F`, `0x800F0906` and `0x800F0907`.
 

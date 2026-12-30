@@ -24,7 +24,7 @@ Odczyt z VM Home i Pro, 2026-10-21: wartość `HideRecommendedSection` **brak** 
 
 ## Ryzyka i ostrzeżenia
 - `risk=safe`, `suggested=false`.
-- Ostrzeżenia w katalogu: „Razem z sekcją znikają z menu Start ostatnio otwierane pliki.” oraz „Zmiana zadziała po ponownym uruchomieniu Eksploratora albo po ponownym zalogowaniu. W niektórych wersjach Windows 11 sekcja może zostać.”
+- Bez ostrzeżeń w katalogu. Uwaga w katalogu: „W niektórych wersjach Windows 11 sekcja może zostać.” O ostatnio otwieranych plikach mówi opis pozycji, a o restarcie Eksploratora pole `effectAfter`.
 - Ustawienia po zmianie dalej pokazują włączony i aktywny przełącznik „Ostatnie”, bez informacji o zasadach (build 26300.10251). Nie sprawdzono na 25H2 ani z kontem Microsoft.
 
 ## Test VM

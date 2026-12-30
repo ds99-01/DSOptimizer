@@ -29,11 +29,13 @@ public class CatalogTranslationTests
         Kind = TweakKind.Tweak,
         Title = "Wyłącz coś",
         Summary = "Krótki opis.",
-        Benefit = "Zysk na co dzień.",
         Description = "Ustawia HKLM\\SOFTWARE\\X = 1.",
         Risk = RiskLevel.Caution,
         Scope = TweakScope.Machine,
         Warnings = new[] { "Pierwsza uwaga.", "Druga uwaga." },
+        UndoWarnings = new[] { 2 },
+        Notes = new[] { "Trwa chwilę." },
+        OrganizationNotice = OrganizationNotice.Settings,
         Script = new ScriptSet { Apply = "Write-Output 'a'", Detect = "Write-Output 'd'" },
         Registry = new[] { new RegistryEntry { Path = @"HKLM\SOFTWARE\X", Name = "A", Value = RegValue.FromDWord(1) } },
     };
@@ -58,7 +60,6 @@ public class CatalogTranslationTests
         Kind = TweakKind.Action,
         Title = "Napraw coś",
         Summary = "Naprawia.",
-        Benefit = "Działa znowu.",
         Description = "Handler w C#.",
         Risk = RiskLevel.Safe,
         Scope = TweakScope.Machine,
@@ -70,16 +71,15 @@ public class CatalogTranslationTests
     private static TranslationTable FullTable() => DataTable(
         ("Wyłącz coś", "Turn off something"),
         ("Krótki opis.", "Short summary."),
-        ("Zysk na co dzień.", "Everyday gain."),
         ("Ustawia HKLM\\SOFTWARE\\X = 1.", "Sets HKLM\\SOFTWARE\\X = 1."),
         ("Pierwsza uwaga.", "First warning."),
         ("Druga uwaga.", "Second warning."),
+        ("Trwa chwilę.", "Takes a moment."),
         ("Panel sterowania", "Control Panel"),
         ("Otwiera panel.", "Opens the panel."),
         ("Otwiera shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}.", "Opens shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}."),
         ("Napraw coś", "Repair something"),
         ("Naprawia.", "Repairs."),
-        ("Działa znowu.", "Works again."),
         ("Handler w C#.", "C# handler."));
 
     [Fact]
@@ -93,12 +93,13 @@ public class CatalogTranslationTests
             var tweak = result.Definitions[0];
             Assert.Equal("Turn off something", tweak.Title);
             Assert.Equal("Short summary.", tweak.Summary);
-            Assert.Equal("Everyday gain.", tweak.Benefit);
             Assert.Equal("Sets HKLM\\SOFTWARE\\X = 1.", tweak.Description);
             Assert.Equal(new[] { "First warning.", "Second warning." }, tweak.Warnings);
+            Assert.Equal(new[] { "Takes a moment." }, tweak.Notes);
 
             var panel = result.Definitions[1];
             Assert.Equal("Control Panel", panel.Title);
+            Assert.Empty(panel.Warnings);
             Assert.Equal("Opens shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}.", panel.Description);
             Assert.Equal("Repair something", result.Definitions[2].Title);
         }
@@ -129,6 +130,8 @@ public class CatalogTranslationTests
                 Assert.Same(before.Services, after.Services);
                 Assert.Same(before.Launch, after.Launch);
                 Assert.Equal(before.Handler, after.Handler);
+                Assert.Equal(before.OrganizationNotice, after.OrganizationNotice);
+                Assert.Same(before.UndoWarnings, after.UndoWarnings);
                 Assert.Same(before.Conflicts, after.Conflicts);
             }
         }
@@ -155,21 +158,8 @@ public class CatalogTranslationTests
 
             Assert.Equal("Turn off something", tweak.Title);
             Assert.Equal("Krótki opis.", tweak.Summary);
-            Assert.Equal("Zysk na co dzień.", tweak.Benefit);
             Assert.Equal(new[] { "Pierwsza uwaga.", "Druga uwaga." }, tweak.Warnings);
-        }
-    }
-
-    [Fact]
-    public void Translate_NullBenefit_StaysNull()
-    {
-        using (L.UseTable(FullTable()))
-        using (L.Use(UiLanguage.English))
-        {
-            var panel = CatalogTranslation.Translate(Catalog()).Definitions[1];
-
-            Assert.Null(panel.Benefit);
-            Assert.Empty(panel.Warnings);
+            Assert.Equal(new[] { "Trwa chwilę." }, tweak.Notes);
         }
     }
 

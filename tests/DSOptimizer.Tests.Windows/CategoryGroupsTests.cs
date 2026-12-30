@@ -71,10 +71,10 @@ public class CategoryGroupsTests
 
             Assert.Equal(CategoryListGrouping.Sections, perf.Grouping);
             Assert.Empty(perf.Groups);
-            Assert.False(vm.IsListGrouped);
+            Assert.False(vm.ShowsGroupHeader);
 
             vm.SelectedPage = Cat(vm, "privacy");
-            Assert.True(vm.IsListGrouped);
+            Assert.True(vm.ShowsGroupHeader);
         });
     }
 
@@ -103,7 +103,7 @@ public class CategoryGroupsTests
 
             vm.SearchText = "widzety";
 
-            Assert.True(vm.IsListGrouped);
+            Assert.False(vm.ShowsGroupHeader);
             Assert.Equal("Prywatność i AI · Start, wyszukiwanie i Widżety", ((CollectionViewGroup)vm.SearchResultsView.Groups[0]).Name);
             Assert.Equal("Wydajność", Item(vm, "perf.sysmain").ResultsHeader);
         });
@@ -124,55 +124,74 @@ public class CategoryGroupsTests
             Assert.Equal(CategoryListGrouping.Sections, category.Grouping);
             Assert.Empty(category.Groups);
             Assert.Single(category.Items);
-            Assert.Equal("Ustawienia", (string)((CollectionViewGroup)category.ItemsView.Groups[0]).Name);
+            Assert.Equal(new ListSection("Ustawienia", null), ((CollectionViewGroup)category.ItemsView.Groups[0]).Name);
         });
     }
 
-    /// <summary>
-    /// Nagłówek w stałym wierszu nad listą = pierwsza grupa widoku po filtrze. Wbudowane pozycje „start” są bezpieczne, więc kategoria testu ma je
-    /// z ryzykiem „ostrożnie”: filtr „Tylko bezpieczne” chowa całą grupę i nagłówkiem staje się „Reklamy i sugestie”.
-    /// </summary>
-    [Fact]
-    public void FirstVisibleGroup_FollowsFilter_NullWhenViewEmpty()
+    [Theory]
+    [InlineData("net")]
+    [InlineData("sec")]
+    public void ActionsSection_SaysNoUndoOnce(string id)
     {
         MainViewModelTests.RunOnSta(() =>
         {
             using var temp = new TempDirectory();
-            var vm = MainViewModelTests.Create(temp);
-            var definitions = Cat(vm, "privacy").Items
-                .Select(item => item.Definition.Group == "start" ? item.Definition with { Risk = RiskLevel.Caution } : item.Definition)
-                .ToList();
-            var category = new CategoryViewModel(new NavCategoryPage("privacy", "x", new[] { new GuiCategory("privacy", "x", definitions) }, false), vm);
-            Assert.Equal("start", category.FirstVisibleGroup?.Key);
-            var notified = 0;
-            category.PropertyChanged += (_, e) => notified += e.PropertyName == nameof(CategoryViewModel.FirstVisibleGroup) ? 1 : 0;
+            var category = Cat(MainViewModelTests.Create(temp), id);
 
-            category.ApplyFilter(RiskFilter.SafeOnly, ShowFilter.All);
-            Assert.Equal("Reklamy i sugestie", category.FirstVisibleGroup?.Title);
-            Assert.Equal(1, notified);
-
-            category.ApplyFilter(RiskFilter.All, ShowFilter.All);
-            Assert.Equal("start", category.FirstVisibleGroup?.Key);
-            Assert.Equal(2, notified);
-
-            var onlyStart = new CategoryViewModel(
-                new NavCategoryPage("privacy", "x", new[] { new GuiCategory("privacy", "x", definitions.Where(d => d.Group == "start").ToList()) }, false), vm);
-            onlyStart.ApplyFilter(RiskFilter.SafeOnly, ShowFilter.All);
-            Assert.True(onlyStart.ItemsView.IsEmpty);
-            Assert.Null(onlyStart.FirstVisibleGroup);
+            Assert.Equal(
+                new[] { new ListSection("Ustawienia", null), new ListSection("Akcje", "uruchamiane od razu po potwierdzeniu, bez cofania") },
+                category.ItemsView.Groups.Cast<CollectionViewGroup>().Select(group => group.Name));
         });
     }
 
+    /// <summary>Wiersz akcji nie mówi już o braku cofania, więc każda akcja katalogu musi stać w sekcji, której nagłówek to mówi.</summary>
     [Fact]
-    public void FirstVisibleGroup_NullOutsideCatalogGroups()
+    public void EveryAction_IsUnderHeaderWithNote_AndNothingElseIs()
     {
         MainViewModelTests.RunOnSta(() =>
         {
             using var temp = new TempDirectory();
             var vm = MainViewModelTests.Create(temp);
 
-            Assert.Null(Cat(vm, "perf").FirstVisibleGroup);
-            Assert.Null(vm.Categories.Single(c => c.IsService).FirstVisibleGroup);
+            var underNote = vm.Categories
+                .SelectMany(category => category.ItemsView.Groups.Cast<CollectionViewGroup>())
+                .Where(group => group.Name is ListSection { Note: not null })
+                .SelectMany(group => group.Items.Cast<ItemViewModel>())
+                .Select(item => item.Id);
+            var actions = vm.Categories.SelectMany(category => category.Items).Where(item => item.Definition.Kind == TweakKind.Action).Select(item => item.Id).ToList();
+            Assert.NotEmpty(actions);
+            Assert.Equal(actions.OrderBy(id => id), underNote.OrderBy(id => id));
+        });
+    }
+
+    /// <summary>Stały nagłówek grupy jest tylko nad stroną z grupami tematycznymi: wejście w wyniki i wyjście z nich zgłasza zmianę.</summary>
+    [Fact]
+    public void ShowsGroupHeader_OnlyOutsideResults_NotifiesOnSearch()
+    {
+        MainViewModelTests.RunOnSta(() =>
+        {
+            using var temp = new TempDirectory();
+            var vm = MainViewModelTests.Create(temp);
+            vm.SelectedPage = Cat(vm, "privacy");
+            var seen = new System.Collections.Generic.List<bool>();
+            vm.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(MainViewModel.ShowsGroupHeader))
+                {
+                    seen.Add(vm.ShowsGroupHeader);
+                }
+            };
+
+            vm.SearchText = "widzety";
+            Assert.False(vm.ShowsGroupHeader);
+            vm.SearchText = string.Empty;
+            Assert.True(vm.ShowsGroupHeader);
+            vm.ShowFilter = ShowFilter.Selected;
+            Assert.False(vm.ShowsGroupHeader);
+            vm.SelectedPage = vm.Specification;
+            Assert.False(vm.ShowsGroupHeader);
+            Assert.Contains(false, seen);
+            Assert.Contains(true, seen);
         });
     }
 

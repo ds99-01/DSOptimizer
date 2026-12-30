@@ -5,13 +5,14 @@
     "category": "repair",
     "kind": "action",
     "title": "Wyczyść pamięć DNS",
-    "summary": "Czyści zapamiętane adresy stron; komputer zapyta o nie od nowa. Plik hosts zostaje.",
-    "benefit": "Może pomóc, gdy strona po zmianie adresu wciąż otwiera się po staremu albo wcale.",
-    "description": "Wywołuje Clear-DnsClientCache (ten sam skutek co ipconfig /flushdns), a potem sprawdza pamięć przez Get-DnsClientCache. Sukces dopiero po tym odczycie: zostać mogą tylko wpisy z pliku %SystemRoot%\\System32\\drivers\\etc\\hosts i ich nazwy odwrotne (*.in-addr.arpa, *.ip6.arpa), bo Windows trzyma je zawsze. Nie zmienia ustawień DNS, pliku hosts ani karty sieciowej; pierwsze otwarcie stron może potrwać chwilę dłużej. Bez cofania – pamięć odbudowuje się sama.",
+    "summary": "Może pomóc, gdy strona po zmianie adresu otwiera się po staremu albo wcale: Windows zapyta o jej adres od nowa.",
+    "description": "Czyści zapamiętane przez Windows adresy stron (DNS), tak jak polecenie ipconfig /flushdns. Nie zmienia ustawień sieci, serwerów DNS ani pliku hosts. Wpisy z pliku hosts zostają w pamięci, to normalne w Windows.",
     "risk": "safe",
     "scope": "machine",
     "timeoutSeconds": 60,
-    "warnings": [],
+    "notes": [
+      "Pierwsze otwarcie stron może potem potrwać chwilę dłużej."
+    ],
     "script": {
       "apply": [
         "if (-not (Get-Command Get-DsoHostsText -ErrorAction SilentlyContinue)) {",
@@ -58,16 +59,19 @@
     "category": "repair",
     "kind": "action",
     "title": "Zresetuj ustawienia sieci",
-    "summary": "Przywraca domyślne ustawienia sieci w Windows (Winsock i TCP/IP) i czyści pamięć DNS.",
-    "benefit": "Może przywrócić połączenie, gdy sieć przestała działać po zmianie ustawień albo po programie, który ją przestawił.",
-    "description": "Najpierw zapisuje w logu konfigurację IP każdej karty (Get-NetIPConfiguration: alias, adres IPv4 z maską, brama, DNS, DHCP), potem wykonuje kolejno netsh winsock reset, netsh int ip reset i Clear-DnsClientCache; po błędzie kolejne polecenie nie startuje. Na Windows 11 netsh int ip reset zgłasza odmowę dostępu przy jednej pozycji chronionej przez system – DSOptimizer uznaje ten jeden znany przypadek za sukces z adnotacją, a każdy inny błąd przerywa naprawę i pokazuje wyjście netsh. Skutku nie da się sprawdzić przed restartem, więc wynik potwierdza tylko, że polecenia się udały. Bez cofania – konfigurację sprzed resetu przywraca się ręcznie z logu.",
+    "summary": "Może przywrócić połączenie, gdy sieć przestała działać po zmianie ustawień albo przez program, który je przestawił.",
+    "description": "Uruchamia polecenia netsh winsock reset i netsh int ip reset, a potem czyści pamięć DNS; po błędzie kolejne polecenie nie startuje. Skutku nie da się sprawdzić od razu, więc wynik mówi tylko, że polecenia się udały.",
     "risk": "caution",
     "scope": "machine",
     "requiresReboot": true,
     "timeoutSeconds": 60,
     "warnings": [
-      "Wymaga restartu; ręcznie ustawiony adres IP, maska i brama znikną – karta pobierze adres z DHCP (DNS zostają).",
-      "Bez cofania – obecne ustawienia IP DSOptimizer zapisze w logu; VPN i programy sieciowe mogą wymagać ponownej konfiguracji."
+      "Ręcznie ustawiony adres IP, maska i brama znikną. Karta sieciowa pobierze adres automatycznie (DHCP).",
+      "VPN i programy sieciowe mogą wymagać ustawienia od nowa."
+    ],
+    "notes": [
+      "Obecne ustawienia IP DSOptimizer zapisuje w logu, więc możesz je potem wpisać ręcznie.",
+      "Ręcznie ustawione serwery DNS zostają."
     ],
     "script": {
       "apply": [
@@ -151,14 +155,16 @@
     "category": "repair",
     "kind": "action",
     "title": "Zresetuj Windows Update",
-    "summary": "Zatrzymuje usługi aktualizacji, odkłada ich foldery robocze na bok i uruchamia usługi od nowa.",
-    "benefit": "Może odblokować aktualizacje, które stoją albo kończą się błędem przez uszkodzoną bazę lub pobrane pliki.",
-    "description": "Zatrzymuje działające usługi wuauserv, bits i cryptsvc (limit 30 s każda) – cryptsvc razem z działającymi usługami zależnymi odczytanymi z systemu (na Windows 11 AppIDSvc i sterownik applockerfltr), bo inaczej catroot2 jest zablokowany. Potem przenosi %SystemRoot%\\SoftwareDistribution i %SystemRoot%\\System32\\catroot2 na <nazwa>.dso-<rrrrMMdd-HHmmss> (brak folderu = krok pominięty) i uruchamia zatrzymane usługi w odwrotnej kolejności. Wszystko albo nic: błąd zatrzymania przerywa przed folderami, błąd drugiego przeniesienia cofa pierwsze, a usługi wracają w każdej ścieżce błędu. UsoSvc i msiserver nie są zatrzymywane. Sukces dopiero po odczycie zwrotnym (usługi działające przed resetem działają, kopie folderów istnieją); wtedy DSOptimizer usuwa starsze kopie .dso-* i zostawia jedną najnowszą, a jej ścieżki podaje w wyniku. Polityk Windows Update (zasady grupy) nie zmienia – tylko je wypisuje w wyniku jako możliwą przyczynę (WUServer, WUStatusServer, DisableWindowsUpdateAccess, SetDisableUXWUAccess, AU\\NoAutoUpdate i AU\\UseWUServer z HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate); usuwa je pozycja „Zresetuj Windows Update i usuń blokady”. Bez cofania w DSOptimizerze – stare foldery zostają jako kopie obok oryginału.",
+    "summary": "Może odblokować aktualizacje Windows, które stoją albo kończą się błędem przez uszkodzone pliki Windows Update. Blokad aktualizacji nie usuwa.",
+    "description": "Zatrzymuje usługi wuauserv, bits i cryptsvc (z zależnymi), zmienia nazwy folderów SoftwareDistribution i catroot2 i uruchamia usługi od nowa. Stare foldery zostają obok jako kopia (tylko najnowsza). Znalezione blokady (zasady Windows Update) tylko wypisuje w wyniku.",
     "risk": "caution",
     "scope": "machine",
     "timeoutSeconds": 60,
     "warnings": [
       "Historia aktualizacji zniknie (mogą zostać definicje Defendera), a aktualizacje pobiorą się od nowa."
+    ],
+    "notes": [
+      "Na kilka sekund zatrzymuje usługi Windows Update."
     ],
     "handler": "wu-reset"
   },
@@ -168,15 +174,17 @@
     "category": "repair",
     "kind": "action",
     "title": "Zresetuj Windows Update i usuń blokady",
-    "summary": "To samo co zwykły reset Windows Update, a do tego usuwa blokady aktualizacji (z kopią) i przywraca domyślne uruchamianie usług.",
-    "benefit": "Pomaga, gdy aktualizacje zablokował np. program „optymalizujący” – także przy komunikacie, że ustawieniami zarządza organizacja.",
-    "description": "Odmawia, gdy komputer jest w domenie (Win32_ComputerSystem.PartOfDomain) albo nie da się tego ustalić – polityki Windows Update (zasady grupy) ustawia wtedy administrator domeny. Gdy klucz HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate istnieje, przed jakąkolwiek zmianą eksportuje go (z podkluczem AU) przez System32\\reg.exe export do %ProgramData%\\DSOptimizer\\backups\\wu-policies-<rrrrMMdd-HHmmss>.reg i sprawdza, że plik nie jest pusty; bez udanej kopii niczego nie zmienia. Gdy klucza nie ma, wynik mówi „Brak polityk Windows Update.” i kopia nie powstaje. Dalej działa jak zwykły reset (usługi wuauserv, bits, cryptsvc z zależnymi, np. AppIDSvc; foldery przeniesione na .dso-*; wszystko albo nic – przy błędzie tego etapu polityki zostają), a między przeniesieniem folderów i startem usług usuwa skopiowany klucz z podkluczami i sprawdza, że go nie ma. Po przywróceniu usług zapisuje poprzednie typy uruchamiania do wu-services-<rrrrMMdd-HHmmss>.txt obok kopii i ustawia domyślne wartości Windows 11, te same na Home i Pro: wuauserv Manual, bits AutomaticDelayed, cryptsvc Automatic, UsoSvc AutomaticDelayed (odmowa zapisu daje ostrzeżenie, nie porażkę całości). msiserver, WaaSMedicSvc i DoSvc nie są zmieniane, bo system odmawia zapisu. Na komputerze zarządzanym przez Intune/MDM usunięte polityki mogą wrócić przy następnej synchronizacji. Bez cofania w DSOptimizerze – polityki przywraca reg import pliku .reg, a typy uruchamiania opisuje plik .txt.",
+    "summary": "Może odblokować aktualizacje zablokowane np. przez program „optymalizujący”. Robi zwykły reset, usuwa blokady i przywraca domyślne uruchamianie usług.",
+    "description": "Kopia blokad (plik .reg) i lista poprzednich typów uruchamiania usług (plik .txt) są w %ProgramData%\\DSOptimizer\\backups. Bez udanej kopii blokad nic nie zmienia. Blokady przywraca reg import, a typy uruchamiania sc.exe config. W domenie odmawia, a przy Intune/MDM blokady mogą wrócić.",
     "risk": "experimental",
     "scope": "machine",
     "timeoutSeconds": 60,
     "warnings": [
-      "Usuwa blokady aktualizacji, które mógł świadomie ustawić właściciel komputera; DSOptimizer zapisuje ich kopię.",
+      "Usuwa też blokady ustawione celowo przez właściciela komputera. DSOptimizer zapisuje kopię, ale przywraca się ją ręcznie.",
       "Historia aktualizacji zniknie (mogą zostać definicje Defendera), a aktualizacje pobiorą się od nowa."
+    ],
+    "notes": [
+      "Może też pomóc na prywatnym komputerze, gdy Windows Update pisze, że ustawieniami zarządza organizacja."
     ],
     "handler": "wu-reset-full"
   },
@@ -186,15 +194,16 @@
     "category": "repair",
     "kind": "action",
     "title": "Utwórz punkt przywracania teraz",
-    "summary": "Tworzy punkt przywracania systemu „DSOptimizer – punkt ręczny”, do którego można wrócić po nieudanej zmianie.",
-    "benefit": "Daje punkt, do którego da się wrócić przez Przywracanie systemu, gdy coś pójdzie źle.",
-    "description": "Tworzy punkt „DSOptimizer – punkt ręczny” przez SystemRestore.CreateRestorePoint. Na czas wywołania zeruje SystemRestorePointCreationFrequency (24-godzinny limit Windows) i potem przywraca poprzednią wartość. Sukces dopiero, gdy punkt pojawi się na liście punktów przywracania. Przy wyłączonej ochronie systemu kończy się błędem i niczego nie włącza po cichu. Windows może usunąć najstarsze punkty, gdy skończy się przydzielone miejsce. Bez cofania – punkt usuwa się ręcznie w oknie „Ochrona systemu” (Konfiguruj → Usuń).",
+    "summary": "Zapisuje stan Windows z tej chwili. Gdy coś pójdzie źle, możesz do niego wrócić przez Przywracanie systemu.",
+    "description": "Punkt nazywa się „DSOptimizer – punkt ręczny” i obejmuje pliki systemowe, rejestr i sterowniki. Gdy skończy się miejsce na punkty, Windows może usunąć najstarsze. Punkt usuniesz ręcznie w oknie „Ochrona systemu” (Konfiguruj → Usuń).",
     "risk": "safe",
     "scope": "machine",
     "timeoutSeconds": 60,
     "warnings": [
-      "Gdy ochrona systemu jest wyłączona, punkt nie powstanie – najpierw włącz ją pozycją „Ochrona systemu”.",
-      "Punkt obejmuje pliki systemowe, rejestr i sterowniki – nie jest kopią dokumentów osobistych."
+      "Punkt nie jest kopią dokumentów – swoich plików z niego nie odzyskasz."
+    ],
+    "notes": [
+      "Gdy ochrona systemu jest wyłączona, punkt nie powstanie – najpierw zastosuj pozycję „Ochrona systemu”."
     ],
     "handler": "restore-point"
   },
@@ -204,15 +213,14 @@
     "category": "repair",
     "kind": "action",
     "title": "Sprawdź i napraw pliki systemowe",
-    "summary": "Sprawdza i naprawia magazyn składników Windows, a potem chronione pliki systemowe – dwa kroki zalecane przez Microsoft (DISM, potem SFC).",
-    "benefit": "Może usunąć błędy wynikające z uszkodzonych plików Windows, np. po nieudanej aktualizacji. Na zdrowym systemie tylko to potwierdza; szybkości komputera nie zmienia.",
-    "description": "Dwa kroki: 1) dism.exe /Online /Cleanup-Image /RestoreHealth, 2) sfc /scannow – oba z pełnej ścieżki System32; trwającego narzędzia DSOptimizer nie przerywa. Odmawia startu, gdy działa już dism, sfc albo cleanmgr; postęp bierze z procentów w wyjściu narzędzi. Werdykt DISM: kod 0 i blok podsumowania w segmencie %SystemRoot%\\Logs\\CBS\\CBS.log z tego przebiegu (zdrowy albo naprawiony), 3010 = restart, 0x800F081F i 0x800F0906 = brak plików źródłowych (potrzebny internet albo nośnik instalacyjny), 0x800F0907 = zasady komputera nie pozwalają pobierać z Windows Update, inny kod = błąd ze ścieżką %SystemRoot%\\Logs\\DISM\\dism.log; po porażce DISM SFC i tak startuje. Werdykt SFC ze znaczników [SR] w CBS.log (naprawę czekającą na restart zdradza nowy klucz HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing\\RebootPending). Sukces tylko wtedy, gdy oba kroki się udały. DSOptimizer czeka na każde narzędzie najwyżej 45 min – potem przestaje czekać, a DISM albo SFC pracuje dalej w tle i wynik zostaje w logach. Bez cofania – naprawa przywraca pliki z magazynu składników.",
+    "summary": "Może usunąć błędy wynikające z uszkodzonych plików Windows, np. po nieudanej aktualizacji. Szybkości komputera nie zmienia.",
+    "description": "Uruchamia dwa narzędzia w kolejności zalecanej przez Microsoft: DISM /RestoreHealth (naprawia magazyn składników Windows), potem sfc /scannow. Na każde czeka najwyżej 45 min; potem pracuje ono dalej w tle, a wynik jest w CBS.log i dism.log. Ustawień nie zmienia.",
     "risk": "safe",
     "scope": "machine",
     "timeoutSeconds": 2700,
-    "warnings": [
-      "Trwa zwykle 2–3 min, a gdy w tle pracuje Windows Update – ok. 10 min lub dłużej; „Zatrzymaj” działa tylko między krokami.",
-      "Bez internetu DISM naprawi tylko to, na co wystarczą pliki na dysku."
+    "notes": [
+      "Zwykle trwa 2–3 min, a gdy pracuje Windows Update, ok. 10 min lub dłużej.",
+      "Bez internetu może nie naprawić wszystkiego. „Zatrzymaj” działa tylko między krokami."
     ],
     "handler": "system-files"
   },
@@ -222,15 +230,14 @@
     "category": "repair",
     "kind": "action",
     "title": "Wyczyść dysk",
-    "summary": "Usuwa stare pliki tymczasowe, pamięć podręczną pobierania aktualizacji, pobrane już pliki aktualizacji, zbędne wersje składników Windows i miniatury konta.",
-    "benefit": "Zwalnia miejsce na dysku C: zajęte przez stare pliki tymczasowe, pamięci podręczne i stare wersje składników Windows. Ile – zależy od komputera; szybkości to nie zmienia.",
-    "description": "Działa bez cleanmgr. Odmawia startu, gdy działa już dism, sfc albo cleanmgr. Wolne miejsce dysku systemowego odczytuje przed i po; gdy go ubyło, nie podaje liczby. Kroki: 1) %SystemRoot%\\Temp – pliki starsze niż 24 h; pliki w użyciu zostają; 2) <profil>\\AppData\\Local\\Temp tak samo – profil zalogowanego konta (ProfileImagePath), a gdy konta nie da się ustalić, krok jest pomijany; 3) Delete-DeliveryOptimizationCache -Force; 4) %SystemRoot%\\SoftwareDistribution\\Download – wszystkie pliki przy zatrzymanych wuauserv i bits, które potem wracają do stanu sprzed (aktualizacja pobierana w tej chwili może pobrać się od nowa); 5) dism.exe /Online /Cleanup-Image /StartComponentCleanup bez /ResetBase (3010 = restart, inny kod niż 0 = błąd ze ścieżką %SystemRoot%\\Logs\\DISM\\dism.log) – poprzednie wersje zaktualizowanych składników znikają od razu, ale zainstalowane aktualizacje da się dalej odinstalować; 6) thumbcache_*.db w <profil>\\AppData\\Local\\Microsoft\\Windows\\Explorer (Eksplorator tworzy miniatury od nowa). Na DISM DSOptimizer czeka najwyżej 20 min, potem DISM pracuje dalej w tle (nie jest przerywany); czyszczenie Optymalizacji dostarczania ma osobny limit 20 min (po nim jest przerywane), więc w najgorszym razie czekanie trwa ok. 40 min. Błąd kroku psuje wynik, ale pozostałe kroki i tak się wykonują. Bez cofania – to pliki tymczasowe i pamięci podręczne, które Windows odtwarza.",
+    "summary": "Zwalnia miejsce na dysku C: – usuwa stare pliki tymczasowe, pobrane aktualizacje i zbędne wersje składników Windows. Kosz i Pobrane zostają.",
+    "description": "Czyści pliki tymczasowe systemu i konta (starsze niż 24 h), a niezależnie od wieku: pamięć Optymalizacji dostarczania, SoftwareDistribution\\Download i miniatury. Do tego DISM /StartComponentCleanup bez /ResetBase, więc zainstalowane aktualizacje nadal odinstalujesz. DISM dłuższy niż 20 min pracuje dalej w tle.",
     "risk": "safe",
     "scope": "machine",
     "timeoutSeconds": 1200,
-    "warnings": [
-      "Trwa zwykle poniżej 1 min, ale czyszczenie składników Windows może potrwać kilkadziesiąt minut; „Zatrzymaj” działa tylko między krokami.",
-      "Pliki tymczasowe tylko starsze niż 24 h; pobrane aktualizacje i pamięci podręczne znikają w całości. Kosz i Pobrane zostają."
+    "notes": [
+      "Zwykle trwa poniżej minuty, czasem kilkadziesiąt minut; „Zatrzymaj” działa tylko między krokami.",
+      "Ile miejsca zwolni, zależy od komputera. Szybkości to nie zmienia."
     ],
     "handler": "disk-cleanup"
   },
@@ -240,15 +247,17 @@
     "category": "repair",
     "kind": "action",
     "title": "Usuń poprzednią instalację Windows",
-    "summary": "Usuwa folder Windows.old, który zostaje na dysku C: po dużej aktualizacji systemu – za pomocą Oczyszczania dysku.",
-    "benefit": "Zwalnia miejsce na dysku C: zajęte przez poprzednią wersję Windows. Szybkości komputera nie zmienia.",
-    "description": "Działa wyłącznie przez program obsługi „Previous Installations” Oczyszczania dysku – bez przejmowania własności, zmiany uprawnień i własnego usuwania plików. Odmawia startu, gdy działa już dism, sfc albo cleanmgr; bez <SystemDrive>\\Windows.old kończy się informacją, że nie ma czego usuwać. Przed zapisem sprawdza wartość StateFlags7351 pod każdym podkluczem HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VolumeCaches: istniejąca wartość (cudze /sageset albo przerwany przebieg), błąd odczytu albo brak klucza VolumeCaches\\Previous Installations kończy akcję błędem bez zmian. Potem ustawia StateFlags7351 = DWORD 2 tylko pod VolumeCaches\\Previous Installations, uruchamia cleanmgr.exe /sagerun:7351 z pełnej ścieżki System32 (proces nie jest przerywany) i czeka na jego koniec; na końcu zawsze usuwa StateFlags7351, także po błędzie i limicie. Sukces tylko wtedy, gdy folderu po przebiegu już nie ma; wynik podaje też zwolnione miejsce. DSOptimizer czeka najwyżej 45 min – potem Oczyszczanie dysku pracuje dalej w tle, a wynik zostaje niepotwierdzony. Oczyszczanie dysku może pokazać na pulpicie własne okno. Bez cofania – usuniętej poprzedniej instalacji nie da się przywrócić.",
+    "summary": "Zwalnia miejsce na dysku C:, które po dużej aktualizacji zajmuje poprzednia wersja Windows (folder Windows.old). Szybkości komputera nie zmienia.",
+    "description": "Stare pliki kont są w C:\\Windows.old\\Users. Używa wyłącznie Oczyszczania dysku Windows (cleanmgr, „Previous Installations”). Czeka najwyżej 45 min; potem Oczyszczanie dysku pracuje dalej w tle, a wynik zostaje niepotwierdzony. Gdy folderu nie ma, nic nie robi.",
     "risk": "caution",
     "scope": "machine",
     "timeoutSeconds": 2700,
     "warnings": [
-      "Po usunięciu nie da się wrócić do poprzedniej wersji Windows.",
-      "Po potwierdzeniu nie da się przerwać; przy dużym folderze Oczyszczanie dysku może pracować wiele minut."
+      "Windows.old może zawierać twoje stare dokumenty i zdjęcia. Skopiuj je przed usunięciem, bo potem przepadną.",
+      "Po usunięciu nie da się wrócić do poprzedniej wersji Windows. Po potwierdzeniu nie da się przerwać."
+    ],
+    "notes": [
+      "Oczyszczanie dysku może pracować wiele minut i pokazać na pulpicie własne okno."
     ],
     "handler": "windows-old"
   },
@@ -258,15 +267,17 @@
     "category": "repair",
     "kind": "tweak",
     "title": "Ochrona systemu",
-    "summary": "Włącza ochronę systemu na dysku C:, bez której Windows nie tworzy punktów przywracania – na nowych komputerach bywa wyłączona.",
-    "benefit": "Windows i DSOptimizer mogą tworzyć punkty przywracania, do których wrócisz, gdy coś pójdzie źle. Kosztem jest trochę miejsca na dysku C:.",
-    "description": "Zastosowanie: Enable-ComputerRestore -Drive 'C:\\'; limit miejsca na punkty ustawia Windows sam (ok. 3% dysku C:), DSOptimizer go nie zmienia i nie woła vssadmin. Cofnięcie: Disable-ComputerRestore -Drive 'C:\\', tylko gdy ochronę włączył program; istniejące punkty zostają na dysku i wrócą po ponownym włączeniu ochrony, a usuwa się je w oknie „Ochrona systemu” (Konfiguruj → Usuń). Stan: wpis woluminu C: (GUID z Win32_Volume) w wartości REG_MULTI_SZ {09F7EDC5-294E-4180-AF6A-FB0E6A0E9513} klucza HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SPP\\Clients oznacza włączoną ochronę, brak wpisu – wyłączoną (niezależnie od istniejących punktów). Włączenie i wyłączenie liczą się dopiero po odczycie zwrotnym tego wpisu.",
+    "summary": "Włącza ochronę, dzięki której Windows i DSOptimizer mogą tworzyć punkty przywracania na wypadek kłopotów. Zajmują trochę miejsca na dysku C:.",
+    "description": "Na nowych komputerach ochrona bywa wyłączona. Ile miejsca zajmą punkty, ustala Windows (ok. 3% dysku C:). Cofnięcie wyłącza ochronę tylko wtedy, gdy włączył ją program; istniejące punkty zostają na dysku i wrócą po ponownym włączeniu.",
     "risk": "safe",
     "scope": "machine",
     "timeoutSeconds": 60,
     "warnings": [
-      "Cofnięcie wyłącza ochronę: nowe punkty nie powstaną, a z istniejących nie przywrócisz systemu (zostają na dysku).",
-      "Samo włączenie nie tworzy punktu – pierwszy powstanie przed zmianą albo po „Utwórz punkt przywracania teraz”."
+      "Cofnięcie wyłącza ochronę. Bez niej nie utworzysz nowych punktów przywracania ani nie wrócisz do starych."
+    ],
+    "undoWarnings": [ 1 ],
+    "notes": [
+      "Pierwszy punkt powstanie dopiero przed następną zmianą albo po „Utwórz punkt przywracania teraz”."
     ],
     "script": {
       "detect": [
@@ -455,15 +466,14 @@
     "category": "repair",
     "kind": "action",
     "title": "Napraw winget (Instalator aplikacji)",
-    "summary": "Rejestruje „Instalator aplikacji” (winget) dla bieżącego konta, gdy polecenie winget nie działa – niczego nie pobiera ani nie instaluje.",
-    "benefit": "Przydaje się, gdy Windows nie znajduje polecenia winget – bez niego nie zadziała instalowanie aplikacji z winget na stronie „Instalacja”.",
-    "description": "Sprawdza pakiet Microsoft.DesktopAppInstaller dla konta, które uruchomiło DSOptimizer, i uruchamia winget --version z aliasu %LOCALAPPDATA%\\Microsoft\\WindowsApps\\winget.exe. Gdy pakiet jest zainstalowany dla konta, a winget --version zwraca kod 0 i numer wersji, nic nie zmienia. W przeciwnym razie wykonuje Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe – rejestruje pakiet już obecny w systemie i przywraca alias winget.exe, niczego nie pobiera – i sprawdza stan ponownie według tego samego kryterium. Gdy winget dalej nie działa albo pakietu brak, kończy się błędem z adresem „Instalatora aplikacji” w Microsoft Store (ms-windows-store://pdp/?ProductId=9NBLGGH4NNS1). Wersji minimalnej nie porównuje, a działania źródeł pakietów (winget search, install) nie sprawdza, bo to wymaga sieci. Odmawia, gdy SID procesu jest inny niż SID zalogowanego użytkownika. Bez cofania – rejestracja nie ma operacji odwrotnej.",
+    "summary": "Może pomóc, gdy instalowanie aplikacji na stronie „Instalacja” nie działa, bo Windows nie znajduje polecenia winget. Niczego nie pobiera.",
+    "description": "Gdy polecenie winget --version już działa, nic nie zmienia. Inaczej ponownie rejestruje na tym koncie „Instalator aplikacji”, który jest już w systemie, i sprawdza, czy winget odpowiada. Czy źródła pakietów działają, nie sprawdza, bo to wymaga sieci.",
     "risk": "safe",
     "scope": "machine",
     "timeoutSeconds": 60,
-    "warnings": [
-      "Działa tylko na koncie, na którym uruchomiono DSOptimizer – z innego konta administratora odmówi.",
-      "Gdy Instalatora aplikacji nie ma w systemie, naprawa się nie uda – DSOptimizer odeśle do Microsoft Store."
+    "notes": [
+      "Uruchom DSOptimizer na swoim koncie – na innym koncie administratora naprawa odmówi.",
+      "Bez „Instalatora aplikacji” w systemie nie pomoże – wtedy pobierz go z Microsoft Store."
     ],
     "script": {
       "apply": [
@@ -559,15 +569,17 @@
     "category": "repair",
     "kind": "action",
     "title": "Napraw Microsoft Store na tym koncie",
-    "summary": "Ponownie rejestruje Microsoft Store dla bieżącego konta, gdy sklep się nie otwiera.",
-    "benefit": "Może naprawić Microsoft Store, który nie otwiera się na tym koncie. Czy sklep działa, sprawdzisz sam – potrzebny jest internet.",
-    "description": "Ponownie rejestruje istniejący pakiet Microsoft.WindowsStore z jego manifestu (Add-AppxPackage -Register -DisableDevelopmentMode) dla konta, które uruchomiło DSOptimizer; pakiet wybiera po dokładnej nazwie. Gdy pakiet jest zainstalowany dla konta, rejestruje go ponownie; gdy jest na dysku, ale konto nie ma wpisu Installed (stan Staged, wpis tylko innego konta albo brak wpisów), rejestruje go z manifestu dla tego konta, bez pobierania. Gdy pakietu nie ma na dysku (np. LTSC), kończy się błędem. Odmawia, gdy SID procesu jest inny niż SID zalogowanego użytkownika – rejestracja trafiłaby do niewłaściwego konta. Sukces dopiero po odczycie zwrotnym: pakiet dla tego konta w stanie Installed i Status = Ok. Czy sklep się uruchamia i loguje, akcja nie sprawdza – to wymaga sieci. Bez cofania – ponowna rejestracja nie ma operacji odwrotnej.",
+    "summary": "Może naprawić Microsoft Store, który nie otwiera się na tym koncie. Niczego nie pobiera.",
+    "description": "Rejestruje ponownie pakiet Microsoft.WindowsStore z plików, które są już na dysku, także gdy to konto go jeszcze nie ma. Potwierdza tylko rejestrację. Czy sklep się otwiera i loguje, sprawdź po naprawie (potrzebny internet).",
     "risk": "caution",
     "scope": "machine",
     "timeoutSeconds": 60,
     "warnings": [
-      "Bez cofania – nieudana próba może zostawić Microsoft Store niezarejestrowany na tym koncie.",
-      "Nie instaluje i nie pobiera Microsoft Store – gdy pakietu nie ma na dysku (np. LTSC), kończy się błędem."
+      "Nieudana próba może zostawić Microsoft Store niezarejestrowany na tym koncie – sklep może się wtedy nie otwierać."
+    ],
+    "notes": [
+      "Uruchom DSOptimizer na swoim koncie – na innym koncie administratora naprawa odmówi.",
+      "Nie zainstaluje Microsoft Store, gdy nie ma go na dysku, np. w Windows LTSC."
     ],
     "script": {
       "apply": [

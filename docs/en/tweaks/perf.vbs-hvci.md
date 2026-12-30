@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/perf.vbs-hvci.md sha256: 0985d7d76b8a9bab9f7da6fd5225697aab16bf3e0cee07f48a90b41fe88ca229 -->
+<!-- source: docs/tweaks/perf.vbs-hvci.md sha256: 5a9e3157a8e5b21467533f92ddcb366111e2c2fea1832e6ad6b3734e249e2bf2 -->
 
 # perf.vbs-hvci – Turn off memory integrity (HVCI)
 
@@ -18,7 +18,7 @@ The registry isn't written by the script, because only for `registry[]` does the
 The script is needed to refuse on a UEFI lock. Its `capture` runs before any change, and an error stops apply before the registry and the change history are written. The script's `apply` is a no-op: it runs after the registry write, so a refusal there would be a rollback of the change, not a refusal before it.
 
 ## Sources
-- https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity – MS Learn, accessed 2026-10-18 (ms.date 2026-08-14): names memory integrity = HVCI; keys `Scenarios\HypervisorEnforcedCodeIntegrity` (`Enabled`, `Locked`, `WasEnabledBy`); **`reg add ... /v Enabled /t REG_DWORD /d 0 /f`** as the way to turn it off (Troubleshooting section); UEFI lock (turning it off requires access to UEFI and turning off Secure Boot); `Win32_DeviceGuard`: `SecurityServicesRunning`, code 2 = memory integrity; the change requires a restart.
+- https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity – MS Learn, accessed 2026-10-18 (ms.date 2026-08-14): names memory integrity = HVCI; keys `Scenarios\HypervisorEnforcedCodeIntegrity` (`Enabled`, `Locked`, `WasEnabledBy`); **`reg add ... /v Enabled /t REG_DWORD /d 0 /f`** as the way to turn it off (Troubleshooting section); UEFI lock (turning it off requires access to UEFI and turning off Secure Boot); `Win32_DeviceGuard`: `SecurityServicesRunning`, code 2 = memory integrity; the change requires a restart. Accessed 2026-12-30 (ms.date 2026-10-21), what it protects against: "This feature helps prevent attacks that attempt to modify kernel-mode code for things like drivers." and "HVCI also enforces the Microsoft vulnerable-driver blocklist".
 - https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-hvci-enablement – MS Learn, accessed 2026-10-18 (updated_at 2026-06-12): memory integrity on by default on clean installations of Windows 11 on compatible hardware; Windows 11 22H2 and later shows a warning in Windows Security when it is off.
 - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure – MS Learn, accessed 2026-10-18 (updated_at 2026-10-08): a separate Credential Guard switch (`LsaCfgFlags`); the reason why we don't set `EnableVirtualizationBasedSecurity` to zero.
 - https://techcommunity.microsoft.com/blog/windows-itpro-blog/expanding-memory-integrity-protection-across-windows-devices/4551984 – MS post (Windows IT Pro Blog), accessed 2026-10-18: only the title and address are confirmed (announcement of extending the protection to more devices); the page content wasn't downloaded. The date "from October 2026" comes from press reports, not from Microsoft; the catalog doesn't give the criteria.
@@ -49,7 +49,7 @@ Lock and policies: when VBS is locked (`Control\DeviceGuard\Locked`) or memory i
 
 ## Risks and warnings
 - `risk=experimental`.
-- Warnings in the catalog: "Requires a computer restart; until then memory integrity keeps running." and "Undo works only after a change made in DSOptimizer – otherwise turn the protection on by hand in Windows Security."
+- Warnings in the catalog: "Weaker protection of the system kernel against malicious drivers. Windows Security will show a warning." and "You can undo only a change made in DSOptimizer. Otherwise, turn the protection on by hand in Windows Security."
 - Turning it off lowers kernel protection. MS turns memory integrity on by default on clean installations on compatible hardware and has announced extending this to more devices (Windows IT Pro Blog post; the date "from October 2026" comes from press reports, not from Microsoft).
 - Windows Security will show a warning.
 - With a UEFI lock the item refuses, and turning it off requires turning off Secure Boot.
@@ -61,4 +61,6 @@ Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-18 (Polish Windows) an
 - Details from 2026-10-18, the same on Home and Pro: after apply `Applied`, after a real restart still `Applied`, and the `HypervisorEnforcedCodeIntegrity` key created by apply doesn't exist after undo. Before the change and after undo the program showed `Partial` at that time, because an earlier version of detection was in use.
 - After the detection fix, 2026-10-21: before the change `NotApplied`, after apply and after the restart `Applied`, after undo `NotApplied`.
 
-**Real state not tested on a VM:** on a fresh Gen2 VM memory integrity isn't running (`VirtualizationBasedSecurityStatus` = 0). So the test checks the configuration (write, restart, undo, disappearance of the key) and that `Win32_DeviceGuard` still doesn't report 2 in `SecurityServicesRunning`, not the actual turning off of running protection. The scenario "configuration off, memory integrity still running" (`PendingReboot`, then `Applied` after the restart), the refusal on `Locked` = 1 and detection from different `SecurityServicesRunning` arrays are covered by unit tests, without the real command. Not checked: whether VBS starts after being turned on on a Gen2 VM, the behavior with a real UEFI lock, the effect on hardware with memory integrity running.
+**Real state not tested on a VM:** on a fresh Gen2 VM memory integrity isn't running (`VirtualizationBasedSecurityStatus` = 0). So the test checks the configuration (write, restart, undo, disappearance of the key) and that `Win32_DeviceGuard` still doesn't report 2 in `SecurityServicesRunning`, not the actual turning off of running protection. The scenario "configuration off, memory integrity still running" (`PendingReboot`, then `Applied` after the restart), the refusal on `Locked` = 1 and detection from different `SecurityServicesRunning` arrays are covered by unit tests, without the real command.
+
+**Not checked:** whether VBS starts after being turned on on a Gen2 VM, the behavior with a real UEFI lock, the effect on hardware with memory integrity running.

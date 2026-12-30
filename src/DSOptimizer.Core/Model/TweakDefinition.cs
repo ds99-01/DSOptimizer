@@ -22,11 +22,8 @@ public sealed record TweakDefinition
 
     public required string Title { get; init; }
 
-    /// <summary>Krótki ludzki opis (UI): co zmiana daje człowiekowi.</summary>
+    /// <summary>Jedyny opis pozycji widoczny od razu (UI): co się zmieni i gdzie to widać.</summary>
     public string Summary { get; init; } = string.Empty;
-
-    /// <summary>Realny efekt na co dzień (sekcja „Co zyskasz”): wymagany dla tweaka i akcji, zabroniony dla panelu.</summary>
-    public string? Benefit { get; init; }
 
     public string Description { get; init; } = string.Empty;
 
@@ -54,7 +51,20 @@ public sealed record TweakDefinition
 
     public bool Reversible { get; init; } = true;
 
+    /// <summary>Realna szkoda: utrata danych, słabsza ochrona, coś przestaje działać, brak cofania.</summary>
     public IReadOnlyList<string> Warnings { get; init; } = Array.Empty<string>();
+
+    /// <summary>
+    /// Numery (od 1) tych <see cref="Warnings"/>, które mówią o skutku cofnięcia. Okno cofania pokazuje tylko je, bo pozostałe ostrzegają przed
+    /// zastosowaniem. Tylko pozycja, którą da się cofnąć.
+    /// </summary>
+    public IReadOnlyList<int> UndoWarnings { get; init; } = Array.Empty<int>();
+
+    /// <summary>Informacje, które nie są ostrzeżeniem (czas trwania, zakres, kiedy widać skutek).</summary>
+    public IReadOnlyList<string> Notes { get; init; } = Array.Empty<string>();
+
+    /// <summary>Tylko kind=tweak: po zmianie Windows albo Edge pokazuje, że ustawieniami zarządza organizacja; null = napisu nie ma albo nie potwierdzono.</summary>
+    public OrganizationNotice? OrganizationNotice { get; init; }
 
     public IReadOnlyList<string> Conflicts { get; init; } = Array.Empty<string>();
 

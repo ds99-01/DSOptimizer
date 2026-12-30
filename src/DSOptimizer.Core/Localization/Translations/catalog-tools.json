@@ -7,16 +7,12 @@
       "en": "Restart the taskbar and File Explorer"
     },
     {
-      "pl": "Zamyka i uruchamia od nowa pasek zadań, pulpit i Eksploratora, bez wylogowania.",
-      "en": "Closes and starts the taskbar, desktop and File Explorer again, without signing out."
+      "pl": "Może pomóc, gdy pasek zadań albo pulpit się zawiesi: uruchomią się od nowa, bez wylogowania i restartu komputera.",
+      "en": "May help when the taskbar or desktop freezes: they start again, without signing out or restarting the computer."
     },
     {
-      "pl": "Zawieszony pasek zadań albo pulpit wraca do działania bez wylogowania i restartu komputera.",
-      "en": "A frozen taskbar or desktop starts working again without signing out or restarting the computer."
-    },
-    {
-      "pl": "Zatrzymuje powłokę Eksploratora (explorer.exe) zalogowanego użytkownika i czeka do 10 s, aż winlogon sam ją wznowi (nowy proces, to samo konto i ta sama sesja). Akcja nigdy sama nie uruchamia explorer.exe, więc wznowiony Eksplorator działa z uprawnieniami użytkownika, a nie administratora. Przed zatrzymaniem tylko odczytuje wartość AutoRestartShell w HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon i jej nie zmienia: jeśli nie jest równa 1, niczego nie zatrzymuje i zgłasza błąd. Zatrzymywana jest tylko powłoka zalogowanego użytkownika w jednej sesji; procesy explorer.exe z /factory (hosty okien) i Eksplorator innych kont nie są ruszane. Gdy powłoka nie wróci w 10 s, uruchom ją ręcznie: Menedżer zadań > Uruchom nowe zadanie > explorer.exe.",
-      "en": "Stops the File Explorer shell (explorer.exe) of the signed-in user and waits up to 10 s for winlogon to restart it on its own (new process, same account and same session). The action never starts explorer.exe itself, so the restarted File Explorer runs with the user's permissions, not as administrator. Before stopping, it only reads the AutoRestartShell value in HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon and doesn't change it: if it isn't 1, it stops nothing and reports an error. Only the signed-in user's shell in one session is stopped; explorer.exe processes with /factory (window hosts) and File Explorer of other accounts are left alone. If the shell doesn't come back within 10 s, start it by hand: Task Manager > Run new task > explorer.exe."
+      "pl": "Zatrzymuje Eksploratora (explorer.exe) zalogowanego konta, a Windows uruchamia go od nowa ze zwykłymi uprawnieniami. Gdy Windows ma wyłączone automatyczne wznawianie (AutoRestartShell), nic nie zatrzymuje. Gdy pasek nie wróci w 10 s: Menedżer zadań > Uruchom nowe zadanie > explorer.exe.",
+      "en": "Stops File Explorer (explorer.exe) of the signed-in account, and Windows starts it again with ordinary permissions. When automatic restart (AutoRestartShell) is off in Windows, it stops nothing. If the taskbar isn't back within 10 s: Task Manager > Run new task > explorer.exe."
     },
     {
       "pl": "Otwarte okna Eksploratora plików mogą się zamknąć, a trwające w nich kopiowanie zostanie przerwane.",
@@ -75,16 +71,16 @@
       "en": "Open WinUtil (Chris Titus)"
     },
     {
-      "pl": "Pobiera najnowsze wydanie WinUtil z GitHuba i otwiera je w osobnym oknie PowerShell.",
-      "en": "Downloads the latest WinUtil release from GitHub and opens it in a separate PowerShell window."
+      "pl": "Otwiera w osobnym oknie WinUtil – narzędzie innego autora do zmian w Windows. Skutek zależy od tego, co w nim klikniesz.",
+      "en": "Opens WinUtil in a separate window – another author's tool for making changes to Windows. What changes depends on what you click in it."
     },
     {
-      "pl": "Otwierasz WinUtil bez szukania polecenia, zawsze z oficjalnego wydania na GitHubie. Co zyskasz dalej, zależy od tego, co w nim wybierzesz.",
-      "en": "You open WinUtil without looking up the command, always from the official GitHub release. What you gain after that depends on what you choose in it."
+      "pl": "Pobiera winutil.ps1 z oficjalnych wydań ChrisTitusTech/winutil i otwiera w PowerShell. SHA256 potwierdza tylko, że plik jest zgodny z wydaniem GitHuba, a nie że jest bezpieczny; każde wydanie może działać inaczej. Używa stabilnego wydania, bez gotowych zestawów zmian (presetów).",
+      "en": "Downloads winutil.ps1 from the official ChrisTitusTech/winutil releases and opens it in PowerShell. SHA256 only confirms that the file matches the GitHub release, not that it's safe; every release may work differently. Uses a stable release, without ready-made sets of changes (presets)."
     },
     {
-      "pl": "Pobiera z API GitHuba (releases/latest repozytorium ChrisTitusTech/winutil, bez wydań testowych i szkiców) plik winutil.ps1 do %ProgramData%\\DSOptimizer\\downloads, porównuje jego SHA256 z polem digest z API i otwiera go w osobnym oknie PowerShell 5.1 (powershell.exe -NoExit -NoProfile -ExecutionPolicy RemoteSigned -File) z uprawnieniami administratora, bez czekania na zamknięcie okna. SHA256 potwierdza tylko zgodność z wydaniem GitHuba, nie to, że kod jest bezpieczny; każde nowe wydanie WinUtil może działać inaczej niż poprzednie. Uruchamiane jest tylko najnowsze stabilne wydanie, bez presetów i bez gałęzi deweloperskiej. Bez połączenia z siecią nic się nie otwiera, a akcja kończy się komunikatem o braku połączenia. Skrypt zostaje w folderze pobrań i jest usuwany przy kolejnym pobraniu (WinUtil albo RustDesk), gdy ma ponad 24 h.",
-      "en": "Downloads the winutil.ps1 file through the GitHub API (releases/latest of the ChrisTitusTech/winutil repository, without pre-releases and draft releases) to %ProgramData%\\DSOptimizer\\downloads, compares its SHA256 with the digest field from the API and opens it in a separate PowerShell 5.1 window (powershell.exe -NoExit -NoProfile -ExecutionPolicy RemoteSigned -File) with administrator rights, without waiting for the window to close. SHA256 only confirms that the file matches the GitHub release, not that the code is safe; every new WinUtil release may work differently from the previous one. Only the latest stable release is run, without presets and without the development branch. Without a network connection nothing opens, and the action ends with a message about the missing connection. The script stays in the downloads folder and is deleted at the next download (WinUtil or RustDesk) once it's more than 24 h old."
+      "pl": "Potrzebny internet: za każdym razem pobiera najnowsze wydanie z GitHuba.",
+      "en": "Needs internet: it downloads the latest release from GitHub every time."
     },
     {
       "pl": "Uruchamiasz cudzy kod z internetu jako admin – DSOptimizer nie sprawdza treści skryptu.",
@@ -99,24 +95,20 @@
       "en": "Turn on .NET Framework 3.5"
     },
     {
-      "pl": "Włącza składnik Windows .NET Framework 3.5 (razem z 2.0 i 3.0), którego wymagają starsze programy.",
-      "en": "Turns on the Windows component .NET Framework 3.5 (with 2.0 and 3.0), which older programs require."
+      "pl": "Włącza składnik Windows NetFx3 (.NET 3.5 razem z 2.0 i 3.0) przez DISM; pliki pobiera sam Windows z Windows Update. Gdy składnik jest już włączony, nic nie zmienia. Po 45 min program przestaje czekać, a DISM pracuje dalej w tle.",
+      "en": "Turns on the NetFx3 Windows component (.NET 3.5 together with 2.0 and 3.0) with DISM; Windows downloads the files from Windows Update. When the component is already on, it changes nothing. After 45 min the program stops waiting, and DISM keeps working in the background."
+    },
+    {
+      "pl": "Potrzebny internet. Zwykle trwa kilka minut, czasem dłużej; nie da się przerwać.",
+      "en": "Needs internet. Usually takes a few minutes, sometimes longer; it can't be stopped."
+    },
+    {
+      "pl": "Składnik wyłączysz ręcznie w oknie „Funkcje systemu Windows”.",
+      "en": "You can turn the component off by hand in the \"Windows Features\" window."
     },
     {
       "pl": "Starsze programy, które przy starcie proszą o .NET Framework 3.5, uruchomią się bez ręcznego doinstalowywania. Szybkości komputera to nie zmienia.",
       "en": "Older programs that ask for .NET Framework 3.5 at startup will run without installing it by hand. It doesn't change how fast the computer is."
-    },
-    {
-      "pl": "Sprawdza stan składnika NetFx3 (dism.exe /Online /English /Get-FeatureInfo /FeatureName:NetFx3); gdy jest włączony, niczego nie uruchamia. Inaczej: dism.exe /Online /English /Enable-Feature /FeatureName:NetFx3 /All /NoRestart z pełnej ścieżki System32 – pliki pobiera Windows z Windows Update. Sukces dopiero po odczycie zwrotnym (stan Enabled i wartość Install w HKLM\\SOFTWARE\\Microsoft\\NET Framework Setup\\NDP\\v3.5). Odmawia startu, gdy działa już dism, sfc albo cleanmgr; trwającego DISM nie przerywa. Bez cofania – składnik wyłącza się w oknie „Funkcje systemu Windows”.",
-      "en": "Checks the state of the NetFx3 component (dism.exe /Online /English /Get-FeatureInfo /FeatureName:NetFx3); if it's on, nothing is run. Otherwise: dism.exe /Online /English /Enable-Feature /FeatureName:NetFx3 /All /NoRestart from the full System32 path – Windows downloads the files from Windows Update. Success only after verification (the Enabled state and the Install value in HKLM\\SOFTWARE\\Microsoft\\NET Framework Setup\\NDP\\v3.5). Refuses to start when dism, sfc or cleanmgr is already running; doesn't interrupt a running DISM. No undo – the component is turned off in the \"Windows Features\" window."
-    },
-    {
-      "pl": "Wymaga internetu: Windows pobiera składnik z Windows Update. Trwa zwykle kilka minut, czasem kilkanaście.",
-      "en": "Needs internet: Windows downloads the component from Windows Update. It usually takes a few minutes, sometimes over ten."
-    },
-    {
-      "pl": "Bez cofania w programie – składnik wyłączysz w oknie „Funkcje systemu Windows”.",
-      "en": "No undo in the program – turn the component off in the \"Windows Features\" window."
     }
   ]
 }

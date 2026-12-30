@@ -27,7 +27,7 @@ Odczyt z VM Home i Pro (build 26300.9457), 2026-10-18 (Home = Pro):
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution`.
-- Ostrzeżenie w katalogu: „Starsze programy i instalatory, które używają krótkich nazw, mogą przestać działać.”
+- Ostrzeżenie w katalogu: „Starsze programy, instalatory i kopie zapasowe, które używają krótkich nazw, mogą przestać działać.” Uwaga w katalogu: „Na dysku C: krótkie nazwy są zwykle wyłączone już od instalacji Windows.”
 - Kopie zapasowe odwołujące się do nazw 8.3 też mogą przestać działać; zmiana dotyczy tylko nowych nazw, a na świeżym 26H2 dla C: nic nie zmienia.
 - Wartość 1 dotyczy też woluminów zewnętrznych podłączonych później.
 - `requiresReboot` = false: MS nie podaje wymogu restartu dla `disable8dot3` (wniosek z braku zdania w dokumentacji, niepotwierdzony na VM).

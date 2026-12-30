@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.inking-typing-improve.md sha256: b7bacfe4fe916b3576974fbca6b9c0a34aac8bacddef777ba736275693197586 -->
+<!-- source: docs/tweaks/privacy.inking-typing-improve.md sha256: d35ee54606bb0ae834bac1b192e943859d80092e58c19c23258768dcf9e98cfa -->
 
 # privacy.inking-typing-improve – Turn off the custom inking and typing dictionary
 
@@ -33,7 +33,7 @@ Reading from Home and Pro VMs (English Windows), 2026-11-07 (before any click), 
 
 ## Risks and warnings
 - `risk=caution`, `suggested=false`: the item isn't suggested, because turning it off may clear the custom dictionary (and whether undo brings it back wasn't checked). According to the Windows description under the toggle, turning it off clears the custom dictionary, and suggestions are no longer personalized. The description in English: "Get better suggestions by creating a custom dictionary using your typing and handwriting info. If you turn off this setting, your dictionary will be cleared and your suggestions won’t be personalized."; in Polish: "Uzyskaj lepsze sugestie, tworząc słownik niestandardowy przy użyciu informacji o pisaniu i piśmie ręcznym. Jeśli wyłączysz to ustawienie, słownik zostanie wyczyszczony, a Twoje sugestie nie będą spersonalizowane.".
-- Warning in the catalog: "According to Windows, turning this off clears the custom typing and handwriting dictionary; undo may not bring it back."
+- Warning in the catalog: "According to Windows, the custom typing and handwriting dictionary will be cleared. Undo may not bring it back."
 - It was not checked whether the dictionary actually disappears and whether undo restores it (the dictionary on the VM was empty). The item doesn't write `UserDictKey` or `UserDictName`, which the Windows toggle changes when turning off, so it was also not checked whether writing the item's four values alone clears the dictionary.
 
 ## VM test

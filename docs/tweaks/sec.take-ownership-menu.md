@@ -57,7 +57,7 @@ Odczyt z VM Home i Pro (2026-10-18): żaden z kluczy `...\shell\DSOptimizer.Take
 - Aliasy `sec_take_ownership` i `sec_take_ownership_remove` wskazują tę samą pozycję; „usuń” w poprzedniej wersji = undo tej pozycji.
 
 ## Ryzyka i ostrzeżenia
-- `risk=caution`. Ostrzeżenia w katalogu: „Zdejmuje ochronę pliku: pełny dostęp dla administratorów. Na plikach systemowych i w WindowsApps może zepsuć aktualizacje i aplikacje.” oraz „Cofnięcie usuwa tylko wpis z menu; zmienionych właścicieli i uprawnień plików nie przywraca.”
+- `risk=caution`. Ostrzeżenia w katalogu: „Użycie wpisu zdejmuje ochronę pliku. Na plikach systemowych i w WindowsApps może zepsuć aktualizacje i aplikacje.” oraz „Inne konta, także system, mogą stracić dostęp do plików. Cofnięcie nie przywraca właścicieli ani uprawnień.” Uwaga w katalogu: „Użyty na folderze obejmuje całą jego zawartość, a przy dużym folderze trwa długo.”
 - Szczegóły ryzyk:
   - Zmiana własności plików systemowych może zepsuć aktualizacje i Windows Resource Protection; stanu TrustedInstaller nie da się łatwo przywrócić.
   - Cofnij usuwa tylko menu i **nie cofa** zmian własności ani uprawnień.

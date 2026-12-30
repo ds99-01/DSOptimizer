@@ -135,9 +135,14 @@ public class MainViewModelTests
 
             var service = vm.Categories.Single(c => c.IsService);
             Assert.Equal("Naprawy i narzędzia", service.Name);
+            const string note = "uruchamiane od razu po potwierdzeniu, bez cofania";
+            var groups = service.ItemsView.Groups.Cast<CollectionViewGroup>().ToList();
             Assert.Equal(
-                new[] { "Naprawy", "Narzędzia", "Panele systemowe" },
-                service.ItemsView.Groups.Cast<CollectionViewGroup>().Select(g => (string)g.Name));
+                new[] { ListSection.Untitled, new ListSection("Naprawy", note), new ListSection("Narzędzia", note), new ListSection("Panele systemowe", null) },
+                groups.Select(group => group.Name));
+            Assert.Equal(
+                service.Items.Where(item => item.IsTweak).Select(item => item.Id),
+                groups[0].Items.Cast<ItemViewModel>().Select(item => item.Id));
             Assert.Equal("repair.system-protection", service.Items[0].Id);
             Assert.False(service.HasCounter);
             Assert.Equal(GuiIcons.Repair, service.IconKind);
@@ -154,8 +159,8 @@ public class MainViewModelTests
 
             vm.SelectedPage = vm.Categories.Single(c => c.IsService);
 
-            Assert.Equal(GuiText.ServiceSelectionHint, vm.SelectionBarTitle);
-            Assert.Equal(GuiText.ServiceSelectionHintDetails, vm.SelectionBarDetails);
+            Assert.Equal("Naprawę uruchamia przycisk w wierszu albo „Uruchom” w panelu.", vm.SelectionBarTitle);
+            Assert.Equal(string.Empty, vm.SelectionBarDetails);
         });
     }
 
@@ -171,7 +176,43 @@ public class MainViewModelTests
             vm.Categories.SelectMany(c => c.Items).Single(i => i.Id == "privacy.widgets").IsSelected = true;
 
             Assert.Equal("Zaznaczono 1 pozycję", vm.SelectionBarTitle.Split(':')[0]);
-            Assert.NotEqual(GuiText.ServiceSelectionHintDetails, vm.SelectionBarDetails);
+        });
+    }
+
+    /// <summary>Pasek serii mówi o punkcie przywracania to, co wiadomo ze stanu pozycji „Ochrona systemu”, i zmienia się razem z nią.</summary>
+    [Fact]
+    public void SelectionBar_FollowsSystemProtectionState()
+    {
+        RunOnSta(() =>
+        {
+            using var temp = new TempDirectory();
+            var vm = Create(temp);
+            vm.SelectedPage = vm.Categories.Single(c => c.Id == "privacy");
+            var items = vm.Categories.SelectMany(c => c.Items).ToList();
+            var widgets = items.Single(i => i.Id == "privacy.widgets");
+            widgets.SetState(DetectionState.NotApplied);
+            widgets.IsSelected = true;
+            var protection = items.Single(i => i.Id == GuiNav.SystemProtectionId);
+            const string tries = "Przed zastosowaniem program spróbuje utworzyć punkt przywracania.";
+            const string off = "Punkt przywracania nie powstanie – ochrona systemu jest wyłączona.";
+            Assert.Equal(tries, vm.SelectionBarDetails);
+            var notified = 0;
+            vm.PropertyChanged += (_, e) => notified += e.PropertyName == nameof(MainViewModel.SelectionBarDetails) ? 1 : 0;
+
+            protection.SetState(DetectionState.NotApplied);
+            Assert.Equal(off, vm.SelectionBarDetails);
+            Assert.True(notified > 0);
+
+            // „Sprawdzanie…” zostawia ostatni znany stan, więc pasek nie miga.
+            protection.SetChecking();
+            Assert.Equal(off, vm.SelectionBarDetails);
+
+            protection.SetState(DetectionState.Partial);
+            Assert.Equal(off, vm.SelectionBarDetails);
+            protection.SetState(DetectionState.Applied);
+            Assert.Equal(tries, vm.SelectionBarDetails);
+            protection.SetState(DetectionState.Unknown);
+            Assert.Equal(tries, vm.SelectionBarDetails);
         });
     }
 
@@ -187,7 +228,7 @@ public class MainViewModelTests
             Assert.Equal(GuiText.ServiceSelectionHint, vm.SelectionBarTitle);
 
             vm.SearchText = "dns";
-            Assert.Equal("Kliknij dwukrotnie wiersz albo pole wyboru, żeby dodać do zmiany.", vm.SelectionBarTitle);
+            Assert.Equal("Zaznacz to, co chcesz zmienić.", vm.SelectionBarTitle);
             Assert.Equal(string.Empty, vm.SelectionBarDetails);
 
             vm.SearchText = string.Empty;
@@ -195,12 +236,12 @@ public class MainViewModelTests
 
             vm.ShowFilter = ShowFilter.Selected;
             Assert.True(vm.IsSelectedView);
-            Assert.Equal("Kliknij dwukrotnie wiersz albo pole wyboru, żeby dodać do zmiany.", vm.SelectionBarTitle);
+            Assert.Equal("Zaznacz to, co chcesz zmienić.", vm.SelectionBarTitle);
             Assert.Equal(string.Empty, vm.SelectionBarDetails);
 
             vm.EscapeCommand.Execute(null);
             Assert.Equal(GuiText.ServiceSelectionHint, vm.SelectionBarTitle);
-            Assert.Equal(GuiText.ServiceSelectionHintDetails, vm.SelectionBarDetails);
+            Assert.Equal(string.Empty, vm.SelectionBarDetails);
         });
     }
 
@@ -214,7 +255,7 @@ public class MainViewModelTests
 
             vm.SelectedPage = vm.Categories.Single(c => c.Id == "ux");
 
-            Assert.Equal("Kliknij dwukrotnie wiersz albo pole wyboru, żeby dodać do zmiany.", vm.SelectionBarTitle);
+            Assert.Equal("Zaznacz to, co chcesz zmienić.", vm.SelectionBarTitle);
             Assert.Equal(string.Empty, vm.SelectionBarDetails);
         });
     }

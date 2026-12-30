@@ -5,16 +5,12 @@
     "category": "net",
     "kind": "tweak",
     "title": "Preferuj IPv4 przed IPv6",
-    "summary": "Połączenia idą najpierw przez IPv4; IPv6 zostaje włączone jako zapas.",
-    "benefit": "Może pomóc, gdy strony lub gry ładują się wolno albo zrywają przez źle działające IPv6 u dostawcy.",
-    "description": "Ustawia DisabledComponents = 0x20 (Prefer IPv4 over IPv6) w HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters: w tablicy zasad prefiksów adresy IPv4 dostają pierwszeństwo przed IPv6, a IPv6 zostaje włączone. Microsoft zaleca to ustawienie zamiast wyłączania IPv6. Pozycja zapisuje całą wartość: rozpoznaje tylko dokładnie 0x20, a inne ustawione bity (np. 0x21) nadpisze. Nie da się jej zastosować razem z „Wyłącz IPv6” (ta sama wartość) – najpierw cofnij tamtą; wartości ustawionej ręcznie poza DSOptimizerem nie rozpoznaje jako konfliktu (zmiana ją nadpisze, a cofnięcie przywróci). Zmiana i jej cofnięcie działają po restarcie komputera. Cofnięcie przywraca poprzednią wartość, a jeśli jej nie było – usuwa ją.",
+    "summary": "Windows łączy się najpierw przez IPv4, a IPv6 zostaje włączone. Zysk niepotwierdzony – skutku w ruchu sieciowym nie sprawdzono.",
+    "description": "Microsoft zaleca to ustawienie zamiast wyłączania IPv6. Nie działa razem z „Wyłącz IPv6” – najpierw cofnij tamtą pozycję. Nadpisuje całą wartość DisabledComponents, także ustawioną ręcznie; cofnięcie przywraca poprzednią, też dopiero po restarcie.",
     "risk": "caution",
     "scope": "machine",
     "requiresReboot": true,
     "conflicts": [ "net.ipv6-disable" ],
-    "warnings": [
-      "Wymaga restartu komputera."
-    ],
     "registry": [
       { "path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters", "name": "DisabledComponents", "type": "DWord", "value": 32, "original": "<RemoveEntry>" }
     ]
@@ -25,16 +21,14 @@
     "category": "net",
     "kind": "tweak",
     "title": "Wyłącz IPv6",
-    "summary": "Wyłącza IPv6 – komputer łączy się tylko przez IPv4.",
-    "benefit": "IPv6 przestaje być używane. Jeśli chodzi tylko o kłopoty z IPv6 u dostawcy, lepiej wybrać „Preferuj IPv4 przed IPv6”.",
-    "description": "Ustawia DisabledComponents = 0xFF (wartość „IPv6 disabled” z dokumentacji Microsoftu) w HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters. Nie używa 0xFFFFFFFF, bo według Microsoftu ta wartość opóźnia start systemu o pięć sekund. IPv6 nie da się wyłączyć całkowicie: adres pętli zwrotnej ::1 nadal odpowiada, a pole wyboru IPv6 we właściwościach karty sieciowej się nie zmienia. Microsoft zaleca zamiast tego Prefer IPv4 over IPv6 (pozycja „Preferuj IPv4 przed IPv6”). Nie da się jej zastosować razem z tamtą pozycją (ta sama wartość) – najpierw cofnij tamtą; wartości ustawionej ręcznie poza DSOptimizerem nie rozpoznaje jako konfliktu (zmiana ją nadpisze, a cofnięcie przywróci). Zmiana i jej cofnięcie działają po restarcie komputera. Cofnięcie przywraca poprzednią wartość, a jeśli jej nie było – usuwa ją.",
+    "summary": "Komputer łączy się z siecią tylko przez IPv4. Zysk niepotwierdzony – Microsoft poleca zamiast tego „Preferuj IPv4 przed IPv6”.",
+    "description": "IPv6 nie znika całkiem: adres ::1 nadal odpowiada, a pole IPv6 we właściwościach karty sieciowej się nie zmienia. Nie działa razem z „Preferuj IPv4 przed IPv6” – najpierw cofnij tamtą pozycję. Nadpisuje też wartość DisabledComponents ustawioną ręcznie; cofnięcie ją przywraca.",
     "risk": "experimental",
     "scope": "machine",
     "requiresReboot": true,
     "conflicts": [ "net.ipv6-prefer-ipv4" ],
     "warnings": [
-      "Microsoft nie zaleca wyłączania IPv6: część funkcji Windows może przestać działać, np. usługa Routing and Remote Access.",
-      "Wymaga restartu komputera."
+      "Microsoft nie zaleca wyłączania IPv6: część funkcji Windows może przestać działać, np. Routing and Remote Access."
     ],
     "registry": [
       { "path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters", "name": "DisabledComponents", "type": "DWord", "value": 255, "original": "<RemoveEntry>" }
@@ -47,13 +41,15 @@
     "kind": "tweak",
     "title": "Zezwól na logowanie gościa do udziałów sieciowych",
     "summary": "Komputer może łączyć się bez hasła (jako gość) ze starym NAS-em albo dyskiem sieciowym.",
-    "benefit": "Odblokowujesz dostęp do starego NAS-a albo dysku sieciowego, który wpuszcza tylko jako gościa, bez hasła. To wygoda kosztem bezpieczeństwa.",
-    "description": "Ustawia AllowInsecureGuestAuth = 1 w HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters – ten sam zapis robi Set-SmbClientConfiguration -EnableInsecureGuestLogons $true. Stan to połączenie wpisu w rejestrze z odczytem EnableInsecureGuestLogons z Get-SmbClientConfiguration: pozycja jest zastosowana dopiero, gdy oba się zgadzają, a rozjazd daje stan częściowy. Na Windows 11 Home odczyt Get-SmbClientConfiguration domyślnie pokazuje gościa jako dozwolonego, więc przed zmianą pozycja pokazuje stan częściowy. Od Windows 11 24H2 wymagane podpisywanie SMB blokuje logowanie gościa, dlatego potrzebna jest też pozycja „Nie wymagaj podpisywania SMB po stronie klienta”, która dalej obniża ochronę. Microsoft zaleca łączenie się z hasłem zamiast gościa. Pozycja nie obiecuje widoczności komputerów w sieci ani udanego połączenia. Cofnięcie przywraca poprzednią wartość; jeśli jej nie było albo DSOptimizer nie ma zapisu sprzed zmiany, usuwa ją, co przywraca ustawienie domyślne edycji (Home: gość dozwolony, Pro: zablokowany).",
+    "description": "Microsoft zaleca łączenie się z hasłem. Druga potrzebna pozycja osłabia ochronę jeszcze bardziej. Na Windows 11 Home logowanie gościa jest dozwolone domyślnie, dlatego przed zmianą pozycja ma stan „Częściowo”. Połączenia z prawdziwym dyskiem sieciowym nie sprawdzono.",
     "risk": "caution",
     "scope": "machine",
     "warnings": [
-      "Microsoft odradza tę zmianę: podstawiony serwer w sieci może przejąć połączenie bez pytania o hasło, a ruch nie jest szyfrowany.",
-      "Zwykle trzeba też zastosować „Nie wymagaj podpisywania SMB po stronie klienta” – bez tego Windows i tak zablokuje gościa."
+      "Microsoft odradza tę zmianę: fałszywy serwer w sieci może przejąć połączenie bez pytania o hasło.",
+      "Dane przesyłane w ten sposób nie są szyfrowane."
+    ],
+    "notes": [
+      "Bez pozycji „Nie wymagaj podpisywania SMB po stronie klienta” Windows zwykle zablokuje gościa."
     ],
     "registry": [
       { "path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters", "name": "AllowInsecureGuestAuth", "type": "DWord", "value": 1, "original": "<RemoveEntry>" }
@@ -83,13 +79,12 @@
     "category": "net",
     "kind": "tweak",
     "title": "Nie wymagaj podpisywania SMB po stronie klienta",
-    "summary": "Komputer łączy się z udziałami sieciowymi, które nie obsługują podpisywania, np. ze starymi NAS-ami.",
-    "benefit": "Odblokowujesz połączenia ze starym NAS-em albo serwerem plików, który nie obsługuje podpisywania SMB. To zgodność kosztem bezpieczeństwa.",
-    "description": "Ustawia RequireSecuritySignature = 0 w HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters – ten sam zapis robi Set-SmbClientConfiguration -RequireSecuritySignature $false. Dotyczy tylko klienta SMB (połączenia wychodzące z tego komputera); ustawień serwera SMB nie zmienia. Stan to połączenie wpisu w rejestrze z odczytem RequireSecuritySignature z Get-SmbClientConfiguration: pozycja jest zastosowana dopiero, gdy oba się zgadzają, a rozjazd daje stan częściowy. Od Windows 11 24H2 podpisywanie jest domyślnie wymagane, a to blokuje także logowanie gościa: do dostępu gościa potrzebna jest ta pozycja razem z „Zezwól na logowanie gościa do udziałów sieciowych” (sama gościa nie włącza). Cofnięcie przywraca poprzednią wartość; jeśli jej nie było albo DSOptimizer nie ma zapisu sprzed zmiany, usuwa ją, co przywraca domyślne wymaganie podpisywania.",
+    "summary": "Komputer może łączyć się ze starymi NAS-ami i dyskami sieciowymi, które nie obsługują podpisywania SMB.",
+    "description": "Dotyczy tylko połączeń wychodzących z tego komputera; serwera SMB nie zmienia. Łączenia bez hasła sama nie włącza – do tego służy „Zezwól na logowanie gościa do udziałów sieciowych”. Połączenia z prawdziwym dyskiem sieciowym nie sprawdzono.",
     "risk": "caution",
     "scope": "machine",
     "warnings": [
-      "Microsoft odradza wyłączanie podpisywania – to obniża bezpieczeństwo połączeń z udziałami sieciowymi."
+      "Microsoft odradza tę zmianę: ktoś w sieci może podszyć się pod serwer lub zmienić przesyłane dane."
     ],
     "registry": [
       { "path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters", "name": "RequireSecuritySignature", "type": "DWord", "value": 0, "original": "<RemoveEntry>" }
@@ -119,9 +114,8 @@
     "category": "net",
     "kind": "action",
     "title": "Wyłącz logowanie gościa i wymagaj podpisywania SMB",
-    "summary": "Wyłącza logowanie gościa i wymaga podpisywania przy łączeniu z udziałami sieciowymi.",
-    "benefit": "Komputer nie połączy się już z udziałem sieciowym jako gość bez hasła ani bez podpisywania – tak zaleca Microsoft.",
-    "description": "Przez Set-SmbClientConfiguration -Force ustawia w kliencie SMB EnableInsecureGuestLogons = False i RequireSecuritySignature = True, a potem sprawdza obie wartości w Get-SmbClientConfiguration; gdy się nie zgadzają, kończy się błędem. Cmdlet zapisuje jawne wartości w HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters. Dotyczy tylko klienta SMB: nie zmienia serwera SMB, usług odnajdywania ani profilu sieci. Microsoft domyślnie wyłącza logowanie gościa na Windows 11 Pro, Enterprise i Education; na Home gość jest domyślnie dozwolony, więc tam akcja zaostrza ustawienie domyślne. Podpisywanie jest domyślnie wymagane od Windows 11 24H2; tam, gdzie go nie było, urządzenia bez podpisywania mogą zgłaszać błąd STATUS_INVALID_SIGNATURE. Akcja nadpisuje zmiany pozycji „Zezwól na logowanie gościa do udziałów sieciowych” i „Nie wymagaj podpisywania SMB po stronie klienta”; ich późniejsze cofnięcie przywróci stan sprzed ich zastosowania i zdejmie to zabezpieczenie. Bez cofania – poprzednie ustawienia przywrócisz ręcznie poleceniem Set-SmbClientConfiguration -EnableInsecureGuestLogons $true -RequireSecuritySignature $false -Force (tylko dla wartości, które chcesz przywrócić).",
+    "summary": "Komputer nie połączy się już z dyskiem sieciowym jako gość (bez hasła) ani bez podpisywania SMB.",
+    "description": "Te ustawienia zaleca Microsoft. W nowej instalacji Windows 11 Pro są już domyślne, a na Home akcja wyłącza tylko logowanie gościa. Serwera SMB nie zmienia. Poprzednie ustawienia przywrócisz ręcznie poleceniem Set-SmbClientConfiguration.",
     "risk": "caution",
     "scope": "machine",
     "warnings": [
@@ -164,13 +158,12 @@
     "category": "net",
     "kind": "action",
     "title": "Zmień aktywną sieć z publicznej na prywatną",
-    "summary": "Aktywne połączenia w profilu publicznym przechodzą na profil prywatny.",
-    "benefit": "W zaufanej sieci domowej lub firmowej komputer staje się widoczny dla innych urządzeń i może udostępniać pliki oraz drukarki, jeśli to skonfigurujesz.",
-    "description": "Dla każdego profilu połączenia w kategorii Public z łącznością IPv4 lub IPv6 wywołuje Set-NetConnectionProfile -NetworkCategory Private, a potem sprawdza kategorię w Get-NetConnectionProfile; gdy zmiana się nie potwierdzi, kończy się błędem. Profile Private i DomainAuthenticated (tej kategorii Microsoft nie pozwala ustawić tym cmdletem) oraz profile bez łączności nie są ruszane. Gdy nie ma aktywnego profilu Public, nic nie zmienia i zgłasza błąd „brak aktywnego połączenia w profilu publicznym – nic nie zmieniono”. W kategorii Private komputer jest wykrywalny w sieci (discoverable) i może udostępniać pliki oraz drukarki, jeśli to skonfigurujesz; zapora Windows przełącza się na reguły profilu Private. Zasady Network List Manager Policies mogą blokować zmianę. Wynik podaje nazwę, indeks interfejsu i poprzednią kategorię każdego zmienionego profilu. Bez cofania – poprzednią kategorię przywrócisz ręcznie poleceniem Set-NetConnectionProfile -InterfaceIndex <indeks> -NetworkCategory Public.",
+    "summary": "Inne urządzenia w sieci widzą ten komputer i mogą korzystać z jego plików i drukarek, jeśli je udostępnisz.",
+    "description": "Zapora Windows przechodzi na reguły sieci prywatnej. Akcja zmienia tylko aktywne sieci publiczne, a sieci firmowej (domeny) nie rusza. Gdy takich nie ma, kończy się błędem i nic nie zmienia. Ręczny powrót: Set-NetConnectionProfile -InterfaceIndex <indeks> -NetworkCategory Public.",
     "risk": "caution",
     "scope": "machine",
     "warnings": [
-      "Tylko w zaufanej sieci, w domu albo w firmie – w kawiarni, hotelu czy obcym biurze to osłabia ochronę komputera."
+      "Tylko w zaufanej sieci domowej lub firmowej. W kawiarni, hotelu i obcej sieci osłabia ochronę komputera."
     ],
     "script": {
       "apply": [

@@ -54,7 +54,7 @@ public sealed class SeriesDialogs : ISeriesDialogs
         }
 
         var viewModel = new SeriesWindowViewModel(confirmation, null, null, null, _clock);
-        SeriesWindow.ShowFor(Owner(), viewModel);
+        SeriesWindow.ShowFor(Owner(), viewModel, _log);
         return Task.FromResult(viewModel.Confirmed);
     }
 
@@ -79,7 +79,7 @@ public sealed class SeriesDialogs : ISeriesDialogs
         _running = viewModel;
         try
         {
-            SeriesWindow.ShowFor(Owner(), viewModel);
+            SeriesWindow.ShowFor(Owner(), viewModel, _log);
         }
         finally
         {
@@ -96,14 +96,14 @@ public sealed class SeriesDialogs : ISeriesDialogs
     {
         // Wyjątki argumentów z ForAction (null, nie Execute, nie jedna pozycja) – przed pokazaniem okna.
         var viewModel = SeriesWindowViewModel.ForAction(confirmation, run, CopyResult, ConfirmRestartAsync, _clock);
-        SeriesWindow.ShowFor(Owner(), viewModel);
+        SeriesWindow.ShowFor(Owner(), viewModel, _log);
         return Task.FromResult(new SeriesDialogResult(viewModel.Confirmed ? viewModel.Report : null, viewModel.RestartRequested));
     }
 
     public Task<bool> ConfirmRestartAsync()
     {
         var viewModel = SeriesWindowViewModel.ForRestart(_clock);
-        SeriesWindow.ShowFor(Owner(), viewModel);
+        SeriesWindow.ShowFor(Owner(), viewModel, _log);
         return Task.FromResult(viewModel.Confirmed);
     }
 

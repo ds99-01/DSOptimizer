@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/disk.hibernation.md sha256: c55bfb9cd5536f997607bd71b39630170a0f2ab589f273dfb0adc23ffec1691b -->
+<!-- source: docs/tweaks/disk.hibernation.md sha256: 11d8f314f34f62478a6f92ee693a64fedef8d4f42af3e79b792eabfcd5d4dbdb -->
 
 # disk.hibernation – Turn off hibernation
 
@@ -41,10 +41,10 @@ Rules (in this order):
 
 ## Risks and warnings
 - `risk=experimental` (design decision): not checked on hardware with hibernation support.
-- Warnings in the catalog: "Hibernation and fast startup go away; on a laptop, if the battery runs out during sleep, unsaved data can be lost."
+- Warnings in the catalog: "Without hibernation, losing power during sleep, such as when a laptop battery runs out, can cause loss of unsaved data." and "Fast startup and hybrid sleep stop working."
 - Basis (MS documentation, **not a VM test result**): fast startup uses the hibernation file (the sentence "powercfg /h off turns off Fast Startup" doesn't appear literally in MS sources); without hibernation, hybrid sleep doesn't work (MS warning about data loss on power failure).
 - `HiberbootEnabled` = 1 on the VM despite "Fast Startup: Hibernation is not available": this value doesn't prove that fast startup works.
-- Undo turns hibernation on with the default settings of `powercfg /h on`; it doesn't restore the `/type` or `/size` from before the change.
+- Undo turns hibernation on with the default `powercfg /h on` settings; the program neither saves nor sets the previous `/type` and `/size`.
 - Restart: MS doesn't state a requirement; `requiresReboot` = false, unconfirmed.
 
 ## VM test

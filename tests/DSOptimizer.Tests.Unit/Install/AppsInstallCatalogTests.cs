@@ -575,9 +575,14 @@ public class AppsInstallCatalogTests
         Assert.Contains("program płatny po okresie próbnym", entries.Single(e => e.Id == "install.winrar").Warning, StringComparison.OrdinalIgnoreCase);
         foreach (var entry in entries)
         {
-            var perUser = entry.Warning?.IndexOf("tylko dla bieżącego konta", StringComparison.Ordinal) >= 0;
-            Assert.True(perUser == PerUserIds.Contains(entry.Id), entry.Id + ": ostrzeżenie o instalacji dla bieżącego konta = gałąź HKU z pomiaru");
+            // Zdanie o koncie jest na końcu opisu, a nie w ostrzeżeniu: opis widać w wierszu strony i w potwierdzeniu serii.
+            var perUser = entry.Summary.EndsWith(" Instaluje się tylko dla bieżącego konta Windows.", StringComparison.Ordinal);
+            Assert.True(perUser == PerUserIds.Contains(entry.Id), entry.Id + ": zdanie o instalacji dla bieżącego konta = gałąź HKU z pomiaru");
+            Assert.DoesNotContain("bieżącego konta", entry.Warning ?? string.Empty, StringComparison.Ordinal);
         }
+
+        Assert.All(PerUserIds.Where(id => id != "install.powertoys"), id => Assert.Null(entries.Single(e => e.Id == id).Warning));
+        Assert.Equal("Dodaje też 5 pakietów aplikacji (m.in. Command Palette).", entries.Single(e => e.Id == "install.powertoys").Warning);
 
         Assert.Contains("Microsoft Visual C++", entries.Single(e => e.Id == "install.libreoffice").Warning, StringComparison.Ordinal);
         Assert.Equal("Doinstalowuje też Microsoft Visual C++ v14 Redistributable (x64).", entries.Single(e => e.Id == "install.keepassxc").Warning);

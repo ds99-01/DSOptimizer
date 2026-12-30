@@ -84,8 +84,8 @@
     "description": "Otwiera panel systemowy Windows: okno „Urządzenia i drukarki” w Eksploratorze plików (polecenie: explorer.exe shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}). Przed startem sprawdza, czy w bieżącej sesji działa Eksplorator tego samego konta; bez niego kończy się błędem i niczego nie uruchamia, bo podniesiony Eksplorator zostałby osobnym procesem z uprawnieniami administratora. DSOptimizer nie cofa zmian zrobionych w tym oknie.",
     "risk": "safe",
     "scope": "machine",
-    "warnings": [
-      "Wymaga Eksploratora zalogowanego konta – gdy DSOptimizer działa na innym koncie administratora, pozycja kończy się błędem."
+    "notes": [
+      "Wymaga Eksploratora zalogowanego konta – gdy DSOptimizer działa na innym koncie administratora, kończy się błędem."
     ],
     "launch": { "file": "shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}", "arguments": "" }
   },

@@ -324,7 +324,7 @@ public sealed class AutostartViewModelTests : IDisposable
         Assert.Equal("Źródło: support.spotify.com", Row(Vm, "Spotify").SourceText);
         Assert.Equal("Odtwarzacz muzyki (test).", Row(Vm, "Spotify").Summary);
         Assert.True(Row(Vm, "Spotify").IsSuggested);
-        Assert.Equal("Niezaznaczona – kliknij dwukrotnie wiersz, żeby dodać", alpha.SelectionLineText);
+        Assert.Null(alpha.SelectionLineText);
         alpha.IsSelected = true;
         Assert.Equal("Zaznaczona", alpha.SelectionLineText);
         Assert.Equal("Polecenie: \"C:\\Programs\\Alpha.exe\" --start", alpha.CommandText);

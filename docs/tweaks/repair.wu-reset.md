@@ -1,7 +1,7 @@
 # repair.wu-reset – Zresetuj Windows Update
 
 ## Werdykt 26H2
-Jest w programie jako akcja, ryzyko: ostrożnie (kategoria „Naprawy”). Na 26H2 Home i Pro usługi Windows Update dają się zatrzymać i przywrócić, oba foldery robocze (`SoftwareDistribution`, `catroot2`) dają się przenieść, a Windows od razu tworzy nowe. Skutek widać w Ustawieniach (historia aktualizacji wyczyszczona, aktualizacje pobierają się od nowa i instalują).
+Jest w programie jako akcja, ryzyko: ostrożnie (kategoria „Naprawy”). Na 26H2 Home i Pro usługi Windows Update dają się zatrzymać i przywrócić, oba foldery robocze (`SoftwareDistribution`, `catroot2`) dają się przenieść, a Windows od razu tworzy nowe. Skutek widać w Ustawieniach (historia aktualizacji wyczyszczona, aktualizacje pobierają się od nowa i instalują). Może pomóc, gdy aktualizacje stoją albo kończą się błędem przez uszkodzoną bazę lub pobrane pliki.
 
 ## Co zmienia
 1. Odczyt usług `wuauserv`, `bits`, `cryptsvc`. Brak usługi = pominięta z ostrzeżeniem; brak dostępu albo błąd odczytu = `Failed` „… Nic nie zmieniono.” przed zmianami.

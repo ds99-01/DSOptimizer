@@ -371,7 +371,7 @@ public static class InstallText
         }
 
         return selected == 0
-            ? L.T("Kliknij dwukrotnie wiersz albo pole wyboru, żeby dodać do instalacji.")
+            ? L.T("Zaznacz to, co chcesz zainstalować.")
             : L.P("Zaznaczono {0} aplikację", "Zaznaczono {0} aplikacje", "Zaznaczono {0} aplikacji", selected);
     }
 

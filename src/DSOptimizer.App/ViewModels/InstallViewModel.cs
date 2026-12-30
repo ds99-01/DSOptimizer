@@ -114,13 +114,8 @@ public sealed class InstallViewModel : ObservableObject
     /// <summary>Rodzaj ikony w menu (klucz z <c>Themes/Icons.xaml</c>).</summary>
     public string IconKind { get; } = GuiIcons.Install;
 
-    /// <summary>Licznik w menu: liczba pozycji listy; pusty przed pierwszym odczytem.</summary>
-    public string CounterText => _readAt is null ? string.Empty : _catalogRows.Count.ToString(CultureInfo.InvariantCulture);
-
-    /// <summary>Pełny opis licznika (podpowiedź licznika, czytnik ekranu): „35 aplikacji na liście”; pusty przed pierwszym odczytem.</summary>
-    public string CounterDescription => _readAt is null ? string.Empty : GuiText.InstallCounterDescription(_catalogRows.Count);
-
-    public string NavToolTip => _readAt is null ? Name : GuiText.CategoryNavToolTip(Name, CounterText);
+    /// <summary>Podpowiedź w zwiniętym menu: sama nazwa, bo długość gotowej listy nic nie mówi o komputerze.</summary>
+    public string NavToolTip => Name;
 
     /// <summary>
     /// Tekst zastępczy pola wyszukiwania (pole aktywne zawsze przy odczytanej liście): przy działającym winget (i przed pierwszym
@@ -614,9 +609,6 @@ public sealed class InstallViewModel : ObservableObject
             option.Count = _catalogRows.Count(row => option.Group.Contains(row.Row));
         }
 
-        OnPropertyChanged(nameof(CounterText));
-        OnPropertyChanged(nameof(CounterDescription));
-        OnPropertyChanged(nameof(NavToolTip));
         OnPropertyChanged(nameof(Subtitle));
         OnPropertyChanged(nameof(ShowsProblem));
         OnPropertyChanged(nameof(HasList));

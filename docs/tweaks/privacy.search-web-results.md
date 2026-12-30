@@ -34,7 +34,7 @@ Odczyt z VM Home i Pro, 2026-10-21: klucz `Search` istnieje, `BingSearchEnabled`
 
 ## Ryzyka i ostrzeżenia
 - `risk=safe`, `suggested=true`.
-- Ostrzeżenie w katalogu: „Z ekranu wyszukiwania znikają też wyróżnienia: obrazek dnia, quiz i popularne wyszukiwania.”
+- Bez ostrzeżeń w katalogu. Uwaga w katalogu: „Z ekranu wyszukiwania znikają też obrazek dnia, quiz i popularne wyszukiwania.”
 - W EOG pozycja wyłącza wszystkich dostawców wyników z sieci.
 - Nie sprawdzano: konta Microsoft i regionu USA na edycji Pro.
 

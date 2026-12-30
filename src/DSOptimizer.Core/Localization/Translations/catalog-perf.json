@@ -7,68 +7,52 @@
       "en": "Turn off the SysMain service (Superfetch)"
     },
     {
-      "pl": "Zatrzymuje usługę SysMain i nie pozwala jej startować z systemem.",
-      "en": "Stops the SysMain service and doesn't let it start with Windows."
+      "pl": "Usługa SysMain przestaje działać w tle i nie startuje razem z Windows. Zysk niepotwierdzony – Microsoft żadnego nie podaje.",
+      "en": "The SysMain service stops running in the background and no longer starts with Windows. The benefit is unconfirmed – Microsoft doesn't give any."
     },
     {
-      "pl": "Windows przestaje wczytywać do pamięci na zapas programy, których często używasz.",
-      "en": "Windows stops loading the programs you use often into memory in advance."
+      "pl": "Według Microsoftu ta usługa poprawia wydajność systemu. Microsoft nie podaje skutków jej wyłączenia.",
+      "en": "According to Microsoft, this service improves system performance. Microsoft doesn't describe the effects of turning it off."
     },
     {
-      "pl": "Ustawia typ startu usługi SysMain na Wyłączony i ją zatrzymuje. Jeśli działają usługi od niej zależne albo zatrzymanie nie zmieści się w limicie czasu, zmiana typu startu jest wycofywana. Microsoft opisuje tę usługę tylko w dokumentacji Windows Server, bez zaleceń co do wyłączania. Cofnięcie przywraca poprzedni typ startu i uruchamia usługę, jeśli działała.",
-      "en": "Sets the startup type of the SysMain service to Disabled and stops it. If services that depend on it are running, or stopping it doesn't fit in the time limit, the startup type change is rolled back. Microsoft describes this service only in the Windows Server documentation, without any recommendation about turning it off. Undo restores the previous startup type and starts the service if it was running."
-    },
-    {
-      "pl": "Microsoft nie podaje skutków wyłączenia tej usługi, a korzyść nie jest udokumentowana.",
-      "en": "Microsoft doesn't describe the effects of turning off this service, and the benefit isn't documented."
+      "pl": "Opis usługi pochodzi z dokumentacji Windows Server; zaleceń co do wyłączania Microsoft nie podaje. Gdy usługi nie da się zatrzymać, DSOptimizer przywraca poprzedni typ startu.",
+      "en": "The service description comes from the Windows Server documentation; Microsoft gives no recommendation about turning it off. If the service can't be stopped, DSOptimizer restores the previous startup type."
     },
     {
       "pl": "Trzymaj kod jądra i sterowników w pamięci",
       "en": "Keep kernel and driver code in memory"
     },
     {
-      "pl": "Kod systemu i sterowników zostaje zawsze w pamięci RAM, zamiast być odkładany na dysk.",
-      "en": "System and driver code always stays in RAM instead of being paged out to disk."
-    },
-    {
-      "pl": "Kod systemu i sterowników nie jest odkładany na dysk, więc nie trzeba go z niego doczytywać. Nie ma dowodu, że na Windows 11 daje to odczuwalną różnicę.",
-      "en": "System and driver code isn't moved out to disk, so it doesn't have to be read back from it. There's no evidence that this makes a noticeable difference on Windows 11."
-    },
-    {
-      "pl": "Ustawia DisablePagingExecutive = 1 w HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management: kod systemowy i sterowniki nie są stronicowane na dysk, tylko zostają w pamięci fizycznej. Domyślnie wartość wynosi 0. Microsoft opisuje to ustawienie tylko w archiwalnej dokumentacji (Windows Server 2003 i blog z 2007 roku): zysk na komputerach z dużą ilością pamięci, zależny od aplikacji. Cofnięcie przywraca poprzednią wartość – ona także zadziała dopiero po restarcie.",
-      "en": "Sets DisablePagingExecutive = 1 in HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management: system code and drivers aren't paged out to disk and stay in physical memory. The default value is 0. Microsoft describes this setting only in archived documentation (Windows Server 2003 and a blog post from 2007): a gain on computers with a lot of memory, depending on the application. Undo restores the previous value – it also takes effect only after a restart."
-    },
-    {
-      "pl": "Wymaga restartu komputera.",
-      "en": "Requires a computer restart."
+      "pl": "Kod systemu i sterowników zostaje w RAM, zamiast trafiać na dysk. Zysk niepotwierdzony – brak dowodu na różnicę w Windows 11.",
+      "en": "System and driver code stays in RAM instead of being moved to disk. The benefit is unconfirmed – no evidence of a difference on Windows 11."
     },
     {
       "pl": "Część pamięci RAM zostaje zajęta na stałe.",
       "en": "Part of the RAM stays permanently in use."
     },
     {
+      "pl": "Microsoft opisuje to ustawienie tylko w archiwalnych tekstach (Windows Server 2003 i blog z 2007 roku). Nie pisze, czy działa w Windows 10 i 11. Cofnięcie też zadziała dopiero po restarcie komputera.",
+      "en": "Microsoft describes this setting only in archived texts (Windows Server 2003 and a blog post from 2007). It doesn't say whether it works on Windows 10 and 11. Undo also takes effect only after the computer restarts."
+    },
+    {
       "pl": "Wyłącz integralność pamięci (HVCI)",
       "en": "Turn off memory integrity (HVCI)"
     },
     {
-      "pl": "Wyłącza integralność pamięci w izolacji rdzenia, czyli ochronę jądra przed złośliwymi sterownikami.",
-      "en": "Turns off memory integrity in Core isolation, which protects the kernel from malicious drivers."
+      "pl": "W Zabezpieczeniach Windows (Izolacja rdzenia) integralność pamięci jest wyłączona. Zysk wydajności niepotwierdzony – Microsoft go nie podaje.",
+      "en": "In Windows Security (Core isolation), memory integrity is off. The performance gain is unconfirmed – Microsoft doesn't give one."
     },
     {
-      "pl": "Microsoft nie podaje, ile wydajności daje wyłączenie. Pewny skutek to słabsza ochrona jądra przed złośliwymi sterownikami i ostrzeżenie w Zabezpieczeniach Windows.",
-      "en": "Microsoft doesn't say how much performance you gain by turning it off. What is certain: weaker kernel protection against malicious drivers and a warning in Windows Security."
+      "pl": "Słabsza ochrona jądra systemu przed złośliwymi sterownikami. Zabezpieczenia Windows pokażą ostrzeżenie.",
+      "en": "Weaker protection of the system kernel against malicious drivers. Windows Security will show a warning."
     },
     {
-      "pl": "Ustawia Enabled = 0 w HKLM\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity – to wartość, którą Microsoft podaje jako „wyłączone”. Osłabia ochronę jądra systemu przed złośliwym kodem; nie wyłącza VBS jako całości ani Credential Guard. Windows Security (Zabezpieczenia Windows) pokaże ostrzeżenie, że integralność pamięci jest wyłączona. Microsoft włącza ją domyślnie na czystych instalacjach Windows 11 na zgodnym sprzęcie i zapowiada rozszerzenie na kolejne urządzenia. Przy blokadzie UEFI (Locked = 1) pozycja odmawia zmiany – wyłączenie wymaga wtedy wyłączenia Secure Boot w UEFI. Stan pozycji łączy wartość w rejestrze z odczytem Win32_DeviceGuard: zmiana jest zastosowana dopiero wtedy, gdy integralność pamięci naprawdę nie działa, czyli po restarcie. Cofnięcie przywraca poprzednią wartość albo usuwa ją razem z kluczem utworzonym przez zmianę.",
-      "en": "Sets Enabled = 0 in HKLM\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity – the value Microsoft gives for \"off\". It weakens the protection of the system kernel against malicious code; it doesn't turn off VBS as a whole or Credential Guard. Windows Security will show a warning that memory integrity is off. Microsoft turns it on by default on clean installations of Windows 11 on compatible hardware and has announced extending this to more devices. With a UEFI lock (Locked = 1) the item refuses the change – turning it off then requires turning off Secure Boot in UEFI. The item's state combines the registry value with a reading of Win32_DeviceGuard: the change counts as applied only when memory integrity is really not running, that is, after a restart. Undo restores the previous value or removes it together with the key created by the change."
+      "pl": "Cofniesz tylko zmianę zrobioną w DSOptimizerze. W innym wypadku włącz ochronę ręcznie w Zabezpieczeniach Windows.",
+      "en": "You can undo only a change made in DSOptimizer. Otherwise, turn the protection on by hand in Windows Security."
     },
     {
-      "pl": "Wymaga restartu komputera; do tego czasu integralność pamięci nadal działa.",
-      "en": "Requires a computer restart; until then memory integrity keeps running."
-    },
-    {
-      "pl": "Cofnąć można tylko po zmianie wykonanej w DSOptimizerze – inaczej włącz ochronę ręcznie w Zabezpieczeniach Windows.",
-      "en": "Undo works only after a change made in DSOptimizer – otherwise turn the protection on by hand in Windows Security."
+      "pl": "Do restartu komputera ochrona nadal działa. Microsoft włącza ją domyślnie na czystych instalacjach Windows 11 na zgodnym sprzęcie. Credential Guard zostaje bez zmian. Gdy ochronę zablokowano w UEFI, DSOptimizer odmawia zmiany; wyłączenie wymagałoby wtedy wyłączenia Secure Boot.",
+      "en": "The protection keeps running until the computer restarts. Microsoft turns it on by default on clean installations of Windows 11 on compatible hardware. Credential Guard doesn't change. If the protection is locked in UEFI, DSOptimizer refuses the change; turning it off would then require turning off Secure Boot."
     },
     {
       "pl": "Win32_DeviceGuard nie zwrócił SecurityServicesRunning – stan memory integrity jest nieznany.",

@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.start-track-progs.md sha256: 2c86c51526d0bc2c1896ecb0c1efd735255a58eb7ccfe900eda0df2b5edda5e1 -->
+<!-- source: docs/tweaks/privacy.start-track-progs.md sha256: fd3c3878952deea5059a80bacc269f2d6b032e90f57f7b4978237acc8dc1e661 -->
 
 # privacy.start-track-progs – Turn off improving Start and search results
 
@@ -16,6 +16,7 @@ In the program as a setting, risk: caution. The "Improve Start and search result
 - Win11Debloat: https://github.com/Raphire/Win11Debloat (branch master), file `Regfiles/Disable_Telemetry.reg`, lines 25–27; accessed 2026-11-06.
 - WinUtil: https://github.com/ChrisTitusTech/winutil (branch main), file `config/tweaks.json`, line 543; accessed 2026-11-06.
 - privacy.sexy: https://github.com/undergroundwires/privacy.sexy (branch master), file `src/application/collections/windows.yaml`, line 7792; accessed 2026-11-06.
+- Microsoft Support, "General privacy settings in Windows", Windows 11: https://support.microsoft.com/en-us/windows/privacy/general-privacy-settings-in-windows (accessed 2026-12-30): "Let Windows improve Start and search results by tracking app launches", "Windows can personalize your Start menu based on the apps that you launch." The page describes the toggle, not the registry value.
 - No Microsoft documentation for this value; evidence: VM test (observation below).
 
 ## Defaults on a fresh 26H2
@@ -28,7 +29,7 @@ Reading from Home and Pro VMs (English Windows), 2026-11-07: the `Explorer\Advan
 
 ## Risks and warnings
 - `risk=caution`, `suggested=false`: the item isn't suggested, because it turns off the "Show most used apps" feature. After the write the "Show most used apps" setting is inactive (Home and Pro), so the list of most used apps in Start is no longer available; after undo the setting is active again.
-- Warning in the catalog: "The "Show most used apps" setting in the Start menu settings will be inactive – you won't be able to turn that list on."
+- Warning in the catalog: "In the Start menu settings, "Show most used apps" can no longer be turned on."
 
 ## VM test
 Windows 11 26H2 (build 26300.9457), 2026-11-08: **Passed** on English Home, English Pro and Polish Pro (apply and undo).

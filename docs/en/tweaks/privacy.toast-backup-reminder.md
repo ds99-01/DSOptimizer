@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.toast-backup-reminder.md sha256: e4c4d3473bbb57b55ece8f332a96124dea13f9cd0e155b82af396761efe7be9d -->
+<!-- source: docs/tweaks/privacy.toast-backup-reminder.md sha256: 70f7abbf9e415e8d1acd9d7184568942b0d3ae7dbdb727001919e258561905f4 -->
 
 # privacy.toast-backup-reminder – Turn off system backup reminders
 
@@ -25,7 +25,7 @@ Reading from Home and Pro VMs (English Windows), 2026-11-07: the `Windows.System
 
 ## Risks and warnings
 - `risk=safe`, `suggested=false`: turns off one notification category; no loss of other functions was observed.
-- Warning in the catalog: "Backup reminders will stop appearing – keep them if you don't back up in another way."
+- Warning in the catalog: "Keep backup reminders on if you don't back up in another way."
 - On Pro, in another phase of the test, a OneDrive notification "Turn On Windows Backup" appeared. It had a different sender (OneDrive), not this category.
 - The Polish name of this sender wasn't read (the sender appears only after the write, and the list in Settings was viewed only on English Windows), so the program's Polish texts describe it without a name.
 

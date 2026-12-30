@@ -5,6 +5,7 @@ Jest w programie jako ustawienie, ryzyko: ostrożnie, z ostrzeżeniem. Nie nale�
 
 ## Co zmienia
 - `HKCU\Software\Policies\Microsoft\Windows\CloudContent` (w silniku `HKU\<SID zalogowanego>`), wartość `DisableWindowsSpotlightFeatures`, **DWord**, ustawiana na `1`; `scope=user`.
+- Windows Spotlight to codzienne zdjęcia od Microsoftu na pulpicie, z podpisami i linkami do Binga.
 - Skutek widoczny od razu, bez restartu Eksploratora i bez ponownego logowania.
 
 ## Źródła
@@ -21,7 +22,7 @@ Odczyt z VM, 2026-10-21: klucz `...\Policies\Microsoft\Windows\CloudContent` uż
 
 ## Ryzyka i ostrzeżenia
 - `risk=caution` (cofnięcie nie przywraca całego skutku), `suggested=false`.
-- Ostrzeżenie w katalogu: „Cofnięcie nie przywraca zdjęć dnia: wybierz je ponownie w Ustawienia > Personalizacja > Tło.”
+- Ostrzeżenie w katalogu: „Cofnięcie nie przywraca zdjęć dnia. Wybierz je potem ponownie w Ustawieniach: Personalizacja > Tło.”
 - Skutku na ekranie blokady na Home i Pro nie sprawdzono; opis Microsoftu obejmuje też ekran blokady, ale wymienia tylko Enterprise i Education.
 - Ponownego wyboru „W centrum uwagi Windows” po cofnięciu nie sprawdzano: nieaktywowany Windows na VM blokuje personalizację.
 

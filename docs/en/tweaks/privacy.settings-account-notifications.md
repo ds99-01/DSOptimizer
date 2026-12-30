@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/privacy.settings-account-notifications.md sha256: 7d43495a665427cce90dc24841bd1ebc96758f4d635656a9ac90ff2967bf921f -->
+<!-- source: docs/tweaks/privacy.settings-account-notifications.md sha256: a8b5b275f094bbc3d411e4a1496bf67a1df2d1f5e0e41bd429d11ccb1458b243 -->
 
 # privacy.settings-account-notifications – Turn off account notifications in Settings
 
@@ -22,7 +22,7 @@ Reading from Home and Pro VMs, 2026-10-21: the `AccountNotifications` key exists
 
 ## Risks and warnings
 - `risk=safe`, `suggested=true`.
-- No warnings in the catalog.
+- No warnings in the catalog. The item doesn't lock the toggle (it writes the toggle's value, not a policy).
 
 ## VM test
 Windows 11 26H2 (build 26300.9457), Home and Pro: 2026-10-21 (Polish Windows) and 2026-11-05 (Polish and English Windows): **Passed** on each version.

@@ -1,4 +1,4 @@
-<!-- source: docs/tweaks/net.ipv6-prefer-ipv4.md sha256: c0b188234aebf238dadd68f81b8810d58312b56691131f77f989ddb4d8284e07 -->
+<!-- source: docs/tweaks/net.ipv6-prefer-ipv4.md sha256: 10acbe7a7e11d4a642a6a3075cff4d7654f14f89958c6f4d378d5de5433ca9cc -->
 
 # net.ipv6-prefer-ipv4 – Prefer IPv4 over IPv6
 
@@ -7,7 +7,7 @@ In the program as a setting, risk: caution. The value 0x20 is explicitly documen
 
 ## What it changes
 - `HKLM\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters`, value `DisabledComponents`, **DWord**: none -> `0x20` (32). `scope=machine`, written through the registry API in C#, no script.
-- According to MS, the value is a bit mask; 0x20 = only the PreferIpv4 bit. The change takes effect after a restart (MS: "You must restart your computer for these changes to take effect"), so `requiresReboot=true`.
+- According to MS, the value is a bit mask; 0x20 = only the PreferIpv4 bit. The change and its undo take effect after a restart (MS: "You must restart your computer for these changes to take effect"), so `requiresReboot=true`.
 - The same registry value is written by `net.ipv6-disable` (0xFF). The items are marked in the catalog as conflicting with each other (the `conflicts` field, enforced by the engine on Apply).
 
 ## Sources
@@ -27,7 +27,7 @@ Read from the Home and Pro VMs (build 26300.9457), 2026-10-18 (Home = Pro):
 
 ## Risks and warnings
 - `risk=caution`.
-- Warning in the catalog: "Requires a computer restart."
+- No warnings in the catalog.
 - The whole value is written: bits other than 0x20 are overwritten, and only exactly 0x20 is recognized.
 - Conflict with `net.ipv6-disable`: described in "Detection and undo".
 - The impact on traffic and apps isn't measured (VM without a network).

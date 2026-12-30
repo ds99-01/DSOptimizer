@@ -15,28 +15,24 @@
       "en": "Also installs Mozilla Maintenance Service (automatic updates)."
     },
     {
-      "pl": "Przeglądarka internetowa z wbudowanym blokowaniem reklam i śledzenia.",
-      "en": "Web browser with built-in ad and tracker blocking."
+      "pl": "Przeglądarka internetowa z wbudowanym blokowaniem reklam i śledzenia. Instaluje się tylko dla bieżącego konta Windows.",
+      "en": "Web browser with built-in ad and tracker blocking. Installs only for the signed-in Windows account."
     },
     {
-      "pl": "Instaluje się tylko dla bieżącego konta Windows.",
-      "en": "Installs only for the signed-in Windows account."
+      "pl": "Przeglądarka internetowa z wbudowanym VPN i blokowaniem reklam. Instaluje się tylko dla bieżącego konta Windows.",
+      "en": "Web browser with a built-in VPN and ad blocking. Installs only for the signed-in Windows account."
     },
     {
-      "pl": "Przeglądarka internetowa z wbudowanym VPN i blokowaniem reklam.",
-      "en": "Web browser with a built-in VPN and ad blocking."
+      "pl": "Komunikator tekstowy i głosowy z serwerami społeczności. Instaluje się tylko dla bieżącego konta Windows.",
+      "en": "Text and voice chat app with community servers. Installs only for the signed-in Windows account."
     },
     {
-      "pl": "Komunikator tekstowy i głosowy z serwerami społeczności.",
-      "en": "Text and voice chat app with community servers."
+      "pl": "Komunikator Telegram w wersji na komputer. Instaluje się tylko dla bieżącego konta Windows.",
+      "en": "Desktop version of the Telegram messenger. Installs only for the signed-in Windows account."
     },
     {
-      "pl": "Komunikator Telegram w wersji na komputer.",
-      "en": "Desktop version of the Telegram messenger."
-    },
-    {
-      "pl": "Szyfrowany komunikator Signal w wersji na komputer (wymaga konta w telefonie).",
-      "en": "Desktop version of the encrypted Signal messenger (requires an account on your phone)."
+      "pl": "Szyfrowany komunikator Signal w wersji na komputer (wymaga konta w telefonie). Instaluje się tylko dla bieżącego konta Windows.",
+      "en": "Desktop version of the encrypted Signal messenger (requires an account on your phone). Installs only for the signed-in Windows account."
     },
     {
       "pl": "Program do spotkań wideo i rozmów Zoom.",
@@ -79,8 +75,8 @@
       "en": "Also adds the AdobeAcrobatReaderCoreApp app package, including to the Windows image (it will appear on new accounts)."
     },
     {
-      "pl": "Mała i szybka przeglądarka plików PDF, EPUB i DjVu.",
-      "en": "Small, fast viewer for PDF, EPUB and DjVu files."
+      "pl": "Mała i szybka przeglądarka plików PDF, EPUB i DjVu. Instaluje się tylko dla bieżącego konta Windows.",
+      "en": "Small, fast viewer for PDF, EPUB and DjVu files. Installs only for the signed-in Windows account."
     },
     {
       "pl": "Program do pakowania i rozpakowywania archiwów (7z, zip, rar i inne).",
@@ -99,12 +95,12 @@
       "en": "Instant search for files and folders by name across the whole drive."
     },
     {
-      "pl": "Zestaw dodatków Microsoftu do Windows: układy okien, zmiana nazw wielu plików, próbnik kolorów i inne.",
-      "en": "Microsoft's set of add-ons for Windows: window layouts, renaming many files at once, a color picker and more."
+      "pl": "Zestaw dodatków Microsoftu do Windows: układy okien, zmiana nazw wielu plików, próbnik kolorów i inne. Instaluje się tylko dla bieżącego konta Windows.",
+      "en": "Microsoft's set of add-ons for Windows: window layouts, renaming many files at once, a color picker and more. Installs only for the signed-in Windows account."
     },
     {
-      "pl": "Instaluje się tylko dla bieżącego konta Windows. Dodaje też 5 pakietów aplikacji (m.in. Command Palette).",
-      "en": "Installs only for the signed-in Windows account. Also adds 5 app packages (including Command Palette)."
+      "pl": "Dodaje też 5 pakietów aplikacji (m.in. Command Palette).",
+      "en": "Also adds 5 app packages (including Command Palette)."
     },
     {
       "pl": "Program do pakowania i rozpakowywania archiwów RAR i ZIP.",
@@ -203,8 +199,8 @@
       "en": "Audio editor and recorder."
     },
     {
-      "pl": "Edytor grafiki rastrowej do retuszu zdjęć i tworzenia obrazów.",
-      "en": "Raster graphics editor for photo retouching and image creation."
+      "pl": "Edytor grafiki rastrowej do retuszu zdjęć i tworzenia obrazów. Instaluje się tylko dla bieżącego konta Windows.",
+      "en": "Raster graphics editor for photo retouching and image creation. Installs only for the signed-in Windows account."
     },
     {
       "pl": "Pakiet biurowy – alternatywa dla Worda, Excela i PowerPointa; otwiera i zapisuje ich pliki.",
@@ -243,8 +239,8 @@
       "en": "SSH, Telnet and serial port client."
     },
     {
-      "pl": "Przesyłanie plików przez SFTP, FTP i SCP.",
-      "en": "File transfer over SFTP, FTP and SCP."
+      "pl": "Przesyłanie plików przez SFTP, FTP i SCP. Instaluje się tylko dla bieżącego konta Windows.",
+      "en": "File transfer over SFTP, FTP and SCP. Installs only for the signed-in Windows account."
     },
     {
       "pl": "Stan i temperatura dysków na podstawie danych S.M.A.R.T.",
