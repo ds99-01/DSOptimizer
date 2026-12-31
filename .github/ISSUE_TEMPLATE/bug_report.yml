@@ -12,8 +12,8 @@ body:
     id: version
     attributes:
       label: DSOptimizer version / Wersja programu
-      description: For example 4.0.9. Please check the problem in the latest release if you can.
-      placeholder: "4.0.9"
+      description: For example 4.1.0. Please check the problem in the latest release if you can.
+      placeholder: "4.1.0"
     validations:
       required: true
   - type: dropdown

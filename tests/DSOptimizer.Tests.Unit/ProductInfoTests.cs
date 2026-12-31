@@ -10,7 +10,7 @@ public class ProductInfoTests
 {
     [Fact]
     public void Version_ComesFromAssembly()
-        => Assert.Equal("4.0.9", ProductInfo.Version);
+        => Assert.Equal("4.1.0", ProductInfo.Version);
 
     [Fact]
     public void EditionText_PolishAndEnglish()

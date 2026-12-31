@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/dsoptimizer-privacy-en.png" alt="DSOptimizer window: the Privacy and AI page, with the state of each item and the What you gain panel" width="860">
+  <img src="docs/images/dsoptimizer-privacy-en.png" alt="DSOptimizer window: the Privacy and AI page, with the state of each item and a description of the selected one" width="860">
 </p>
 
 <h1 align="center">DSOptimizer</h1>
@@ -29,9 +29,9 @@ Remove preinstalled apps, turn off ads, telemetry and AI features, and see the s
 
 ## How it works
 
-1. **It reads first.** Each item shows "Applied" or "Not applied". Nothing is selected and nothing changes yet.
-2. **You choose.** Select items or click "Select suggested". Each item says what you gain and what it changes.
-3. **It applies and records.** Before the change it tries to create a restore point. Every change goes to the Change history, where settings can be undone. App removals and repairs cannot be undone, and the program says so next to each of them.
+1. **It reads first.** Items already set on this computer are marked "Applied". Nothing is selected and nothing changes yet.
+2. **You choose.** Select items or click "Select suggested". Each item says what it changes and warns you where a change can do harm.
+3. **It applies and records.** Before applying settings it tries to create a restore point. Changes to settings and startup apps go to the Change history, where you can undo them. App removals, repairs and a few one-time actions cannot be undone, and the program says so before you run them.
 
 Besides privacy and AI settings, the program removes preinstalled apps, installs popular programs through winget, manages startup apps and runs common repairs, such as Windows Update reset and system file repair. The full list is in [the details](docs/readme/details.md#whats-inside).
 
@@ -50,7 +50,7 @@ Besides privacy and AI settings, the program removes preinstalled apps, installs
 | File | What it is |
 |---|---|
 | `DSOptimizer-<version>.zip` | Portable: unpack and run, also from a USB drive |
-| `DSOptimizer-<version>-setup.exe` | Installer into Program Files, with Start menu shortcut |
+| `DSOptimizer-<version>-setup.exe` | Installer into Program Files, with Start menu and desktop shortcuts |
 
 Windows 11 x64 and an administrator account. Tested on Windows 11 26H2 Home and Pro, in English and Polish.
 Compare the file with `SHA256SUMS.txt` from the same release: `Get-FileHash .\DSOptimizer-<version>.zip`.
@@ -63,7 +63,7 @@ Compare the file with `SHA256SUMS.txt` from the same release: `Get-FileHash .\DS
 
 - [Details](docs/readme/details.md): language, requirements, download and installer, privacy, what can and cannot be undone
 - [Command-line mode](docs/readme/cli.md): commands, exit codes, JSON report, building from source
-- [Every item explained](https://dsoptimizer.com/docs/): what you gain, what it changes, risk, technical details
+- [Every item explained](https://dsoptimizer.com/docs/): what it changes, risk, technical details
 - [Contributing](CONTRIBUTING.md) and [security policy](SECURITY.md): reporting bugs and vulnerabilities, rules for catalog items
 
 ## License

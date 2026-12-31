@@ -51,7 +51,7 @@ DSOptimizer.exe --undo-autostart <id> --out <file.json>
 | 0 | Success (`--detect` always returns 0, regardless of the state) |
 | 1 | Operation not performed, state unchanged (`Failed`, `FailedRolledBack`, `Refused`, `NotSupported`, `Skipped`; series aborted, e.g. no restore point with `--restore-point required`, field `aborted`); another copy of DSOptimizer is running |
 | 2 | Invalid arguments or a command that does not match the item's `kind` |
-| 3 | Catalog error (file, JSON, validation, unknown id) |
+| 3 | Catalog error (file, JSON, validation, unknown id, or an item that is no longer in the program; `--undo` and `--detect` still work for such an item) |
 | 4 | State needs manual checking (`FailedRollbackIncomplete`, `UndoIncomplete`, `NotConfirmed`, `InstalledUnverified`) |
 | 5 | Internal error (exception, the `%ProgramData%\DSOptimizer` root cannot be secured) |
 | 6 | The `--out` file cannot be written |
@@ -66,4 +66,4 @@ The `--out` file is UTF-8 without BOM. Windows PowerShell 5.1 reads such a file 
 
 ### External catalog (`--catalog`)
 
-`--catalog <file.json>` **replaces** the built-in catalog and runs the scripts from that file as administrator. Use trusted files only. Use of an external catalog is recorded in the report's `warnings`, together with the catalog hash (prefixed with `sha256:`). The hash is SHA-256 of the file name and the decoded JSON text, not of the file bytes, so it does not match the result of `Get-FileHash`.
+`--catalog <file.json>` **replaces** the built-in catalog and runs the scripts from that file as administrator. Use trusted files only. Use of an external catalog is recorded in the report's `warnings`, together with the catalog hash (prefixed with `sha256:`). The hash is SHA-256 of the file name and the decoded JSON text, not of the file bytes, so it does not match the result of `Get-FileHash`. Since version 4.1.0 the `benefit` field is no longer accepted; put the whole description in `summary`.

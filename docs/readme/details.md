@@ -20,7 +20,7 @@ DISM and SFC) is shown in the language of Windows.
 
 - **System settings** – the pages "Privacy and AI", "Performance", "Disk and file system", "Network and LAN",
   "Security and encryption" and "Explorer and convenience". For each item the program shows whether it is
-  already set on this computer, what it changes and what you gain. Select what you want and click "Apply".
+  already set on this computer and what it changes, with a warning where a change can do harm. Select what you want and click "Apply".
   The "Show" list narrows the view to items that are not applied, applied, or selected on all pages.
 - **"Specification"** – a summary of the computer's hardware, which you can save as a report.
 - **"Preparation"** – steps after installing Windows: updates, chipset and graphics drivers, the laptop
@@ -111,7 +111,7 @@ The specification report contains disk serial numbers, so keep that in mind befo
 
 - **System settings** – you can undo most changes with the "Undo" button next to the item or on the
   "Change history" page. The program remembers the state before the change and returns to it.
-  The few items that cannot be undone carry a clear warning about it (the Undo button is missing there). The program's settings also have an option
+  The few items that cannot be undone say "Can't be undone" (the Undo button is missing there). The program's settings also have an option
   to create a Windows restore point before changes. When the window opens, the program checks whether the settings you applied are still applied; if some are not, a banner lets you select them and apply them again – nothing changes without your click.
 - **Removing apps** – the program does not restore a removed app. Before removing a desktop program (not a Store
   app), it creates a Windows restore point, and if that fails, it asks whether to continue without one.

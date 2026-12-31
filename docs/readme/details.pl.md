@@ -8,7 +8,7 @@ Język, co jest w programie, wymagania, pobieranie, prywatność i co da się co
 
 - **Ustawienia systemu** – strony „Prywatność i AI”, „Wydajność”, „Dysk i system plików”, „Sieć i LAN”,
   „Bezpieczeństwo i szyfrowanie” oraz „Eksplorator i wygoda”. Przy każdej pozycji program pokazuje, czy jest już
-  ustawiona na tym komputerze, co zmienia i co na tym zyskasz. Zaznaczasz, co chcesz, i klikasz „Zastosuj”.
+  ustawiona na tym komputerze i co zmienia, a gdy może zaszkodzić, także ostrzeżenie. Zaznaczasz, co chcesz, i klikasz „Zastosuj”.
   Lista „Pokaż” zawęża widok do pozycji niezastosowanych, zastosowanych albo zaznaczonych ze wszystkich stron.
 - **Specyfikacja** – podsumowanie sprzętu komputera z możliwością zapisania raportu.
 - **Przygotowanie** – kroki po instalacji Windows: aktualizacje, sterowniki chipsetu i grafiki, strona wsparcia
@@ -108,7 +108,7 @@ Raport ze specyfikacją zawiera numery seryjne dysków – pamiętaj o tym, zani
 
 - **Ustawienia systemu** – większość zmian cofniesz przyciskiem „Cofnij” przy pozycji albo na stronie
   „Historia zmian”. Program zapamiętuje stan sprzed zmiany i do niego wraca. Nieliczne pozycje, których
-  nie da się cofnąć, mają o tym wyraźne ostrzeżenie (nie ma tam przycisku „Cofnij”). W Ustawieniach programu jest też opcja tworzenia punktu
+  nie da się cofnąć, mają napis „Bez cofania” (nie ma tam przycisku „Cofnij”). W Ustawieniach programu jest też opcja tworzenia punktu
   przywracania Windows przed zmianami. Przy otwarciu okna program sprawdza, czy zastosowane wcześniej ustawienia są nadal zastosowane; gdy któreś nie jest, baner pozwala je zaznaczyć i zastosować ponownie – nic nie zmienia się bez Twojego kliknięcia.
 - **Usuwanie aplikacji** – usuniętej aplikacji program nie przywraca. Przed usunięciem programu (nie aplikacji
   ze Sklepu) tworzy punkt przywracania Windows, a gdy to się nie uda, pyta, czy kontynuować bez niego.

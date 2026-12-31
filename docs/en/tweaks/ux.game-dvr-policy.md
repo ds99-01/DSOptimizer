@@ -1,9 +1,9 @@
-<!-- source: docs/tweaks/ux.game-dvr-policy.md sha256: f81fe5454a70fd5694cde3f33d05814c6a2f4002c39f41dd08de9020d0725f20 -->
+<!-- source: docs/tweaks/ux.game-dvr-policy.md sha256: fd3ee65b2192bc9eee1cf1d0effc6c41bff6e5a0c5f371f2eed01d2760934231 -->
 
 # ux.game-dvr-policy – Block game recording and broadcasting on the whole computer (no longer in the program)
 
 ## Verdict for 26H2
-Not in the program since the release after 4.0.9. Microsoft says the policy is only enforced on Windows 10, the program requires Windows 11, and the effect on 26H2 isn't confirmed. You can undo the change from versions 4.0.0–4.0.9 in Change history or with the `DSOptimizer.exe --undo ux.game-dvr-policy --out <file.json>` command; the program must be run as administrator.
+Not in the program since version 4.1.0. Microsoft says the policy is only enforced on Windows 10, the program requires Windows 11, and the effect on 26H2 isn't confirmed. You can undo the change from versions 4.0.0–4.0.9 in Change history or with the `DSOptimizer.exe --undo ux.game-dvr-policy --out <file.json>` command; the program must be run as administrator.
 
 ## What it changes
 In versions 4.0.0–4.0.9:

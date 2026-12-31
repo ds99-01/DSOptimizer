@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/dsoptimizer-privacy-pl.png" alt="Okno DSOptimizera: strona „Prywatność i AI” ze stanem każdej pozycji i panelem „Co zyskasz”" width="860">
+  <img src="docs/images/dsoptimizer-privacy-pl.png" alt="Okno DSOptimizera: strona „Prywatność i AI” ze stanem każdej pozycji i opisem wybranej" width="860">
 </p>
 
 <h1 align="center">DSOptimizer</h1>
@@ -29,9 +29,9 @@ Usuwa zbędne aplikacje, wyłącza reklamy, telemetrię i funkcje AI, a stan ka�
 
 ## Jak to działa
 
-1. **Najpierw tylko sprawdza.** Przy każdej pozycji widać „Zastosowane” albo „Niezastosowane”. Nic nie jest zaznaczone i nic się jeszcze nie zmienia.
-2. **Ty wybierasz.** Zaznaczasz pozycje albo klikasz „Zaznacz sugerowane”. Przy każdej pozycji jest napisane, co zyskasz i co się zmieni.
-3. **Zmienia i zapisuje.** Przed zmianą próbuje utworzyć punkt przywracania. Każda zmiana trafia do historii zmian, gdzie ustawienia można cofnąć. Usunięć aplikacji i napraw cofnąć się nie da, a program mówi to przy każdej z nich.
+1. **Najpierw tylko sprawdza.** Pozycje, które są już ustawione na tym komputerze, mają oznaczenie „Zastosowane”. Nic nie jest zaznaczone i nic się jeszcze nie zmienia.
+2. **Ty wybierasz.** Zaznaczasz pozycje albo klikasz „Zaznacz sugerowane”. Przy każdej pozycji jest napisane, co się zmieni, a gdy zmiana może zaszkodzić, także ostrzeżenie.
+3. **Zmienia i zapisuje.** Przed zastosowaniem ustawień próbuje utworzyć punkt przywracania. Zmiany ustawień i autostartu trafiają do historii zmian, gdzie możesz je cofnąć. Usunięć aplikacji, napraw i kilku jednorazowych działań cofnąć się nie da, a program mówi to, zanim je uruchomisz.
 
 Poza ustawieniami prywatności i AI program usuwa preinstalowane aplikacje, instaluje popularne programy przez winget, zarządza autostartem i uruchamia typowe naprawy, takie jak reset Windows Update i naprawa plików systemowych. Pełna lista jest w [szczegółach](docs/readme/details.pl.md#co-jest-w-programie).
 
@@ -50,7 +50,7 @@ Poza ustawieniami prywatności i AI program usuwa preinstalowane aplikacje, inst
 | Plik | Co to jest |
 |---|---|
 | `DSOptimizer-<wersja>.zip` | Wersja przenośna: rozpakuj i uruchom, także z pendrive’a |
-| `DSOptimizer-<wersja>-setup.exe` | Instalator do Program Files, ze skrótem w menu Start |
+| `DSOptimizer-<wersja>-setup.exe` | Instalator do Program Files, ze skrótami w Menu Start i na pulpicie |
 
 Windows 11 x64 i konto administratora. Sprawdzone na Windows 11 26H2 Home i Pro, po polsku i po angielsku.
 Porównaj plik z `SHA256SUMS.txt` z tego samego wydania: `Get-FileHash .\DSOptimizer-<wersja>.zip`.
@@ -63,7 +63,7 @@ Porównaj plik z `SHA256SUMS.txt` z tego samego wydania: `Get-FileHash .\DSOptim
 
 - [Szczegóły](docs/readme/details.pl.md): język, wymagania, pobieranie i instalator, prywatność, co da się cofnąć, a co nie
 - [Tryb wiersza poleceń](docs/readme/cli.pl.md): polecenia, kody wyjścia, raport JSON, budowanie ze źródeł
-- [Opis każdej pozycji](https://dsoptimizer.com/pl/dokumentacja/): co zyskasz, co zmienia, ryzyko, szczegóły techniczne
+- [Opis każdej pozycji](https://dsoptimizer.com/pl/dokumentacja/): co zmienia, ryzyko, szczegóły techniczne
 - [Współpraca](CONTRIBUTING.md) i [zasady bezpieczeństwa](SECURITY.md) (po angielsku, z częścią po polsku): zgłaszanie błędów i podatności, zasady pozycji katalogu
 
 ## Licencja

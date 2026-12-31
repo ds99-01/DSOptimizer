@@ -1,7 +1,7 @@
 # ux.game-dvr-policy – Zablokuj nagrywanie i transmisję gier na całym komputerze (wycofana z programu)
 
 ## Werdykt 26H2
-Nie ma w programie od wersji następnej po 4.0.9. Microsoft pisze, że polityka jest egzekwowana tylko w Windows 10, program wymaga Windows 11, a skutku na 26H2 nie potwierdzono. Zmianę z wersji 4.0.0–4.0.9 cofniesz w Historii zmian albo poleceniem `DSOptimizer.exe --undo ux.game-dvr-policy --out <plik.json>`; program musi być uruchomiony jako administrator.
+Nie ma w programie od wersji 4.1.0. Microsoft pisze, że polityka jest egzekwowana tylko w Windows 10, program wymaga Windows 11, a skutku na 26H2 nie potwierdzono. Zmianę z wersji 4.0.0–4.0.9 cofniesz w Historii zmian albo poleceniem `DSOptimizer.exe --undo ux.game-dvr-policy --out <plik.json>`; program musi być uruchomiony jako administrator.
 
 ## Co zmienia
 W wersjach 4.0.0–4.0.9:

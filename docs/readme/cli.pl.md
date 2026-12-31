@@ -51,7 +51,7 @@ DSOptimizer.exe --undo-autostart <id> --out <plik.json>
 | 0 | Sukces (`--detect` zawsze zwraca 0, niezależnie od stanu) |
 | 1 | Operacja niewykonana, stan bez zmian (`Failed`, `FailedRolledBack`, `Refused`, `NotSupported`, `Skipped`; seria przerwana, np. brak punktu przywracania przy `--restore-point required`, pole `aborted`); działa inna kopia DSOptimizera |
 | 2 | Błędne argumenty albo polecenie niepasujące do rodzaju (`kind`) pozycji |
-| 3 | Błąd katalogu (plik, JSON, walidacja, nieznane id) |
+| 3 | Błąd katalogu (plik, JSON, walidacja, nieznane id albo pozycja, której nie ma już w programie; `--undo` i `--detect` nadal dla niej działają) |
 | 4 | Stan do ręcznej kontroli (`FailedRollbackIncomplete`, `UndoIncomplete`, `NotConfirmed`, `InstalledUnverified`) |
 | 5 | Błąd wewnętrzny (wyjątek, nie da się zabezpieczyć korzenia `%ProgramData%\DSOptimizer`) |
 | 6 | Nie da się zapisać pliku `--out` |
@@ -66,4 +66,4 @@ Plik `--out` to UTF-8 bez BOM. Windows PowerShell 5.1 czyta taki plik poprawnie 
 
 ### Katalog zewnętrzny (`--catalog`)
 
-`--catalog <plik.json>` **zastępuje** katalog wbudowany i wykonuje skrypty z tego pliku jako administrator. Używaj wyłącznie zaufanych plików. Użycie katalogu zewnętrznego jest odnotowane w `warnings` raportu, razem z hashem katalogu (z prefiksem `sha256:`). Hash to SHA-256 z nazwy pliku i zdekodowanego tekstu JSON, a nie z bajtów pliku, więc nie zgadza się z wynikiem `Get-FileHash`.
+`--catalog <plik.json>` **zastępuje** katalog wbudowany i wykonuje skrypty z tego pliku jako administrator. Używaj wyłącznie zaufanych plików. Użycie katalogu zewnętrznego jest odnotowane w `warnings` raportu, razem z hashem katalogu (z prefiksem `sha256:`). Hash to SHA-256 z nazwy pliku i zdekodowanego tekstu JSON, a nie z bajtów pliku, więc nie zgadza się z wynikiem `Get-FileHash`. Od wersji 4.1.0 pole `benefit` nie jest przyjmowane; cały opis wpisz w `summary`.
